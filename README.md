@@ -69,6 +69,12 @@ We trained six methods across five seeds with a frozen ImageNet ResNet50. On 560
 
 [Comparison and limitations](docs/shortcut-mitigation.md) · [Training protocol](docs/mitigation-protocol.md) · [Paired intervals](reports/shortcut_mitigation/comparison.png)
 
+### Adversarial debiasing with gradient reversal
+
+We trained 30 additional heads and replayed the 30 earlier runs. All four gradient reversal variants increased mean probability drift against their matched controls. With mixed augmentation and consistency at reversal strength 0.20, the adversary predicted field width with 44.4% balanced accuracy. An independent classifier recovered width from the same hidden features with 96.8% balanced accuracy. We retained the previous linear selection for follow-up.
+
+[All 12 methods](docs/gradient-reversal.md) · [GRL protocol](docs/grl-protocol.md) · [Width and drift chart](reports/shortcut_mitigation/grl/comparison.png)
+
 ### Historical Class Distribution (Test Set: 733 Retinal Scans)
 
 The strong class imbalance is a primary challenge addressed throughout the experiments (via Focal Loss, inverse-frequency sampling, and Macro F1 model selection).
