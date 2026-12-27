@@ -44,11 +44,26 @@ ALTERNATING = {
     if strength
 }
 MULTISTEP = REPORT / "multistep"
+CONDITIONAL = {
+    f"cond_{base}": base
+    for base in (*EXPERIMENTS, *ALTERNATING)
+    if base.startswith("alt5_") or (base in EXPERIMENTS and EXPERIMENTS[base][1])
+}
+CONDITIONAL_DIR = REPORT / "conditional"
+
+
+def report_directory(arm):
+    if arm in CONDITIONAL:
+        return CONDITIONAL_DIR
+    return MULTISTEP if arm in ALTERNATING else OUTPUT
 
 
 def setting(arm):
-    base, steps = ALTERNATING.get(arm, (arm, 0))
+    pooled = CONDITIONAL.get(arm, arm)
+    base, steps = ALTERNATING.get(pooled, (pooled, 0))
     config = {**SETTINGS, "alternating_steps": steps} if steps else SETTINGS
+    if arm in CONDITIONAL:
+        config = {**config, "width_condition": "source_grade"}
     return (*EXPERIMENTS[base], config)
 
 
@@ -74,7 +89,11 @@ def fit(views, y, width, arm, seed, *, epochs=SETTINGS["epochs"]):
     recipe, maximum, config = setting(arm)
     steps = config.get("alternating_steps", 0)
     torch.manual_seed(seed)
-    head = AdversarialHead(views["original"].shape[1], SETTINGS["hidden_dim"])
+    head = AdversarialHead(
+        views["original"].shape[1],
+        SETTINGS["hidden_dim"],
+        grade_conditioned=arm in CONDITIONAL,
+    )
     if steps:
         opt, domain_opt = optimizers(head, config["lr"], config["weight_decay"])
         opts = (opt, domain_opt)
@@ -97,13 +116,23 @@ def fit(views, y, width, arm, seed, *, epochs=SETTINGS["epochs"]):
         totals = np.zeros(2)
         for idx in torch.randperm(len(y), generator=order).split(SETTINGS["batch"]):
             x = torch.cat([views["original"][idx], second[idx]])
+            grades = y[idx] if arm in CONDITIONAL else None
             opt.zero_grad(set_to_none=True)
             if steps:
                 grade_logits, width_logits = alternating_logits(
-                    head, x, bins[idx], width_weight, strength, domain_opt, steps
+                    head,
+                    x,
+                    bins[idx],
+                    width_weight,
+                    strength,
+                    domain_opt,
+                    steps,
+                    grades=grades,
                 )
             else:
-                grade_logits, width_logits = head.paired_logits(x, strength)
+                grade_logits, width_logits = head.paired_logits(
+                    x, strength, grades=grades
+                )
             ce = F.cross_entropy(grade_logits, y[idx].repeat(2), reduction="none")
             task = (ce.view(2, -1) * grade_weight[idx]).mean()
             if recipe == "consistent":
@@ -148,7 +177,9 @@ def load_grl(arm, seed, key):
     )
     if checkpoint["metadata"] != metadata(arm, seed, key):
         raise ValueError("Mismatched GRL checkpoint")
-    head = AdversarialHead(hidden_dim=SETTINGS["hidden_dim"])
+    head = AdversarialHead(
+        hidden_dim=SETTINGS["hidden_dim"], grade_conditioned=arm in CONDITIONAL
+    )
     head.load_state_dict(checkpoint["head"])
     return head.eval()
 
@@ -206,17 +237,24 @@ def train(arms):
                 "mean_validation": means,
                 "runs": runs,
             },
-            directory=MULTISTEP if arm in ALTERNATING else OUTPUT,
+            directory=report_directory(arm),
         )
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--arms", choices=(*EXPERIMENTS, *ALTERNATING), nargs="+")
-    parser.add_argument(
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument(
+        "--arms", choices=(*EXPERIMENTS, *ALTERNATING, *CONDITIONAL), nargs="+"
+    )
+    group.add_argument(
         "--multistep", action="store_true", help="Train all eight alternating arms"
     )
+    group.add_argument(
+        "--conditional",
+        action="store_true",
+        help="Train all eight grade-conditioned arms",
+    )
     args = parser.parse_args()
-    if args.multistep and args.arms:
-        parser.error("Use --multistep or --arms separately")
-    train(args.arms or list(ALTERNATING if args.multistep else EXPERIMENTS))
+    arms = ALTERNATING if args.multistep else EXPERIMENTS
+    train(args.arms or list(CONDITIONAL if args.conditional else arms))
