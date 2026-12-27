@@ -11,7 +11,7 @@ ARTIFACTS = PROJECT_ROOT / "modules" / "diabetic_retinopathy" / "artifacts"
 
 class Settings(BaseModel):
     app_name: str = "Medical AI Platform — Diabetic Retinopathy API"
-    app_version: str = "1.1.0"
+    app_version: str = "1.2.0"
     api_v1_prefix: str = "/api/v1"
 
     model_name: str = MODEL_NAME
