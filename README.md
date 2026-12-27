@@ -13,7 +13,7 @@ A modular, experiment-driven medical imaging platform focused on **5-class Diabe
 
 ---
 
-> **Dataset audit** — 31 of 733 historical test images also appeared in training. The published model benchmarks below use the historical split. New training runs use [grouped partitions](docs/dataset.md) and require fresh evaluation and calibration.
+> **Dataset audit** — 31 of 733 historical test images also appeared in training. The original model benchmarks use the historical split. New training runs use [grouped partitions](docs/dataset.md) and require fresh evaluation and calibration.
 
 ## Key Highlights
 
@@ -62,6 +62,12 @@ This project uses the **[Diabetic Retinopathy 224x224 (2019 Data)](https://www.k
 On **2,229 Grouped v2 training images**, a random forest given only the filled field outline achieved **0.929** out-of-fold AUROC for grades 2–4 versus 0–1. A separate experiment changed the exterior background for 418 eligible images scored by the historical ResNet50. At gray level 96, 13 predicted grades changed and five crossed the grade-2 boundary. These experiments left the Grouped v2 validation and test images untouched.
 
 [Audit methods, limitations and reproduction commands](docs/shortcut-audit.md) · [Summary chart](reports/shortcut_audit/summary.png)
+
+### Shortcut mitigation on Grouped v2
+
+We trained six methods across five seeds with a frozen ImageNet ResNet50. On 560 validation images, mixed augmentation with consistency regularization reduced mean probability drift under background and scale changes from **7.49 to 4.47 percentage points**. Clean macro F1 averaged 0.599 versus 0.598 for baseline. The outline-only control still predicted labels above chance. The 697 test images remain reserved.
+
+[Comparison and limitations](docs/shortcut-mitigation.md) · [Training protocol](docs/mitigation-protocol.md) · [Paired intervals](reports/shortcut_mitigation/comparison.png)
 
 ### Historical Class Distribution (Test Set: 733 Retinal Scans)
 

@@ -60,6 +60,6 @@ python -m modules.diabetic_retinopathy.evaluation.plot_shortcut_audit
 python -m pytest -q tests/test_frame_probe.py tests/test_frame_sensitivity.py
 ```
 
-## Next experiment
+## Follow-up experiment
 
-Compare an unchanged v2 baseline with conservative background augmentation under identical seeds and training budgets. Use training folds for development, then check per-width performance, grade flips, macro F1 and calibration on validation. Preserve peripheral pixels. Freeze the choice before testing, then evaluate on a second acquisition source. Field width is a proxy and cannot identify the camera, the patient or the cause of the association.
+The [mitigation study](shortcut-mitigation.md) compares six training methods under matched seeds and optimization budgets on Grouped v2. Independent evaluation on a second acquisition source remains open. Field width is a proxy and cannot identify the camera, the patient or the cause of the association.
