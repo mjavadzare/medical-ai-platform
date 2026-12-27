@@ -68,7 +68,8 @@ def load_model(name, seed, key):
     return load_grl(name, seed, key)
 
 
-def replay(name, key, views, y, groups, folds, previous):
+def replay(name, key, views, y, groups, folds, previous, *, with_draws=None):
+    report = None
     if name in METHODS:
         report = json.loads((OUTPUT / f"{name}.json").read_text(encoding="utf-8"))
         if (
@@ -79,16 +80,34 @@ def replay(name, key, views, y, groups, folds, previous):
         ):
             raise ValueError("Mismatched training report")
 
-    eligible = views["original"]["eligible"].numpy()
-    widths = views["original"]["width"]
+    def predictions(seed):
+        head = load_model(name, seed, key)
+        return {k: predict(head, view["x"]) for k, view in views.items()}
+
+    if with_draws is None:
+        with_draws = name in METHODS or name in ("baseline", PRIOR)
+    row, draws = score_heads(
+        predictions, views["original"], y, groups, folds, report, with_draws
+    )
+    if name in EARLIER:
+        prior = previous["methods"][name]["mean"]
+        for k, value in prior.items():
+            if row["mean"][k] != value:
+                raise ValueError(f"Prior metric changed for {name}/{k}")
+    return row, draws
+
+
+def score_heads(predictions, original, y, groups, folds, report, with_draws):
+    """Score the same seeds and views independently of the feature source."""
+    eligible = original["eligible"].numpy()
+    widths = original["width"]
     clean, stress, rows, samples = [], [], [], []
     for i, seed in enumerate(SEEDS):
-        head = load_model(name, seed, key)
-        probs = {k: predict(head, view["x"]) for k, view in views.items()}
+        probs = predictions(seed)
         p = probs["original"]
         metrics = clean_metrics(y, p, widths)
-        if name in METHODS and metrics != report["runs"][i]["validation"]:
-            raise ValueError(f"Unexpected validation predictions for {name}/{seed}")
+        if report is not None and metrics != report["runs"][i]["validation"]:
+            raise ValueError(f"Unexpected validation predictions for seed {seed}")
         clean.append(
             {k: metrics[k] for k in ("macro_f1", "qwk", "auroc", "ece", "brier")}
         )
@@ -101,15 +120,10 @@ def replay(name, key, views, y, groups, folds, previous):
                 **{k: group[k] for k in ("worst_recall", "mean_recall", "worst_ce")},
             }
         )
-        if name in METHODS or name in ("baseline", PRIOR):
+        if with_draws:
             samples.append(paired_draws(y, probs, eligible, groups.indices))
 
     result = {**means(average(clean), stress), **average(rows)}
-    if name in EARLIER:
-        prior = previous["methods"][name]["mean"]
-        for k, value in prior.items():
-            if result[k] != value:
-                raise ValueError(f"Prior metric changed for {name}/{k}")
     runs = [{"seed": seed, **clean[i], **rows[i]} for i, seed in enumerate(SEEDS)]
     return {"mean": result, "runs": runs}, average(samples) if samples else None
 
