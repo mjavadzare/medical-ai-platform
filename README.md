@@ -81,6 +81,12 @@ We compared one and five alternating width updates across 40 new runs and replay
 
 [All 20 methods](docs/multistep-adversary.md) · [Study protocol](docs/multistep-protocol.md) · [Paired changes](reports/shortcut_mitigation/multistep/comparison.png)
 
+### Grade-conditioned adversarial debiasing
+
+We trained 40 conditional heads and replayed 100 earlier runs. Mean drift fell in all eight comparisons with matched pooled adversaries. The most stable conditional method reached 4.99 percentage points of drift and 0.5853 macro F1. The earlier linear mixed + consistency head retained the lowest drift at 4.47 points with 0.5993 macro F1. True grades route the auxiliary loss during training. Grading uses image features alone.
+
+[All 28 methods](docs/conditional-debiasing.md) · [Conditional protocol](docs/conditional-protocol.md) · [Paired changes](reports/shortcut_mitigation/conditional/comparison.png)
+
 ### Historical Class Distribution (Test Set: 733 Retinal Scans)
 
 The strong class imbalance is a primary challenge addressed throughout the experiments (via Focal Loss, inverse-frequency sampling, and Macro F1 model selection).
