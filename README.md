@@ -13,15 +13,17 @@ A modular, experiment-driven medical imaging platform focused on **5-class Diabe
 
 ---
 
+> **Dataset audit** — 31 of 733 historical test images also appeared in training. All metrics below describe the historical split. New training runs use [grouped partitions](docs/dataset.md) and require fresh evaluation and calibration.
+
 ## Key Highlights
 
 -   **Modular Platform Architecture:** Clean separation between reusable infrastructure (`shared/`) and disease-specific modules (`modules/diabetic_retinopathy/`), paired with a decoupled **FastAPI** serving layer (`app/`), **Streamlit** clinical dashboard (`ui/`), and SQLAlchemy audit logging.
 -   **Controlled Experimentation (9 Documented Runs):** Incremental ablations across backbones (`EfficientNet-B0`, `ResNet50`, `DenseNet121`), layer-wise fine-tuning depth, BatchNorm freezing, Focal Loss ($\gamma = 2.0$), and inverse-frequency `WeightedRandomSampler` — all logged in [`docs/`](docs/).
--   **Strong Clinical Screening Performance:** Best model (`ResNet50_layer3_layer4_ft_bn_frozen_focal`) achieves **84.17% Test Accuracy**, **0.70 Macro F1**, **0.898 Quadratic Weighted Kappa (QWK)**, and **93.6% Sensitivity / 94.7% Specificity** on Referable DR (`Moderate` or higher).
+-   **Historical screening results:** Best model (`ResNet50_layer3_layer4_ft_bn_frozen_focal`) achieves **84.17% Test Accuracy**, **0.70 Macro F1**, **0.898 Quadratic Weighted Kappa (QWK)**, and **93.6% Sensitivity / 94.7% Specificity** on Referable DR (`Moderate` or higher).
 -   **Post-Hoc Calibration & Reliability Diagrams:** Fits a scalar temperature ($T = 0.9196$ via L-BFGS minimizing NLL on the validation split) to improve probability calibration while preserving classification accuracy.
 -   **ONNX Runtime CPU Acceleration:** Exports the calibrated `ResNet50` model to ONNX (opset 17) with verified numerical parity (max probability diff $2.1 \times 10^{-7}$), cutting CPU inference latency from **132.69 ms** to **33.57 ms** (**3.95x speedup**) and p95 latency from **229.10 ms** to **45.37 ms**.
 -   **Counterfactual Explainability & Error Auditing:** Reusable `GradCAM` and `GradCAMPlusPlus` engines that generate both predicted-class and true-class (counterfactual) overlays on misclassified scans, plus an automated HTML inspection report isolating high-confidence and under-diagnosis errors.
--   **Clinical Screening UI & Hardened CI/CD:** Decoupled hospital-themed Streamlit dashboard (`dr-ui`) communicating with FastAPI (`dr-api`) over Docker Compose, backed by GitHub Actions CI running `ruff`, 11 `pytest` tests (including ONNX parity), and automated Docker Buildx checks for both containers.
+-   **Clinical Screening UI & Hardened CI/CD:** Decoupled hospital-themed Streamlit dashboard (`dr-ui`) communicating with FastAPI (`dr-api`) over Docker Compose, backed by GitHub Actions CI running `ruff`, `pytest` tests (including split integrity and ONNX parity), and automated Docker Buildx checks for both containers.
 
 ---
 
@@ -29,7 +31,7 @@ A modular, experiment-driven medical imaging platform focused on **5-class Diabe
 
 ```mermaid
 flowchart LR
-    A[Retinal Fundus Images<br/>224x224 RGB] --> B[Dataset & Stratified Split]
+    A[Retinal Fundus Images<br/>224x224 RGB] --> B[Dataset & Stratified Group Split]
     B --> C[PyTorch DataLoader]
     C --> D[Pretrained CNN Backbone<br/>ResNet50 / DenseNet121 / EfficientNet]
     D --> E[Layer-Wise Fine-Tuning<br/>BN Frozen + Focal Loss]
@@ -53,9 +55,9 @@ This project uses the **[Diabetic Retinopathy 224x224 (2019 Data)](https://www.k
 -   **Source:** [Kaggle — Diabetic Retinopathy 224x224 (2019 Data)](https://www.kaggle.com/datasets/sovitrath/diabetic-retinopathy-224x224-2019-data)
 -   **Processed Metadata:** `data/processed/diabetic_retinopathy/image_metadata.csv`
 -   **Additional Notes:** [`docs/dataset.md`](docs/dataset.md)
--   **Split Strategy:** Stratified Train / Validation / Test split preserving the natural class imbalance across all five DR severity grades.
+-   **Split Strategy:** Grouped v2 uses one representative per unambiguous group. It excludes 97 redundant records and [79 records with conflicting source labels](reports/data_audit/label_conflicts.csv). The 3,486 active images include 2,229 train, 560 validation and 697 test cases. Patient IDs are unavailable.
 
-### Class Distribution (Test Set: 733 Retinal Scans)
+### Historical Class Distribution (Test Set: 733 Retinal Scans)
 
 The strong class imbalance is a primary challenge addressed throughout the experiments (via Focal Loss, inverse-frequency sampling, and Macro F1 model selection).
 
@@ -70,7 +72,7 @@ The strong class imbalance is a primary challenge addressed throughout the exper
 
 ---
 
-## Benchmark Results
+## Historical Benchmark Results
 
 Model selection prioritizes **Validation Macro F1** alongside overall accuracy to prevent majority-class collapse.
 
@@ -245,12 +247,16 @@ venv\Scripts\activate
 # source venv/bin/activate
 
 pip install -r requirements-train.txt
-pip install -e . --no-build-isolation
+pip install -r requirements-serve.txt onnx
 ```
 
 ### 2. Prepare the Dataset
 
-Download the **[Diabetic Retinopathy 224x224 (2019 Data)](https://www.kaggle.com/datasets/sovitrath/diabetic-retinopathy-224x224-2019-data)** archive from Kaggle and extract it under `data/raw/`. Metadata splits are tracked in `data/processed/diabetic_retinopathy/image_metadata.csv`.
+Download the **[Diabetic Retinopathy 224x224 (2019 Data)](https://www.kaggle.com/datasets/sovitrath/diabetic-retinopathy-224x224-2019-data)** archive from Kaggle and place `train.csv` and the five class folders under `data/raw/diabetic_retinopathy/`. The checked-in CSV contains frozen partitions. To repeat the [audit](docs/dataset.md) and regenerate them with the pinned training dependencies, run
+
+```bash
+python -m modules.diabetic_retinopathy.preprocessing.prepare_data
+```
 
 ### 3. Training
 
@@ -266,19 +272,21 @@ Training automatically manages checkpoints:
 ### 4. Evaluation, Calibration & ONNX Export
 
 ```bash
-# Test-set evaluation
-python -u -m modules.diabetic_retinopathy.evaluation.evaluate \
-    --model-name ResNet50_layer3_layer4_ft_bn_frozen_focal \
-    --checkpoint-type best
-
-# Fit Temperature Scaling on validation split & evaluate on held-out test split
+# Bash, after training
+MODEL=ResNet50_layer3_layer4_ft_bn_frozen_focal_grouped_v2
+CHECKPOINT="modules/diabetic_retinopathy/artifacts/checkpoints/$MODEL/${MODEL}_best_model.pth"
+python -m modules.diabetic_retinopathy.evaluation.evaluate --model-name "$MODEL"
 python -m modules.diabetic_retinopathy.calibrate \
     --csv-path data/processed/diabetic_retinopathy/image_metadata.csv \
-    --checkpoint modules/diabetic_retinopathy/artifacts/checkpoints/ResNet50_layer3_layer4_ft_bn_frozen_focal/ResNet50_layer3_layer4_ft_bn_frozen_focal_best_model.pth
-
-# Export ResNet50 to ONNX (opset 17), verify parity & benchmark CPU latency
-python -m modules.diabetic_retinopathy.export_onnx
+    --checkpoint "$CHECKPOINT"
+TEMP=$(python -c "import json; print(json.load(open('reports/calibration_grouped_v2/calibration_report.json'))['optimal_temperature'])")
+python -m modules.diabetic_retinopathy.export_onnx \
+    --checkpoint "$CHECKPOINT" --temperature "$TEMP" \
+    --output "modules/diabetic_retinopathy/artifacts/onnx/$MODEL.onnx" \
+    --report reports/onnx/grouped_v2.json
 ```
+
+The API continues to serve the historical model by default. To select the new artifacts after training and calibration, set `MODEL_NAME` to the grouped run name and `CALIBRATION_TEMPERATURE` to its fitted value. For the Grad-CAM CLI, include `--model-name "$MODEL"` to select this run.
 
 ### 5. Grad-CAM++ Explainability & Error Analysis
 

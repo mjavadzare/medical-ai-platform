@@ -1,5 +1,7 @@
 ## Experiment 07 — ResNet50 Layer3 + Layer4 Fine-Tuning with Frozen BatchNorm
 
+> Historical image-level split. The [duplicate audit](dataset.md) found exact train/test overlap. These scores do not estimate performance on the new grouped split.
+
 ### Objective
 
 Evaluate whether freezing Batch Normalization layers while fine-tuning ResNet50 `layer3` and `layer4` improves generalization and classification performance on the diabetic retinopathy dataset.
@@ -59,7 +61,7 @@ The model was then evaluated once on the held-out test set.
 ### Test Results
 
 - Test Accuracy: **0.8417**
-- Macro F1: **0.68**
+- Macro F1: **0.70** (0.697742 before rounding)
 - Weighted F1: **0.84**
 
 | Class | Precision | Recall | F1-score | Support |

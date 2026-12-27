@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بازبینی ۱۳۹ جفت تصویر | APTOS</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:22px 16px 50px;max-width:960px;font:15px/1.8 Tahoma,Arial,sans-serif;background:#f1f5f6;color:#153340}
+header,nav,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+a{color:#006458}h1{font-size:24px;margin:0}p{margin:6px 0 14px}button,select{font:inherit;padding:5px 14px;cursor:pointer;color:inherit;border:1px solid #bdcdd1;border-radius:8px;background:white}button:disabled{opacity:.45}button:hover,select:hover{border-color:#078478}
+main{background:white;border:1px solid #cedee0;border-radius:16px;overflow:hidden;margin-top:14px}
+.bar,footer{padding:12px 18px}#status{color:#007263}#warn{color:#a43d0a}
+section{background:#080d10;display:grid;grid-template-columns:1fr 1fr;direction:ltr;gap:2px}
+figure{margin:0;text-align:center;color:white;padding:6px;background:#000}img{display:block;width:100%;max-width:365px;aspect-ratio:1;margin:auto}figcaption{font-size:14px;direction:rtl;padding:6px}code{color:#bcdadd;direction:ltr;display:inline-block}
+dl{margin:0;display:grid;grid-template-columns:repeat(4,1fr);text-align:center;border-bottom:1px solid #dbe6e7;padding:13px 0}
+dt{font-size:13px;color:#4b6573}dd{margin:0;font:bold 20px/1.6 Arial;direction:ltr}details{margin-top:16px;color:#395664}summary{cursor:pointer}#place{font-size:13px}
+@media(max-width:620px){dl{grid-template-columns:1fr 1fr;gap:10px}h1{font-size:19px}body{font-size:14px}figcaption{font-size:12px}}
+</style>
+<header><h1>بازبینی تصاویر مشکوک به تکرار</h1><a href="near_pair_review.csv">جدول نتایج CSV</a></header>
+<p>از ۱۳۹ جفت، ۱۲ جفت به‌احتمال زیاد نسخه‌هایی از یک عکس‌اند. در ۱۲۷ جفت شواهد کافی برای تکرار پیدا نشد. هیچ جفتی پیکسل‌های کاملاً یکسان نداشت.</p>
+<nav><select id="filter" aria-label="فیلتر">
+<option value="all">همهٔ جفت‌ها (۱۳۹)</option><option value="same">احتمال تکرار بالا (۱۲)</option><option value="conflict">تکرار محتمل با اختلاف برچسب (۱۰)</option><option value="other">بدون شواهد کافی (۱۲۷)</option>
+</select><select id="jump" aria-label="انتخاب جفت"></select><span id="place"></span></nav>
+<main>
+<div class="bar"><strong id="status"></strong><b id="warn"></b></div>
+<section>
+<figure><a id="linka" target="_blank" rel="noopener"><img id="a" alt="تصویر اول"></a><figcaption id="ca"></figcaption></figure>
+<figure><a id="linkb" target="_blank" rel="noopener"><img id="b" alt="تصویر دوم"></a><figcaption id="cb"></figcaption></figure>
+</section>
+<dl><div><dt>شباهت اولیه</dt><dd id="orig"></dd></div><div><dt>شباهت بدون حاشیه</dt><dd id="masked"></dd></div><div><dt>تطابق‌های هندسی</dt><dd id="hits"></dd></div><div><dt>میانگین اختلاف از ۲۵۵</dt><dd id="mae"></dd></div></dl>
+<footer><button id="prev">جفت قبلی</button><span id="note"></span><button id="next">جفت بعدی</button></footer>
+</main>
+<details><summary>روش مقایسه و محدودیت‌ها</summary>
+<p>برای مقایسهٔ جزئیات کانال سبز، زمینهٔ سیاه و نواری ۹ پیکسلی از لبهٔ میدان دید کنار گذاشته شد. سپس نقاط متناظر با SIFT و سازگاری هندسی با RANSAC بررسی شد. حالت آینه‌ای هم جداگانه در جدول ثبت شده است. اعداد شباهت احتمال نیستند.</p>
+<p>در این بررسی شباهت حداقل ۰٫۹۵، حداقل ۳۰ تطابق و میانگین اختلاف حداکثر ۲ از ۲۵۵ نشانهٔ قوی تکرار در نظر گرفته شد. آستانه‌ها برای همین بررسی انتخاب شدند. برچسب بیماری در تصمیم نقشی نداشت. از این نتایج نمی‌توان هویت بیمار یا درجهٔ درست را تعیین کرد.</p>
+<p>جفت‌های ۳، ۱۱ و ۱۲ از سه تصویر مشترک تشکیل شده‌اند. در مجموع ۲۱ تصویر در ۱۰ گروه قرار می‌گیرند. برای باز کردن فایل اصلی روی عکس کلیک کنید. این گزارش فایل‌ها را از پوشهٔ محلی پروژه می‌خواند.</p></details>
+<script>
+const rows=[{"n":1,"a":"data/raw/diabetic_retinopathy/Proliferate_DR/60f15dd68d30.png","b":"data/raw/diabetic_retinopathy/Severe/772af553b8b7.png","ga":4,"gb":3,"orig":0.998673,"masked":0.998588,"hits":233,"mae":0.064958,"diff":5971,"same":true},
+{"n":2,"a":"data/raw/diabetic_retinopathy/Severe/3435fd8675a2.png","b":"data/raw/diabetic_retinopathy/Proliferate_DR/c62585bd68fb.png","ga":3,"gb":4,"orig":0.998312,"masked":0.998311,"hits":507,"mae":0.173861,"diff":16694,"same":true},
+{"n":3,"a":"data/raw/diabetic_retinopathy/Severe/3b018e8b7303.png","b":"data/raw/diabetic_retinopathy/Moderate/3ddb86eb530e.png","ga":3,"gb":2,"orig":0.998218,"masked":0.998217,"hits":385,"mae":0.092381,"diff":8923,"same":true},
+{"n":4,"a":"data/raw/diabetic_retinopathy/Severe/33778d136069.png","b":"data/raw/diabetic_retinopathy/Proliferate_DR/4ccfa0b4e96c.png","ga":3,"gb":4,"orig":0.998203,"masked":0.998203,"hits":372,"mae":0.170586,"diff":16106,"same":true},
+{"n":5,"a":"data/raw/diabetic_retinopathy/Severe/2b48daf24be0.png","b":"data/raw/diabetic_retinopathy/Severe/9a94e0316ee3.png","ga":3,"gb":3,"orig":0.998135,"masked":0.998135,"hits":562,"mae":0.093909,"diff":8573,"same":true},
+{"n":6,"a":"data/raw/diabetic_retinopathy/Severe/b019a49787c1.png","b":"data/raw/diabetic_retinopathy/Severe/e1fb532f55df.png","ga":3,"gb":3,"orig":0.998017,"masked":0.99751,"hits":187,"mae":0.084197,"diff":7704,"same":true},
+{"n":7,"a":"data/raw/diabetic_retinopathy/Proliferate_DR/16ce555748d8.png","b":"data/raw/diabetic_retinopathy/Severe/4d9fc85a8259.png","ga":4,"gb":3,"orig":0.997979,"masked":0.997979,"hits":592,"mae":0.079945,"diff":7240,"same":true},
+{"n":8,"a":"data/raw/diabetic_retinopathy/Proliferate_DR/cd93a472e5cd.png","b":"data/raw/diabetic_retinopathy/Severe/d035c2bd9104.png","ga":4,"gb":3,"orig":0.997781,"masked":0.997779,"hits":510,"mae":0.173024,"diff":15324,"same":true},
+{"n":9,"a":"data/raw/diabetic_retinopathy/Proliferate_DR/2f284b6a1940.png","b":"data/raw/diabetic_retinopathy/Severe/bb5083fae98f.png","ga":4,"gb":3,"orig":0.99735,"masked":0.997351,"hits":348,"mae":0.076026,"diff":7059,"same":true},
+{"n":10,"a":"data/raw/diabetic_retinopathy/Severe/8688f3d0fcaf.png","b":"data/raw/diabetic_retinopathy/Proliferate_DR/bfefa7344e7d.png","ga":3,"gb":4,"orig":0.996545,"masked":0.996546,"hits":365,"mae":0.167451,"diff":15005,"same":true},
+{"n":11,"a":"data/raw/diabetic_retinopathy/Proliferate_DR/0243404e8a00.png","b":"data/raw/diabetic_retinopathy/Moderate/3ddb86eb530e.png","ga":4,"gb":2,"orig":0.984088,"masked":0.984088,"hits":257,"mae":1.039667,"diff":47233,"same":true},
+{"n":12,"a":"data/raw/diabetic_retinopathy/Proliferate_DR/0243404e8a00.png","b":"data/raw/diabetic_retinopathy/Severe/3b018e8b7303.png","ga":4,"gb":3,"orig":0.9839,"masked":0.9839,"hits":261,"mae":1.042377,"diff":47233,"same":true},
+{"n":13,"a":"data/raw/diabetic_retinopathy/No_DR/17d7d6b092f4.png","b":"data/raw/diabetic_retinopathy/No_DR/d6f36ec5564a.png","ga":0,"gb":0,"orig":0.858891,"masked":0.002601,"hits":3,"mae":6.180432,"diff":24370,"same":false},
+{"n":14,"a":"data/raw/diabetic_retinopathy/No_DR/54334705a34d.png","b":"data/raw/diabetic_retinopathy/No_DR/54f57cf26126.png","ga":0,"gb":0,"orig":0.810353,"masked":0.021658,"hits":2,"mae":11.184431,"diff":24378,"same":false},
+{"n":15,"a":"data/raw/diabetic_retinopathy/No_DR/3d2ecffe0386.png","b":"data/raw/diabetic_retinopathy/No_DR/94b9ccc73bb9.png","ga":0,"gb":0,"orig":0.761274,"masked":0.043217,"hits":2,"mae":5.07764,"diff":25231,"same":false},
+{"n":16,"a":"data/raw/diabetic_retinopathy/No_DR/3d2ecffe0386.png","b":"data/raw/diabetic_retinopathy/No_DR/cffc50047828.png","ga":0,"gb":0,"orig":0.758224,"masked":0.092423,"hits":2,"mae":6.714591,"diff":25299,"same":false},
+{"n":17,"a":"data/raw/diabetic_retinopathy/No_DR/5288f7441f64.png","b":"data/raw/diabetic_retinopathy/No_DR/5d9c841eb245.png","ga":0,"gb":0,"orig":0.745849,"masked":0.151041,"hits":3,"mae":10.35052,"diff":25262,"same":false},
+{"n":18,"a":"data/raw/diabetic_retinopathy/No_DR/189cbbc9e5e3.png","b":"data/raw/diabetic_retinopathy/No_DR/ad6b07d5c338.png","ga":0,"gb":0,"orig":0.733753,"masked":0.243692,"hits":2,"mae":4.478821,"diff":24326,"same":false},
+{"n":19,"a":"data/raw/diabetic_retinopathy/No_DR/540e4973829e.png","b":"data/raw/diabetic_retinopathy/No_DR/cd66754e1b3b.png","ga":0,"gb":0,"orig":0.732888,"masked":0.148764,"hits":2,"mae":8.183514,"diff":25210,"same":false},
+{"n":20,"a":"data/raw/diabetic_retinopathy/No_DR/10de500cf0c5.png","b":"data/raw/diabetic_retinopathy/No_DR/d26bb2ed6e71.png","ga":0,"gb":0,"orig":0.730492,"masked":0.179181,"hits":3,"mae":5.219527,"diff":24340,"same":false},
+{"n":21,"a":"data/raw/diabetic_retinopathy/No_DR/0cd31078cd08.png","b":"data/raw/diabetic_retinopathy/No_DR/a8aed92940fb.png","ga":0,"gb":0,"orig":0.730376,"masked":0.187322,"hits":0,"mae":9.03323,"diff":25308,"same":false},
+{"n":22,"a":"data/raw/diabetic_retinopathy/No_DR/4a96c28f3f07.png","b":"data/raw/diabetic_retinopathy/No_DR/7c3747c0b2c3.png","ga":0,"gb":0,"orig":0.715335,"masked":0.223543,"hits":2,"mae":8.096055,"diff":25236,"same":false},
+{"n":23,"a":"data/raw/diabetic_retinopathy/No_DR/189cbbc9e5e3.png","b":"data/raw/diabetic_retinopathy/No_DR/1cb6961d141c.png","ga":0,"gb":0,"orig":0.713269,"masked":-0.07356,"hits":3,"mae":4.299127,"diff":25286,"same":false},
+{"n":24,"a":"data/raw/diabetic_retinopathy/No_DR/04aef84a2cc1.png","b":"data/raw/diabetic_retinopathy/No_DR/1ee355480567.png","ga":0,"gb":0,"orig":0.708667,"masked":-0.156264,"hits":5,"mae":5.859873,"diff":25273,"same":false},
+{"n":25,"a":"data/raw/diabetic_retinopathy/No_DR/0b8bdec9d869.png","b":"data/raw/diabetic_retinopathy/No_DR/540e4973829e.png","ga":0,"gb":0,"orig":0.70852,"masked":0.073378,"hits":2,"mae":5.421888,"diff":25207,"same":false},
+{"n":26,"a":"data/raw/diabetic_retinopathy/No_DR/9f935fb38440.png","b":"data/raw/diabetic_retinopathy/No_DR/f9d8ff3e6592.png","ga":0,"gb":0,"orig":0.70503,"masked":-0.000164,"hits":2,"mae":16.096919,"diff":25215,"same":false},
+{"n":27,"a":"data/raw/diabetic_retinopathy/No_DR/4731e708ede3.png","b":"data/raw/diabetic_retinopathy/No_DR/5baed382f062.png","ga":0,"gb":0,"orig":0.702351,"masked":0.163794,"hits":2,"mae":6.559497,"diff":25270,"same":false},
+{"n":28,"a":"data/raw/diabetic_retinopathy/No_DR/189cbbc9e5e3.png","b":"data/raw/diabetic_retinopathy/No_DR/48a45619d1a3.png","ga":0,"gb":0,"orig":0.698582,"masked":0.02637,"hits":3,"mae":5.028221,"diff":25286,"same":false},
+{"n":29,"a":"data/raw/diabetic_retinopathy/No_DR/0c38940e1f80.png","b":"data/raw/diabetic_retinopathy/No_DR/599498e9e4bc.png","ga":0,"gb":0,"orig":0.689258,"masked":0.236964,"hits":2,"mae":7.065536,"diff":25270,"same":false},
+{"n":30,"a":"data/raw/diabetic_retinopathy/No_DR/1cb6961d141c.png","b":"data/raw/diabetic_retinopathy/No_DR/5baed382f062.png","ga":0,"gb":0,"orig":0.682759,"masked":-0.062123,"hits":3,"mae":10.147042,"diff":25262,"same":false},
+{"n":31,"a":"data/raw/diabetic_retinopathy/No_DR/5baed382f062.png","b":"data/raw/diabetic_retinopathy/No_DR/6294b378d09f.png","ga":0,"gb":0,"orig":0.680836,"masked":0.229143,"hits":2,"mae":4.862949,"diff":25277,"same":false},
+{"n":32,"a":"data/raw/diabetic_retinopathy/No_DR/2b5bb6d33959.png","b":"data/raw/diabetic_retinopathy/No_DR/e087bd4b88f2.png","ga":0,"gb":0,"orig":0.663559,"masked":0.300615,"hits":2,"mae":6.803166,"diff":24299,"same":false},
+{"n":33,"a":"data/raw/diabetic_retinopathy/No_DR/1eee55494271.png","b":"data/raw/diabetic_retinopathy/No_DR/4145dcb25053.png","ga":0,"gb":0,"orig":0.66103,"masked":-0.128357,"hits":3,"mae":8.139004,"diff":24372,"same":false},
+{"n":34,"a":"data/raw/diabetic_retinopathy/No_DR/5baed382f062.png","b":"data/raw/diabetic_retinopathy/No_DR/ad6b07d5c338.png","ga":0,"gb":0,"orig":0.657676,"masked":0.086165,"hits":0,"mae":9.592601,"diff":25262,"same":false},
+{"n":35,"a":"data/raw/diabetic_retinopathy/No_DR/2b5bb6d33959.png","b":"data/raw/diabetic_retinopathy/No_DR/9287e57326d0.png","ga":0,"gb":0,"orig":0.65689,"masked":0.225351,"hits":3,"mae":6.050861,"diff":24316,"same":false},
+{"n":36,"a":"data/raw/diabetic_retinopathy/No_DR/aeab0a63bcaf.png","b":"data/raw/diabetic_retinopathy/No_DR/dd02d60bef14.png","ga":0,"gb":0,"orig":0.654835,"masked":-0.020543,"hits":0,"mae":13.039062,"diff":24357,"same":false},
+{"n":37,"a":"data/raw/diabetic_retinopathy/No_DR/1cb6961d141c.png","b":"data/raw/diabetic_retinopathy/No_DR/ad6b07d5c338.png","ga":0,"gb":0,"orig":0.650785,"masked":-0.014746,"hits":0,"mae":5.144724,"diff":25278,"same":false},
+{"n":38,"a":"data/raw/diabetic_retinopathy/No_DR/af87d48ffe01.png","b":"data/raw/diabetic_retinopathy/No_DR/f0267c42907c.png","ga":0,"gb":0,"orig":0.64939,"masked":0.106754,"hits":3,"mae":6.222836,"diff":24324,"same":false},
+{"n":39,"a":"data/raw/diabetic_retinopathy/No_DR/189cbbc9e5e3.png","b":"data/raw/diabetic_retinopathy/No_DR/f26b02ead915.png","ga":0,"gb":0,"orig":0.646736,"masked":0.068891,"hits":2,"mae":7.008198,"diff":24353,"same":false},
+{"n":40,"a":"data/raw/diabetic_retinopathy/No_DR/49eb73968c44.png","b":"data/raw/diabetic_retinopathy/No_DR/a627eb8c08c5.png","ga":0,"gb":0,"orig":0.644791,"masked":0.162899,"hits":2,"mae":4.78517,"diff":25264,"same":false},
+{"n":41,"a":"data/raw/diabetic_retinopathy/No_DR/5d9c841eb245.png","b":"data/raw/diabetic_retinopathy/No_DR/d26bb2ed6e71.png","ga":0,"gb":0,"orig":0.644713,"masked":-0.141594,"hits":3,"mae":7.269166,"diff":24340,"same":false},
+{"n":42,"a":"data/raw/diabetic_retinopathy/No_DR/4145dcb25053.png","b":"data/raw/diabetic_retinopathy/No_DR/df9cb3729eb1.png","ga":0,"gb":0,"orig":0.641622,"masked":0.216052,"hits":4,"mae":9.118529,"diff":24343,"same":false},
+{"n":43,"a":"data/raw/diabetic_retinopathy/No_DR/4731e708ede3.png","b":"data/raw/diabetic_retinopathy/No_DR/6294b378d09f.png","ga":0,"gb":0,"orig":0.635795,"masked":0.144314,"hits":2,"mae":7.729924,"diff":25279,"same":false},
+{"n":44,"a":"data/raw/diabetic_retinopathy/No_DR/8f06ca4642bd.png","b":"data/raw/diabetic_retinopathy/No_DR/ad6b07d5c338.png","ga":0,"gb":0,"orig":0.633461,"masked":0.113544,"hits":2,"mae":4.961549,"diff":25280,"same":false},
+{"n":45,"a":"data/raw/diabetic_retinopathy/No_DR/1cb6961d141c.png","b":"data/raw/diabetic_retinopathy/No_DR/2d3f4094c08a.png","ga":0,"gb":0,"orig":0.626116,"masked":0.155398,"hits":3,"mae":6.31248,"diff":25286,"same":false},
+{"n":46,"a":"data/raw/diabetic_retinopathy/No_DR/050bb1eafa76.png","b":"data/raw/diabetic_retinopathy/No_DR/3ce2f8a77a32.png","ga":0,"gb":0,"orig":0.624598,"masked":0.195504,"hits":3,"mae":12.235949,"diff":25210,"same":false},
+{"n":47,"a":"data/raw/diabetic_retinopathy/No_DR/2399d68d407f.png","b":"data/raw/diabetic_retinopathy/No_DR/f952ad2e4356.png","ga":0,"gb":0,"orig":0.618742,"masked":0.047824,"hits":0,"mae":4.784246,"diff":25304,"same":false},
+{"n":48,"a":"data/raw/diabetic_retinopathy/No_DR/5baed382f062.png","b":"data/raw/diabetic_retinopathy/No_DR/8f06ca4642bd.png","ga":0,"gb":0,"orig":0.617306,"masked":-0.055093,"hits":2,"mae":9.320824,"diff":25209,"same":false},
+{"n":49,"a":"data/raw/diabetic_retinopathy/No_DR/360832d84ce0.png","b":"data/raw/diabetic_retinopathy/No_DR/4ccee4db09b6.png","ga":0,"gb":0,"orig":0.61684,"masked":0.186784,"hits":2,"mae":12.65635,"diff":25311,"same":false},
+{"n":50,"a":"data/raw/diabetic_retinopathy/No_DR/9287e57326d0.png","b":"data/raw/diabetic_retinopathy/No_DR/e087bd4b88f2.png","ga":0,"gb":0,"orig":0.615192,"masked":0.182473,"hits":3,"mae":4.633377,"diff":24285,"same":false},
+{"n":51,"a":"data/raw/diabetic_retinopathy/No_DR/48a45619d1a3.png","b":"data/raw/diabetic_retinopathy/No_DR/f26b02ead915.png","ga":0,"gb":0,"orig":0.610988,"masked":0.122343,"hits":2,"mae":6.337904,"diff":25287,"same":false},
+{"n":52,"a":"data/raw/diabetic_retinopathy/No_DR/9287e57326d0.png","b":"data/raw/diabetic_retinopathy/No_DR/bd375ba756b1.png","ga":0,"gb":0,"orig":0.606703,"masked":0.140237,"hits":4,"mae":9.340149,"diff":24309,"same":false},
+{"n":53,"a":"data/raw/diabetic_retinopathy/No_DR/5baed382f062.png","b":"data/raw/diabetic_retinopathy/No_DR/f26b02ead915.png","ga":0,"gb":0,"orig":0.603843,"masked":0.036583,"hits":2,"mae":11.68736,"diff":25262,"same":false},
+{"n":54,"a":"data/raw/diabetic_retinopathy/No_DR/ad6b07d5c338.png","b":"data/raw/diabetic_retinopathy/No_DR/f26b02ead915.png","ga":0,"gb":0,"orig":0.600224,"masked":0.110142,"hits":2,"mae":6.000757,"diff":24328,"same":false},
+{"n":55,"a":"data/raw/diabetic_retinopathy/No_DR/1cb6961d141c.png","b":"data/raw/diabetic_retinopathy/No_DR/a9b3177f01c0.png","ga":0,"gb":0,"orig":0.600164,"masked":0.129885,"hits":3,"mae":8.584317,"diff":25281,"same":false},
+{"n":56,"a":"data/raw/diabetic_retinopathy/No_DR/1cb6961d141c.png","b":"data/raw/diabetic_retinopathy/No_DR/6294b378d09f.png","ga":0,"gb":0,"orig":0.600039,"masked":-0.144572,"hits":2,"mae":8.321189,"diff":25237,"same":false},
+{"n":57,"a":"data/raw/diabetic_retinopathy/No_DR/9858cc2ae073.png","b":"data/raw/diabetic_retinopathy/No_DR/db3cd58aa315.png","ga":0,"gb":0,"orig":0.599069,"masked":0.276038,"hits":2,"mae":6.27464,"diff":24364,"same":false},
+{"n":58,"a":"data/raw/diabetic_retinopathy/No_DR/8f06ca4642bd.png","b":"data/raw/diabetic_retinopathy/No_DR/a9b3177f01c0.png","ga":0,"gb":0,"orig":0.598328,"masked":0.192974,"hits":2,"mae":5.787461,"diff":25245,"same":false},
+{"n":59,"a":"data/raw/diabetic_retinopathy/No_DR/4145dcb25053.png","b":"data/raw/diabetic_retinopathy/No_DR/c90c6b94cf40.png","ga":0,"gb":0,"orig":0.595797,"masked":0.257826,"hits":3,"mae":6.127259,"diff":25207,"same":false},
+{"n":60,"a":"data/raw/diabetic_retinopathy/No_DR/65cf00be6fb4.png","b":"data/raw/diabetic_retinopathy/No_DR/ef247f28004f.png","ga":0,"gb":0,"orig":0.59553,"masked":0.205158,"hits":0,"mae":6.993104,"diff":25280,"same":false},
+{"n":61,"a":"data/raw/diabetic_retinopathy/No_DR/628b581aa905.png","b":"data/raw/diabetic_retinopathy/No_DR/c23ff6dcf15e.png","ga":0,"gb":0,"orig":0.587829,"masked":0.115439,"hits":3,"mae":5.837731,"diff":24345,"same":false},
+{"n":62,"a":"data/raw/diabetic_retinopathy/No_DR/2399d68d407f.png","b":"data/raw/diabetic_retinopathy/No_DR/de18071c36e6.png","ga":0,"gb":0,"orig":0.578941,"masked":0.15984,"hits":2,"mae":6.303844,"diff":25236,"same":false},
+{"n":63,"a":"data/raw/diabetic_retinopathy/No_DR/0abf0c485f66.png","b":"data/raw/diabetic_retinopathy/No_DR/5db895d3f1fc.png","ga":0,"gb":0,"orig":0.577873,"masked":0.17719,"hits":2,"mae":3.659817,"diff":24276,"same":false},
+{"n":64,"a":"data/raw/diabetic_retinopathy/No_DR/2d3f4094c08a.png","b":"data/raw/diabetic_retinopathy/No_DR/c23ff6dcf15e.png","ga":0,"gb":0,"orig":0.575581,"masked":0.19907,"hits":2,"mae":4.642917,"diff":24330,"same":false},
+{"n":65,"a":"data/raw/diabetic_retinopathy/No_DR/a94da3d3b5c0.png","b":"data/raw/diabetic_retinopathy/No_DR/af87d48ffe01.png","ga":0,"gb":0,"orig":0.573712,"masked":0.100046,"hits":2,"mae":19.791633,"diff":24319,"same":false},
+{"n":66,"a":"data/raw/diabetic_retinopathy/No_DR/3f0d3629d69e.png","b":"data/raw/diabetic_retinopathy/No_DR/936299166bea.png","ga":0,"gb":0,"orig":0.572619,"masked":0.046124,"hits":2,"mae":10.17719,"diff":25259,"same":false},
+{"n":67,"a":"data/raw/diabetic_retinopathy/No_DR/4704dbb59536.png","b":"data/raw/diabetic_retinopathy/No_DR/fc898dfeb24f.png","ga":0,"gb":0,"orig":0.569606,"masked":0.22918,"hits":3,"mae":14.909087,"diff":24292,"same":false},
+{"n":68,"a":"data/raw/diabetic_retinopathy/No_DR/4982378d72f9.png","b":"data/raw/diabetic_retinopathy/No_DR/f431f2e119d7.png","ga":0,"gb":0,"orig":0.567374,"masked":0.123429,"hits":2,"mae":8.178518,"diff":24378,"same":false},
+{"n":69,"a":"data/raw/diabetic_retinopathy/No_DR/07a0be6b347f.png","b":"data/raw/diabetic_retinopathy/No_DR/aeb6f4fd2eed.png","ga":0,"gb":0,"orig":0.565196,"masked":0.06178,"hits":2,"mae":9.437693,"diff":24351,"same":false},
+{"n":70,"a":"data/raw/diabetic_retinopathy/No_DR/2d3f4094c08a.png","b":"data/raw/diabetic_retinopathy/No_DR/4e85aa647534.png","ga":0,"gb":0,"orig":0.564841,"masked":0.062706,"hits":5,"mae":9.210918,"diff":25253,"same":false},
+{"n":71,"a":"data/raw/diabetic_retinopathy/No_DR/8f06ca4642bd.png","b":"data/raw/diabetic_retinopathy/No_DR/f26b02ead915.png","ga":0,"gb":0,"orig":0.563938,"masked":0.046212,"hits":3,"mae":5.744154,"diff":25283,"same":false},
+{"n":72,"a":"data/raw/diabetic_retinopathy/No_DR/9287e57326d0.png","b":"data/raw/diabetic_retinopathy/No_DR/c373b73a80c8.png","ga":0,"gb":0,"orig":0.563069,"masked":0.083259,"hits":3,"mae":6.748924,"diff":24350,"same":false},
+{"n":73,"a":"data/raw/diabetic_retinopathy/No_DR/5b47043942f4.png","b":"data/raw/diabetic_retinopathy/No_DR/7c3747c0b2c3.png","ga":0,"gb":0,"orig":0.562262,"masked":0.132923,"hits":2,"mae":6.894119,"diff":25249,"same":false},
+{"n":74,"a":"data/raw/diabetic_retinopathy/No_DR/1f5496352859.png","b":"data/raw/diabetic_retinopathy/No_DR/b74de20d73de.png","ga":0,"gb":0,"orig":0.562189,"masked":0.033555,"hits":2,"mae":9.682451,"diff":24346,"same":false},
+{"n":75,"a":"data/raw/diabetic_retinopathy/No_DR/ab03d50bba2f.png","b":"data/raw/diabetic_retinopathy/No_DR/bd375ba756b1.png","ga":0,"gb":0,"orig":0.559879,"masked":0.193186,"hits":3,"mae":7.932511,"diff":24381,"same":false},
+{"n":76,"a":"data/raw/diabetic_retinopathy/No_DR/0cd31078cd08.png","b":"data/raw/diabetic_retinopathy/No_DR/248dec89b3a2.png","ga":0,"gb":0,"orig":0.55703,"masked":0.021361,"hits":0,"mae":8.8504,"diff":25283,"same":false},
+{"n":77,"a":"data/raw/diabetic_retinopathy/No_DR/4a96c28f3f07.png","b":"data/raw/diabetic_retinopathy/No_DR/5b47043942f4.png","ga":0,"gb":0,"orig":0.556293,"masked":0.077329,"hits":0,"mae":4.315217,"diff":25233,"same":false},
+{"n":78,"a":"data/raw/diabetic_retinopathy/No_DR/0abf0c485f66.png","b":"data/raw/diabetic_retinopathy/No_DR/cd314653a4d8.png","ga":0,"gb":0,"orig":0.55348,"masked":0.127084,"hits":5,"mae":10.899554,"diff":24319,"same":false},
+{"n":79,"a":"data/raw/diabetic_retinopathy/No_DR/67d8f94f04e0.png","b":"data/raw/diabetic_retinopathy/No_DR/a0e635689259.png","ga":0,"gb":0,"orig":0.552102,"masked":0.133808,"hits":2,"mae":9.611109,"diff":25306,"same":false},
+{"n":80,"a":"data/raw/diabetic_retinopathy/No_DR/e087bd4b88f2.png","b":"data/raw/diabetic_retinopathy/No_DR/ef247f28004f.png","ga":0,"gb":0,"orig":0.548621,"masked":0.093713,"hits":2,"mae":5.422094,"diff":24372,"same":false},
+{"n":81,"a":"data/raw/diabetic_retinopathy/No_DR/188219f2d9c6.png","b":"data/raw/diabetic_retinopathy/No_DR/7c3747c0b2c3.png","ga":0,"gb":0,"orig":0.547128,"masked":0.060167,"hits":0,"mae":9.64778,"diff":24378,"same":false},
+{"n":82,"a":"data/raw/diabetic_retinopathy/No_DR/65cf00be6fb4.png","b":"data/raw/diabetic_retinopathy/No_DR/d7078e8b0349.png","ga":0,"gb":0,"orig":0.546458,"masked":0.17106,"hits":3,"mae":7.291793,"diff":25283,"same":false},
+{"n":83,"a":"data/raw/diabetic_retinopathy/No_DR/9287e57326d0.png","b":"data/raw/diabetic_retinopathy/No_DR/ef247f28004f.png","ga":0,"gb":0,"orig":0.54524,"masked":0.01119,"hits":3,"mae":5.543314,"diff":24373,"same":false},
+{"n":84,"a":"data/raw/diabetic_retinopathy/No_DR/2c8101f14723.png","b":"data/raw/diabetic_retinopathy/No_DR/6bf2a81a5d91.png","ga":0,"gb":0,"orig":0.545223,"masked":0.051036,"hits":2,"mae":10.00297,"diff":25222,"same":false},
+{"n":85,"a":"data/raw/diabetic_retinopathy/No_DR/5baed382f062.png","b":"data/raw/diabetic_retinopathy/No_DR/c23ff6dcf15e.png","ga":0,"gb":0,"orig":0.54457,"masked":-0.025699,"hits":3,"mae":8.633198,"diff":25268,"same":false},
+{"n":86,"a":"data/raw/diabetic_retinopathy/No_DR/7f6690fa390a.png","b":"data/raw/diabetic_retinopathy/No_DR/f0267c42907c.png","ga":0,"gb":0,"orig":0.543856,"masked":0.020588,"hits":0,"mae":28.51621,"diff":24334,"same":false},
+{"n":87,"a":"data/raw/diabetic_retinopathy/No_DR/4c389d033cb0.png","b":"data/raw/diabetic_retinopathy/No_DR/830e297965a1.png","ga":0,"gb":0,"orig":0.543245,"masked":0.013895,"hits":3,"mae":9.104406,"diff":24345,"same":false},
+{"n":88,"a":"data/raw/diabetic_retinopathy/No_DR/22d843b2bbd1.png","b":"data/raw/diabetic_retinopathy/No_DR/b64e1eef3d63.png","ga":0,"gb":0,"orig":0.542357,"masked":0.219047,"hits":2,"mae":8.269299,"diff":24349,"same":false},
+{"n":89,"a":"data/raw/diabetic_retinopathy/No_DR/050bb1eafa76.png","b":"data/raw/diabetic_retinopathy/No_DR/093cf723fede.png","ga":0,"gb":0,"orig":0.540827,"masked":-0.000538,"hits":0,"mae":7.04463,"diff":25207,"same":false},
+{"n":90,"a":"data/raw/diabetic_retinopathy/No_DR/5db895d3f1fc.png","b":"data/raw/diabetic_retinopathy/No_DR/af87d48ffe01.png","ga":0,"gb":0,"orig":0.540667,"masked":0.078818,"hits":2,"mae":9.040444,"diff":24286,"same":false},
+{"n":91,"a":"data/raw/diabetic_retinopathy/No_DR/9287e57326d0.png","b":"data/raw/diabetic_retinopathy/No_DR/be3a7d9e981e.png","ga":0,"gb":0,"orig":0.540341,"masked":0.078473,"hits":3,"mae":17.061238,"diff":24317,"same":false},
+{"n":92,"a":"data/raw/diabetic_retinopathy/No_DR/0abf0c485f66.png","b":"data/raw/diabetic_retinopathy/No_DR/50d8249f7bc9.png","ga":0,"gb":0,"orig":0.540133,"masked":0.127688,"hits":4,"mae":13.332629,"diff":24301,"same":false},
+{"n":93,"a":"data/raw/diabetic_retinopathy/No_DR/2d3f4094c08a.png","b":"data/raw/diabetic_retinopathy/No_DR/a9b3177f01c0.png","ga":0,"gb":0,"orig":0.539546,"masked":0.215394,"hits":0,"mae":6.292218,"diff":25216,"same":false},
+{"n":94,"a":"data/raw/diabetic_retinopathy/No_DR/4145dcb25053.png","b":"data/raw/diabetic_retinopathy/No_DR/484dbeb9bf2a.png","ga":0,"gb":0,"orig":0.539191,"masked":-0.082532,"hits":3,"mae":4.858272,"diff":24322,"same":false},
+{"n":95,"a":"data/raw/diabetic_retinopathy/No_DR/48a45619d1a3.png","b":"data/raw/diabetic_retinopathy/No_DR/a9b3177f01c0.png","ga":0,"gb":0,"orig":0.539128,"masked":0.058469,"hits":3,"mae":8.510197,"diff":25318,"same":false},
+{"n":96,"a":"data/raw/diabetic_retinopathy/No_DR/26d9576e8043.png","b":"data/raw/diabetic_retinopathy/No_DR/a0e635689259.png","ga":0,"gb":0,"orig":0.539087,"masked":0.138983,"hits":2,"mae":2.974144,"diff":25225,"same":false},
+{"n":97,"a":"data/raw/diabetic_retinopathy/No_DR/188219f2d9c6.png","b":"data/raw/diabetic_retinopathy/No_DR/4a96c28f3f07.png","ga":0,"gb":0,"orig":0.538417,"masked":0.023756,"hits":2,"mae":8.69324,"diff":25231,"same":false},
+{"n":98,"a":"data/raw/diabetic_retinopathy/No_DR/0b8bdec9d869.png","b":"data/raw/diabetic_retinopathy/No_DR/bc8c6a778cde.png","ga":0,"gb":0,"orig":0.536761,"masked":0.114062,"hits":2,"mae":6.17812,"diff":25249,"same":false},
+{"n":99,"a":"data/raw/diabetic_retinopathy/No_DR/9f1b14dfa14c.png","b":"data/raw/diabetic_retinopathy/No_DR/ab3c505b624f.png","ga":0,"gb":0,"orig":0.536508,"masked":0.101126,"hits":2,"mae":15.654543,"diff":25222,"same":false},
+{"n":100,"a":"data/raw/diabetic_retinopathy/No_DR/ddb222ff7c1d.png","b":"data/raw/diabetic_retinopathy/No_DR/f431f2e119d7.png","ga":0,"gb":0,"orig":0.534634,"masked":0.051036,"hits":0,"mae":6.053757,"diff":24365,"same":false},
+{"n":101,"a":"data/raw/diabetic_retinopathy/No_DR/991a0b7a8c87.png","b":"data/raw/diabetic_retinopathy/No_DR/cd314653a4d8.png","ga":0,"gb":0,"orig":0.534496,"masked":0.266226,"hits":5,"mae":12.108591,"diff":25252,"same":false},
+{"n":102,"a":"data/raw/diabetic_retinopathy/No_DR/ab3c505b624f.png","b":"data/raw/diabetic_retinopathy/No_DR/ef247f28004f.png","ga":0,"gb":0,"orig":0.534458,"masked":0.025186,"hits":3,"mae":4.265851,"diff":25304,"same":false},
+{"n":103,"a":"data/raw/diabetic_retinopathy/No_DR/9f1b14dfa14c.png","b":"data/raw/diabetic_retinopathy/No_DR/ef247f28004f.png","ga":0,"gb":0,"orig":0.533773,"masked":0.14878,"hits":2,"mae":15.462539,"diff":25301,"same":false},
+{"n":104,"a":"data/raw/diabetic_retinopathy/No_DR/7f6690fa390a.png","b":"data/raw/diabetic_retinopathy/No_DR/c0a117de7d0a.png","ga":0,"gb":0,"orig":0.533682,"masked":0.10859,"hits":0,"mae":24.779788,"diff":24317,"same":false},
+{"n":105,"a":"data/raw/diabetic_retinopathy/No_DR/9287e57326d0.png","b":"data/raw/diabetic_retinopathy/No_DR/ab03d50bba2f.png","ga":0,"gb":0,"orig":0.533405,"masked":0.104376,"hits":3,"mae":13.860763,"diff":24376,"same":false},
+{"n":106,"a":"data/raw/diabetic_retinopathy/No_DR/4e85aa647534.png","b":"data/raw/diabetic_retinopathy/No_DR/76cb010f7aa0.png","ga":0,"gb":0,"orig":0.531801,"masked":-0.051181,"hits":4,"mae":8.897853,"diff":25259,"same":false},
+{"n":107,"a":"data/raw/diabetic_retinopathy/No_DR/500aad15b7c8.png","b":"data/raw/diabetic_retinopathy/No_DR/f02956bd7c50.png","ga":0,"gb":0,"orig":0.531291,"masked":-0.006141,"hits":0,"mae":13.482249,"diff":24341,"same":false},
+{"n":108,"a":"data/raw/diabetic_retinopathy/No_DR/750e0168399d.png","b":"data/raw/diabetic_retinopathy/No_DR/bb85097857fa.png","ga":0,"gb":0,"orig":0.528537,"masked":0.022359,"hits":3,"mae":7.162256,"diff":24331,"same":false},
+{"n":109,"a":"data/raw/diabetic_retinopathy/No_DR/01d9477b1171.png","b":"data/raw/diabetic_retinopathy/No_DR/d7a01fca9838.png","ga":0,"gb":0,"orig":0.527652,"masked":0.101511,"hits":0,"mae":6.115234,"diff":25234,"same":false},
+{"n":110,"a":"data/raw/diabetic_retinopathy/No_DR/628b581aa905.png","b":"data/raw/diabetic_retinopathy/No_DR/f952ad2e4356.png","ga":0,"gb":0,"orig":0.525036,"masked":-0.077373,"hits":2,"mae":5.542112,"diff":25297,"same":false},
+{"n":111,"a":"data/raw/diabetic_retinopathy/No_DR/26d9576e8043.png","b":"data/raw/diabetic_retinopathy/No_DR/67d8f94f04e0.png","ga":0,"gb":0,"orig":0.524414,"masked":0.149619,"hits":4,"mae":8.692941,"diff":25264,"same":false},
+{"n":112,"a":"data/raw/diabetic_retinopathy/No_DR/6bf2a81a5d91.png","b":"data/raw/diabetic_retinopathy/No_DR/cd314653a4d8.png","ga":0,"gb":0,"orig":0.524027,"masked":0.040478,"hits":0,"mae":6.594355,"diff":25223,"same":false},
+{"n":113,"a":"data/raw/diabetic_retinopathy/No_DR/6bf2a81a5d91.png","b":"data/raw/diabetic_retinopathy/No_DR/ddb222ff7c1d.png","ga":0,"gb":0,"orig":0.52255,"masked":-0.010379,"hits":2,"mae":5.703464,"diff":25224,"same":false},
+{"n":114,"a":"data/raw/diabetic_retinopathy/No_DR/7da558d92100.png","b":"data/raw/diabetic_retinopathy/No_DR/9870ce41cac4.png","ga":0,"gb":0,"orig":0.521699,"masked":0.090983,"hits":2,"mae":5.122316,"diff":25219,"same":false},
+{"n":115,"a":"data/raw/diabetic_retinopathy/No_DR/1002b5151b8e.png","b":"data/raw/diabetic_retinopathy/No_DR/1db0393cdbc1.png","ga":0,"gb":0,"orig":0.521352,"masked":0.202017,"hits":0,"mae":7.600407,"diff":25287,"same":false},
+{"n":116,"a":"data/raw/diabetic_retinopathy/No_DR/5baed382f062.png","b":"data/raw/diabetic_retinopathy/No_DR/a9b3177f01c0.png","ga":0,"gb":0,"orig":0.521182,"masked":-0.031985,"hits":3,"mae":9.206327,"diff":25239,"same":false},
+{"n":117,"a":"data/raw/diabetic_retinopathy/No_DR/65cf00be6fb4.png","b":"data/raw/diabetic_retinopathy/No_DR/9f1b14dfa14c.png","ga":0,"gb":0,"orig":0.519625,"masked":0.100104,"hits":3,"mae":9.195014,"diff":25238,"same":false},
+{"n":118,"a":"data/raw/diabetic_retinopathy/No_DR/1db0393cdbc1.png","b":"data/raw/diabetic_retinopathy/No_DR/d26bb2ed6e71.png","ga":0,"gb":0,"orig":0.518373,"masked":0.198232,"hits":3,"mae":8.033555,"diff":25240,"same":false},
+{"n":119,"a":"data/raw/diabetic_retinopathy/No_DR/be3a7d9e981e.png","b":"data/raw/diabetic_retinopathy/No_DR/ef247f28004f.png","ga":0,"gb":0,"orig":0.517634,"masked":0.126763,"hits":4,"mae":15.100872,"diff":24383,"same":false},
+{"n":120,"a":"data/raw/diabetic_retinopathy/No_DR/af87d48ffe01.png","b":"data/raw/diabetic_retinopathy/No_DR/ddb222ff7c1d.png","ga":0,"gb":0,"orig":0.517344,"masked":-0.020824,"hits":2,"mae":7.134267,"diff":24296,"same":false},
+{"n":121,"a":"data/raw/diabetic_retinopathy/No_DR/5db895d3f1fc.png","b":"data/raw/diabetic_retinopathy/No_DR/6bf2a81a5d91.png","ga":0,"gb":0,"orig":0.517053,"masked":0.035837,"hits":0,"mae":9.17056,"diff":25230,"same":false},
+{"n":122,"a":"data/raw/diabetic_retinopathy/No_DR/d516f77d4516.png","b":"data/raw/diabetic_retinopathy/No_DR/de4cdabbce6d.png","ga":0,"gb":0,"orig":0.517032,"masked":0.000355,"hits":0,"mae":13.993071,"diff":24388,"same":false},
+{"n":123,"a":"data/raw/diabetic_retinopathy/No_DR/7c3747c0b2c3.png","b":"data/raw/diabetic_retinopathy/No_DR/a9b3177f01c0.png","ga":0,"gb":0,"orig":0.516945,"masked":0.010884,"hits":2,"mae":8.533575,"diff":25219,"same":false},
+{"n":124,"a":"data/raw/diabetic_retinopathy/No_DR/2d3f4094c08a.png","b":"data/raw/diabetic_retinopathy/No_DR/5baed382f062.png","ga":0,"gb":0,"orig":0.516892,"masked":-0.065542,"hits":3,"mae":7.936484,"diff":25266,"same":false},
+{"n":125,"a":"data/raw/diabetic_retinopathy/No_DR/5baed382f062.png","b":"data/raw/diabetic_retinopathy/No_DR/9858cc2ae073.png","ga":0,"gb":0,"orig":0.516753,"masked":0.01683,"hits":3,"mae":7.515838,"diff":25266,"same":false},
+{"n":126,"a":"data/raw/diabetic_retinopathy/No_DR/22d843b2bbd1.png","b":"data/raw/diabetic_retinopathy/No_DR/2cf18033da31.png","ga":0,"gb":0,"orig":0.516729,"masked":0.075938,"hits":3,"mae":11.577036,"diff":24311,"same":false},
+{"n":127,"a":"data/raw/diabetic_retinopathy/No_DR/50d8249f7bc9.png","b":"data/raw/diabetic_retinopathy/No_DR/7da558d92100.png","ga":0,"gb":0,"orig":0.515961,"masked":0.066846,"hits":4,"mae":17.596786,"diff":25230,"same":false},
+{"n":128,"a":"data/raw/diabetic_retinopathy/No_DR/34a7dbd3f05c.png","b":"data/raw/diabetic_retinopathy/No_DR/df0886f1e76b.png","ga":0,"gb":0,"orig":0.514346,"masked":-0.03058,"hits":2,"mae":7.538418,"diff":24360,"same":false},
+{"n":129,"a":"data/raw/diabetic_retinopathy/No_DR/65cf00be6fb4.png","b":"data/raw/diabetic_retinopathy/No_DR/e087bd4b88f2.png","ga":0,"gb":0,"orig":0.510754,"masked":0.034683,"hits":2,"mae":7.364098,"diff":25283,"same":false},
+{"n":130,"a":"data/raw/diabetic_retinopathy/No_DR/342edf9b889d.png","b":"data/raw/diabetic_retinopathy/No_DR/c23ff6dcf15e.png","ga":0,"gb":0,"orig":0.509503,"masked":0.209397,"hits":3,"mae":6.820811,"diff":25224,"same":false},
+{"n":131,"a":"data/raw/diabetic_retinopathy/No_DR/189cbbc9e5e3.png","b":"data/raw/diabetic_retinopathy/No_DR/a9b3177f01c0.png","ga":0,"gb":0,"orig":0.509366,"masked":-0.090886,"hits":3,"mae":8.452122,"diff":25222,"same":false},
+{"n":132,"a":"data/raw/diabetic_retinopathy/No_DR/2cf18033da31.png","b":"data/raw/diabetic_retinopathy/No_DR/b64e1eef3d63.png","ga":0,"gb":0,"orig":0.507673,"masked":0.04023,"hits":0,"mae":12.362451,"diff":24356,"same":false},
+{"n":133,"a":"data/raw/diabetic_retinopathy/No_DR/a9b3177f01c0.png","b":"data/raw/diabetic_retinopathy/No_DR/ad6b07d5c338.png","ga":0,"gb":0,"orig":0.506487,"masked":0.012249,"hits":3,"mae":7.356126,"diff":25218,"same":false},
+{"n":134,"a":"data/raw/diabetic_retinopathy/No_DR/26d9576e8043.png","b":"data/raw/diabetic_retinopathy/No_DR/69c4cbb630de.png","ga":0,"gb":0,"orig":0.50515,"masked":-0.053038,"hits":2,"mae":13.644817,"diff":25255,"same":false},
+{"n":135,"a":"data/raw/diabetic_retinopathy/No_DR/07a0be6b347f.png","b":"data/raw/diabetic_retinopathy/No_DR/4c389d033cb0.png","ga":0,"gb":0,"orig":0.503814,"masked":-0.000101,"hits":3,"mae":7.046735,"diff":24340,"same":false},
+{"n":136,"a":"data/raw/diabetic_retinopathy/No_DR/1cb6961d141c.png","b":"data/raw/diabetic_retinopathy/No_DR/9870ce41cac4.png","ga":0,"gb":0,"orig":0.502857,"masked":-0.12225,"hits":3,"mae":10.313224,"diff":25283,"same":false},
+{"n":137,"a":"data/raw/diabetic_retinopathy/No_DR/4c389d033cb0.png","b":"data/raw/diabetic_retinopathy/No_DR/d1f7ea924a01.png","ga":0,"gb":0,"orig":0.502098,"masked":0.017011,"hits":3,"mae":7.158608,"diff":24345,"same":false},
+{"n":138,"a":"data/raw/diabetic_retinopathy/No_DR/7c3747c0b2c3.png","b":"data/raw/diabetic_retinopathy/No_DR/98277aeb96a7.png","ga":0,"gb":0,"orig":0.501675,"masked":-0.046101,"hits":2,"mae":12.083818,"diff":24307,"same":false},
+{"n":139,"a":"data/raw/diabetic_retinopathy/No_DR/750e0168399d.png","b":"data/raw/diabetic_retinopathy/No_DR/af87d48ffe01.png","ga":0,"gb":0,"orig":0.500031,"masked":-0.058015,"hits":4,"mae":7.340694,"diff":24340,"same":false}];
+const el=id=>document.getElementById(id),fmt=n=>n.toLocaleString('fa-IR');
+let list,idx=0;
+function show(n){
+ idx=n;const r=list[n];el("jump").value=String(n);
+ el("place").textContent=fmt(n+1)+" از "+fmt(list.length);
+ el("prev").disabled=n===0;el("next").disabled=n===list.length-1;
+ el("status").textContent=r.same?"احتمال زیادِ تکرار یک عکس":"شواهد کافی برای تکرار وجود ندارد";
+ el("warn").textContent=r.ga!==r.gb?"اختلاف برچسب":"";
+ for(const k of ["a","b"]){
+  el(k).src=el("link"+k).href="../../"+r[k];
+  el("c"+k).innerHTML="<code>"+r[k].split("/").pop().slice(0,-4)+"</code> · درجهٔ "+fmt(r["g"+k]);
+ }
+ el("orig").textContent=r.orig.toFixed(4);el("masked").textContent=r.masked.toFixed(4);
+ el("hits").textContent=fmt(r.hits);el("mae").textContent=r.mae.toFixed(3);
+ el("note").textContent=fmt(r.diff)+" پیکسل متفاوت";
+}
+function filter(){
+ const f=el("filter").value;
+ list=rows.filter(r=>f==="all"||(f==="same"&&r.same)||(f==="other"&&!r.same)||(f==="conflict"&&r.same&&r.ga!==r.gb));
+ el("jump").replaceChildren(...list.map((r,i)=>new Option("جفت "+fmt(r.n),String(i))));
+ show(0);
+}
+el("prev").onclick=()=>show(idx-1);el("next").onclick=()=>show(idx+1);
+el("jump").onchange=e=>show(Number(e.target.value));el("filter").onchange=filter;filter();
+</script></html>
