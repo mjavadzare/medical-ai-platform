@@ -75,6 +75,12 @@ We trained 30 additional heads and replayed the 30 earlier runs. All four gradie
 
 [All 12 methods](docs/gradient-reversal.md) · [GRL protocol](docs/grl-protocol.md) · [Width and drift chart](reports/shortcut_mitigation/grl/comparison.png)
 
+### Multi-step adversarial training
+
+We compared one and five alternating width updates across 40 new runs and replayed 60 previous checkpoints. Five updates reduced mean drift in all four matched comparisons. None of the five-step variants passed the zero-strength control criteria. The lowest five-step drift was 5.25 percentage points, versus 4.47 for the previous linear mixed + consistency head.
+
+[All 20 methods](docs/multistep-adversary.md) · [Study protocol](docs/multistep-protocol.md) · [Paired changes](reports/shortcut_mitigation/multistep/comparison.png)
+
 ### Historical Class Distribution (Test Set: 733 Retinal Scans)
 
 The strong class imbalance is a primary challenge addressed throughout the experiments (via Focal Loss, inverse-frequency sampling, and Macro F1 model selection).
