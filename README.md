@@ -87,6 +87,12 @@ We trained 40 conditional heads and replayed 100 earlier runs. Mean drift fell i
 
 [All 28 methods](docs/conditional-debiasing.md) · [Conditional protocol](docs/conditional-protocol.md) · [Paired changes](reports/shortcut_mitigation/conditional/comparison.png)
 
+### GroupDRO and worst-group recall
+
+Across 34 methods and 170 fitted heads, equal weights for ten grade and width groups gave the highest observed worst-group recall (36.84%). Adaptive GroupDRO reached 33.33% at best. The original linear mixed + consistency head retained the lowest probability drift (4.47 percentage points). The smallest validation group contains eight images.
+
+[All 34 methods](docs/groupdro.md) · [GroupDRO protocol](docs/groupdro-protocol.md) · [Subgroup recall chart](reports/shortcut_mitigation/groupdro/comparison.png)
+
 ### Historical Class Distribution (Test Set: 733 Retinal Scans)
 
 The strong class imbalance is a primary challenge addressed throughout the experiments (via Focal Loss, inverse-frequency sampling, and Macro F1 model selection).
