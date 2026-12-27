@@ -15,7 +15,23 @@ A research platform for grading diabetic retinopathy (DR) from retinal photograp
 
 **How much does the frame around the retina influence the prediction?** In a [training-only audit](docs/shortcut-audit.md), an 8 × 8 outline of the retinal field alone achieved 0.929 out-of-fold AUROC for distinguishing grades 2–4 from grades 0–1. That association motivated two tests of prediction stability under changes to the background and scale.
 
-We compared **34 methods across five matched seeds** on the same 560 Grouped v2 validation images. All 170 classifiers used frozen ImageNet ResNet50 features. The **697 test images remain reserved**. These results describe classifier heads on fixed features. Repeated comparisons on one validation set limit what we can conclude about new data.
+We compared **50 methods across five matched seeds** on the same 560 Grouped v2 validation images. All 250 classifiers used frozen ImageNet ResNet50 features. The **697 test images remain reserved**. These results describe classifier heads on fixed features. Repeated comparisons on one validation set limit what we can conclude about new data.
+
+### Ordinal grading and severity
+
+The [50-method comparison](docs/ordinal-severity.md) evaluates both grade error and detection of grades 3–4. **Paired CDF²** gave the highest observed average precision for grades 3–4 (0.7089). Its paired difference from the cross-entropy reference was +0.0130 (95% interval −0.0064 to +0.0362). **Paired CORN** reduced drift at both grade boundaries but lost macro F1. No new method passed all [replacement criteria](docs/ordinal-protocol.md).
+
+| Method | Mean absolute grade error ↓ | Average precision for grades 3–4 ↑ | Drift for grades 3–4 (pp) ↓ |
+| --- | ---: | ---: | ---: |
+| Width weighting | **0.2725** | 0.6945 | 7.98 |
+| Mixed + consistency with cross-entropy | 0.2857 | 0.6960 | 3.64 |
+| Mixed + consistency with cost-sensitive loss | 0.2811 | 0.6999 | 3.85 |
+| Mixed + consistency with CDF² | 0.2961 | **0.7089** | 3.82 |
+| Mixed + consistency with CORN | 0.2961 | 0.6867 | **3.16** |
+
+[Paired differences and intervals](reports/shortcut_mitigation/ordinal/comparison.png) · [All results (JSON)](reports/shortcut_mitigation/ordinal/comparison.json)
+
+### Earlier shortcut and subgroup experiments
 
 | Selected method | Macro F1 ↑ | AUROC ↑ | Worst-group recall ↑ | Drift (pp) ↓ |
 | --- | ---: | ---: | ---: | ---: |
@@ -47,6 +63,7 @@ Mixed augmentation with consistency regularization reduced drift by **40.3%** re
 | Does giving the adversary more updates help? | [Alternating optimization](docs/multistep-adversary.md) | [Multi-step](docs/multistep-protocol.md) |
 | What changes when the adversary knows the grade? | [Conditional debiasing](docs/conditional-debiasing.md) | [Conditional](docs/conditional-protocol.md) |
 | Can adaptive weights improve the weakest group? | [GroupDRO and fixed controls](docs/groupdro.md) | [GroupDRO](docs/groupdro-protocol.md) |
+| Does ordinal supervision improve detection of grades 3–4? | [Ordinal and severity-aware learning](docs/ordinal-severity.md) | [Ordinal protocol](docs/ordinal-protocol.md) |
 
 ## Dataset audit
 
@@ -69,7 +86,7 @@ Conflicting grades retain their source labels and stay in review. No retained gr
 Use Python 3.11 or later. Run commands from the repository root after cloning.
 
 ```bash
-git clone --branch v1.2.0 https://github.com/mjavadzare/medical-ai-platform.git
+git clone --branch codex/dr-ordinal-severity https://github.com/mjavadzare/medical-ai-platform.git
 cd medical-ai-platform
 python -m venv venv
 ```
@@ -90,7 +107,7 @@ To redraw the subgroup figure from the published JSON without downloading images
 Download the [Kaggle archive](https://www.kaggle.com/datasets/sovitrath/diabetic-retinopathy-224x224-2019-data) and place `train.csv` and the five class folders under `data/raw/diabetic_retinopathy/`. Use the committed manifest. Raw images, model weights and the feature cache are excluded from this release.
 
 <details>
-<summary>Run the 34-method comparison in order</summary>
+<summary>Run the 50-method comparison in order</summary>
 
 The first step loads ImageNet weights, downloading them if needed, and caches features under `data/processed/diabetic_retinopathy/mitigation/`. Later comparisons reuse earlier checkpoints. Run these commands in a separate checkout to preserve your existing local outputs.
 
@@ -107,6 +124,9 @@ python -m modules.diabetic_retinopathy.evaluation.compare_conditional
 python -m modules.diabetic_retinopathy.training.train_groupdro
 python -m modules.diabetic_retinopathy.evaluation.compare_groupdro
 python -m modules.diabetic_retinopathy.evaluation.plot_groupdro
+python -m modules.diabetic_retinopathy.training.train_ordinal
+python -m modules.diabetic_retinopathy.evaluation.compare_ordinal
+python -m modules.diabetic_retinopathy.evaluation.plot_ordinal
 ```
 
 </details>
