@@ -1,0 +1,3 @@
+-r requirements-train.txt
+timm==1.0.32
+safetensors==0.8.0
