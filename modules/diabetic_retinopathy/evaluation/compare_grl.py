@@ -34,11 +34,13 @@ from modules.diabetic_retinopathy.training.mitigation import (
     width_bins,
 )
 from modules.diabetic_retinopathy.training.train_grl import (
+    ALTERNATING,
     EXPERIMENTS,
+    MULTISTEP,
     OUTPUT,
-    SETTINGS,
     load_grl,
     save_result,
+    setting,
 )
 
 PRIOR = "consistent"
@@ -82,12 +84,15 @@ def width_predictions(head, train, val, projected):
     return result
 
 
-def replay(arm, train, views, y, indices):
-    projected = arm in EXPERIMENTS
+def replay(arm, train, views, y, indices, *, track_gap=False):
+    projected = arm in EXPERIMENTS or arm in ALTERNATING
     key = train["key"]
-    path = (OUTPUT if projected else REPORT) / f"{arm}.json"
+    directory = OUTPUT if projected else REPORT
+    if arm in ALTERNATING:
+        directory = MULTISTEP
+    path = directory / f"{arm}.json"
     report = json.loads(path.read_text(encoding="utf-8"))
-    config = SETTINGS if projected else CONFIG
+    config = setting(arm)[2] if projected else CONFIG
     matching = (
         report["train_key"] == key
         if projected
@@ -117,10 +122,16 @@ def replay(arm, train, views, y, indices):
                 balanced_accuracy(bins, guess, np.arange(len(y))[None, :])[0]
             )
             sample[name] = balanced_accuracy(bins, guess, indices)
+        if track_gap and projected:
+            row["probe_gap"] = abs(row["hidden_probe"] - row["adversary"])
+            sample["probe_gap"] = np.abs(sample["hidden_probe"] - sample["adversary"])
         runs.append(row)
         draws.append(sample)
     result = means({k: float(v) for k, v in average(clean).items()}, runs)
-    for name in probes:
+    probe_metrics = list(probes)
+    if track_gap and projected:
+        probe_metrics.append("probe_gap")
+    for name in probe_metrics:
         result[name] = float(np.mean([r[name] for r in runs]))
     return {"mean": result, "runs": runs}, average(draws)
 
@@ -136,8 +147,7 @@ def screen(candidate, control, prior):
     }
 
 
-def compare():
-    torch.set_num_threads(1)
+def study_data():
     frames, digest = partitions()
     train = load_view(frames["train"], "train", "original", digest)
     y = frames["val"].diagnosis.to_numpy()
@@ -149,6 +159,13 @@ def compare():
         for key in ("width", "eligible"):
             if not torch.equal(view[key], original[key]):
                 raise ValueError("Mismatched validation metadata")
+    return train, views, y, digest
+
+
+def compare():
+    torch.set_num_threads(1)
+    train, views, y, digest = study_data()
+    original = views["original"]
     prior = json.loads((REPORT / "comparison.json").read_text(encoding="utf-8"))
     if prior["split_sha256"] != digest or prior["selection"] != PRIOR:
         raise ValueError("Unexpected reference study")
