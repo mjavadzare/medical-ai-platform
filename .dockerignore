@@ -20,6 +20,7 @@ notebooks/
 docs/
 tests/
 *.db
+*.onnx
 *.pth
 *.pt
 modules/**/artifacts/checkpoints/

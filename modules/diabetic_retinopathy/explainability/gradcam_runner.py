@@ -4,9 +4,12 @@ from pathlib import Path
 
 import torch
 from PIL import Image
-from torchvision import transforms
-from torchvision.models import ResNet50_Weights, resnet50
+from torchvision.models import resnet50
 
+from modules.diabetic_retinopathy.inference.preprocessing import (
+    checkpoint_preprocessing,
+    create_inference_transform,
+)
 from shared.explainability.gradcam import GradCAM, GradCAMPlusPlus
 from shared.explainability.visualization import save_gradcam_outputs
 
@@ -43,7 +46,7 @@ DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 # ---------------------------------------------------------
 
 
-def create_model(checkpoint_path: Path) -> torch.nn.Module:
+def create_model(checkpoint_path: Path):
     model = resnet50(weights=None)
     model.fc = torch.nn.Linear(
         in_features=model.fc.in_features,
@@ -60,32 +63,7 @@ def create_model(checkpoint_path: Path) -> torch.nn.Module:
     model.load_state_dict(state_dict)
     model = model.to(DEVICE)
     model.eval()
-    return model
-
-
-# ---------------------------------------------------------
-# Image Preprocessing
-# ---------------------------------------------------------
-
-
-def create_transform(resize: int | None = None):
-    weights_meta = ResNet50_Weights.DEFAULT.transforms()
-    steps = []
-
-    if resize is not None:
-        steps.append(transforms.Resize((resize, resize)))
-
-    steps.extend(
-        [
-            transforms.ToTensor(),
-            transforms.Normalize(
-                mean=weights_meta.mean,
-                std=weights_meta.std,
-            ),
-        ]
-    )
-
-    return transforms.Compose(steps)
+    return model, checkpoint_preprocessing(checkpoint)
 
 
 # ---------------------------------------------------------
@@ -367,8 +345,8 @@ if __name__ == "__main__":
     print(f"Method: {args.method} | Target layer: {args.layer} | Resize: {args.resize}")
     print(f"Samples directory: {SAMPLES_DIR}\n")
 
-    model = create_model(checkpoint_path)
-    transform = create_transform(resize=args.resize)
+    model, spec = create_model(checkpoint_path)
+    transform = create_inference_transform(args.resize or spec["image_size"], preprocessing=spec)
     image_paths = find_images(SAMPLES_DIR)
 
     print(f"Found {len(image_paths)} images.\n")

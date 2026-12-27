@@ -4,6 +4,9 @@ from pathlib import Path
 from pydantic import BaseModel, Field
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
+LEGACY_MODEL = "ResNet50_layer3_layer4_ft_bn_frozen_focal"
+MODEL_NAME = os.getenv("MODEL_NAME", LEGACY_MODEL)
+ARTIFACTS = PROJECT_ROOT / "modules" / "diabetic_retinopathy" / "artifacts"
 
 
 class Settings(BaseModel):
@@ -11,36 +14,15 @@ class Settings(BaseModel):
     app_version: str = "1.1.0"
     api_v1_prefix: str = "/api/v1"
 
-    model_name: str = os.getenv(
-        "MODEL_NAME",
-        "ResNet50_layer3_layer4_ft_bn_frozen_focal",
-    )
+    model_name: str = MODEL_NAME
     checkpoint_path: Path = Path(
         os.getenv(
             "CHECKPOINT_PATH",
-            str(
-                PROJECT_ROOT
-                / "modules"
-                / "diabetic_retinopathy"
-                / "artifacts"
-                / "checkpoints"
-                / "ResNet50_layer3_layer4_ft_bn_frozen_focal"
-                / "ResNet50_layer3_layer4_ft_bn_frozen_focal_best_model.pth"
-            ),
+            ARTIFACTS / "checkpoints" / MODEL_NAME / f"{MODEL_NAME}_best_model.pth",
         )
     )
     onnx_path: Path = Path(
-        os.getenv(
-            "ONNX_PATH",
-            str(
-                PROJECT_ROOT
-                / "modules"
-                / "diabetic_retinopathy"
-                / "artifacts"
-                / "onnx"
-                / "ResNet50_layer3_layer4_ft_bn_frozen_focal.onnx"
-            ),
-        )
+        os.getenv("ONNX_PATH", ARTIFACTS / "onnx" / f"{MODEL_NAME}.onnx")
     )
     use_onnx: bool = os.getenv("USE_ONNX", "true").lower() in {"1", "true", "yes"}
 
@@ -68,7 +50,9 @@ class Settings(BaseModel):
 
     # Post-hoc calibration & clinical triage thresholds
     calibration_temperature: float = float(
-        os.getenv("CALIBRATION_TEMPERATURE", "0.9196")
+        os.getenv(
+            "CALIBRATION_TEMPERATURE", "0.9196" if MODEL_NAME == LEGACY_MODEL else "1.0"
+        )
     )
     triage_confidence_threshold: float = float(
         os.getenv("TRIAGE_CONFIDENCE_THRESHOLD", "0.75")

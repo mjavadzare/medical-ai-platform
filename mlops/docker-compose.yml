@@ -7,15 +7,16 @@ services:
     ports:
       - "8000:8000"
     environment:
-      MODEL_NAME: ResNet50_layer3_layer4_ft_bn_frozen_focal
+      MODEL_NAME: ${MODEL_NAME:-ResNet50_layer3_layer4_ft_bn_frozen_focal}
       CAM_METHOD: gradcam++
       CAM_LAYER: layer4
-      CALIBRATION_TEMPERATURE: "0.9196"
+      CALIBRATION_TEMPERATURE:
       TRIAGE_CONFIDENCE_THRESHOLD: "0.75"
       TRIAGE_ENTROPY_THRESHOLD: "1.05"
       DATABASE_URL: sqlite:////app/storage/medical_ai.db
     volumes:
       - ../modules/diabetic_retinopathy/artifacts/checkpoints:/app/modules/diabetic_retinopathy/artifacts/checkpoints:ro
+      - ../modules/diabetic_retinopathy/artifacts/onnx:/app/modules/diabetic_retinopathy/artifacts/onnx:ro
       - dr_sqlite_data:/app/storage
     restart: unless-stopped
   dr-ui:

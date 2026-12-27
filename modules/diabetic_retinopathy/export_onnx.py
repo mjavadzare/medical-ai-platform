@@ -18,6 +18,11 @@ import torch
 from torch import nn
 from torchvision.models import resnet50
 
+from modules.diabetic_retinopathy.inference.preprocessing import (
+    checkpoint_digest,
+    checkpoint_preprocessing,
+)
+
 DEFAULT_CHECKPOINT = Path(
     "modules/diabetic_retinopathy/artifacts/checkpoints/"
     "ResNet50_layer3_layer4_ft_bn_frozen_focal/"
@@ -77,6 +82,7 @@ def export_model_to_onnx(
     onnx_path: Path,
     image_size: int = 224,
     opset_version: int = 17,
+    checkpoint_path: Path | None = None,
 ) -> None:
     onnx_path.parent.mkdir(parents=True, exist_ok=True)
     dummy_input = torch.randn(1, 3, image_size, image_size, dtype=torch.float32)
@@ -96,6 +102,19 @@ def export_model_to_onnx(
         torch.onnx.export(model, dummy_input, str(onnx_path), **export_kwargs)
 
     onnx_model = onnx.load(str(onnx_path))
+    if checkpoint_path is not None:
+        checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
+        spec = checkpoint_preprocessing(checkpoint)
+        if image_size != spec["image_size"]:
+            raise ValueError("Image size does not match the checkpoint")
+        onnx.helper.set_model_props(
+            onnx_model,
+            {
+                "preprocessing": json.dumps(spec),
+                "checkpoint_sha256": checkpoint_digest(checkpoint_path),
+            },
+        )
+        onnx.save(onnx_model, str(onnx_path))
     onnx.checker.check_model(onnx_model)
 
 
@@ -256,6 +275,7 @@ def main() -> None:
         onnx_path=args.output,
         image_size=args.image_size,
         opset_version=args.opset,
+        checkpoint_path=args.checkpoint,
     )
 
     session = create_ort_session(args.output, num_threads=args.threads)

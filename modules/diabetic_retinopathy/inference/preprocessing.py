@@ -1,11 +1,13 @@
 import base64
+import hashlib
 import io
 
 import matplotlib
 import numpy as np
 import torch
 from PIL import Image
-from torchvision import transforms
+
+from modules.diabetic_retinopathy.transforms.transforms import get_val_transforms
 
 CLASS_NAMES = [
     "No DR",
@@ -21,17 +23,41 @@ REFERABLE_CLASSES = {
     "Proliferative DR",
 }
 
-IMAGENET_MEAN = (0.485, 0.456, 0.406)
-IMAGENET_STD = (0.229, 0.224, 0.225)
+# Reconstructed from the historical seed-10 train partition (2,343 images).
+LEGACY_PREPROCESSING = {
+    "version": 1,
+    "image_size": 224,
+    "mean": [0.4122182318598316, 0.2199593459987613, 0.0729183221129084],
+    "std": [0.2740443386058162, 0.14986040162228073, 0.08064349621735042],
+}
 
 
-def create_inference_transform(image_size: int = 224) -> transforms.Compose:
-    """Standard deterministic transform matching ResNet50 evaluation."""
-    return transforms.Compose([
-        transforms.Resize((image_size, image_size)),
-        transforms.ToTensor(),
-        transforms.Normalize(mean=IMAGENET_MEAN, std=IMAGENET_STD),
-    ])
+def checkpoint_digest(path) -> str:
+    with open(path, "rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def checkpoint_preprocessing(checkpoint: dict) -> dict:
+    if "preprocessing" not in checkpoint and "split_sha256" not in checkpoint:
+        return LEGACY_PREPROCESSING
+    if not checkpoint.get("split_sha256"):
+        raise ValueError("Missing split fingerprint")
+    spec = checkpoint.get("preprocessing", {})
+    if spec.get("version") != 1 or spec.get("image_size") != 224:
+        raise ValueError("Unsupported checkpoint preprocessing")
+    for name in ("mean", "std"):
+        values = np.asarray(spec.get(name), dtype=float)
+        if values.shape != (3,) or not np.isfinite(values).all():
+            raise ValueError(f"Invalid preprocessing {name}")
+    if min(spec["std"]) <= 0:
+        raise ValueError("Invalid preprocessing std")
+    return spec
+
+
+def create_inference_transform(image_size: int = 224, *, preprocessing: dict):
+    if image_size != preprocessing["image_size"]:
+        raise ValueError("Image size does not match the checkpoint")
+    return get_val_transforms(preprocessing["mean"], preprocessing["std"], image_size)
 
 
 def render_cam_overlay_base64(image: Image.Image, cam: torch.Tensor) -> str:

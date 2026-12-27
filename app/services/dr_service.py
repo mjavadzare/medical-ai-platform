@@ -15,6 +15,8 @@ class DiabeticRetinopathyService:
         self.predictor = DRPredictor(
             checkpoint_path=settings.checkpoint_path,
             model_name=settings.model_name,
+            onnx_path=settings.onnx_path,
+            use_onnx=settings.use_onnx,
             image_size=settings.image_size,
             cam_method=settings.cam_method,
             cam_layer=settings.cam_layer,
@@ -24,7 +26,11 @@ class DiabeticRetinopathyService:
         )
 
     def load(self) -> None:
+        configured_name = self.predictor.model_name
         self.predictor.load()
+        if self.predictor.model_name != configured_name:
+            self.predictor.unload()
+            raise ValueError("MODEL_NAME does not match checkpoint metadata")
 
     def unload(self) -> None:
         self.predictor.unload()

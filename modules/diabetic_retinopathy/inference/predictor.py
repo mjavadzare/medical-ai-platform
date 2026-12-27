@@ -12,6 +12,8 @@ from torchvision.models import resnet50
 from modules.diabetic_retinopathy.inference.preprocessing import (
     CLASS_NAMES,
     REFERABLE_CLASSES,
+    checkpoint_digest,
+    checkpoint_preprocessing,
     create_inference_transform,
     render_cam_overlay_base64,
 )
@@ -54,7 +56,8 @@ class DRPredictor:
         self.use_onnx = use_onnx
 
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-        self.transform = create_inference_transform(image_size=image_size)
+        self.transform = None
+        self.split_sha256 = None
         self.model: torch.nn.Module | None = None
         self.cam_engine: GradCAM | GradCAMPlusPlus | None = None
         self.ort_session: Any | None = None
@@ -67,6 +70,13 @@ class DRPredictor:
         model.fc = torch.nn.Linear(model.fc.in_features, len(CLASS_NAMES))
 
         checkpoint = torch.load(self.checkpoint_path, map_location=self.device)
+        self.preprocessing = checkpoint_preprocessing(checkpoint)
+        self.transform = create_inference_transform(
+            self.image_size, preprocessing=self.preprocessing
+        )
+        self.split_sha256 = checkpoint.get("split_sha256")
+        if "model_name" in checkpoint:
+            self.model_name = checkpoint["model_name"]
         state_dict = (
             checkpoint["model_state_dict"]
             if isinstance(checkpoint, dict) and "model_state_dict" in checkpoint
@@ -94,11 +104,20 @@ class DRPredictor:
         ):
             options = ort.SessionOptions()
             options.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
-            self.ort_session = ort.InferenceSession(
+            session = ort.InferenceSession(
                 str(self.onnx_path),
                 sess_options=options,
                 providers=["CPUExecutionProvider"],
             )
+
+            digest = session.get_modelmeta().custom_metadata_map.get(
+                "checkpoint_sha256"
+            )
+            if (digest or self.split_sha256) and digest != checkpoint_digest(
+                self.checkpoint_path
+            ):
+                raise ValueError("ONNX export does not match this checkpoint")
+            self.ort_session = session
 
     def unload(self) -> None:
         if self.cam_engine is not None:
