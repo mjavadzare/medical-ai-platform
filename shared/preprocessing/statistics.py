@@ -1,14 +1,15 @@
-import cv2
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
+from PIL import Image
 
 
-def get_mean_std_rgb(df: pd.DataFrame):
+def get_mean_std_rgb(df: pd.DataFrame, root: Path = Path(".")):
     """
     Calculate per-channel mean and standard deviation of RGB images.
 
-    ```
-    The images are read using OpenCV, converted from BGR to RGB,
+    The images are read using Pillow, converted to RGB,
     and normalized from the range [0, 255] to [0, 1] before
     calculating the statistics.
 
@@ -17,6 +18,9 @@ def get_mean_std_rgb(df: pd.DataFrame):
     df : pandas.DataFrame
         DataFrame containing image file paths.
         The DataFrame must contain a ``file_path`` column.
+
+    root : Path
+        Base directory for relative paths.
 
     Returns
     -------
@@ -30,7 +34,7 @@ def get_mean_std_rgb(df: pd.DataFrame):
 
     Raises
     ------
-    ValueError
+    OSError
         If an image cannot be read from the specified file path.
 
     Notes
@@ -48,15 +52,11 @@ def get_mean_std_rgb(df: pd.DataFrame):
 
     for file in df["file_path"]:
 
-        img = cv2.imread(str(file))
-
-        if img is None:
-            raise ValueError(f"Cannot read image: {file}")
-
-        img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+        with Image.open(root / file) as source:
+            img = np.asarray(source.convert("RGB"))
 
         # Normalize to [0, 1]
-        img = img.astype(np.float32) / 255.0
+        img = img.astype(np.float64) / 255.0
 
         sum_rgb += img.sum(axis=(0, 1))
         sum_sq_rgb += (img ** 2).sum(axis=(0, 1))

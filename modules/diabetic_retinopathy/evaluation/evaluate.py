@@ -20,7 +20,7 @@ from shared.evaluation.classification import evaluate_model
 # Constants
 # -------------------------
 
-DEFAULT_MODEL_NAME = "ResNet50_layer3_layer4_ft_bn_frozen_focal"
+DEFAULT_MODEL_NAME = "ResNet50_layer3_layer4_ft_bn_frozen_focal_grouped_v2"
 
 CLASS_NAMES = [
     "No DR",
@@ -76,7 +76,7 @@ def load_checkpoint_weights(
     model: torch.nn.Module,
     checkpoint_path: Path,
     device: torch.device,
-) -> torch.nn.Module:
+) -> tuple[torch.nn.Module, dict]:
     if not checkpoint_path.exists():
         raise FileNotFoundError(f"Checkpoint not found:\n{checkpoint_path}")
 
@@ -87,7 +87,7 @@ def load_checkpoint_weights(
         else checkpoint
     )
     model.load_state_dict(state_dict)
-    return model.to(device)
+    return model.to(device), checkpoint
 
 
 # -------------------------
@@ -194,10 +194,10 @@ def main():
     print(f"Checkpoint: {checkpoint_path}")
 
     model = build_model(arch=arch, num_classes=len(CLASS_NAMES))
-    model = load_checkpoint_weights(model, checkpoint_path, device)
+    model, checkpoint = load_checkpoint_weights(model, checkpoint_path, device)
     model.eval()
 
-    train_dataset, val_dataset, test_dataset = create_datasets(csv_path=csv_path)
+    train_dataset, val_dataset, test_dataset = create_datasets(csv_path=csv_path, checkpoint=checkpoint)
 
     _, _, test_loader = create_dataloaders(
         train_dataset=train_dataset,

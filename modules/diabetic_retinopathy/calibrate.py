@@ -53,18 +53,15 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--checkpoint",
         type=Path,
-        default=Path("checkpoints/ResNet50_layer3_layer4_ft_bn_frozen_focal.pth"),
+        required=True,
         help="Path to trained model checkpoint.",
     )
-    parser.add_argument("--test-size", type=float, default=0.2)
-    parser.add_argument("--val-size", type=float, default=0.2)
-    parser.add_argument("--random-state", type=int, default=10)
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--n-bins", type=int, default=15)
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("reports/calibration"),
+        default=None,
         help="Directory to save calibration_report.json and reliability diagrams.",
     )
     return parser.parse_args()
@@ -87,12 +84,17 @@ def _print_summary(split_name: str, result: CalibrationResult) -> None:
 def main() -> None:
     args = parse_args()
 
-    train_ds, val_ds, test_ds = create_datasets(
-        csv_path=str(args.csv_path),
-        test_size=args.test_size,
-        val_size=args.val_size,
-        random_state=args.random_state,
+    predictor = DRPredictor(
+        checkpoint_path=args.checkpoint, calibration_temperature=1.0
     )
+    predictor.load()
+    metadata = {}
+    if predictor.split_sha256 is not None:
+        metadata = {
+            "split_sha256": predictor.split_sha256,
+            "preprocessing": predictor.preprocessing,
+        }
+    train_ds, val_ds, test_ds = create_datasets(args.csv_path, checkpoint=metadata)
     _, val_loader, test_loader = create_dataloaders(
         train_dataset=train_ds,
         val_dataset=val_ds,
@@ -101,12 +103,6 @@ def main() -> None:
         num_workers=0,
         use_weighted_sampler=False,
     )
-
-    predictor = DRPredictor(
-        checkpoint_path=args.checkpoint,
-        calibration_temperature=1.0,
-    )
-    predictor.load()
 
     try:
         if predictor.cam_engine is not None:
@@ -150,6 +146,15 @@ def main() -> None:
         after=test_after,
     )
 
+    if args.output_dir is None:
+        suffix = "legacy"
+        if predictor.split_sha256:
+            suffix = (
+                "grouped_v2"
+                if predictor.model_name.endswith("_grouped_v2")
+                else "grouped_v1"
+            )
+        args.output_dir = Path("reports") / f"calibration_{suffix}"
     args.output_dir.mkdir(parents=True, exist_ok=True)
     report_path = args.output_dir / "calibration_report.json"
     val_plot_path = args.output_dir / "reliability_diagram_val.png"
@@ -157,6 +162,7 @@ def main() -> None:
 
     report_payload = {
         "model_name": predictor.model_name,
+        "split_sha256": predictor.split_sha256,
         "optimal_temperature": round(val_result.temperature, 6),
         "validation": val_result.to_dict(),
         "test": test_result.to_dict(),

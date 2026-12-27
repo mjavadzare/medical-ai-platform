@@ -21,6 +21,7 @@ def train_model(
     checkpoint_path,
     last_checkpoint_path,
     log_path,
+    metadata: dict,
     resume=True
 ):
     checkpoint_path = Path(checkpoint_path)
@@ -51,7 +52,7 @@ def train_model(
     # -------------------------
 
     start_epoch = 0
-    best_val_macro_f1 = 0.0
+    best_val_macro_f1 = -1.0
 
     # -------------------------
     # Resume training
@@ -68,6 +69,9 @@ def train_model(
             last_checkpoint_path,
             map_location=device
         )
+
+        if any(checkpoint.get(key) != value for key, value in metadata.items()):
+            raise ValueError("Refusing to resume with different model, split or preprocessing")
 
         model.load_state_dict(
             checkpoint["model_state_dict"]
@@ -222,12 +226,12 @@ def train_model(
             best_val_macro_f1 = val_macro_f1
 
             torch.save(
-                model.state_dict(),
+                {**metadata, "model_state_dict": model.state_dict()},
                 checkpoint_path
             )
 
             print(
-                "✓ Best model saved "
+                "Best model saved "
                 f"(Macro F1: "
                 f"{best_val_macro_f1:.4f})"
             )
@@ -238,6 +242,7 @@ def train_model(
 
         torch.save(
             {
+                **metadata,
                 "epoch": epoch + 1,
                 "model_state_dict": model.state_dict(),
                 "optimizer_state_dict": optimizer.state_dict(),
@@ -247,4 +252,4 @@ def train_model(
             last_checkpoint_path
         )
 
-        print("✓ Last checkpoint saved")
+        print("Last checkpoint saved")
