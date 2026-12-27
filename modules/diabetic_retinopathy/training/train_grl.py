@@ -8,6 +8,11 @@ import torch
 from torch.nn import functional as F
 
 from modules.diabetic_retinopathy.models.gradient_reversal import AdversarialHead
+from modules.diabetic_retinopathy.training.adversary_steps import (
+    alternating_logits,
+    optimizers,
+    width_loss,
+)
 from modules.diabetic_retinopathy.training.frame_features import (
     WORK,
     load_view,
@@ -32,11 +37,24 @@ EXPERIMENTS = {
     for recipe, name in (("baseline", "plain"), ("consistent", "paired"))
     for suffix, strength in (("control", 0.0), ("grl05", 0.05), ("grl20", 0.20))
 }
+ALTERNATING = {
+    f"alt{steps}_{arm}": (arm, steps)
+    for steps in (1, 5)
+    for arm, (_, strength) in EXPERIMENTS.items()
+    if strength
+}
+MULTISTEP = REPORT / "multistep"
 
 
-def save_result(filename, data):
-    OUTPUT.mkdir(exist_ok=True, parents=True)
-    (OUTPUT / filename).write_text(
+def setting(arm):
+    base, steps = ALTERNATING.get(arm, (arm, 0))
+    config = {**SETTINGS, "alternating_steps": steps} if steps else SETTINGS
+    return (*EXPERIMENTS[base], config)
+
+
+def save_result(filename, data, *, directory=OUTPUT):
+    directory.mkdir(exist_ok=True, parents=True)
+    (directory / filename).write_text(
         json.dumps(data, indent=2, allow_nan=False) + "\n", encoding="utf-8"
     )
 
@@ -53,13 +71,21 @@ def coefficient(maximum, epoch):
 
 
 def fit(views, y, width, arm, seed, *, epochs=SETTINGS["epochs"]):
-    recipe, maximum = EXPERIMENTS[arm]
+    recipe, maximum, config = setting(arm)
+    steps = config.get("alternating_steps", 0)
     torch.manual_seed(seed)
     head = AdversarialHead(views["original"].shape[1], SETTINGS["hidden_dim"])
-    opt = torch.optim.AdamW(
-        head.parameters(), lr=SETTINGS["lr"], weight_decay=SETTINGS["weight_decay"]
-    )
-    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=epochs)
+    if steps:
+        opt, domain_opt = optimizers(head, config["lr"], config["weight_decay"])
+        opts = (opt, domain_opt)
+    else:
+        opt = torch.optim.AdamW(
+            head.parameters(), lr=config["lr"], weight_decay=config["weight_decay"]
+        )
+        opts = (opt,)
+    schedules = [
+        torch.optim.lr_scheduler.CosineAnnealingLR(o, T_max=epochs) for o in opts
+    ]
     order = torch.Generator().manual_seed(seed)
     bins = width_bins(width)
     width_weight = domain_weights(bins)
@@ -71,7 +97,13 @@ def fit(views, y, width, arm, seed, *, epochs=SETTINGS["epochs"]):
         totals = np.zeros(2)
         for idx in torch.randperm(len(y), generator=order).split(SETTINGS["batch"]):
             x = torch.cat([views["original"][idx], second[idx]])
-            grade_logits, width_logits = head.paired_logits(x, strength)
+            opt.zero_grad(set_to_none=True)
+            if steps:
+                grade_logits, width_logits = alternating_logits(
+                    head, x, bins[idx], width_weight, strength, domain_opt, steps
+                )
+            else:
+                grade_logits, width_logits = head.paired_logits(x, strength)
             ce = F.cross_entropy(grade_logits, y[idx].repeat(2), reduction="none")
             task = (ce.view(2, -1) * grade_weight[idx]).mean()
             if recipe == "consistent":
@@ -79,27 +111,34 @@ def fit(views, y, width, arm, seed, *, epochs=SETTINGS["epochs"]):
                     *grade_logits.chunk(2)
                 )
             # Weight against the whole training distribution, even for sparse minibatches.
-            domain = F.cross_entropy(
-                width_logits, bins[idx], weight=width_weight, reduction="sum"
-            ) / len(idx)
-            opt.zero_grad(set_to_none=True)
+            domain = width_loss(width_logits, bins[idx], width_weight)
             (task + domain).backward()
             opt.step()
             totals += np.array([task.item(), domain.item()]) * len(idx)
-        scheduler.step()
+        for schedule in schedules:
+            schedule.step()
         history.append((totals / len(y)).round(6).tolist())
+    if steps:
+        updates = epochs * ((len(y) + config["batch"] - 1) // config["batch"])
+        for optimizer, expected in ((opt, updates), (domain_opt, steps * updates)):
+            if not all(
+                optimizer.state[p]["step"].item() == expected
+                for group in optimizer.param_groups
+                for p in group["params"]
+            ):
+                raise RuntimeError("Unexpected number of optimizer updates")
     return head.eval(), history
 
 
 def metadata(arm, seed, key):
-    recipe, maximum = EXPERIMENTS[arm]
+    recipe, maximum, config = setting(arm)
     return {
         "arm": arm,
         "seed": seed,
         "recipe": recipe,
         "max_strength": maximum,
         "train_key": key,
-        "config": SETTINGS,
+        "config": config,
     }
 
 
@@ -125,7 +164,7 @@ def train(arms):
     views = {"original": train_data["x"]}
     y = torch.tensor(train_rows.diagnosis.to_numpy(), dtype=torch.long)
     for arm in arms:
-        recipe, maximum = EXPERIMENTS[arm]
+        recipe, maximum, config = setting(arm)
         if recipe == "consistent" and "background" not in views:
             for name in ("background", "scale"):
                 data = load_view(train_rows, "train", name, digest)
@@ -158,7 +197,7 @@ def train(arms):
                 "arm": arm,
                 "recipe": recipe,
                 "max_strength": maximum,
-                "config": SETTINGS,
+                "config": config,
                 "train_key": key,
                 "torch": str(torch.__version__),
                 "n_train": len(y),
@@ -167,12 +206,17 @@ def train(arms):
                 "mean_validation": means,
                 "runs": runs,
             },
+            directory=MULTISTEP if arm in ALTERNATING else OUTPUT,
         )
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--arms", choices=(*EXPERIMENTS, *ALTERNATING), nargs="+")
     parser.add_argument(
-        "--arms", choices=tuple(EXPERIMENTS), nargs="+", default=list(EXPERIMENTS)
+        "--multistep", action="store_true", help="Train all eight alternating arms"
     )
-    train(parser.parse_args().arms)
+    args = parser.parse_args()
+    if args.multistep and args.arms:
+        parser.error("Use --multistep or --arms separately")
+    train(args.arms or list(ALTERNATING if args.multistep else EXPERIMENTS))
