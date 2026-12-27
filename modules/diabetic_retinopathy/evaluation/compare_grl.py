@@ -19,6 +19,7 @@ from modules.diabetic_retinopathy.evaluation.compare_mitigation import (
     qualifies,
     stratified_indices,
 )
+from modules.diabetic_retinopathy.models.gradient_reversal import route_width
 from modules.diabetic_retinopathy.training.frame_features import (
     VIEWS,
     load_view,
@@ -34,11 +35,10 @@ from modules.diabetic_retinopathy.training.mitigation import (
     width_bins,
 )
 from modules.diabetic_retinopathy.training.train_grl import (
-    ALTERNATING,
+    CONDITIONAL,
     EXPERIMENTS,
-    MULTISTEP,
-    OUTPUT,
     load_grl,
+    report_directory,
     save_result,
     setting,
 )
@@ -69,7 +69,7 @@ def probe(train_x, train_bins, val_x):
 
 
 @torch.no_grad()
-def width_predictions(head, train, val, projected):
+def width_predictions(head, train, val, projected, *, auxiliary_grades=None):
     train_bins = width_bins(train["width"]).numpy()
 
     def centered(data):
@@ -80,16 +80,16 @@ def width_predictions(head, train, val, projected):
     if projected:
         hidden = head.project(val["x"])
         result["hidden_probe"] = probe(head.project(train["x"]), train_bins, hidden)
-        result["adversary"] = head.width(hidden).argmax(1).numpy()
+        result["adversary"] = (
+            route_width(head.width(hidden), auxiliary_grades).argmax(1).numpy()
+        )
     return result
 
 
-def replay(arm, train, views, y, indices, *, track_gap=False):
-    projected = arm in EXPERIMENTS or arm in ALTERNATING
+def replay(arm, train, views, y, indices, *, track_gap=False, within_grade=None):
+    projected = arm not in ARMS
     key = train["key"]
-    directory = OUTPUT if projected else REPORT
-    if arm in ALTERNATING:
-        directory = MULTISTEP
+    directory = report_directory(arm) if projected else REPORT
     path = directory / f"{arm}.json"
     report = json.loads(path.read_text(encoding="utf-8"))
     config = setting(arm)[2] if projected else CONFIG
@@ -116,7 +116,15 @@ def replay(arm, train, views, y, indices, *, track_gap=False):
         clean.append({k: metrics[k] for k in report["mean_validation"]})
         row = {"seed": seed, **evaluate(y, probs, eligible)}
         sample = bootstrap(y, probs, eligible, indices)
-        probes = width_predictions(head, train, original, projected)
+        probes = width_predictions(
+            head,
+            train,
+            original,
+            projected,
+            auxiliary_grades=torch.tensor(y, dtype=torch.long)
+            if arm in CONDITIONAL
+            else None,
+        )
         for name, guess in probes.items():
             row[name] = float(
                 balanced_accuracy(bins, guess, np.arange(len(y))[None, :])[0]
@@ -125,15 +133,29 @@ def replay(arm, train, views, y, indices, *, track_gap=False):
         if track_gap and projected:
             row["probe_gap"] = abs(row["hidden_probe"] - row["adversary"])
             sample["probe_gap"] = np.abs(sample["hidden_probe"] - sample["adversary"])
+        if within_grade is not None:
+            scores, interval_draws = within_grade.measure(
+                head, train["x"], original["x"], projected
+            )
+            row.update(scores)
+            sample.update(interval_draws)
         runs.append(row)
         draws.append(sample)
     result = means({k: float(v) for k, v in average(clean).items()}, runs)
     probe_metrics = list(probes)
     if track_gap and projected:
         probe_metrics.append("probe_gap")
+    if within_grade is not None:
+        probe_metrics.extend(interval_draws)
     for name in probe_metrics:
         result[name] = float(np.mean([r[name] for r in runs]))
-    return {"mean": result, "runs": runs}, average(draws)
+    report = {"mean": result, "runs": runs}
+    if within_grade is not None:
+        report["by_grade"] = {
+            k: np.mean([r["by_grade"][k] for r in runs], axis=0).tolist()
+            for k in interval_draws
+        }
+    return report, average(draws)
 
 
 def screen(candidate, control, prior):
@@ -150,6 +172,7 @@ def screen(candidate, control, prior):
 def study_data():
     frames, digest = partitions()
     train = load_view(frames["train"], "train", "original", digest)
+    train["grades"] = frames["train"].diagnosis.to_numpy()
     y = frames["val"].diagnosis.to_numpy()
     views = {
         name: load_view(frames["val"], "val", name, digest) for name in VIEWS["val"]
