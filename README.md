@@ -13,7 +13,7 @@ A modular, experiment-driven medical imaging platform focused on **5-class Diabe
 
 ---
 
-> **Dataset audit** — 31 of 733 historical test images also appeared in training. All metrics below describe the historical split. New training runs use [grouped partitions](docs/dataset.md) and require fresh evaluation and calibration.
+> **Dataset audit** — 31 of 733 historical test images also appeared in training. The published model benchmarks below use the historical split. New training runs use [grouped partitions](docs/dataset.md) and require fresh evaluation and calibration.
 
 ## Key Highlights
 
@@ -56,6 +56,12 @@ This project uses the **[Diabetic Retinopathy 224x224 (2019 Data)](https://www.k
 -   **Processed Metadata:** `data/processed/diabetic_retinopathy/image_metadata.csv`
 -   **Additional Notes:** [`docs/dataset.md`](docs/dataset.md)
 -   **Split Strategy:** Grouped v2 uses one representative per unambiguous group. It excludes 97 redundant records and [79 records with conflicting source labels](reports/data_audit/label_conflicts.csv). The 3,486 active images include 2,229 train, 560 validation and 697 test cases. Patient IDs are unavailable.
+
+### Shortcut learning audit
+
+On **2,229 Grouped v2 training images**, a random forest given only the filled field outline achieved **0.929** out-of-fold AUROC for grades 2–4 versus 0–1. A separate experiment changed the exterior background for 418 eligible images scored by the historical ResNet50. At gray level 96, 13 predicted grades changed and five crossed the grade-2 boundary. These experiments left the Grouped v2 validation and test images untouched.
+
+[Audit methods, limitations and reproduction commands](docs/shortcut-audit.md) · [Summary chart](reports/shortcut_audit/summary.png)
 
 ### Historical Class Distribution (Test Set: 733 Retinal Scans)
 
