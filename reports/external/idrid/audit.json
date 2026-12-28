@@ -1,0 +1,114 @@
+{
+  "exact_within_clean": 0,
+  "exact_cross": 0,
+  "phash_within_clean": 335,
+  "phash_clean_vs_aptos": 0,
+  "aptos_rows": 3662,
+  "ordered_rgb_sha256": "389292945fdbb2f0ff6bba3daa8c51e15f2649d062efb7ec5fc49c01aa04857a",
+  "revision": "6dc04fe342e1051f1e289a7d902359b4140d50e8",
+  "files": {
+    "train": [
+      "train-00000-of-00001-d81b05cdbfbe95cd.parquet",
+      "80ed3450b393fd8817069d8facfa5e68057a9571f7bd5caa9287c6ba3a536a08"
+    ],
+    "test": [
+      "test-00000-of-00001-3eaaa0286c6f240e.parquet",
+      "f847da676c5fd8f9a8ec6bf4d5d1a6272c6861478b1db19dfe809ac5d77497c7"
+    ]
+  },
+  "grades": {
+    "train": [
+      134,
+      20,
+      136,
+      74,
+      49
+    ],
+    "test": [
+      34,
+      5,
+      32,
+      19,
+      13
+    ]
+  },
+  "resize": "full-frame-lanczos-224-v1",
+  "n": 516,
+  "duplicate_groups": [
+    {
+      "parts": [
+        "train",
+        "test"
+      ],
+      "grades": [
+        0,
+        3
+      ],
+      "excluded": 2
+    },
+    {
+      "parts": [
+        "train",
+        "train"
+      ],
+      "grades": [
+        1,
+        2
+      ],
+      "excluded": 2
+    },
+    {
+      "parts": [
+        "train",
+        "train"
+      ],
+      "grades": [
+        1,
+        1
+      ],
+      "excluded": 1
+    },
+    {
+      "parts": [
+        "train",
+        "train"
+      ],
+      "grades": [
+        2,
+        2
+      ],
+      "excluded": 1
+    },
+    {
+      "parts": [
+        "train",
+        "train"
+      ],
+      "grades": [
+        2,
+        2
+      ],
+      "excluded": 1
+    },
+    {
+      "parts": [
+        "train",
+        "train"
+      ],
+      "grades": [
+        3,
+        4
+      ],
+      "excluded": 2
+    }
+  ],
+  "clean_n": 507,
+  "clean_grades": [
+    167,
+    23,
+    165,
+    91,
+    61
+  ],
+  "all_rgb_sha256": "de675a9b7d681951dfa7a8de8c61b98e859f752a5bc7212e662d22ab4ef8fc50"
+}
