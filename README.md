@@ -17,6 +17,19 @@ A research platform for grading diabetic retinopathy (DR) from retinal photograp
 
 We compared **86 configurations across five matched seeds** on the same 560 Grouped v2 validation images. The 430 fitted classifiers include the previous 250 ResNet50 heads and 180 new runs across four frozen encoders, including scale controls. The **697 test images remain reserved**. Repeated comparisons on one validation set limit what we can conclude about new data.
 
+### Adaptive conformal prediction and local calibration
+
+**How much did local labels help?** With 50 local labels, DINOv3 source GroupDRO reached 90.2% set coverage on screened DDR, up from 60.1% using APTOS thresholds on the same evaluation images. The average set grew from 1.83 to 3.26 of five grades. The classifier stayed frozen.
+
+| LAC at a 90% target | Messidor-2 coverage | Mean grades | DDR coverage | Mean grades |
+|---|---:|---:|---:|---:|
+| APTOS thresholds | 86.3% | 2.11 | 60.1% | 1.83 |
+| 50 local labels | 89.6% | 2.33 | 90.2% | 3.26 |
+| Rolling window | 90.4% | 2.38 | 89.9% | 3.23 |
+| Adaptive conformal inference | 90.5% | 2.42 | 90.2% | 3.26 |
+
+These are 30 overlapping random splits per screened cohort. Both online methods start with 50 labels and receive another after each prediction. The local 20% error rule accepted no predictions on this model, even with 100 calibration labels. [Design and results](docs/adaptive-conformal.md) · [Six ensembles](reports/adaptive_conformal/summary.csv) · [Coverage and set size](reports/adaptive_conformal/comparison.png)
+
 ### Conformal prediction and risk control
 
 **Do APTOS thresholds transfer to new datasets?** On the static DINOv3 source GroupDRO ensemble, 90% LAC sets contained the reference grade for 87.4% of Messidor-2 images and 59.6% of balanced DDR images. We evaluated two separate referral policies on the same images.
@@ -172,6 +185,7 @@ Mixed augmentation with consistency regularization reduced drift by **40.3%** re
 | Do updates from earlier unlabeled images improve later predictions? | [Online adaptation](docs/test-time-adaptation.md) | [Stream protocol](docs/test-time-adaptation-protocol.md) |
 | Which predictions should be flagged for review? | [Selective prediction](docs/selective-prediction.md) | [Uncertainty protocol](docs/selective-protocol.md) |
 | Do coverage and risk targets transfer across datasets? | [Conformal prediction and risk control](docs/conformal-risk.md) | [Conformal protocol](docs/conformal-protocol.md) |
+| How much do local labels and online feedback help? | [Adaptive conformal prediction](docs/adaptive-conformal.md) | [Local calibration protocol](docs/adaptive-conformal-protocol.md) |
 
 ## Dataset audit
 
@@ -194,7 +208,7 @@ Conflicting grades retain their source labels and stay in review. No retained gr
 Use Python 3.11 or later. Run commands from the repository root after cloning.
 
 ```bash
-git clone --branch codex/dr-conformal-risk https://github.com/mjavadzare/medical-ai-platform.git
+git clone --branch codex/dr-adaptive-conformal https://github.com/mjavadzare/medical-ai-platform.git
 cd medical-ai-platform
 python -m venv venv
 ```
@@ -248,6 +262,8 @@ python -m modules.diabetic_retinopathy.evaluation.plot_foundation
 </details>
 
 To evaluate those frozen models on IDRiD, follow the [external validation steps](docs/external-validation.md#reproduction), then run the [single-source](docs/domain-generalization.md#reproduce), [multi-source](docs/multisource.md#reproduce), [test-time adaptation](docs/test-time-adaptation.md#reproduce), [selective prediction](docs/selective-prediction.md#design-and-reproduction) and [conformal risk](docs/conformal-risk.md#reproduce) experiments in order.
+
+With these outputs in place, run the [adaptive conformal and local calibration comparison](docs/adaptive-conformal.md#reproduce).
 
 ### 3. Training
 
