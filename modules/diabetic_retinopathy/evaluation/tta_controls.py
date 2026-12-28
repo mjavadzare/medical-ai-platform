@@ -86,6 +86,19 @@ def verify_static(prior, y, width, mask, p, cuts, seed):
         raise ValueError("Static predictions differ from multi-source report")
 
 
+def restore_heads(name, record, config, train, val, basis, val_y):
+    heads = []
+    for seed, run in zip(SEEDS, record["runs"], strict=True):
+        if name in SINGLE:
+            head = dg.restore(dg.CACHE / f"{name}_{seed}.pt", config, seed, basis)
+        else:
+            head = multi.restore(name, seed, config, train.size(1))
+        head.requires_grad_(False)
+        cuts = verify_run(run, seed, val_y, predict(head, val))
+        heads.append((head, cuts))
+    return heads
+
+
 def verified():
     """Complete the full replay gate before returning any models."""
     torch.set_num_threads(1)
@@ -105,14 +118,9 @@ def verified():
         inputs = {
             t: project(row[1][config["encoder"]], basis) for t, row in data.items()
         }
-        heads = []
-        for i, (seed, run) in enumerate(zip(SEEDS, record["runs"], strict=True)):
-            if name in SINGLE:
-                head = dg.restore(dg.CACHE / f"{name}_{seed}.pt", config, seed, basis)
-            else:
-                head = multi.restore(name, seed, config, train.size(1))
-            head.requires_grad_(False)
-            cuts = verify_run(run, seed, val_y, predict(head, val))
+        heads = restore_heads(name, record, config, train, val, basis, val_y)
+        for i, (head, cuts) in enumerate(heads):
+            seed = SEEDS[i]
             for t, (_, _, y, width, mask) in data.items():
                 stored = prior["targets"][t]["methods"][alias]["runs"][i]
                 verify_static(
@@ -124,7 +132,6 @@ def verified():
                     cuts,
                     seed,
                 )
-            heads.append((head, cuts))
         restored[alias] = (stats, inputs, heads)
     if set(restored) != set(MODELS):
         raise ValueError("Incomplete replay")
