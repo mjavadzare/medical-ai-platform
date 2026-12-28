@@ -17,6 +17,19 @@ A research platform for grading diabetic retinopathy (DR) from retinal photograp
 
 We compared **86 configurations across five matched seeds** on the same 560 Grouped v2 validation images. The 430 fitted classifiers include the previous 250 ResNet50 heads and 180 new runs across four frozen encoders, including scale controls. The **697 test images remain reserved**. Repeated comparisons on one validation set limit what we can conclude about new data.
 
+### Uncertainty learning and selective prediction
+
+**Can the model flag its own grading errors?** We compared five referral rules across 30 model and adaptation combinations. We used 280 APTOS validation images to train error predictors and a disjoint 280 to set thresholds. On the static DINOv3 source GroupDRO ensemble, ranking by confidence matched or outperformed the learned predictor on both external samples.
+
+| Target | Error without referral | Confidence at 80% retention | Entropy at 80% | Learned at 80% |
+| --- | ---: | ---: | ---: | ---: |
+| Messidor-2 | 37.1% | 32.9% | 33.2% | 33.6% |
+| Balanced DDR | 64.8% | 59.5% | 59.0% | 64.0% |
+
+These are exact-grade error rates at matched coverage. Actual coverage shifted when we transferred the thresholds from APTOS. On Messidor-2, confidence retained 66.9% of images and the learned rule retained 91.7%. Referrals were simulated. The service remains unchanged.
+
+[Ranking, calibration and severe undercalls](docs/selective-prediction.md) · [All operating points](reports/selective/summary.csv) · [Risk–coverage curves](reports/selective/comparison.png)
+
 ### Online test-time adaptation
 
 We replayed six frozen models using five training seeds and five shuffled orders. Each batch was scored before unlabeled updates could affect subsequent predictions. We compared four adaptation methods against the [previous static benchmark](docs/multisource.md).
@@ -146,6 +159,7 @@ Mixed augmentation with consistency regularization reduced drift by **40.3%** re
 | Does removing framing directions improve transfer? | [Domain generalization](docs/domain-generalization.md) | [Source-only protocol](docs/domain-generalization-protocol.md) |
 | How well does training on two datasets transfer to other populations? | [Multi-source results](docs/multisource.md) | [Multi-source protocol](docs/multisource-protocol.md) |
 | Do updates from earlier unlabeled images improve later predictions? | [Online adaptation](docs/test-time-adaptation.md) | [Stream protocol](docs/test-time-adaptation-protocol.md) |
+| Which predictions should be flagged for review? | [Selective prediction](docs/selective-prediction.md) | [Uncertainty protocol](docs/selective-protocol.md) |
 
 ## Dataset audit
 
@@ -168,7 +182,7 @@ Conflicting grades retain their source labels and stay in review. No retained gr
 Use Python 3.11 or later. Run commands from the repository root after cloning.
 
 ```bash
-git clone --branch codex/dr-test-time-adaptation https://github.com/mjavadzare/medical-ai-platform.git
+git clone --branch codex/dr-selective-prediction https://github.com/mjavadzare/medical-ai-platform.git
 cd medical-ai-platform
 python -m venv venv
 ```
@@ -221,7 +235,7 @@ python -m modules.diabetic_retinopathy.evaluation.plot_foundation
 
 </details>
 
-To evaluate those frozen models on IDRiD, follow the [external validation steps](docs/external-validation.md#reproduction), then run the [single-source](docs/domain-generalization.md#reproduce), [multi-source](docs/multisource.md#reproduce) and [test-time adaptation](docs/test-time-adaptation.md#reproduce) experiments in order.
+To evaluate those frozen models on IDRiD, follow the [external validation steps](docs/external-validation.md#reproduction), then run the [single-source](docs/domain-generalization.md#reproduce), [multi-source](docs/multisource.md#reproduce), [test-time adaptation](docs/test-time-adaptation.md#reproduce) and [selective prediction](docs/selective-prediction.md#design-and-reproduction) experiments in order.
 
 ### 3. Training
 
