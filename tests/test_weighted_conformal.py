@@ -55,6 +55,19 @@ def test_logistic_odds_orientation_and_holdout_isolation():
     assert auc == 0.5
 
 
+def test_known_shift_toward_harder_examples():
+    # Same score distribution within each stratum, but the hard share rises
+    # from 5% to 20%. Known ratios move the cutoff past the easy stratum.
+    source = np.repeat([0.2, 0.6, 0.95], [190, 6, 4])
+    target = np.repeat([0.2, 0.6, 0.95], [80, 12, 8])
+    ratios = np.array([0.8 / 0.95, 0.2 / 0.05])
+    cal = np.repeat(ratios, [190, 10])
+    test = np.repeat(ratios, [80, 20])
+    cuts = wcp.thresholds(source, cal, test)
+    assert np.mean(target <= cp.quantile(source, 90)) == 0.80
+    assert np.mean(target <= cuts) == 0.92
+
+
 def test_invalid_weights_fail():
     s = np.array([0.2, 0.4])
     for bad in ([0, 0], [1, -0.1], [np.nan, 2], [1], [np.inf, 1]):

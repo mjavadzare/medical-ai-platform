@@ -9,13 +9,26 @@ A research platform for grading diabetic retinopathy (DR) from retinal photograp
 
 **For research and education only.** This project does not establish clinical safety or diagnostic performance in practice.
 
-[Validation results](#validation-results) · [Dataset audit](#dataset-audit) · [Reproduce the study](#getting-started) · [Run the demo](#local-demo) · [Historical benchmarks](#historical-benchmarks)
+[Research roadmap](docs/research-roadmap.md) · [Validation results](#validation-results) · [Dataset audit](#dataset-audit) · [Reproduce the study](#getting-started) · [Run the demo](#local-demo) · [Historical benchmarks](#historical-benchmarks)
 
 ## Validation results
 
 **How much does the frame around the retina influence the prediction?** In a [training-only audit](docs/shortcut-audit.md), an 8 × 8 outline of the retinal field alone achieved 0.929 out-of-fold AUROC for distinguishing grades 2–4 from grades 0–1. That association motivated two tests of prediction stability under changes to the background and scale.
 
 We compared **86 configurations across five matched seeds** on the same 560 Grouped v2 validation images. The 430 fitted classifiers include the previous 250 ResNet50 heads and 180 new runs across four frozen encoders, including scale controls. The **697 test images remain reserved**. Repeated comparisons on one validation set limit what we can conclude about new data.
+
+### Weighted conformal prediction under distribution shift
+
+**Can 100 unlabeled target images restore 90% coverage?** With the DINOv3 source GroupDRO ensemble, weighting APTOS calibration scores by estimated odds in prediction space reduced coverage on both screened cohorts. Using image embeddings returned all five grades for 100% of Messidor-2 and 96.3% of DDR images.
+
+| Calibration | Target labels | Messidor-2 coverage | Mean grades | DDR coverage | Mean grades |
+|---|---:|---:|---:|---:|---:|
+| APTOS only | 0 | 86.3% | 2.11 | 60.1% | 1.83 |
+| Weighted by probabilities | 0 | 82.0% | 1.69 | 55.4% | 1.63 |
+| Weighted by embeddings | 0 | 100.0% | 5.00 | 98.2% | 4.88 |
+| Local random sample | 20 | 90.7% | 2.45 | 91.1% | 3.32 |
+
+The probability-based method increased the average absolute gap from target in all 12 screened model–cohort comparisons. [Paired results and limitations](docs/weighted-conformal.md) · [All operating points](reports/weighted_conformal/summary.csv) · [Coverage and weight diagnostics](reports/weighted_conformal/comparison.png)
 
 ### Semi-supervised conformal prediction
 
@@ -213,6 +226,7 @@ Mixed augmentation with consistency regularization reduced drift by **40.3%** re
 | How much do local labels and online feedback help? | [Adaptive conformal prediction](docs/adaptive-conformal.md) | [Local calibration protocol](docs/adaptive-conformal-protocol.md) |
 | Can targeted selection reduce the labeling budget? | [Active learning for calibration](docs/active-calibration.md) | [Selection protocol](docs/active-calibration-protocol.md) |
 | Can unlabeled images improve calibration? | [Semi-supervised conformal prediction](docs/semi-conformal.md) | [SemiCP protocol](docs/semi-conformal-protocol.md) |
+| Can reweighting work without target grades? | [Weighted conformal prediction](docs/weighted-conformal.md) | [Shift protocol](docs/weighted-conformal-protocol.md) |
 
 ## Dataset audit
 
@@ -235,7 +249,7 @@ Conflicting grades retain their source labels and stay in review. No retained gr
 Use Python 3.11 or later. Run commands from the repository root after cloning.
 
 ```bash
-git clone --branch codex/dr-semi-supervised-conformal https://github.com/mjavadzare/medical-ai-platform.git
+git clone --branch codex/dr-weighted-conformal https://github.com/mjavadzare/medical-ai-platform.git
 cd medical-ai-platform
 python -m venv venv
 ```
@@ -290,7 +304,7 @@ python -m modules.diabetic_retinopathy.evaluation.plot_foundation
 
 To evaluate those frozen models on IDRiD, follow the [external validation steps](docs/external-validation.md#reproduction), then run the [single-source](docs/domain-generalization.md#reproduce), [multi-source](docs/multisource.md#reproduce), [test-time adaptation](docs/test-time-adaptation.md#reproduce), [selective prediction](docs/selective-prediction.md#design-and-reproduction) and [conformal risk](docs/conformal-risk.md#reproduce) experiments in order.
 
-With these outputs in place, run the [adaptive conformal comparison](docs/adaptive-conformal.md#reproduce), [active learning for calibration](docs/active-calibration.md#reproduce) and [semi-supervised study](docs/semi-conformal.md#reproduce) in order.
+With these outputs in place, run the [adaptive conformal comparison](docs/adaptive-conformal.md#reproduce), [active learning for calibration](docs/active-calibration.md#reproduce), [semi-supervised study](docs/semi-conformal.md#reproduce) and [weighted conformal comparison](docs/weighted-conformal.md#reproduce) in order.
 
 ### 3. Training
 
