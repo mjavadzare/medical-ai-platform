@@ -116,6 +116,10 @@ def load_inputs(info):
     }
 
 
+def grade_matrix(y, p):
+    return confusion_matrix(y, p.argmax(1), labels=range(5)).tolist()
+
+
 def evaluate():
     torch.set_num_threads(1)
     frames, digest = partitions()
@@ -162,7 +166,7 @@ def evaluate():
                     {
                         "seed": seed,
                         **scores,
-                        "confusion": confusion_matrix(yy, pp, labels=range(5)).tolist(),
+                        "confusion": grade_matrix(yy, pp),
                     }
                 )
         if name in focus:

@@ -48,6 +48,13 @@ def test_strata_must_be_present():
         ev.stratified(np.array([0, 1, 3]), np.array(["a"] * 3))
 
 
+def test_grade_confusion_uses_argmax_and_keeps_absent_classes():
+    p = np.array([[0.1, 0, 0.4, 0.2, 0.3], [0.1, 0.1, 0, 0, 0.8]])
+    matrix = np.array(ev.grade_matrix(np.array([3, 4]), p))
+    assert matrix.shape == (5, 5)
+    assert matrix[3, 2] == matrix[4, 4] == 1
+
+
 def test_geometric_screen_flags_both_copies_only_in_sensitivity_subset():
     rng = np.random.default_rng(14)
     a = rng.integers(50, 255, (224, 224, 3), dtype=np.uint8)
