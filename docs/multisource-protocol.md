@@ -1,0 +1,15 @@
+# Multi-source domain generalization protocol
+
+Freeze before model scoring. APTOS Grouped v2 primary training and the cleaned IDRiD training partition are the only fitting sources. Reuse the original IDRiD duplicate decisions, including exclusions for cross-partition conflicts. Keep IDRiD test rows and all 697 APTOS test images out of fitting and evaluation. The earlier IDRiD results informed this design. They are no longer external comparisons for these heads.
+
+## Independent targets
+
+- Primary endpoint is five-grade macro F1 on the 350-row [OctoMed Messidor-2 test split](https://huggingface.co/datasets/OctoMed/Messidor2/tree/3eeccdd1f2cbe17e9129fed2a7a9fe455cf39346). Use the third-party answer field only. The [original collection](https://www.adcis.net/en/third-party/messidor2/) supplies no official grades. Images kindly provided by the Messidor program partners and LaTIM laboratory. The mirror has 204, 54, 70, 15 and 7 images by grade. Grade 4 has particularly high sampling uncertainty.
+- Secondary stress test on [DDR](https://github.com/nkicsl/DDR-dataset) via the [pinned mirror](https://huggingface.co/datasets/ctmedtech/DDR-dataset/tree/50541319cfcdc963e3edc8b15508bc822d6b3ab5/DR_grading). Take the first 50 filenames per grade ordered by SHA-256 of the filename among test grades 0–4. Exclude ungradable code 5. No substitution or prevalence claims.
+- Full-frame RGB at 224 pixels as in the IDRiD study. Exclude exact input overlaps with the APTOS manifest or IDRiD training set. Resolve within-target duplicates by retaining one concordant copy and excluding conflicting sets. Report perceptual distance ≤4 candidates and repeat macro F1 without their endpoints where all grades remain. Do not adjust the models, cutoffs or input processing using target data. Patient linkage and pretraining overlap cannot be verified.
+
+## Training and analysis
+
+Compare frozen ResNet50 and DINOv3 CLS using five matched seeds, the prior 30-epoch AdamW schedule and original images. Fit pooled inverse-square-root grade weighting, equal source × grade weighting, adaptive source × grade GroupDRO (η = 0.05), and same-grade cross-source feature interpolation with equal cell weights. Use a fixed final checkpoint. Lock grade ≥2 and ≥3 thresholds per head using APTOS validation alone at the previous 5% false-positive budget. Replay historical APTOS-only baselines, mixed CE, the selected DINOv3 mixed cost model and the previous framing projections on the same target inputs.
+
+Primary contrast is ResNet50 source × grade GroupDRO minus prior ResNet50 width × grade GroupDRO. Secondary contrasts compare each new method against pooled training within encoder, both pooled models against single-source baselines and DINOv3 source GroupDRO against its single-source width GroupDRO. Report target-specific results separately, including grade MAE, QWK, calibration and achieved sensitivity and specificity. Use 1,000 grade-stratified paired image bootstrap draws (seed 10), averaged over matched training seeds, with percentile intervals. No refitting, patient clustering or multiplicity adjustment. Keep deployment unchanged.
