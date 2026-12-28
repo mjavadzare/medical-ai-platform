@@ -15,9 +15,24 @@ A research platform for grading diabetic retinopathy (DR) from retinal photograp
 
 **How much does the frame around the retina influence the prediction?** In a [training-only audit](docs/shortcut-audit.md), an 8 × 8 outline of the retinal field alone achieved 0.929 out-of-fold AUROC for distinguishing grades 2–4 from grades 0–1. That association motivated two tests of prediction stability under changes to the background and scale.
 
-We compared **50 methods across five matched seeds** on the same 560 Grouped v2 validation images. All 250 classifiers used frozen ImageNet ResNet50 features. The **697 test images remain reserved**. These results describe classifier heads on fixed features. Repeated comparisons on one validation set limit what we can conclude about new data.
+We compared **86 configurations across five matched seeds** on the same 560 Grouped v2 validation images. The 430 fitted classifiers include the previous 250 ResNet50 heads and 180 new runs across four frozen encoders, including scale controls. The **697 test images remain reserved**. Repeated comparisons on one validation set limit what we can conclude about new data.
 
-### Ordinal grading and severity
+### Foundation model benchmark
+
+**DINOv3 ViT-S/16 with the class token and cost-sensitive training** is the new research reference under the [prespecified criteria](docs/foundation-protocol.md). It reduced mean probability drift for grades 2–4 by 37% relative to the earlier ResNet50 reference. The paired 95% interval for drift reduction excluded zero. The interval for the macro F1 change included zero. The serving model remains unchanged.
+
+| Configuration | Macro F1 ↑ | Average precision for grades 3–4 ↑ | Worst-group recall ↑ | Drift for grades 2–4 (pp) ↓ |
+| --- | ---: | ---: | ---: | ---: |
+| ResNet50 · mixed + consistency | 0.5993 | 0.6960 | 25.00% | 4.47 |
+| ResNet50 · mixed + cost-sensitive | 0.6085 | 0.6999 | 31.10% | 4.42 |
+| DINOv2 patch mean · width weighting | **0.6415** | 0.7185 | **37.50%** | 5.07 |
+| DINOv3 class token · mixed + cost-sensitive | 0.6357 | 0.7368 | 32.50% | **2.82** |
+
+[Full comparison and CPU timings](docs/foundation-benchmark.md) · [Aggregate results](reports/shortcut_mitigation/foundation/comparison.json)
+
+![Macro F1 by frozen encoder and paired changes from ResNet50](reports/shortcut_mitigation/foundation/comparison.png)
+
+### Earlier ResNet50 experiments on ordinal grading and severity
 
 The [50-method comparison](docs/ordinal-severity.md) evaluates both grade error and detection of grades 3–4. **Paired CDF²** gave the highest observed average precision for grades 3–4 (0.7089). Its paired difference from the cross-entropy reference was +0.0130 (95% interval −0.0064 to +0.0362). **Paired CORN** reduced drift at both grade boundaries but lost macro F1. No new method passed all [replacement criteria](docs/ordinal-protocol.md).
 
@@ -64,6 +79,7 @@ Mixed augmentation with consistency regularization reduced drift by **40.3%** re
 | What changes when the adversary knows the grade? | [Conditional debiasing](docs/conditional-debiasing.md) | [Conditional](docs/conditional-protocol.md) |
 | Can adaptive weights improve the weakest group? | [GroupDRO and fixed controls](docs/groupdro.md) | [GroupDRO](docs/groupdro-protocol.md) |
 | Does ordinal supervision improve detection of grades 3–4? | [Ordinal and severity-aware learning](docs/ordinal-severity.md) | [Ordinal protocol](docs/ordinal-protocol.md) |
+| Does a different frozen encoder improve grading and stability? | [Foundation model benchmark](docs/foundation-benchmark.md) | [Encoder protocol](docs/foundation-protocol.md) |
 
 ## Dataset audit
 
@@ -86,7 +102,7 @@ Conflicting grades retain their source labels and stay in review. No retained gr
 Use Python 3.11 or later. Run commands from the repository root after cloning.
 
 ```bash
-git clone --branch codex/dr-ordinal-severity https://github.com/mjavadzare/medical-ai-platform.git
+git clone --branch codex/dr-foundation-benchmark https://github.com/mjavadzare/medical-ai-platform.git
 cd medical-ai-platform
 python -m venv venv
 ```
@@ -107,7 +123,7 @@ To redraw the subgroup figure from the published JSON without downloading images
 Download the [Kaggle archive](https://www.kaggle.com/datasets/sovitrath/diabetic-retinopathy-224x224-2019-data) and place `train.csv` and the five class folders under `data/raw/diabetic_retinopathy/`. Use the committed manifest. Raw images, model weights and the feature cache are excluded from this release.
 
 <details>
-<summary>Run the 50-method comparison in order</summary>
+<summary>Run the 50 ResNet50 configurations and the frozen encoder benchmark in order</summary>
 
 The first step loads ImageNet weights, downloading them if needed, and caches features under `data/processed/diabetic_retinopathy/mitigation/`. Later comparisons reuse earlier checkpoints. Run these commands in a separate checkout to preserve your existing local outputs.
 
@@ -127,6 +143,14 @@ python -m modules.diabetic_retinopathy.evaluation.plot_groupdro
 python -m modules.diabetic_retinopathy.training.train_ordinal
 python -m modules.diabetic_retinopathy.evaluation.compare_ordinal
 python -m modules.diabetic_retinopathy.evaluation.plot_ordinal
+
+# Additional frozen encoders and scale controls
+python -m pip install -r requirements-foundation.txt
+python -m modules.diabetic_retinopathy.training.foundation_features --download
+python -m modules.diabetic_retinopathy.training.train_foundation
+python -m modules.diabetic_retinopathy.evaluation.time_foundation
+python -m modules.diabetic_retinopathy.evaluation.compare_foundation
+python -m modules.diabetic_retinopathy.evaluation.plot_foundation
 ```
 
 </details>
