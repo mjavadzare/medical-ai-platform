@@ -1,0 +1,33 @@
+{
+  "exact_source_rows": 0,
+  "exact_target_groups": 0,
+  "phash_within": 17,
+  "phash_cross": 15,
+  "flagged": 35,
+  "target": "ddr",
+  "revision": "50541319cfcdc963e3edc8b15508bc822d6b3ab5",
+  "source_rows": 4067,
+  "raw_grades": [
+    50,
+    50,
+    50,
+    50,
+    50
+  ],
+  "clean_grades": [
+    50,
+    50,
+    50,
+    50,
+    50
+  ],
+  "sensitivity_grades": [
+    38,
+    43,
+    42,
+    44,
+    48
+  ],
+  "resize": "full-frame-lanczos-224-v1",
+  "ordered_sha256": "5f49ef17a3f31ddd52856778f6c69766930e937506fc292dcd848dd90e3738b8"
+}

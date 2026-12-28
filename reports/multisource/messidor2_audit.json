@@ -1,0 +1,33 @@
+{
+  "exact_source_rows": 0,
+  "exact_target_groups": 0,
+  "phash_within": 148,
+  "phash_cross": 58,
+  "flagged": 134,
+  "target": "messidor2",
+  "revision": "3eeccdd1f2cbe17e9129fed2a7a9fe455cf39346",
+  "source_rows": 4067,
+  "raw_grades": [
+    204,
+    54,
+    70,
+    15,
+    7
+  ],
+  "clean_grades": [
+    204,
+    54,
+    70,
+    15,
+    7
+  ],
+  "sensitivity_grades": [
+    130,
+    30,
+    43,
+    8,
+    5
+  ],
+  "resize": "full-frame-lanczos-224-v1",
+  "ordered_sha256": "4aa6fd4646d45f4b2078725a3282782030f337b9edc59a2b19617997dfbf0436"
+}
