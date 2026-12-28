@@ -17,6 +17,17 @@ A research platform for grading diabetic retinopathy (DR) from retinal photograp
 
 We compared **86 configurations across five matched seeds** on the same 560 Grouped v2 validation images. The 430 fitted classifiers include the previous 250 ResNet50 heads and 180 new runs across four frozen encoders, including scale controls. The **697 test images remain reserved**. Repeated comparisons on one validation set limit what we can conclude about new data.
 
+### Conformal prediction and risk control
+
+**Do APTOS thresholds transfer to new datasets?** On the static DINOv3 source GroupDRO ensemble, 90% LAC sets contained the reference grade for 87.4% of Messidor-2 images and 59.6% of balanced DDR images. We evaluated two separate referral policies on the same images.
+
+| Policy | Messidor-2 (350 images) | Balanced DDR (250 images) |
+|---|---|---|
+| Confidence, 20% error target | 290 referred, 10/60 accepted grades wrong | 152 referred, 50/98 accepted grades wrong |
+| CRC, 10% severe miss target | 42 referred, 0/22 severe cases kept with a low grade | 26 referred, 28/100 severe cases kept with a low grade |
+
+These are simulated referrals. The APTOS thresholds gave no reliable external guarantee. [Results and limitations](docs/conformal-risk.md) · [All operating points](reports/conformal/summary.csv) · [Comparison chart](reports/conformal/comparison.png)
+
 ### Uncertainty learning and selective prediction
 
 **Can the model flag its own grading errors?** We compared five referral rules across 30 model and adaptation combinations. We used 280 APTOS validation images to train error predictors and a disjoint 280 to set thresholds. On the static DINOv3 source GroupDRO ensemble, ranking by confidence matched or outperformed the learned predictor on both external samples.
@@ -160,6 +171,7 @@ Mixed augmentation with consistency regularization reduced drift by **40.3%** re
 | How well does training on two datasets transfer to other populations? | [Multi-source results](docs/multisource.md) | [Multi-source protocol](docs/multisource-protocol.md) |
 | Do updates from earlier unlabeled images improve later predictions? | [Online adaptation](docs/test-time-adaptation.md) | [Stream protocol](docs/test-time-adaptation-protocol.md) |
 | Which predictions should be flagged for review? | [Selective prediction](docs/selective-prediction.md) | [Uncertainty protocol](docs/selective-protocol.md) |
+| Do coverage and risk targets transfer across datasets? | [Conformal prediction and risk control](docs/conformal-risk.md) | [Conformal protocol](docs/conformal-protocol.md) |
 
 ## Dataset audit
 
@@ -182,7 +194,7 @@ Conflicting grades retain their source labels and stay in review. No retained gr
 Use Python 3.11 or later. Run commands from the repository root after cloning.
 
 ```bash
-git clone --branch codex/dr-selective-prediction https://github.com/mjavadzare/medical-ai-platform.git
+git clone --branch codex/dr-conformal-risk https://github.com/mjavadzare/medical-ai-platform.git
 cd medical-ai-platform
 python -m venv venv
 ```
@@ -235,7 +247,7 @@ python -m modules.diabetic_retinopathy.evaluation.plot_foundation
 
 </details>
 
-To evaluate those frozen models on IDRiD, follow the [external validation steps](docs/external-validation.md#reproduction), then run the [single-source](docs/domain-generalization.md#reproduce), [multi-source](docs/multisource.md#reproduce), [test-time adaptation](docs/test-time-adaptation.md#reproduce) and [selective prediction](docs/selective-prediction.md#design-and-reproduction) experiments in order.
+To evaluate those frozen models on IDRiD, follow the [external validation steps](docs/external-validation.md#reproduction), then run the [single-source](docs/domain-generalization.md#reproduce), [multi-source](docs/multisource.md#reproduce), [test-time adaptation](docs/test-time-adaptation.md#reproduce), [selective prediction](docs/selective-prediction.md#design-and-reproduction) and [conformal risk](docs/conformal-risk.md#reproduce) experiments in order.
 
 ### 3. Training
 
