@@ -13,7 +13,7 @@ def test_input_overlap_and_hash_candidates():
     ]
     table = pd.DataFrame({"rgb_sha256": ["unused"], "phash": ["ffffffffffffffff"]})
     report = idrid.audit(images, table)
-    assert report["phash_within"] == 1
+    assert report["phash_within_clean"] == 1
     assert (
         report["ordered_rgb_sha256"]
         != idrid.audit(images[::-1], table)["ordered_rgb_sha256"]
@@ -45,3 +45,10 @@ def test_wrong_class_counts_fail_before_feature_extraction(monkeypatch):
     monkeypatch.setattr(idrid, "read_source", lambda *args: [(None, 0)])
     with pytest.raises(ValueError, match="count"):
         idrid.cohort()
+
+
+def test_concordant_and_conflicting_duplicates():
+    ims = [Image.new("RGB", (2, 2), v) for v in (1, 2, 3, 2, 1)]
+    keep, groups = idrid.representatives(ims, [0, 2, 1, 2, 3], ["train"] * 4 + ["test"])
+    assert keep.tolist() == [False, True, True, False, False]
+    assert [g["excluded"] for g in groups] == [2, 1]

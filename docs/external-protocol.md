@@ -1,5 +1,11 @@
 # External validation protocol · IDRiD
 
+## Amendment after the duplicate gate, before external scoring
+
+The initial input check halted extraction. Comparing the original JPEG bytes revealed six duplicate pairs in this mirror. Three pairs disagreed on grade, including one train/test pair labeled 0 and 3. Keep one copy of each concordant pair in pinned row order. Exclude both members of conflicting pairs without adjudication. The primary cohort is now 507 distinct inputs. Repeat scoring on all 516 source rows and each original partition as descriptive sensitivity analyses. Use only the cleaned cohort for bootstrap inference. Do not count the repeated rows as independent observations. The gate still stops on APTOS overlap or any unreviewed duplicate pattern. This amendment supersedes the original population rule below. No external model scores were available when the rule changed.
+
+## Original design
+
 Fixed before external model scoring. The [internal validation results](foundation-benchmark.md), external source metadata and grade counts are known. The 697 APTOS Grouped v2 test images remain reserved. Leave deployment unchanged.
 
 ## Population

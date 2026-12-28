@@ -89,13 +89,37 @@ def audit(images, manifest):
         raise ValueError("Exact input duplicate")
     previous = [int(h, 16) for h in manifest.phash]
     return {
-        "exact_within": 0,
+        "exact_within_clean": 0,
         "exact_cross": 0,
-        "phash_within": candidate_pairs(perceptual),
-        "phash_cross": candidate_pairs(perceptual, previous),
+        "phash_within_clean": candidate_pairs(perceptual),
+        "phash_clean_vs_aptos": candidate_pairs(perceptual, previous),
         "aptos_rows": len(manifest),
         "ordered_rgb_sha256": hashlib.sha256("".join(rgb).encode()).hexdigest(),
     }
+
+
+def representatives(images, grades, parts):
+    """Keep the first of concordant copies and no members of conflicts."""
+    groups = {}
+    for i, image in enumerate(images):
+        digest = hashlib.sha256(image.tobytes()).hexdigest()
+        groups.setdefault(digest, []).append(i)
+    keep = np.ones(len(images), dtype=bool)
+    duplicates = []
+    for indices in groups.values():
+        if len(indices) < 2:
+            continue
+        labels = [grades[i] for i in indices]
+        conflict = len(set(labels)) > 1
+        keep[indices if conflict else indices[1:]] = False
+        duplicates.append(
+            {
+                "parts": [parts[i] for i in indices],
+                "grades": labels,
+                "excluded": len(indices) if conflict else len(indices) - 1,
+            }
+        )
+    return keep, duplicates
 
 
 def cohort(download=False):
@@ -107,18 +131,40 @@ def cohort(download=False):
         images.extend(rgb)
         grades.extend(labels)
         parts.extend([split] * len(labels))
+    keep, duplicates = representatives(images, grades, parts)
+    signatures = sorted(
+        sorted(zip(d["parts"], d["grades"], strict=True)) for d in duplicates
+    )
+    expected = [
+        [("train", a), ("train", b)]
+        for a, b in ((1, 1), (1, 2), (2, 2), (2, 2), (3, 4))
+    ]
+    expected.append([("test", 3), ("train", 0)])
+    if signatures != sorted(expected) or keep.sum() != 507:
+        raise ValueError("Unreviewed duplicate pattern")
     info = audit(
-        images,
+        [image for image, ok in zip(images, keep, strict=True) if ok],
         pd.read_csv(METADATA, dtype={"phash": str}, usecols=["phash", "rgb_sha256"]),
     )
     info.update(
-        revision=REVISION, files=FILES, grades=COUNTS, resize=RESIZE, n=len(images)
+        revision=REVISION,
+        files=FILES,
+        grades=COUNTS,
+        resize=RESIZE,
+        n=len(images),
+        duplicate_groups=duplicates,
+        clean_n=int(keep.sum()),
+        clean_grades=np.bincount(np.array(grades)[keep], minlength=5).tolist(),
+        all_rgb_sha256=hashlib.sha256(
+            b"".join(im.tobytes() for im in images)
+        ).hexdigest(),
     )
     return (
         info,
         np.stack([np.asarray(im) for im in images]),
         np.array(grades),
         np.array(parts),
+        keep,
     )
 
 
@@ -173,7 +219,7 @@ if __name__ == "__main__":
     parser.add_argument("--download", action="store_true")
     parser.add_argument("--extract", action="store_true")
     args = parser.parse_args()
-    info, images, _, _ = cohort(args.download)
+    info, images, _, _, _ = cohort(args.download)
     print(info, flush=True)
     OUTPUT.mkdir(exist_ok=True, parents=True)
     (OUTPUT / "audit.json").write_text(
