@@ -17,7 +17,21 @@ A research platform for grading diabetic retinopathy (DR) from retinal photograp
 
 We compared **86 configurations across five matched seeds** on the same 560 Grouped v2 validation images. The 430 fitted classifiers include the previous 250 ResNet50 heads and 180 new runs across four frozen encoders, including scale controls. The **697 test images remain reserved**. Repeated comparisons on one validation set limit what we can conclude about new data.
 
-### External validation on IDRiD
+### Single-source domain generalization
+
+**More stable predictions under framing edits did not guarantee better external grading.** We fit projections using APTOS training images only. Removing the combined width, background and scale directions reduced drift in all four matched comparisons. All four also lost macro F1 on IDRiD.
+
+| ResNet50 with GroupDRO | APTOS drift (pp) ↓ | IDRiD macro F1 | IDRiD sensitivity ≥3 | IDRiD specificity ≥3 |
+| --- | ---: | ---: | ---: | ---: |
+| Original features | 8.64 | 0.4460 | 68.29% | 87.55% |
+| Joint projection | 7.23 | 0.4093 | 41.84% | 94.42% |
+| Random projection control | 8.61 | 0.4484 | 72.89% | 86.82% |
+
+The primary paired macro F1 change was −0.0367 (95% interval −0.0737 to −0.0014). The 20 configurations include three repeated controls and 17 additions to the earlier 86. This follow-up reuses IDRiD after the first benchmark, so the results are exploratory. No model was replaced.
+
+[Study and error analysis](docs/domain-generalization.md) · [All 103 configurations (CSV)](reports/domain_generalization/summary.csv) · [Matched comparison chart](reports/domain_generalization/comparison.png)
+
+### Initial external validation on IDRiD
 
 We evaluated all 430 frozen classifiers on **507 IDRiD images** after duplicate review. No external fitting or threshold adjustment was performed. Every configuration lost five-grade macro F1. The rank correlation between internal and external macro F1 was 0.285.
 
@@ -96,6 +110,7 @@ Mixed augmentation with consistency regularization reduced drift by **40.3%** re
 | Does ordinal supervision improve detection of grades 3–4? | [Ordinal and severity-aware learning](docs/ordinal-severity.md) | [Ordinal protocol](docs/ordinal-protocol.md) |
 | Does a different frozen encoder improve grading and stability? | [Foundation model benchmark](docs/foundation-benchmark.md) | [Encoder protocol](docs/foundation-protocol.md) |
 | How well do the models and cutoffs transfer to IDRiD? | [External validation](docs/external-validation.md) | [Protocol and duplicate review](docs/external-protocol.md) |
+| Does removing framing directions improve transfer? | [Domain generalization](docs/domain-generalization.md) | [Source-only protocol](docs/domain-generalization-protocol.md) |
 
 ## Dataset audit
 
@@ -118,7 +133,7 @@ Conflicting grades retain their source labels and stay in review. No retained gr
 Use Python 3.11 or later. Run commands from the repository root after cloning.
 
 ```bash
-git clone --branch codex/dr-external-validation https://github.com/mjavadzare/medical-ai-platform.git
+git clone --branch codex/dr-domain-generalization https://github.com/mjavadzare/medical-ai-platform.git
 cd medical-ai-platform
 python -m venv venv
 ```
@@ -171,7 +186,7 @@ python -m modules.diabetic_retinopathy.evaluation.plot_foundation
 
 </details>
 
-To evaluate those frozen models on IDRiD, follow the [external validation steps](docs/external-validation.md#reproduction).
+To evaluate those frozen models on IDRiD, follow the [external validation steps](docs/external-validation.md#reproduction), then run the [domain generalization study](docs/domain-generalization.md#reproduce).
 
 ### 3. Training
 
