@@ -51,7 +51,7 @@ def compare(p, y, source, pool, test):
         yield method, ac.WINDOW, 1, int((y[init] >= 3).sum()), measure(sets)
 
 
-def trials():
+def partitions():
     for target, name, p, y, mask, source in prior.verified_models():
         for sample, idx in (
             ("screened", np.flatnonzero(mask)),
@@ -59,18 +59,21 @@ def trials():
         ):
             for seed in ac.SEEDS:
                 pool, test = ac.partition(idx, seed)
-                for method, n, delay, severe, row in compare(p, y, source, pool, test):
-                    yield dict(
-                        target=target,
-                        sample=sample,
-                        model=name,
-                        seed=seed,
-                        method=method,
-                        labels=n,
-                        delay=delay,
-                        queried_severe=severe,
-                        **row,
-                    )
+                key = {"target": target, "sample": sample, "model": name, "seed": seed}
+                yield key, p, y, source, pool, test
+
+
+def trials():
+    for key, *inputs in partitions():
+        for method, n, delay, severe, row in compare(*inputs):
+            yield dict(
+                **key,
+                method=method,
+                labels=n,
+                delay=delay,
+                queried_severe=severe,
+                **row,
+            )
 
 
 def summarize(df):
