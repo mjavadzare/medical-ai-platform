@@ -1,0 +1,37 @@
+{
+  "split_sha256": "c6b7689df7e7ef2acf5b734458c0a646201d3242af16b75bcea51967fe79e8aa",
+  "parity_rows": 16,
+  "device": "cpu",
+  "threads": 4,
+  "platform": "Windows",
+  "torch": "2.15.0+cpu",
+  "batch": 1,
+  "warmup": 10,
+  "timed": 50,
+  "encoders": {
+    "resnet50": {
+      "max_abs_error": 0.0,
+      "parameters": 23508032,
+      "median_ms": 85.558,
+      "p95_ms": 104.519
+    },
+    "convnextv2": {
+      "max_abs_error": 0.0,
+      "parameters": 3387400,
+      "median_ms": 24.517,
+      "p95_ms": 30.068
+    },
+    "dinov3": {
+      "max_abs_error": 0.0,
+      "parameters": 21586944,
+      "median_ms": 92.426,
+      "p95_ms": 103.477
+    },
+    "dinov2": {
+      "max_abs_error": 0.0,
+      "parameters": 21628800,
+      "median_ms": 107.384,
+      "p95_ms": 118.804
+    }
+  }
+}
