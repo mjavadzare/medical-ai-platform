@@ -17,6 +17,19 @@ A research platform for grading diabetic retinopathy (DR) from retinal photograp
 
 We compared **86 configurations across five matched seeds** on the same 560 Grouped v2 validation images. The 430 fitted classifiers include the previous 250 ResNet50 heads and 180 new runs across four frozen encoders, including scale controls. The **697 test images remain reserved**. Repeated comparisons on one validation set limit what we can conclude about new data.
 
+### Semi-supervised conformal prediction
+
+**Did 80 unlabeled predictions help when only 20 grades were available?** On the screened DINOv3 source GroupDRO samples, SemiCP returned slightly smaller sets but missed more reference grades than calibration on the same 20 labels alone.
+
+| Policy | Messidor-2 coverage | Mean grades | DDR coverage | Mean grades |
+|---|---:|---:|---:|---:|
+| Random 20 | 90.7% | 2.45 | 91.1% | 3.32 |
+| Active 20 | 90.9% | 2.49 | 91.1% | 3.33 |
+| SemiCP, 20 labeled + 80 unlabeled | 88.6% | 2.32 | 89.1% | 3.29 |
+| Random 50 | 89.6% | 2.33 | 90.2% | 3.26 |
+
+Across six ensembles and two screened cohorts, none of the 12 comparisons matched random 50 on both mean absolute distance from the 90% target and set size. [Results and limitations](docs/semi-conformal.md) · [Matched comparisons](reports/semi_conformal/paired.csv) · [Chart](reports/semi_conformal/comparison.png)
+
 ### Active learning for calibration
 
 **Could 20 actively chosen labels replace 50 random labels?** We tested six frozen ensembles on matched splits of Messidor-2 and DDR. Across all 12 screened comparisons, the active policy never matched random 50 on both proximity to 90% coverage and mean set size. On DINOv3 source GroupDRO, active selection helped DDR at an equal budget of 20 labels. The improvement did not carry over to Messidor-2.
@@ -199,6 +212,7 @@ Mixed augmentation with consistency regularization reduced drift by **40.3%** re
 | Do coverage and risk targets transfer across datasets? | [Conformal prediction and risk control](docs/conformal-risk.md) | [Conformal protocol](docs/conformal-protocol.md) |
 | How much do local labels and online feedback help? | [Adaptive conformal prediction](docs/adaptive-conformal.md) | [Local calibration protocol](docs/adaptive-conformal-protocol.md) |
 | Can targeted selection reduce the labeling budget? | [Active learning for calibration](docs/active-calibration.md) | [Selection protocol](docs/active-calibration-protocol.md) |
+| Can unlabeled images improve calibration? | [Semi-supervised conformal prediction](docs/semi-conformal.md) | [SemiCP protocol](docs/semi-conformal-protocol.md) |
 
 ## Dataset audit
 
@@ -221,7 +235,7 @@ Conflicting grades retain their source labels and stay in review. No retained gr
 Use Python 3.11 or later. Run commands from the repository root after cloning.
 
 ```bash
-git clone --branch codex/dr-active-calibration https://github.com/mjavadzare/medical-ai-platform.git
+git clone --branch codex/dr-semi-supervised-conformal https://github.com/mjavadzare/medical-ai-platform.git
 cd medical-ai-platform
 python -m venv venv
 ```
@@ -276,7 +290,7 @@ python -m modules.diabetic_retinopathy.evaluation.plot_foundation
 
 To evaluate those frozen models on IDRiD, follow the [external validation steps](docs/external-validation.md#reproduction), then run the [single-source](docs/domain-generalization.md#reproduce), [multi-source](docs/multisource.md#reproduce), [test-time adaptation](docs/test-time-adaptation.md#reproduce), [selective prediction](docs/selective-prediction.md#design-and-reproduction) and [conformal risk](docs/conformal-risk.md#reproduce) experiments in order.
 
-With these outputs in place, run the [adaptive conformal comparison](docs/adaptive-conformal.md#reproduce) and then [active learning for calibration](docs/active-calibration.md#reproduce).
+With these outputs in place, run the [adaptive conformal comparison](docs/adaptive-conformal.md#reproduce), [active learning for calibration](docs/active-calibration.md#reproduce) and [semi-supervised study](docs/semi-conformal.md#reproduce) in order.
 
 ### 3. Training
 
