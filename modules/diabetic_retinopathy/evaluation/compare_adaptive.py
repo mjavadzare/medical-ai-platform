@@ -164,7 +164,7 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def replay():
+def verified_models():
     locks = read(previous.OUTPUT / "locks.json")
     baseline = read(previous.OUTPUT / "comparison.json")
     old = read(prior.OUTPUT / "locks.json")
@@ -185,7 +185,12 @@ def replay():
             if arm != entry["models"][name]["static"]:
                 raise ValueError("Source policy replay changed")
             print(target, name, "verified", flush=True)
-            yield from trials(target, name, features(batch)[0], y, mask, spec)
+            yield target, name, features(batch)[0], y, mask, spec
+
+
+def replay():
+    for args in verified_models():
+        yield from trials(*args)
 
 
 def evaluate():
