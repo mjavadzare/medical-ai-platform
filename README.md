@@ -17,6 +17,25 @@ A research platform for grading diabetic retinopathy (DR) from retinal photograp
 
 We compared **86 configurations across five matched seeds** on the same 560 Grouped v2 validation images. The 430 fitted classifiers include the previous 250 ResNet50 heads and 180 new runs across four frozen encoders, including scale controls. The **697 test images remain reserved**. Repeated comparisons on one validation set limit what we can conclude about new data.
 
+### Multi-source domain generalization
+
+We combined 2,229 APTOS training images with 405 cleaned IDRiD training images. We then evaluated **83 configurations across five seeds** on two held-out targets. IDRiD changed roles for this experiment. Its earlier external scores do not apply to these new heads.
+
+| Method | Messidor-2 macro F1 (350 images) | Balanced DDR macro F1 (250 images) |
+| --- | ---: | ---: |
+| ResNet50 · width GroupDRO | 0.1976 | 0.1985 |
+| ResNet50 · source GroupDRO | 0.2135 | 0.2365 |
+| DINOv3 · width GroupDRO | 0.3059 | 0.3057 |
+| DINOv3 · views + width GroupDRO | 0.2888 | **0.3678** |
+| DINOv3 · pooled | 0.3924 | 0.3003 |
+| DINOv3 · source GroupDRO | **0.4390** | 0.3015 |
+
+The primary ResNet50 gain on Messidor-2 was uncertain (paired difference +0.0159, 95% interval −0.0240 to +0.0632). DINOv3 source GroupDRO had the highest Messidor-2 macro F1, but its grade ≥3 sensitivity was 54.55% versus 80.91% for pooling at their respective locked thresholds. The DDR sample showed no comparable macro F1 gain for DINOv3. No deployed model changed.
+
+Messidor-2 images were kindly provided by the Messidor program partners and LaTIM laboratory. The study uses third-party grades. DDR is a grade-balanced stress test.
+
+[Study and limitations](docs/multisource.md) · [All 83 methods (CSV)](reports/multisource/summary.csv) · [Paired intervals](reports/multisource/comparison.png)
+
 ### Single-source domain generalization
 
 **More stable predictions under framing edits did not guarantee better external grading.** We fit projections using APTOS training images only. Removing the combined width, background and scale directions reduced drift in all four matched comparisons. All four also lost macro F1 on IDRiD.
@@ -111,6 +130,7 @@ Mixed augmentation with consistency regularization reduced drift by **40.3%** re
 | Does a different frozen encoder improve grading and stability? | [Foundation model benchmark](docs/foundation-benchmark.md) | [Encoder protocol](docs/foundation-protocol.md) |
 | How well do the models and cutoffs transfer to IDRiD? | [External validation](docs/external-validation.md) | [Protocol and duplicate review](docs/external-protocol.md) |
 | Does removing framing directions improve transfer? | [Domain generalization](docs/domain-generalization.md) | [Source-only protocol](docs/domain-generalization-protocol.md) |
+| How well does training on two datasets transfer to other populations? | [Multi-source results](docs/multisource.md) | [Multi-source protocol](docs/multisource-protocol.md) |
 
 ## Dataset audit
 
@@ -133,7 +153,7 @@ Conflicting grades retain their source labels and stay in review. No retained gr
 Use Python 3.11 or later. Run commands from the repository root after cloning.
 
 ```bash
-git clone --branch codex/dr-domain-generalization https://github.com/mjavadzare/medical-ai-platform.git
+git clone --branch codex/dr-multisource-dg https://github.com/mjavadzare/medical-ai-platform.git
 cd medical-ai-platform
 python -m venv venv
 ```
@@ -186,7 +206,7 @@ python -m modules.diabetic_retinopathy.evaluation.plot_foundation
 
 </details>
 
-To evaluate those frozen models on IDRiD, follow the [external validation steps](docs/external-validation.md#reproduction), then run the [domain generalization study](docs/domain-generalization.md#reproduce).
+To evaluate those frozen models on IDRiD, follow the [external validation steps](docs/external-validation.md#reproduction), then run the [single-source](docs/domain-generalization.md#reproduce) and [multi-source](docs/multisource.md#reproduce) experiments in order.
 
 ### 3. Training
 
