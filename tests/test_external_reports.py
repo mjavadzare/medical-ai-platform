@@ -1,5 +1,6 @@
 """Cross-check the published results independently of the local image files."""
 
+import csv
 import json
 
 import numpy as np
@@ -13,6 +14,32 @@ from modules.diabetic_retinopathy.evaluation.external_controls import (
     reference,
 )
 from modules.diabetic_retinopathy.evaluation.external_validation import load_locks
+
+
+def test_summary_matches_both_benchmarks():
+    source = OUTPUT.parents[1] / "shortcut_mitigation/foundation/comparison.json"
+    internal = json.loads(source.read_text(encoding="utf-8"))
+    external = json.loads((OUTPUT / "comparison.json").read_text(encoding="utf-8"))
+    with (OUTPUT / "summary.csv").open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    assert len(rows) == len(internal["methods"]) == 86
+    assert {row["method"] for row in rows} == set(internal["methods"])
+    for row in rows:
+        key = row["method"]
+        means = external["methods"][key]["means"]
+        f1 = internal["methods"][key]["mean"]["macro_f1"]
+        assert row["internal_reference"] == str(key == SELECTED)
+        assert row["prespecified_comparator"] == str(key in COMPARATORS)
+        assert float(row["aptos_macro_f1"]) == pytest.approx(f1)
+        assert float(row["idrid_minus_aptos_macro_f1"]) == pytest.approx(
+            means["clean"]["macro_f1"] - f1
+        )
+        for metric, value in means["clean"].items():
+            assert float(row[f"idrid_{metric}"]) == pytest.approx(value)
+        for subset in set(means) - {"clean"}:
+            assert float(row[f"idrid_{subset}_macro_f1"]) == pytest.approx(
+                means[subset]["macro_f1"]
+            )
 
 
 def test_external_artifacts_match_inputs():

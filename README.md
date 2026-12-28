@@ -17,7 +17,22 @@ A research platform for grading diabetic retinopathy (DR) from retinal photograp
 
 We compared **86 configurations across five matched seeds** on the same 560 Grouped v2 validation images. The 430 fitted classifiers include the previous 250 ResNet50 heads and 180 new runs across four frozen encoders, including scale controls. The **697 test images remain reserved**. Repeated comparisons on one validation set limit what we can conclude about new data.
 
-### Foundation model benchmark
+### External validation on IDRiD
+
+We evaluated all 430 frozen classifiers on **507 IDRiD images** after duplicate review. No external fitting or threshold adjustment was performed. Every configuration lost five-grade macro F1. The rank correlation between internal and external macro F1 was 0.285.
+
+| Configuration | APTOS validation macro F1 | IDRiD macro F1 |
+| --- | ---: | ---: |
+| ResNet50 · GroupDRO on originals (η = 0.05) | 0.6130 | **0.4460** |
+| ResNet50 · mixed + consistency | 0.5993 | 0.4010 |
+| DINOv3 class token · mixed + cost-sensitive | 0.6357 | 0.3598 |
+| DINOv2 patch mean · width weighting | **0.6415** | 0.3047 |
+
+GroupDRO's lead is exploratory. The internally selected DINOv3 model reached 80.26% sensitivity for grades 3–4 on IDRiD, but specificity fell from 95.11% internally to 78.93% externally. The paired 95% interval for its external macro F1 difference from ResNet50 mixed + consistency included zero (−0.0881 to +0.0011).
+
+[External results and reproduction](docs/external-validation.md) · [All 86 configurations (CSV)](reports/external/idrid/summary.csv) · [Comparison chart](reports/external/idrid/comparison.png)
+
+### Foundation model benchmark on APTOS
 
 **DINOv3 ViT-S/16 with the class token and cost-sensitive training** is the new research reference under the [prespecified criteria](docs/foundation-protocol.md). It reduced mean probability drift for grades 2–4 by 37% relative to the earlier ResNet50 reference. The paired 95% interval for drift reduction excluded zero. The interval for the macro F1 change included zero. The serving model remains unchanged.
 
@@ -80,6 +95,7 @@ Mixed augmentation with consistency regularization reduced drift by **40.3%** re
 | Can adaptive weights improve the weakest group? | [GroupDRO and fixed controls](docs/groupdro.md) | [GroupDRO](docs/groupdro-protocol.md) |
 | Does ordinal supervision improve detection of grades 3–4? | [Ordinal and severity-aware learning](docs/ordinal-severity.md) | [Ordinal protocol](docs/ordinal-protocol.md) |
 | Does a different frozen encoder improve grading and stability? | [Foundation model benchmark](docs/foundation-benchmark.md) | [Encoder protocol](docs/foundation-protocol.md) |
+| How well do the models and cutoffs transfer to IDRiD? | [External validation](docs/external-validation.md) | [Protocol and duplicate review](docs/external-protocol.md) |
 
 ## Dataset audit
 
@@ -102,7 +118,7 @@ Conflicting grades retain their source labels and stay in review. No retained gr
 Use Python 3.11 or later. Run commands from the repository root after cloning.
 
 ```bash
-git clone --branch codex/dr-foundation-benchmark https://github.com/mjavadzare/medical-ai-platform.git
+git clone --branch codex/dr-external-validation https://github.com/mjavadzare/medical-ai-platform.git
 cd medical-ai-platform
 python -m venv venv
 ```
@@ -154,6 +170,8 @@ python -m modules.diabetic_retinopathy.evaluation.plot_foundation
 ```
 
 </details>
+
+To evaluate those frozen models on IDRiD, follow the [external validation steps](docs/external-validation.md#reproduction).
 
 ### 3. Training
 
