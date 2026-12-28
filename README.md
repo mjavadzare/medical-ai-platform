@@ -17,6 +17,18 @@ A research platform for grading diabetic retinopathy (DR) from retinal photograp
 
 We compared **86 configurations across five matched seeds** on the same 560 Grouped v2 validation images. The 430 fitted classifiers include the previous 250 ResNet50 heads and 180 new runs across four frozen encoders, including scale controls. The **697 test images remain reserved**. Repeated comparisons on one validation set limit what we can conclude about new data.
 
+### Active learning for calibration
+
+**Could 20 actively chosen labels replace 50 random labels?** We tested six frozen ensembles on matched splits of Messidor-2 and DDR. Across all 12 screened comparisons, the active policy never matched random 50 on both proximity to 90% coverage and mean set size. On DINOv3 source GroupDRO, active selection helped DDR at an equal budget of 20 labels. The improvement did not carry over to Messidor-2.
+
+| Selection | Messidor-2 mean absolute gap | Mean grades | DDR mean absolute gap | Mean grades |
+|---|---:|---:|---:|---:|
+| Random 20 | 5.30 pp | 2.45 | 6.09 pp | 3.32 |
+| Active 20 | 5.48 pp | 2.49 | 4.64 pp | 3.33 |
+| Random 50 | 3.94 pp | 2.33 | 3.80 pp | 3.26 |
+
+The gap averages the absolute distance from 90% coverage in percentage points across 30 overlapping splits. [Methods and results](docs/active-calibration.md) · [Paired differences](reports/active_calibration/paired.csv) · [Comparison chart](reports/active_calibration/comparison.png)
+
 ### Adaptive conformal prediction and local calibration
 
 **How much did local labels help?** With 50 local labels, DINOv3 source GroupDRO reached 90.2% set coverage on screened DDR, up from 60.1% using APTOS thresholds on the same evaluation images. The average set grew from 1.83 to 3.26 of five grades. The classifier stayed frozen.
@@ -186,6 +198,7 @@ Mixed augmentation with consistency regularization reduced drift by **40.3%** re
 | Which predictions should be flagged for review? | [Selective prediction](docs/selective-prediction.md) | [Uncertainty protocol](docs/selective-protocol.md) |
 | Do coverage and risk targets transfer across datasets? | [Conformal prediction and risk control](docs/conformal-risk.md) | [Conformal protocol](docs/conformal-protocol.md) |
 | How much do local labels and online feedback help? | [Adaptive conformal prediction](docs/adaptive-conformal.md) | [Local calibration protocol](docs/adaptive-conformal-protocol.md) |
+| Can targeted selection reduce the labeling budget? | [Active learning for calibration](docs/active-calibration.md) | [Selection protocol](docs/active-calibration-protocol.md) |
 
 ## Dataset audit
 
@@ -208,7 +221,7 @@ Conflicting grades retain their source labels and stay in review. No retained gr
 Use Python 3.11 or later. Run commands from the repository root after cloning.
 
 ```bash
-git clone https://github.com/mjavadzare/medical-ai-platform.git
+git clone --branch codex/dr-active-calibration https://github.com/mjavadzare/medical-ai-platform.git
 cd medical-ai-platform
 python -m venv venv
 ```
@@ -263,7 +276,7 @@ python -m modules.diabetic_retinopathy.evaluation.plot_foundation
 
 To evaluate those frozen models on IDRiD, follow the [external validation steps](docs/external-validation.md#reproduction), then run the [single-source](docs/domain-generalization.md#reproduce), [multi-source](docs/multisource.md#reproduce), [test-time adaptation](docs/test-time-adaptation.md#reproduce), [selective prediction](docs/selective-prediction.md#design-and-reproduction) and [conformal risk](docs/conformal-risk.md#reproduce) experiments in order.
 
-With these outputs in place, run the [adaptive conformal and local calibration comparison](docs/adaptive-conformal.md#reproduce).
+With these outputs in place, run the [adaptive conformal comparison](docs/adaptive-conformal.md#reproduce) and then [active learning for calibration](docs/active-calibration.md#reproduce).
 
 ### 3. Training
 
