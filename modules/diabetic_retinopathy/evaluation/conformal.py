@@ -77,10 +77,17 @@ def candidates(fit):
 
 
 def certify(fit, cal, wrong):
+    return certify_grid(candidates(fit), cal, wrong)
+
+
+def certify_grid(cuts, cal, wrong):
+    """Re-evaluate a fixed source grid on a disjoint calibration sample."""
+    if len(cuts) != GRID or not np.isfinite(cuts).all():
+        raise ValueError("Unexpected candidate grid")
     if cal.shape != wrong.shape or not np.isfinite(cal).all() or wrong.dtype != bool:
         raise ValueError("Invalid calibration outcomes")
     rows = []
-    for cut in candidates(fit):
+    for cut in cuts:
         keep = cal < cut
         n = int(keep.sum())
         errors = int(wrong[keep].sum())
