@@ -28,9 +28,14 @@ def test_source_bounds():
     for spec in locks["methods"].values():
         for record in spec["risk"].values():
             for row in record["grid"]:
-                assert row["upper"] == cp.upper(
+                expected = cp.upper(
                     row["errors"], row["kept"], cp.DELTA / locks["family"]
                 )
+                # Inverse beta and interval solvers can differ across SciPy builds.
+                if expected is None:
+                    assert row["upper"] is None
+                else:
+                    assert row["upper"] == pytest.approx(expected, abs=1e-12)
             for budget, idx in record["chosen"].items():
                 eligible = [
                     i
@@ -55,9 +60,10 @@ def test_external_reports():
         old = original["targets"][t]
         assert entry["audit"] == old["audit"]
         counts = np.array(entry["audit"]["clean_grades"])
-        assert entry["interval_95"] == intervals(
-            entry["models"][data["primary"]]["static"]
-        )
+        expected_ci = intervals(entry["models"][data["primary"]]["static"])
+        assert entry["interval_95"].keys() == expected_ci.keys()
+        for key, bounds in expected_ci.items():
+            assert entry["interval_95"][key] == pytest.approx(bounds, abs=1e-12)
         assert set(entry["models"]) == set(old["methods"])
         for name, arms in entry["models"].items():
             assert set(arms) == set(old["methods"][name])
