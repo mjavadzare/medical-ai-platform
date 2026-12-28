@@ -156,7 +156,7 @@ def evaluate():
             OUTPUT / f"{name}.csv",
             index=False,
             lineterminator="\n",
-            float_format="%.10g",
+            float_format="%.13g",
         )
         print(name, len(frame), flush=True)
 
