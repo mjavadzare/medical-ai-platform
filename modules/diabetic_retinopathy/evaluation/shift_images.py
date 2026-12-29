@@ -28,17 +28,23 @@ def describe(rgb):
     return np.r_[outline.ravel(), gray.mean(), gray.std()]
 
 
-def source():
+def source_images():
     audit, _, y = data.validation()
     digest = hashlib.sha256()
     rows = []
     for name, _, _, _, blob in deepdrid.source.manifest():
         image = np.asarray(data.read(deepdrid.source.LOCAL / (name + ".jpg"), blob))
         digest.update(image.tobytes())
-        rows.append(describe(image))
+        rows.append(image)
     if digest.hexdigest() != audit["images_sha256"] or len(rows) != 4 * len(y):
         raise ValueError("Changed development frames")
-    return np.stack(rows).reshape(len(y), 2, 2, 66)
+    return np.stack(rows)
+
+
+def source():
+    return np.stack([describe(image) for image in source_images()]).reshape(
+        -1, 2, 2, 66
+    )
 
 
 def target():
