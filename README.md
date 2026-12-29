@@ -17,6 +17,12 @@ A research platform for grading diabetic retinopathy (DR) from retinal photograp
 
 We compared **86 configurations across five matched seeds** on the same 560 Grouped v2 validation images. The 430 fitted classifiers include the previous 250 ResNet50 heads and 180 new runs across four frozen encoders, including scale controls. The **697 test images remain reserved**. Repeated comparisons on one validation set limit what we can conclude about new data.
 
+### Independent external validation
+
+**Did severity-aware referral generalize?** On 400 DeepDRiD images from 100 patients, the learned policy reduced mean system cost from 1.0110 to 0.9255 at 80 referrals. The paired difference was −0.0855 with a 95% patient bootstrap interval of −0.1320 to −0.0380. A direct severity score reduced severe undercalls further but made more total grade errors than learned referral. Even the lowest observed grade error was 50.55%. The fallback was DINOv3.
+
+[External validation](docs/independent-validation.md) · [Cohort audit](reports/independent/audit.json) · [Comparison chart](reports/independent/comparison.png) · [Per-seed results](reports/independent/runs.csv)
+
 ### Severity-aware learning to defer
 
 **Which grades should the student hand to a larger model?** At about 20% referral, the learned router reduced system-wide severe undercalls from 2.2 to 1.2 on Messidor-2 and from 50 to 42 on DDR compared with low-confidence referral. The primary Messidor-2 interval for weighted cost included zero. A simple severity score reached 1.0 and 39 undercalls. These are five-seed averages with DINOv3 as the fallback. Human review was unavailable.
@@ -258,6 +264,7 @@ Mixed augmentation with consistency regularization reduced drift by **40.3%** re
 | Can a compact model preserve uncertainty and detect unsupported images? | [OOD and distillation](docs/ood-distillation.md) | [Transfer protocol](docs/ood-distillation-protocol.md) |
 | Do held-out teacher targets reduce errors at equal capacity? | [Out-of-fold transfer](docs/oof-distillation.md) | [OOF protocol](docs/oof-protocol.md) |
 | When does delegating a grade to the teacher reduce weighted error? | [Severity-aware deferral](docs/severity-defer.md) | [Deferral protocol](docs/severity-defer-protocol.md) |
+| Does the frozen referral policy transfer to a new cohort? | [Independent external validation](docs/independent-validation.md) | [DeepDRiD protocol](docs/independent-protocol.md) |
 
 ## Dataset audit
 
@@ -280,7 +287,7 @@ Conflicting grades retain their source labels and stay in review. No retained gr
 Use Python 3.11 or later. Run commands from the repository root after cloning.
 
 ```bash
-git clone --branch codex/dr-severity-defer https://github.com/mjavadzare/medical-ai-platform.git
+git clone --branch codex/dr-independent-validation https://github.com/mjavadzare/medical-ai-platform.git
 cd medical-ai-platform
 python -m venv venv
 ```
@@ -338,6 +345,8 @@ To evaluate those frozen models on IDRiD, follow the [external validation steps]
 With these outputs in place, run the [adaptive conformal comparison](docs/adaptive-conformal.md#reproduce), [active learning for calibration](docs/active-calibration.md#reproduce), [semi-supervised study](docs/semi-conformal.md#reproduce) and [weighted conformal comparison](docs/weighted-conformal.md#reproduce) in order.
 
 For the teacher, student and review-policy experiments, follow the [OOD and distillation reproduction steps](docs/ood-distillation.md#reproduce), then [cross-fit the teacher](docs/oof-distillation.md#interpretation-and-reproducibility) and [train the referral policies](docs/severity-defer.md#limits-and-reproduction).
+
+Use the frozen policies for [DeepDRiD evaluation](docs/independent-validation.md#reproduce).
 
 ### 3. Training
 
