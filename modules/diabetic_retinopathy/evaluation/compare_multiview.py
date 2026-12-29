@@ -132,7 +132,9 @@ def summarize(rows):
         if [r["seed"] for r in block] != expected:
             raise ValueError("Unmatched seeds")
         means[name] = {
-            k: float(np.mean([r[k] for r in block]))
+            k: None
+            if all(r[k] is None for r in block)
+            else float(np.mean([r[k] for r in block]))
             for k in block[0]
             if k not in ("method", "seed")
         }

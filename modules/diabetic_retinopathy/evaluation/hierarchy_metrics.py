@@ -70,7 +70,9 @@ def measure(y, e, p):
     row.update(
         boundary_patient_correct=int((conflict & ((p >= 3) == severe)).sum()),
         both_wrong_boundary=int((~conflict & ((p >= 3) != severe)).sum()),
-        discordant_mae=float(np.abs(p[different] - y[different].max(1)).mean()),
+        discordant_mae=float(np.abs(p[different] - y[different].max(1)).mean())
+        if different.any()
+        else None,
         discordant_misses=int((different & severe & (p < 3)).sum()),
         discordant_conflicts=int((different & conflict).sum()),
     )

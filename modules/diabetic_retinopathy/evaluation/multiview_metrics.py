@@ -19,7 +19,9 @@ def grade_metrics(y, pred):
         "macro_f1": float(
             f1_score(y, pred, labels=range(5), average="macro", zero_division=0)
         ),
-        "qwk": float(cohen_kappa_score(y, pred, labels=range(5), weights="quadratic")),
+        "qwk": float(cohen_kappa_score(y, pred, labels=range(5), weights="quadratic"))
+        if np.unique(y).size > 1
+        else None,
         "misses": misses,
         "overcalls": int(((y < 3) & (pred >= 3)).sum()),
         "cost": float(((y != pred).sum() + 4 * misses) / len(y)),

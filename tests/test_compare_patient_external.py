@@ -7,6 +7,16 @@ import torch
 from modules.diabetic_retinopathy.evaluation import compare_patient_external as trial
 
 
+def test_single_grade_cohort_does_not_impute_missing_metrics():
+    y = np.zeros((5, 2), dtype=int)
+    row = trial.prior.hm.measure(y, y, y[:, 0])
+    block = [dict(row, method="patient", seed=s) for s in trial.prior.mv.SEEDS]
+    stats = trial.prior.base.summarize(block)["patient"]
+    for k in ("discordant_mae", "eye_qwk", "patient_qwk"):
+        assert stats[k] is None
+    assert stats["patient_mae"] == 0
+
+
 @pytest.mark.parametrize("fields", [1, 2])
 def test_patient_subset_retains_all_views(fields):
     x = torch.arange(6 * fields * 4).reshape(-1, 4)
