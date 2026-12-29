@@ -17,6 +17,22 @@ A research platform for grading diabetic retinopathy (DR) from retinal photograp
 
 We compared **86 configurations across five matched seeds** on the same 560 Grouped v2 validation images. The 430 fitted classifiers include the previous 250 ResNet50 heads and 180 new runs across four frozen encoders, including scale controls. The **697 test images remain reserved**. Repeated comparisons on one validation set limit what we can conclude about new data.
 
+### OOD detection and uncertainty transfer
+
+**Can a smaller student preserve the teacher's review decisions?** We trained 20 heads on frozen ConvNeXt V2 Atto features using five matched seeds. On DDR, explicit uncertainty transfer raised agreement with the DINOv3 teacher from 72.4% to 78.7% at source thresholds. That gain disappeared when both students retained 172 images. On Messidor-2, the uncertainty head ranked grading errors worse than soft distillation in all five seeds.
+
+| Model | Messidor-2 macro F1 | Error AURC ↓ | DDR macro F1 | Error AURC ↓ |
+|---|---:|---:|---:|---:|
+| Teacher | 0.4553 | 0.2543 | 0.3037 | 0.5422 |
+| Hard labels | 0.2808 | 0.3225 | 0.2639 | 0.6559 |
+| Soft distillation | 0.3261 | 0.2561 | 0.2996 | 0.6052 |
+| Ordinal and feature matching | 0.3324 | 0.2629 | 0.3062 | 0.5921 |
+| Explicit uncertainty transfer | 0.3061 | 0.2922 | 0.3000 | 0.5857 |
+
+The teacher's 10-nearest-neighbor detector flagged all 60 ungradable DDR images and 83 of 215 gradable DDR images. The student detector flagged 58 and 86, respectively. Both used thresholds fixed on APTOS. No new detector or student was deployed.
+
+[Results and controls](docs/ood-distillation.md) · [Teacher detection](reports/ood/teacher.json) · [Student runs](reports/distillation/grading.csv) · [Comparison chart](reports/distillation/comparison.png)
+
 ### Weighted conformal prediction under distribution shift
 
 **Can 100 unlabeled target images restore 90% coverage?** With the DINOv3 source GroupDRO ensemble, weighting APTOS calibration scores by estimated odds in prediction space reduced coverage on both screened cohorts. Using image embeddings returned all five grades for 100% of Messidor-2 and 96.3% of DDR images.
@@ -227,6 +243,7 @@ Mixed augmentation with consistency regularization reduced drift by **40.3%** re
 | Can targeted selection reduce the labeling budget? | [Active learning for calibration](docs/active-calibration.md) | [Selection protocol](docs/active-calibration-protocol.md) |
 | Can unlabeled images improve calibration? | [Semi-supervised conformal prediction](docs/semi-conformal.md) | [SemiCP protocol](docs/semi-conformal-protocol.md) |
 | Can reweighting work without target grades? | [Weighted conformal prediction](docs/weighted-conformal.md) | [Shift protocol](docs/weighted-conformal-protocol.md) |
+| Can a compact model preserve uncertainty and detect unsupported images? | [OOD and distillation](docs/ood-distillation.md) | [Transfer protocol](docs/ood-distillation-protocol.md) |
 
 ## Dataset audit
 
@@ -249,7 +266,7 @@ Conflicting grades retain their source labels and stay in review. No retained gr
 Use Python 3.11 or later. Run commands from the repository root after cloning.
 
 ```bash
-git clone --branch codex/dr-weighted-conformal https://github.com/mjavadzare/medical-ai-platform.git
+git clone --branch codex/dr-ood-distillation https://github.com/mjavadzare/medical-ai-platform.git
 cd medical-ai-platform
 python -m venv venv
 ```
@@ -305,6 +322,8 @@ python -m modules.diabetic_retinopathy.evaluation.plot_foundation
 To evaluate those frozen models on IDRiD, follow the [external validation steps](docs/external-validation.md#reproduction), then run the [single-source](docs/domain-generalization.md#reproduce), [multi-source](docs/multisource.md#reproduce), [test-time adaptation](docs/test-time-adaptation.md#reproduce), [selective prediction](docs/selective-prediction.md#design-and-reproduction) and [conformal risk](docs/conformal-risk.md#reproduce) experiments in order.
 
 With these outputs in place, run the [adaptive conformal comparison](docs/adaptive-conformal.md#reproduce), [active learning for calibration](docs/active-calibration.md#reproduce), [semi-supervised study](docs/semi-conformal.md#reproduce) and [weighted conformal comparison](docs/weighted-conformal.md#reproduce) in order.
+
+For the teacher, student and review-policy experiments, follow the [OOD and distillation reproduction steps](docs/ood-distillation.md#reproduce).
 
 ### 3. Training
 
