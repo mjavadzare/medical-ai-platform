@@ -17,6 +17,12 @@ A research platform for grading diabetic retinopathy (DR) from retinal photograp
 
 We compared **86 configurations across five matched seeds** on the same 560 Grouped v2 validation images. The 430 fitted classifiers include the previous 250 ResNet50 heads and 180 new runs across four frozen encoders, including scale controls. The **697 test images remain reserved**. Repeated comparisons on one validation set limit what we can conclude about new data.
 
+### Multi-view and patient-level grading
+
+**What changes when the model learns from both eyes?** On the same 100 DeepDRiD evaluation patients, the Atto patient head reduced mean absolute grade error from 0.450 to 0.386 versus averaging both views per eye. The paired 95% interval for the difference included zero. Severe undercalls increased from 8.0 to 9.2 among 30 severe patients. This exploratory follow-up added 200 local training patients. The earlier image-level results use a different outcome.
+
+[Eye and patient results](docs/multiview.md) · [Grading chart](reports/multiview/comparison.png) · [Referral unit comparison](reports/multiview/referral_unit.json)
+
 ### Independent external validation
 
 **Did severity-aware referral generalize?** On 400 DeepDRiD images from 100 patients, the learned policy reduced mean system cost from 1.0110 to 0.9255 at 80 referrals. The paired difference was −0.0855 with a 95% patient bootstrap interval of −0.1320 to −0.0380. A direct severity score reduced severe undercalls further but made more total grade errors than learned referral. Even the lowest observed grade error was 50.55%. The fallback was DINOv3.
@@ -265,6 +271,7 @@ Mixed augmentation with consistency regularization reduced drift by **40.3%** re
 | Do held-out teacher targets reduce errors at equal capacity? | [Out-of-fold transfer](docs/oof-distillation.md) | [OOF protocol](docs/oof-protocol.md) |
 | When does delegating a grade to the teacher reduce weighted error? | [Severity-aware deferral](docs/severity-defer.md) | [Deferral protocol](docs/severity-defer-protocol.md) |
 | Does the frozen referral policy transfer to a new cohort? | [Independent external validation](docs/independent-validation.md) | [DeepDRiD protocol](docs/independent-protocol.md) |
+| Can two views per eye and a joint patient head improve grading? | [Multi-view grading](docs/multiview.md) | [Patient protocol](docs/multiview-protocol.md) |
 
 ## Dataset audit
 
@@ -287,7 +294,7 @@ Conflicting grades retain their source labels and stay in review. No retained gr
 Use Python 3.11 or later. Run commands from the repository root after cloning.
 
 ```bash
-git clone --branch codex/dr-independent-validation https://github.com/mjavadzare/medical-ai-platform.git
+git clone --branch codex/dr-multiview https://github.com/mjavadzare/medical-ai-platform.git
 cd medical-ai-platform
 python -m venv venv
 ```
@@ -346,7 +353,7 @@ With these outputs in place, run the [adaptive conformal comparison](docs/adapti
 
 For the teacher, student and review-policy experiments, follow the [OOD and distillation reproduction steps](docs/ood-distillation.md#reproduce), then [cross-fit the teacher](docs/oof-distillation.md#interpretation-and-reproducibility) and [train the referral policies](docs/severity-defer.md#limits-and-reproduction).
 
-Use the frozen policies for [DeepDRiD evaluation](docs/independent-validation.md#reproduce).
+Use the frozen policies for [DeepDRiD evaluation](docs/independent-validation.md#reproduce), then follow the [multi-view training and evaluation steps](docs/multiview.md#limits-and-reproduction).
 
 ### 3. Training
 
