@@ -51,10 +51,12 @@ def decompose(both, one, external):
     return report
 
 
-def strata(y, rng, draws):
+def strata(y, rng, draws, *, observed_only=False):
     # Preserve original sample order for stable ties, including repeated patients.
     groups = [np.flatnonzero(y == k) for k in range(5)]
-    if not all(map(len, groups)) or sum(map(len, groups)) != len(y):
+    if observed_only:
+        groups = [g for g in groups if len(g)]
+    if not groups or not all(map(len, groups)) or sum(map(len, groups)) != len(y):
         raise ValueError("Expected grades 0 to 4")
     return np.sort(
         np.concatenate([rng.choice(g, (draws, len(g))) for g in groups], axis=1), axis=1

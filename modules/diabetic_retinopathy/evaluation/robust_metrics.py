@@ -23,7 +23,7 @@ def inputs(samples, y):
     )
 
 
-def paired(trials, y, candidate, draws=2000):
+def paired(trials, y, candidate, draws=2000, *, observed_only=False):
     if candidate not in trials or len(trials) < 2 or draws < 1:
         raise ValueError("Need paired trials and resamples")
     methods = {name: inputs(samples, y) for name, samples in trials.items()}
@@ -32,7 +32,9 @@ def paired(trials, y, candidate, draws=2000):
     rng = np.random.default_rng(42)
     chunks = {k: [] for k in methods}
     for offset in range(0, draws, 32):
-        index = shift.strata(y, rng, min(32, draws - offset))
+        index = shift.strata(
+            y, rng, min(32, draws - offset), observed_only=observed_only
+        )
         for k, trial in methods.items():
             chunks[k].append(shift.estimate(trial, index).mean(1))
     intervals = {}
