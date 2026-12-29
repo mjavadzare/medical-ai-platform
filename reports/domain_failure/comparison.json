@@ -1,0 +1,6071 @@
+{
+  "replayed": 135,
+  "cohorts": {
+    "both": {
+      "sample": {
+        "patients": 100,
+        "patient_grades": [
+          30,
+          20,
+          20,
+          20,
+          10
+        ],
+        "eye_grades": [
+          87,
+          23,
+          46,
+          34,
+          10
+        ],
+        "discordant": 45
+      },
+      "means": {
+        "atto": {
+          "inconsistent": 24.8,
+          "boundary_disagreement": 8.0,
+          "eye_mae": 0.575,
+          "eye_error": 0.4,
+          "eye_macro_f1": 0.47013812927002513,
+          "eye_qwk": 0.6986090562572183,
+          "eye_misses": 16.2,
+          "eye_overcalls": 7.2,
+          "eye_cost": 0.724,
+          "patient_mae": 0.386,
+          "patient_error": 0.314,
+          "patient_macro_f1": 0.6226378012313157,
+          "patient_qwk": 0.8394646050951028,
+          "patient_misses": 9.2,
+          "patient_overcalls": 4.2,
+          "patient_cost": 0.682,
+          "boundary_patient_correct": 3.8,
+          "both_wrong_boundary": 9.2,
+          "discordant_mae": 0.5688888888888888,
+          "discordant_misses": 8.0,
+          "discordant_conflicts": 4.6,
+          "dino_patients": 0.0,
+          "sent_conflicts": 0.0,
+          "repaired_misses": 0.0,
+          "introduced_misses": 0.0,
+          "lower_cost": 0.0,
+          "higher_cost": 0.0,
+          "new_vs_direct": 0.0,
+          "gain_added": 0.0,
+          "gain_removed": 15.2,
+          "zero_recall": 0.9800000000000001
+        },
+        "dino": {
+          "inconsistent": 30.8,
+          "boundary_disagreement": 9.0,
+          "eye_mae": 0.5079999999999999,
+          "eye_error": 0.396,
+          "eye_macro_f1": 0.48444417172252485,
+          "eye_qwk": 0.7726612588722789,
+          "eye_misses": 19.8,
+          "eye_overcalls": 10.0,
+          "eye_cost": 0.792,
+          "patient_mae": 0.434,
+          "patient_error": 0.366,
+          "patient_macro_f1": 0.5959710892020815,
+          "patient_qwk": 0.8380289522021138,
+          "patient_misses": 7.6,
+          "patient_overcalls": 5.2,
+          "patient_cost": 0.67,
+          "boundary_patient_correct": 5.2,
+          "both_wrong_boundary": 9.0,
+          "discordant_mae": 0.5866666666666667,
+          "discordant_misses": 7.4,
+          "discordant_conflicts": 6.2,
+          "dino_patients": 100.0,
+          "sent_conflicts": 8.0,
+          "repaired_misses": 5.4,
+          "introduced_misses": 3.8,
+          "lower_cost": 11.2,
+          "higher_cost": 17.2,
+          "new_vs_direct": 80.0,
+          "gain_added": -14.0,
+          "gain_removed": 0.0,
+          "zero_recall": 0.9
+        },
+        "confidence": {
+          "inconsistent": 23.2,
+          "boundary_disagreement": 7.4,
+          "eye_mae": 0.503,
+          "eye_error": 0.38,
+          "eye_macro_f1": 0.5046875353904279,
+          "eye_qwk": 0.7680389542090595,
+          "eye_misses": 14.6,
+          "eye_overcalls": 7.8,
+          "eye_cost": 0.672,
+          "patient_mae": 0.37600000000000006,
+          "patient_error": 0.306,
+          "patient_macro_f1": 0.6410634168118479,
+          "patient_qwk": 0.8509641687009794,
+          "patient_misses": 8.2,
+          "patient_overcalls": 5.0,
+          "patient_cost": 0.634,
+          "boundary_patient_correct": 2.8,
+          "both_wrong_boundary": 8.6,
+          "discordant_mae": 0.5377777777777778,
+          "discordant_misses": 7.4,
+          "discordant_conflicts": 5.4,
+          "dino_patients": 20.0,
+          "sent_conflicts": 4.6,
+          "repaired_misses": 2.6,
+          "introduced_misses": 1.6,
+          "lower_cost": 5.0,
+          "higher_cost": 5.0,
+          "new_vs_direct": 5.0,
+          "gain_added": -4.2,
+          "gain_removed": 6.2,
+          "zero_recall": 0.9800000000000001
+        },
+        "direct": {
+          "inconsistent": 23.0,
+          "boundary_disagreement": 7.0,
+          "eye_mae": 0.506,
+          "eye_error": 0.381,
+          "eye_macro_f1": 0.5136006182451014,
+          "eye_qwk": 0.7666731639117628,
+          "eye_misses": 14.2,
+          "eye_overcalls": 8.8,
+          "eye_cost": 0.665,
+          "patient_mae": 0.35200000000000004,
+          "patient_error": 0.29000000000000004,
+          "patient_macro_f1": 0.6593002367812226,
+          "patient_qwk": 0.8632364140524146,
+          "patient_misses": 6.0,
+          "patient_overcalls": 5.8,
+          "patient_cost": 0.53,
+          "boundary_patient_correct": 3.4,
+          "both_wrong_boundary": 8.2,
+          "discordant_mae": 0.48888888888888893,
+          "discordant_misses": 5.6,
+          "discordant_conflicts": 4.8,
+          "dino_patients": 20.0,
+          "sent_conflicts": 5.0,
+          "repaired_misses": 3.8,
+          "introduced_misses": 0.6,
+          "lower_cost": 5.8,
+          "higher_cost": 3.6,
+          "new_vs_direct": 0.0,
+          "gain_added": 0.0,
+          "gain_removed": 0.0,
+          "zero_recall": 0.9800000000000001
+        },
+        "boundary_first": {
+          "inconsistent": 21.2,
+          "boundary_disagreement": 4.0,
+          "eye_mae": 0.518,
+          "eye_error": 0.39399999999999996,
+          "eye_macro_f1": 0.49853471475842437,
+          "eye_qwk": 0.7618691241127367,
+          "eye_misses": 14.4,
+          "eye_overcalls": 9.4,
+          "eye_cost": 0.682,
+          "patient_mae": 0.358,
+          "patient_error": 0.29600000000000004,
+          "patient_macro_f1": 0.6515345849954889,
+          "patient_qwk": 0.8577136113317788,
+          "patient_misses": 7.0,
+          "patient_overcalls": 4.8,
+          "patient_cost": 0.576,
+          "boundary_patient_correct": 1.6,
+          "both_wrong_boundary": 9.4,
+          "discordant_mae": 0.5155555555555555,
+          "discordant_misses": 6.4,
+          "discordant_conflicts": 3.0,
+          "dino_patients": 20.0,
+          "sent_conflicts": 8.0,
+          "repaired_misses": 3.4,
+          "introduced_misses": 1.2,
+          "lower_cost": 5.6,
+          "higher_cost": 3.6,
+          "new_vs_direct": 3.0,
+          "gain_added": -4.8,
+          "gain_removed": -0.2,
+          "zero_recall": 0.9866666666666667
+        },
+        "eye_warning": {
+          "inconsistent": 23.0,
+          "boundary_disagreement": 6.6,
+          "eye_mae": 0.513,
+          "eye_error": 0.383,
+          "eye_macro_f1": 0.508786523398638,
+          "eye_qwk": 0.7585292785504499,
+          "eye_misses": 14.6,
+          "eye_overcalls": 8.6,
+          "eye_cost": 0.675,
+          "patient_mae": 0.36000000000000004,
+          "patient_error": 0.29200000000000004,
+          "patient_macro_f1": 0.6543252052897419,
+          "patient_qwk": 0.855036407290114,
+          "patient_misses": 6.2,
+          "patient_overcalls": 5.8,
+          "patient_cost": 0.5399999999999999,
+          "boundary_patient_correct": 3.2,
+          "both_wrong_boundary": 8.6,
+          "discordant_mae": 0.5066666666666667,
+          "discordant_misses": 5.8,
+          "discordant_conflicts": 4.4,
+          "dino_patients": 20.0,
+          "sent_conflicts": 5.4,
+          "repaired_misses": 3.6,
+          "introduced_misses": 0.6,
+          "lower_cost": 5.6,
+          "higher_cost": 3.6,
+          "new_vs_direct": 0.4,
+          "gain_added": 0.0,
+          "gain_removed": 1.0,
+          "zero_recall": 0.9800000000000001
+        },
+        "patient": {
+          "inconsistent": 24.8,
+          "boundary_disagreement": 8.4,
+          "eye_mae": 0.518,
+          "eye_error": 0.379,
+          "eye_macro_f1": 0.4885242595303286,
+          "eye_qwk": 0.7439679923615742,
+          "eye_misses": 15.8,
+          "eye_overcalls": 8.4,
+          "eye_cost": 0.6950000000000001,
+          "patient_mae": 0.37,
+          "patient_error": 0.29800000000000004,
+          "patient_macro_f1": 0.6301344227732006,
+          "patient_qwk": 0.8462141793549611,
+          "patient_misses": 5.4,
+          "patient_overcalls": 6.2,
+          "patient_cost": 0.514,
+          "boundary_patient_correct": 4.4,
+          "both_wrong_boundary": 7.6,
+          "discordant_mae": 0.5199999999999999,
+          "discordant_misses": 5.2,
+          "discordant_conflicts": 5.2,
+          "dino_patients": 20.0,
+          "sent_conflicts": 4.0,
+          "repaired_misses": 3.8,
+          "introduced_misses": 0.0,
+          "lower_cost": 5.0,
+          "higher_cost": 2.8,
+          "new_vs_direct": 6.2,
+          "gain_added": 3.2,
+          "gain_removed": 1.6,
+          "zero_recall": 0.9866666666666667
+        },
+        "eyes": {
+          "inconsistent": 25.8,
+          "boundary_disagreement": 8.8,
+          "eye_mae": 0.521,
+          "eye_error": 0.381,
+          "eye_macro_f1": 0.4861607576203557,
+          "eye_qwk": 0.7408214958013589,
+          "eye_misses": 16.4,
+          "eye_overcalls": 8.4,
+          "eye_cost": 0.709,
+          "patient_mae": 0.372,
+          "patient_error": 0.29800000000000004,
+          "patient_macro_f1": 0.6295772115471197,
+          "patient_qwk": 0.8442067815837546,
+          "patient_misses": 5.6,
+          "patient_overcalls": 6.0,
+          "patient_cost": 0.522,
+          "boundary_patient_correct": 5.0,
+          "both_wrong_boundary": 7.8,
+          "discordant_mae": 0.5377777777777777,
+          "discordant_misses": 5.6,
+          "discordant_conflicts": 5.6,
+          "dino_patients": 20.0,
+          "sent_conflicts": 4.0,
+          "repaired_misses": 3.8,
+          "introduced_misses": 0.2,
+          "lower_cost": 5.0,
+          "higher_cost": 3.2,
+          "new_vs_direct": 6.6,
+          "gain_added": 2.6,
+          "gain_removed": 1.8,
+          "zero_recall": 0.9933333333333334
+        },
+        "full": {
+          "inconsistent": 24.0,
+          "boundary_disagreement": 6.2,
+          "eye_mae": 0.5269999999999999,
+          "eye_error": 0.391,
+          "eye_macro_f1": 0.4821171381178274,
+          "eye_qwk": 0.7443186642611554,
+          "eye_misses": 15.4,
+          "eye_overcalls": 9.4,
+          "eye_cost": 0.6990000000000001,
+          "patient_mae": 0.382,
+          "patient_error": 0.30999999999999994,
+          "patient_macro_f1": 0.6263421069151258,
+          "patient_qwk": 0.8423786642856117,
+          "patient_misses": 7.2,
+          "patient_overcalls": 5.4,
+          "patient_cost": 0.5980000000000001,
+          "boundary_patient_correct": 2.8,
+          "both_wrong_boundary": 9.2,
+          "discordant_mae": 0.5511111111111111,
+          "discordant_misses": 6.6,
+          "discordant_conflicts": 3.8,
+          "dino_patients": 20.0,
+          "sent_conflicts": 5.8,
+          "repaired_misses": 2.8,
+          "introduced_misses": 0.8,
+          "lower_cost": 4.4,
+          "higher_cost": 4.0,
+          "new_vs_direct": 6.6,
+          "gain_added": -2.4,
+          "gain_removed": 4.4,
+          "zero_recall": 0.9866666666666667
+        }
+      },
+      "confusion": {
+        "atto": [
+          [
+            29.4,
+            0.2,
+            0.4,
+            0.0,
+            0.0
+          ],
+          [
+            3.0,
+            14.0,
+            2.8,
+            0.2,
+            0.0
+          ],
+          [
+            1.2,
+            5.0,
+            9.8,
+            3.4,
+            0.6
+          ],
+          [
+            0.0,
+            0.4,
+            5.8,
+            12.2,
+            1.6
+          ],
+          [
+            0.2,
+            1.0,
+            1.8,
+            3.8,
+            3.2
+          ]
+        ],
+        "dino": [
+          [
+            27.0,
+            1.2,
+            1.8,
+            0.0,
+            0.0
+          ],
+          [
+            4.0,
+            11.0,
+            5.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            6.0,
+            8.8,
+            3.4,
+            1.8
+          ],
+          [
+            0.0,
+            0.6,
+            5.2,
+            11.8,
+            2.4
+          ],
+          [
+            0.0,
+            0.8,
+            1.0,
+            3.4,
+            4.8
+          ]
+        ],
+        "confidence": [
+          [
+            29.4,
+            0.0,
+            0.6,
+            0.0,
+            0.0
+          ],
+          [
+            3.2,
+            13.6,
+            3.0,
+            0.2,
+            0.0
+          ],
+          [
+            1.0,
+            5.4,
+            8.8,
+            3.6,
+            1.2
+          ],
+          [
+            0.0,
+            0.2,
+            5.0,
+            13.6,
+            1.2
+          ],
+          [
+            0.0,
+            0.8,
+            2.2,
+            3.0,
+            4.0
+          ]
+        ],
+        "direct": [
+          [
+            29.4,
+            0.0,
+            0.6,
+            0.0,
+            0.0
+          ],
+          [
+            3.2,
+            14.0,
+            2.6,
+            0.2,
+            0.0
+          ],
+          [
+            1.0,
+            5.2,
+            8.2,
+            4.6,
+            1.0
+          ],
+          [
+            0.0,
+            0.4,
+            3.6,
+            15.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0,
+            1.0,
+            3.6,
+            4.4
+          ]
+        ],
+        "boundary_first": [
+          [
+            29.6,
+            0.0,
+            0.4,
+            0.0,
+            0.0
+          ],
+          [
+            3.2,
+            14.4,
+            2.2,
+            0.2,
+            0.0
+          ],
+          [
+            1.0,
+            6.0,
+            8.4,
+            3.8,
+            0.8
+          ],
+          [
+            0.0,
+            0.6,
+            4.6,
+            13.8,
+            1.0
+          ],
+          [
+            0.0,
+            1.4,
+            0.4,
+            4.0,
+            4.2
+          ]
+        ],
+        "eye_warning": [
+          [
+            29.4,
+            0.0,
+            0.6,
+            0.0,
+            0.0
+          ],
+          [
+            3.2,
+            14.0,
+            2.6,
+            0.2,
+            0.0
+          ],
+          [
+            1.0,
+            5.2,
+            8.2,
+            4.6,
+            1.0
+          ],
+          [
+            0.0,
+            0.4,
+            3.6,
+            15.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.4,
+            0.8,
+            3.6,
+            4.2
+          ]
+        ],
+        "patient": [
+          [
+            29.6,
+            0.0,
+            0.4,
+            0.0,
+            0.0
+          ],
+          [
+            3.2,
+            14.4,
+            2.2,
+            0.2,
+            0.0
+          ],
+          [
+            1.0,
+            5.6,
+            7.4,
+            4.8,
+            1.2
+          ],
+          [
+            0.0,
+            0.4,
+            3.0,
+            15.4,
+            1.2
+          ],
+          [
+            0.2,
+            1.6,
+            0.2,
+            4.6,
+            3.4
+          ]
+        ],
+        "eyes": [
+          [
+            29.8,
+            0.0,
+            0.2,
+            0.0,
+            0.0
+          ],
+          [
+            3.0,
+            14.2,
+            2.6,
+            0.2,
+            0.0
+          ],
+          [
+            1.0,
+            5.8,
+            7.4,
+            4.8,
+            1.0
+          ],
+          [
+            0.0,
+            0.6,
+            2.6,
+            15.4,
+            1.4
+          ],
+          [
+            0.2,
+            1.6,
+            0.6,
+            4.2,
+            3.4
+          ]
+        ],
+        "full": [
+          [
+            29.6,
+            0.2,
+            0.2,
+            0.0,
+            0.0
+          ],
+          [
+            3.2,
+            14.0,
+            2.6,
+            0.2,
+            0.0
+          ],
+          [
+            1.0,
+            5.8,
+            8.0,
+            4.2,
+            1.0
+          ],
+          [
+            0.0,
+            0.6,
+            4.2,
+            13.8,
+            1.4
+          ],
+          [
+            0.2,
+            1.4,
+            0.8,
+            4.0,
+            3.6
+          ]
+        ]
+      },
+      "grade_zero": {
+        "both_wrong": 0.0,
+        "atto_only_wrong": 0.02,
+        "dino_only_wrong": 0.1,
+        "both_correct": 0.88
+      }
+    },
+    "field1": {
+      "sample": {
+        "patients": 100,
+        "patient_grades": [
+          30,
+          20,
+          20,
+          20,
+          10
+        ],
+        "eye_grades": [
+          87,
+          23,
+          46,
+          34,
+          10
+        ],
+        "discordant": 45
+      },
+      "means": {
+        "atto": {
+          "inconsistent": 28.0,
+          "boundary_disagreement": 11.0,
+          "eye_mae": 0.6910000000000001,
+          "eye_error": 0.44800000000000006,
+          "eye_macro_f1": 0.47072134424538226,
+          "eye_qwk": 0.5765602432174723,
+          "eye_misses": 25.4,
+          "eye_overcalls": 6.2,
+          "eye_cost": 0.9559999999999998,
+          "patient_mae": 0.558,
+          "patient_error": 0.418,
+          "patient_macro_f1": 0.5147695432054522,
+          "patient_qwk": 0.7256208503059479,
+          "patient_misses": 15.8,
+          "patient_overcalls": 6.6,
+          "patient_cost": 1.05,
+          "boundary_patient_correct": 3.8,
+          "both_wrong_boundary": 15.2,
+          "discordant_mae": 0.7866666666666667,
+          "discordant_misses": 11.6,
+          "discordant_conflicts": 6.0,
+          "dino_patients": 0.0,
+          "sent_conflicts": 0.0,
+          "repaired_misses": 0.0,
+          "introduced_misses": 0.0,
+          "lower_cost": 0.0,
+          "higher_cost": 0.0,
+          "new_vs_direct": 0.0,
+          "gain_added": 0.0,
+          "gain_removed": 28.0,
+          "zero_recall": 0.9133333333333334
+        },
+        "dino": {
+          "inconsistent": 32.2,
+          "boundary_disagreement": 12.6,
+          "eye_mae": 0.543,
+          "eye_error": 0.41200000000000003,
+          "eye_macro_f1": 0.5067546389277457,
+          "eye_qwk": 0.7329950816225574,
+          "eye_misses": 20.2,
+          "eye_overcalls": 8.2,
+          "eye_cost": 0.8160000000000001,
+          "patient_mae": 0.37,
+          "patient_error": 0.316,
+          "patient_macro_f1": 0.6402293787072286,
+          "patient_qwk": 0.8574622058463927,
+          "patient_misses": 8.4,
+          "patient_overcalls": 3.0,
+          "patient_cost": 0.6519999999999999,
+          "boundary_patient_correct": 8.6,
+          "both_wrong_boundary": 7.4,
+          "discordant_mae": 0.5822222222222222,
+          "discordant_misses": 8.0,
+          "discordant_conflicts": 7.0,
+          "dino_patients": 100.0,
+          "sent_conflicts": 11.0,
+          "repaired_misses": 9.2,
+          "introduced_misses": 1.8,
+          "lower_cost": 20.8,
+          "higher_cost": 8.2,
+          "new_vs_direct": 80.0,
+          "gain_added": 11.8,
+          "gain_removed": 0.0,
+          "zero_recall": 0.9133333333333333
+        },
+        "confidence": {
+          "inconsistent": 24.0,
+          "boundary_disagreement": 9.2,
+          "eye_mae": 0.6300000000000001,
+          "eye_error": 0.433,
+          "eye_macro_f1": 0.4829011439707277,
+          "eye_qwk": 0.6414379997722067,
+          "eye_misses": 23.6,
+          "eye_overcalls": 6.4,
+          "eye_cost": 0.905,
+          "patient_mae": 0.462,
+          "patient_error": 0.36,
+          "patient_macro_f1": 0.578502416505631,
+          "patient_qwk": 0.7861846514692905,
+          "patient_misses": 13.6,
+          "patient_overcalls": 4.6,
+          "patient_cost": 0.9039999999999999,
+          "boundary_patient_correct": 4.2,
+          "both_wrong_boundary": 13.2,
+          "discordant_mae": 0.6755555555555556,
+          "discordant_misses": 11.2,
+          "discordant_conflicts": 4.8,
+          "dino_patients": 20.0,
+          "sent_conflicts": 5.6,
+          "repaired_misses": 3.0,
+          "introduced_misses": 0.8,
+          "lower_cost": 8.4,
+          "higher_cost": 2.0,
+          "new_vs_direct": 7.2,
+          "gain_added": -0.4,
+          "gain_removed": 13.0,
+          "zero_recall": 0.9533333333333334
+        },
+        "direct": {
+          "inconsistent": 27.6,
+          "boundary_disagreement": 11.6,
+          "eye_mae": 0.625,
+          "eye_error": 0.43099999999999994,
+          "eye_macro_f1": 0.47654994699617725,
+          "eye_qwk": 0.6455879857791872,
+          "eye_misses": 23.6,
+          "eye_overcalls": 6.8,
+          "eye_cost": 0.9030000000000001,
+          "patient_mae": 0.46399999999999997,
+          "patient_error": 0.36200000000000004,
+          "patient_macro_f1": 0.5753810479263313,
+          "patient_qwk": 0.7897310091285925,
+          "patient_misses": 10.2,
+          "patient_overcalls": 5.8,
+          "patient_cost": 0.77,
+          "boundary_patient_correct": 6.2,
+          "both_wrong_boundary": 10.6,
+          "discordant_mae": 0.6888888888888889,
+          "discordant_misses": 9.6,
+          "discordant_conflicts": 5.2,
+          "dino_patients": 20.0,
+          "sent_conflicts": 5.0,
+          "repaired_misses": 5.8,
+          "introduced_misses": 0.2,
+          "lower_cost": 8.8,
+          "higher_cost": 1.4,
+          "new_vs_direct": 0.0,
+          "gain_added": 0.0,
+          "gain_removed": 0.0,
+          "zero_recall": 0.9466666666666667
+        },
+        "boundary_first": {
+          "inconsistent": 22.8,
+          "boundary_disagreement": 6.0,
+          "eye_mae": 0.6020000000000001,
+          "eye_error": 0.426,
+          "eye_macro_f1": 0.49431905812512883,
+          "eye_qwk": 0.6697317638886077,
+          "eye_misses": 21.4,
+          "eye_overcalls": 6.2,
+          "eye_cost": 0.8539999999999999,
+          "patient_mae": 0.472,
+          "patient_error": 0.37,
+          "patient_macro_f1": 0.5790156995078746,
+          "patient_qwk": 0.7835927108118417,
+          "patient_misses": 11.0,
+          "patient_overcalls": 4.2,
+          "patient_cost": 0.8099999999999999,
+          "boundary_patient_correct": 3.2,
+          "both_wrong_boundary": 12.4,
+          "discordant_mae": 0.6844444444444443,
+          "discordant_misses": 9.8,
+          "discordant_conflicts": 3.0,
+          "dino_patients": 20.0,
+          "sent_conflicts": 11.0,
+          "repaired_misses": 5.6,
+          "introduced_misses": 0.8,
+          "lower_cost": 8.0,
+          "higher_cost": 2.0,
+          "new_vs_direct": 6.0,
+          "gain_added": 0.0,
+          "gain_removed": 4.0,
+          "zero_recall": 0.9200000000000002
+        },
+        "eye_warning": {
+          "inconsistent": 26.8,
+          "boundary_disagreement": 10.8,
+          "eye_mae": 0.625,
+          "eye_error": 0.43099999999999994,
+          "eye_macro_f1": 0.4774374609761406,
+          "eye_qwk": 0.644641382956282,
+          "eye_misses": 23.8,
+          "eye_overcalls": 6.6,
+          "eye_cost": 0.907,
+          "patient_mae": 0.45999999999999996,
+          "patient_error": 0.364,
+          "patient_macro_f1": 0.5804571413297193,
+          "patient_qwk": 0.7964454754091147,
+          "patient_misses": 10.0,
+          "patient_overcalls": 5.8,
+          "patient_cost": 0.764,
+          "boundary_patient_correct": 5.8,
+          "both_wrong_boundary": 10.8,
+          "discordant_mae": 0.6666666666666666,
+          "discordant_misses": 9.2,
+          "discordant_conflicts": 4.4,
+          "dino_patients": 20.0,
+          "sent_conflicts": 5.8,
+          "repaired_misses": 6.0,
+          "introduced_misses": 0.2,
+          "lower_cost": 8.6,
+          "higher_cost": 1.6,
+          "new_vs_direct": 0.8,
+          "gain_added": 1.8,
+          "gain_removed": 1.2,
+          "zero_recall": 0.9400000000000001
+        },
+        "patient": {
+          "inconsistent": 28.4,
+          "boundary_disagreement": 12.2,
+          "eye_mae": 0.6209999999999999,
+          "eye_error": 0.42800000000000005,
+          "eye_macro_f1": 0.4808335989377728,
+          "eye_qwk": 0.6451359363912088,
+          "eye_misses": 23.4,
+          "eye_overcalls": 7.2,
+          "eye_cost": 0.8960000000000001,
+          "patient_mae": 0.48600000000000004,
+          "patient_error": 0.36400000000000005,
+          "patient_macro_f1": 0.5749549849268756,
+          "patient_qwk": 0.7711351822931822,
+          "patient_misses": 8.6,
+          "patient_overcalls": 7.0,
+          "patient_cost": 0.708,
+          "boundary_patient_correct": 6.8,
+          "both_wrong_boundary": 10.2,
+          "discordant_mae": 0.6933333333333334,
+          "discordant_misses": 8.2,
+          "discordant_conflicts": 5.2,
+          "dino_patients": 20.0,
+          "sent_conflicts": 3.8,
+          "repaired_misses": 7.2,
+          "introduced_misses": 0.0,
+          "lower_cost": 8.6,
+          "higher_cost": 1.0,
+          "new_vs_direct": 6.0,
+          "gain_added": 8.2,
+          "gain_removed": 2.0,
+          "zero_recall": 0.9200000000000002
+        },
+        "eyes": {
+          "inconsistent": 27.6,
+          "boundary_disagreement": 12.2,
+          "eye_mae": 0.627,
+          "eye_error": 0.43,
+          "eye_macro_f1": 0.477469086557862,
+          "eye_qwk": 0.6431231269205814,
+          "eye_misses": 23.4,
+          "eye_overcalls": 6.6,
+          "eye_cost": 0.898,
+          "patient_mae": 0.484,
+          "patient_error": 0.362,
+          "patient_macro_f1": 0.5764231928466353,
+          "patient_qwk": 0.7726446444873245,
+          "patient_misses": 9.0,
+          "patient_overcalls": 7.0,
+          "patient_cost": 0.722,
+          "boundary_patient_correct": 6.6,
+          "both_wrong_boundary": 10.4,
+          "discordant_mae": 0.6933333333333334,
+          "discordant_misses": 8.6,
+          "discordant_conflicts": 4.8,
+          "dino_patients": 20.0,
+          "sent_conflicts": 3.8,
+          "repaired_misses": 6.8,
+          "introduced_misses": 0.0,
+          "lower_cost": 8.4,
+          "higher_cost": 1.0,
+          "new_vs_direct": 6.6,
+          "gain_added": 7.6,
+          "gain_removed": 2.8,
+          "zero_recall": 0.9200000000000002
+        },
+        "full": {
+          "inconsistent": 26.4,
+          "boundary_disagreement": 9.6,
+          "eye_mae": 0.6279999999999999,
+          "eye_error": 0.43100000000000005,
+          "eye_macro_f1": 0.4779172368438752,
+          "eye_qwk": 0.6423587183031974,
+          "eye_misses": 22.8,
+          "eye_overcalls": 7.2,
+          "eye_cost": 0.8869999999999999,
+          "patient_mae": 0.506,
+          "patient_error": 0.382,
+          "patient_macro_f1": 0.5624539254674634,
+          "patient_qwk": 0.7598960874333904,
+          "patient_misses": 10.8,
+          "patient_overcalls": 5.4,
+          "patient_cost": 0.8139999999999998,
+          "boundary_patient_correct": 5.4,
+          "both_wrong_boundary": 12.0,
+          "discordant_mae": 0.7333333333333333,
+          "discordant_misses": 9.8,
+          "discordant_conflicts": 4.2,
+          "dino_patients": 20.0,
+          "sent_conflicts": 7.6,
+          "repaired_misses": 5.2,
+          "introduced_misses": 0.2,
+          "lower_cost": 7.2,
+          "higher_cost": 2.0,
+          "new_vs_direct": 7.2,
+          "gain_added": 3.4,
+          "gain_removed": 7.8,
+          "zero_recall": 0.9133333333333334
+        }
+      },
+      "confusion": {
+        "atto": [
+          [
+            27.4,
+            0.6,
+            1.2,
+            0.4,
+            0.4
+          ],
+          [
+            2.4,
+            12.2,
+            4.4,
+            0.8,
+            0.2
+          ],
+          [
+            0.4,
+            6.2,
+            8.6,
+            4.2,
+            0.6
+          ],
+          [
+            0.2,
+            1.2,
+            9.4,
+            7.6,
+            1.6
+          ],
+          [
+            0.0,
+            2.0,
+            3.0,
+            2.6,
+            2.4
+          ]
+        ],
+        "dino": [
+          [
+            27.4,
+            1.4,
+            1.0,
+            0.0,
+            0.2
+          ],
+          [
+            3.2,
+            12.0,
+            4.8,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            4.4,
+            12.8,
+            2.6,
+            0.2
+          ],
+          [
+            0.0,
+            1.0,
+            5.0,
+            12.2,
+            1.8
+          ],
+          [
+            0.0,
+            0.2,
+            2.2,
+            3.6,
+            4.0
+          ]
+        ],
+        "confidence": [
+          [
+            28.6,
+            0.2,
+            0.6,
+            0.0,
+            0.6
+          ],
+          [
+            2.8,
+            13.4,
+            3.6,
+            0.2,
+            0.0
+          ],
+          [
+            0.2,
+            5.8,
+            10.2,
+            3.2,
+            0.6
+          ],
+          [
+            0.0,
+            0.8,
+            8.4,
+            8.6,
+            2.2
+          ],
+          [
+            0.0,
+            1.6,
+            2.8,
+            2.4,
+            3.2
+          ]
+        ],
+        "direct": [
+          [
+            28.4,
+            0.4,
+            0.6,
+            0.0,
+            0.6
+          ],
+          [
+            2.6,
+            12.8,
+            4.2,
+            0.4,
+            0.0
+          ],
+          [
+            0.4,
+            6.0,
+            8.8,
+            4.2,
+            0.6
+          ],
+          [
+            0.0,
+            0.8,
+            5.8,
+            10.6,
+            2.8
+          ],
+          [
+            0.0,
+            2.0,
+            1.6,
+            3.2,
+            3.2
+          ]
+        ],
+        "boundary_first": [
+          [
+            27.6,
+            0.6,
+            1.0,
+            0.2,
+            0.6
+          ],
+          [
+            2.6,
+            12.4,
+            4.4,
+            0.6,
+            0.0
+          ],
+          [
+            0.4,
+            7.4,
+            9.4,
+            2.6,
+            0.2
+          ],
+          [
+            0.0,
+            0.8,
+            6.8,
+            10.0,
+            2.4
+          ],
+          [
+            0.0,
+            1.6,
+            1.8,
+            3.0,
+            3.6
+          ]
+        ],
+        "eye_warning": [
+          [
+            28.2,
+            0.4,
+            0.8,
+            0.0,
+            0.6
+          ],
+          [
+            2.6,
+            12.6,
+            4.4,
+            0.4,
+            0.0
+          ],
+          [
+            0.4,
+            6.2,
+            8.6,
+            4.2,
+            0.6
+          ],
+          [
+            0.0,
+            0.8,
+            6.0,
+            10.6,
+            2.6
+          ],
+          [
+            0.0,
+            1.6,
+            1.6,
+            3.2,
+            3.6
+          ]
+        ],
+        "patient": [
+          [
+            27.6,
+            0.6,
+            0.8,
+            0.4,
+            0.6
+          ],
+          [
+            2.6,
+            12.6,
+            3.8,
+            0.8,
+            0.2
+          ],
+          [
+            0.4,
+            6.4,
+            8.2,
+            4.4,
+            0.6
+          ],
+          [
+            0.0,
+            1.2,
+            4.0,
+            12.0,
+            2.8
+          ],
+          [
+            0.0,
+            2.0,
+            1.4,
+            3.4,
+            3.2
+          ]
+        ],
+        "eyes": [
+          [
+            27.6,
+            0.6,
+            0.8,
+            0.4,
+            0.6
+          ],
+          [
+            2.6,
+            12.8,
+            3.6,
+            0.8,
+            0.2
+          ],
+          [
+            0.2,
+            6.6,
+            8.2,
+            4.2,
+            0.8
+          ],
+          [
+            0.0,
+            1.0,
+            4.2,
+            12.0,
+            2.8
+          ],
+          [
+            0.0,
+            1.8,
+            2.0,
+            3.0,
+            3.2
+          ]
+        ],
+        "full": [
+          [
+            27.4,
+            0.6,
+            1.0,
+            0.4,
+            0.6
+          ],
+          [
+            2.6,
+            11.4,
+            5.0,
+            0.8,
+            0.2
+          ],
+          [
+            0.4,
+            6.6,
+            9.6,
+            3.0,
+            0.4
+          ],
+          [
+            0.2,
+            1.0,
+            6.0,
+            10.0,
+            2.8
+          ],
+          [
+            0.0,
+            1.8,
+            1.8,
+            3.0,
+            3.4
+          ]
+        ]
+      },
+      "grade_zero": {
+        "both_wrong": 0.0,
+        "atto_only_wrong": 0.08666666666666667,
+        "dino_only_wrong": 0.08666666666666667,
+        "both_correct": 0.8266666666666667
+      }
+    },
+    "field2": {
+      "sample": {
+        "patients": 100,
+        "patient_grades": [
+          30,
+          20,
+          20,
+          20,
+          10
+        ],
+        "eye_grades": [
+          87,
+          23,
+          46,
+          34,
+          10
+        ],
+        "discordant": 45
+      },
+      "means": {
+        "atto": {
+          "inconsistent": 24.4,
+          "boundary_disagreement": 5.8,
+          "eye_mae": 0.605,
+          "eye_error": 0.41500000000000004,
+          "eye_macro_f1": 0.4252770547749651,
+          "eye_qwk": 0.678584162280217,
+          "eye_misses": 17.4,
+          "eye_overcalls": 6.2,
+          "eye_cost": 0.763,
+          "patient_mae": 0.392,
+          "patient_error": 0.31,
+          "patient_macro_f1": 0.6393156087489347,
+          "patient_qwk": 0.8254079092747352,
+          "patient_misses": 9.4,
+          "patient_overcalls": 1.8,
+          "patient_cost": 0.686,
+          "boundary_patient_correct": 3.2,
+          "both_wrong_boundary": 8.6,
+          "discordant_mae": 0.591111111111111,
+          "discordant_misses": 8.4,
+          "discordant_conflicts": 3.8,
+          "dino_patients": 0.0,
+          "sent_conflicts": 0.0,
+          "repaired_misses": 0.0,
+          "introduced_misses": 0.0,
+          "lower_cost": 0.0,
+          "higher_cost": 0.0,
+          "new_vs_direct": 0.0,
+          "gain_added": 0.0,
+          "gain_removed": 12.2,
+          "zero_recall": 0.9533333333333334
+        },
+        "dino": {
+          "inconsistent": 30.8,
+          "boundary_disagreement": 6.2,
+          "eye_mae": 0.595,
+          "eye_error": 0.433,
+          "eye_macro_f1": 0.42112214087155914,
+          "eye_qwk": 0.7143377874723857,
+          "eye_misses": 20.2,
+          "eye_overcalls": 10.2,
+          "eye_cost": 0.8370000000000001,
+          "patient_mae": 0.524,
+          "patient_error": 0.442,
+          "patient_macro_f1": 0.5085271649511144,
+          "patient_qwk": 0.8203122970994337,
+          "patient_misses": 9.4,
+          "patient_overcalls": 4.2,
+          "patient_cost": 0.818,
+          "boundary_patient_correct": 3.2,
+          "both_wrong_boundary": 10.6,
+          "discordant_mae": 0.6666666666666666,
+          "discordant_misses": 7.6,
+          "discordant_conflicts": 4.8,
+          "dino_patients": 100.0,
+          "sent_conflicts": 5.8,
+          "repaired_misses": 5.6,
+          "introduced_misses": 5.6,
+          "lower_cost": 11.0,
+          "higher_cost": 24.4,
+          "new_vs_direct": 80.0,
+          "gain_added": -25.4,
+          "gain_removed": 0.0,
+          "zero_recall": 0.9
+        },
+        "confidence": {
+          "inconsistent": 23.8,
+          "boundary_disagreement": 5.0,
+          "eye_mae": 0.548,
+          "eye_error": 0.41000000000000003,
+          "eye_macro_f1": 0.44833004050898867,
+          "eye_qwk": 0.7460250161725676,
+          "eye_misses": 16.2,
+          "eye_overcalls": 9.0,
+          "eye_cost": 0.7339999999999999,
+          "patient_mae": 0.362,
+          "patient_error": 0.30200000000000005,
+          "patient_macro_f1": 0.6587123068804343,
+          "patient_qwk": 0.8644924096529012,
+          "patient_misses": 7.2,
+          "patient_overcalls": 3.0,
+          "patient_cost": 0.5900000000000001,
+          "boundary_patient_correct": 3.2,
+          "both_wrong_boundary": 8.4,
+          "discordant_mae": 0.5022222222222222,
+          "discordant_misses": 6.0,
+          "discordant_conflicts": 4.2,
+          "dino_patients": 20.0,
+          "sent_conflicts": 3.8,
+          "repaired_misses": 4.0,
+          "introduced_misses": 1.8,
+          "lower_cost": 6.2,
+          "higher_cost": 5.6,
+          "new_vs_direct": 3.4,
+          "gain_added": -0.8,
+          "gain_removed": 1.8,
+          "zero_recall": 0.9533333333333334
+        },
+        "direct": {
+          "inconsistent": 23.4,
+          "boundary_disagreement": 4.2,
+          "eye_mae": 0.557,
+          "eye_error": 0.417,
+          "eye_macro_f1": 0.44545129039029696,
+          "eye_qwk": 0.7443050882620774,
+          "eye_misses": 15.4,
+          "eye_overcalls": 10.2,
+          "eye_cost": 0.725,
+          "patient_mae": 0.37,
+          "patient_error": 0.308,
+          "patient_macro_f1": 0.6500374593009468,
+          "patient_qwk": 0.8640819520035409,
+          "patient_misses": 6.4,
+          "patient_overcalls": 3.8,
+          "patient_cost": 0.564,
+          "boundary_patient_correct": 2.8,
+          "both_wrong_boundary": 8.8,
+          "discordant_mae": 0.5066666666666666,
+          "discordant_misses": 5.4,
+          "discordant_conflicts": 3.6,
+          "dino_patients": 20.0,
+          "sent_conflicts": 4.0,
+          "repaired_misses": 4.4,
+          "introduced_misses": 1.4,
+          "lower_cost": 6.0,
+          "higher_cost": 5.2,
+          "new_vs_direct": 0.0,
+          "gain_added": 0.0,
+          "gain_removed": 0.0,
+          "zero_recall": 0.96
+        },
+        "boundary_first": {
+          "inconsistent": 21.8,
+          "boundary_disagreement": 2.4,
+          "eye_mae": 0.577,
+          "eye_error": 0.422,
+          "eye_macro_f1": 0.44368997354533235,
+          "eye_qwk": 0.7257941526380949,
+          "eye_misses": 15.6,
+          "eye_overcalls": 10.0,
+          "eye_cost": 0.734,
+          "patient_mae": 0.384,
+          "patient_error": 0.32,
+          "patient_macro_f1": 0.6376538195219613,
+          "patient_qwk": 0.8582754417064772,
+          "patient_misses": 7.8,
+          "patient_overcalls": 3.8,
+          "patient_cost": 0.632,
+          "boundary_patient_correct": 1.0,
+          "both_wrong_boundary": 10.2,
+          "discordant_mae": 0.5377777777777777,
+          "discordant_misses": 6.6,
+          "discordant_conflicts": 2.0,
+          "dino_patients": 20.0,
+          "sent_conflicts": 5.8,
+          "repaired_misses": 4.2,
+          "introduced_misses": 2.6,
+          "lower_cost": 5.6,
+          "higher_cost": 6.0,
+          "new_vs_direct": 1.8,
+          "gain_added": -6.0,
+          "gain_removed": 0.8,
+          "zero_recall": 0.9666666666666666
+        },
+        "eye_warning": {
+          "inconsistent": 23.2,
+          "boundary_disagreement": 3.4,
+          "eye_mae": 0.564,
+          "eye_error": 0.421,
+          "eye_macro_f1": 0.4434443874574686,
+          "eye_qwk": 0.7398722380425948,
+          "eye_misses": 15.6,
+          "eye_overcalls": 9.8,
+          "eye_cost": 0.733,
+          "patient_mae": 0.376,
+          "patient_error": 0.312,
+          "patient_macro_f1": 0.6456838802866414,
+          "patient_qwk": 0.8612838617098783,
+          "patient_misses": 6.6,
+          "patient_overcalls": 3.8,
+          "patient_cost": 0.576,
+          "boundary_patient_correct": 2.2,
+          "both_wrong_boundary": 9.2,
+          "discordant_mae": 0.5155555555555555,
+          "discordant_misses": 5.6,
+          "discordant_conflicts": 2.8,
+          "dino_patients": 20.0,
+          "sent_conflicts": 4.6,
+          "repaired_misses": 4.2,
+          "introduced_misses": 1.4,
+          "lower_cost": 5.6,
+          "higher_cost": 5.2,
+          "new_vs_direct": 0.6,
+          "gain_added": 0.0,
+          "gain_removed": 1.2,
+          "zero_recall": 0.96
+        },
+        "patient": {
+          "inconsistent": 27.8,
+          "boundary_disagreement": 5.2,
+          "eye_mae": 0.589,
+          "eye_error": 0.426,
+          "eye_macro_f1": 0.4298601143984741,
+          "eye_qwk": 0.7155594176520527,
+          "eye_misses": 15.6,
+          "eye_overcalls": 10.0,
+          "eye_cost": 0.7380000000000001,
+          "patient_mae": 0.39,
+          "patient_error": 0.314,
+          "patient_macro_f1": 0.6374054940216463,
+          "patient_qwk": 0.8442381457749505,
+          "patient_misses": 5.6,
+          "patient_overcalls": 4.2,
+          "patient_cost": 0.538,
+          "boundary_patient_correct": 3.4,
+          "both_wrong_boundary": 8.0,
+          "discordant_mae": 0.5155555555555555,
+          "discordant_misses": 5.0,
+          "discordant_conflicts": 4.0,
+          "dino_patients": 20.0,
+          "sent_conflicts": 3.2,
+          "repaired_misses": 4.4,
+          "introduced_misses": 0.6,
+          "lower_cost": 5.2,
+          "higher_cost": 4.6,
+          "new_vs_direct": 8.2,
+          "gain_added": 1.4,
+          "gain_removed": -1.2,
+          "zero_recall": 0.96
+        },
+        "eyes": {
+          "inconsistent": 27.4,
+          "boundary_disagreement": 5.4,
+          "eye_mae": 0.5879999999999999,
+          "eye_error": 0.425,
+          "eye_macro_f1": 0.4317478139697409,
+          "eye_qwk": 0.7153785064090168,
+          "eye_misses": 16.2,
+          "eye_overcalls": 10.2,
+          "eye_cost": 0.749,
+          "patient_mae": 0.404,
+          "patient_error": 0.324,
+          "patient_macro_f1": 0.6210310056231109,
+          "patient_qwk": 0.8393516486653818,
+          "patient_misses": 6.2,
+          "patient_overcalls": 4.4,
+          "patient_cost": 0.572,
+          "boundary_patient_correct": 3.6,
+          "both_wrong_boundary": 8.8,
+          "discordant_mae": 0.5511111111111111,
+          "discordant_misses": 5.6,
+          "discordant_conflicts": 4.2,
+          "dino_patients": 20.0,
+          "sent_conflicts": 3.0,
+          "repaired_misses": 4.0,
+          "introduced_misses": 0.8,
+          "lower_cost": 4.6,
+          "higher_cost": 5.0,
+          "new_vs_direct": 8.0,
+          "gain_added": 1.2,
+          "gain_removed": 2.0,
+          "zero_recall": 0.9666666666666666
+        },
+        "full": {
+          "inconsistent": 25.0,
+          "boundary_disagreement": 4.0,
+          "eye_mae": 0.5940000000000001,
+          "eye_error": 0.425,
+          "eye_macro_f1": 0.4275919135594116,
+          "eye_qwk": 0.7055648185497626,
+          "eye_misses": 16.6,
+          "eye_overcalls": 9.8,
+          "eye_cost": 0.757,
+          "patient_mae": 0.41600000000000004,
+          "patient_error": 0.328,
+          "patient_macro_f1": 0.6222507603366046,
+          "patient_qwk": 0.8238607343093467,
+          "patient_misses": 7.8,
+          "patient_overcalls": 4.2,
+          "patient_cost": 0.64,
+          "boundary_patient_correct": 2.0,
+          "both_wrong_boundary": 10.0,
+          "discordant_mae": 0.5866666666666667,
+          "discordant_misses": 6.6,
+          "discordant_conflicts": 3.2,
+          "dino_patients": 20.0,
+          "sent_conflicts": 4.4,
+          "repaired_misses": 3.2,
+          "introduced_misses": 1.6,
+          "lower_cost": 4.2,
+          "higher_cost": 5.8,
+          "new_vs_direct": 8.6,
+          "gain_added": -4.2,
+          "gain_removed": 3.4,
+          "zero_recall": 0.9666666666666666
+        }
+      },
+      "confusion": {
+        "atto": [
+          [
+            28.6,
+            1.0,
+            0.4,
+            0.0,
+            0.0
+          ],
+          [
+            3.8,
+            13.2,
+            3.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.4,
+            5.0,
+            11.8,
+            1.4,
+            0.4
+          ],
+          [
+            0.0,
+            0.6,
+            5.6,
+            11.6,
+            2.2
+          ],
+          [
+            0.6,
+            1.0,
+            1.6,
+            3.0,
+            3.8
+          ]
+        ],
+        "dino": [
+          [
+            27.0,
+            2.4,
+            0.6,
+            0.0,
+            0.0
+          ],
+          [
+            7.0,
+            7.8,
+            5.2,
+            0.0,
+            0.0
+          ],
+          [
+            1.8,
+            5.8,
+            8.2,
+            0.6,
+            3.6
+          ],
+          [
+            0.0,
+            0.4,
+            7.6,
+            7.0,
+            5.0
+          ],
+          [
+            0.2,
+            0.0,
+            1.2,
+            2.8,
+            5.8
+          ]
+        ],
+        "confidence": [
+          [
+            28.6,
+            1.2,
+            0.2,
+            0.0,
+            0.0
+          ],
+          [
+            4.2,
+            12.2,
+            3.6,
+            0.0,
+            0.0
+          ],
+          [
+            1.2,
+            4.6,
+            11.2,
+            1.2,
+            1.8
+          ],
+          [
+            0.0,
+            0.4,
+            5.0,
+            12.4,
+            2.2
+          ],
+          [
+            0.2,
+            0.2,
+            1.4,
+            2.8,
+            5.4
+          ]
+        ],
+        "direct": [
+          [
+            28.8,
+            1.0,
+            0.2,
+            0.0,
+            0.0
+          ],
+          [
+            4.4,
+            12.2,
+            3.4,
+            0.0,
+            0.0
+          ],
+          [
+            1.2,
+            4.8,
+            10.2,
+            1.2,
+            2.6
+          ],
+          [
+            0.0,
+            0.4,
+            4.8,
+            12.6,
+            2.2
+          ],
+          [
+            0.2,
+            0.2,
+            0.8,
+            3.4,
+            5.4
+          ]
+        ],
+        "boundary_first": [
+          [
+            29.0,
+            0.8,
+            0.2,
+            0.0,
+            0.0
+          ],
+          [
+            4.4,
+            12.2,
+            3.4,
+            0.0,
+            0.0
+          ],
+          [
+            1.2,
+            5.0,
+            10.0,
+            1.2,
+            2.6
+          ],
+          [
+            0.0,
+            0.6,
+            6.0,
+            11.4,
+            2.0
+          ],
+          [
+            0.2,
+            0.2,
+            0.8,
+            3.4,
+            5.4
+          ]
+        ],
+        "eye_warning": [
+          [
+            28.8,
+            1.0,
+            0.2,
+            0.0,
+            0.0
+          ],
+          [
+            4.4,
+            12.2,
+            3.4,
+            0.0,
+            0.0
+          ],
+          [
+            1.2,
+            5.0,
+            10.0,
+            1.2,
+            2.6
+          ],
+          [
+            0.0,
+            0.6,
+            4.8,
+            12.4,
+            2.2
+          ],
+          [
+            0.2,
+            0.2,
+            0.8,
+            3.4,
+            5.4
+          ]
+        ],
+        "patient": [
+          [
+            28.8,
+            0.8,
+            0.4,
+            0.0,
+            0.0
+          ],
+          [
+            4.0,
+            13.0,
+            3.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.4,
+            6.0,
+            8.4,
+            1.8,
+            2.4
+          ],
+          [
+            0.0,
+            0.6,
+            3.8,
+            13.4,
+            2.2
+          ],
+          [
+            0.6,
+            0.4,
+            0.2,
+            3.8,
+            5.0
+          ]
+        ],
+        "eyes": [
+          [
+            29.0,
+            0.8,
+            0.2,
+            0.0,
+            0.0
+          ],
+          [
+            4.0,
+            12.6,
+            3.4,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            6.2,
+            8.4,
+            1.8,
+            2.6
+          ],
+          [
+            0.0,
+            1.0,
+            3.4,
+            13.2,
+            2.4
+          ],
+          [
+            0.4,
+            0.6,
+            0.8,
+            3.8,
+            4.4
+          ]
+        ],
+        "full": [
+          [
+            29.0,
+            0.8,
+            0.2,
+            0.0,
+            0.0
+          ],
+          [
+            4.0,
+            12.4,
+            3.6,
+            0.0,
+            0.0
+          ],
+          [
+            1.2,
+            5.6,
+            9.0,
+            1.6,
+            2.6
+          ],
+          [
+            0.0,
+            0.8,
+            5.2,
+            12.2,
+            1.8
+          ],
+          [
+            0.8,
+            0.6,
+            0.4,
+            3.6,
+            4.6
+          ]
+        ]
+      },
+      "grade_zero": {
+        "both_wrong": 0.006666666666666667,
+        "atto_only_wrong": 0.04,
+        "dino_only_wrong": 0.09333333333333334,
+        "both_correct": 0.86
+      }
+    },
+    "left1_right2": {
+      "sample": {
+        "patients": 100,
+        "patient_grades": [
+          30,
+          20,
+          20,
+          20,
+          10
+        ],
+        "eye_grades": [
+          87,
+          23,
+          46,
+          34,
+          10
+        ],
+        "discordant": 45
+      },
+      "means": {
+        "atto": {
+          "inconsistent": 27.6,
+          "boundary_disagreement": 10.4,
+          "eye_mae": 0.628,
+          "eye_error": 0.429,
+          "eye_macro_f1": 0.4672874920390333,
+          "eye_qwk": 0.6569512436979016,
+          "eye_misses": 20.2,
+          "eye_overcalls": 8.2,
+          "eye_cost": 0.833,
+          "patient_mae": 0.4619999999999999,
+          "patient_error": 0.356,
+          "patient_macro_f1": 0.5771980545219775,
+          "patient_qwk": 0.7877032166638436,
+          "patient_misses": 12.4,
+          "patient_overcalls": 6.0,
+          "patient_cost": 0.8520000000000001,
+          "boundary_patient_correct": 3.6,
+          "both_wrong_boundary": 11.6,
+          "discordant_mae": 0.7466666666666667,
+          "discordant_misses": 11.0,
+          "discordant_conflicts": 6.8,
+          "dino_patients": 0.0,
+          "sent_conflicts": 0.0,
+          "repaired_misses": 0.0,
+          "introduced_misses": 0.0,
+          "lower_cost": 0.0,
+          "higher_cost": 0.0,
+          "new_vs_direct": 0.0,
+          "gain_added": 0.0,
+          "gain_removed": 19.8,
+          "zero_recall": 0.9800000000000001
+        },
+        "dino": {
+          "inconsistent": 37.6,
+          "boundary_disagreement": 10.4,
+          "eye_mae": 0.602,
+          "eye_error": 0.44499999999999995,
+          "eye_macro_f1": 0.4586254716346046,
+          "eye_qwk": 0.7082130215028819,
+          "eye_misses": 18.8,
+          "eye_overcalls": 9.4,
+          "eye_cost": 0.821,
+          "patient_mae": 0.462,
+          "patient_error": 0.38199999999999995,
+          "patient_macro_f1": 0.5934914626401804,
+          "patient_qwk": 0.8151257177543598,
+          "patient_misses": 8.2,
+          "patient_overcalls": 4.6,
+          "patient_cost": 0.71,
+          "boundary_patient_correct": 5.6,
+          "both_wrong_boundary": 8.0,
+          "discordant_mae": 0.6266666666666667,
+          "discordant_misses": 7.2,
+          "discordant_conflicts": 6.6,
+          "dino_patients": 100.0,
+          "sent_conflicts": 10.4,
+          "repaired_misses": 7.4,
+          "introduced_misses": 3.2,
+          "lower_cost": 15.8,
+          "higher_cost": 16.8,
+          "new_vs_direct": 80.0,
+          "gain_added": -5.6,
+          "gain_removed": 0.0,
+          "zero_recall": 0.8533333333333335
+        },
+        "confidence": {
+          "inconsistent": 28.0,
+          "boundary_disagreement": 10.0,
+          "eye_mae": 0.615,
+          "eye_error": 0.42300000000000004,
+          "eye_macro_f1": 0.48087836358774727,
+          "eye_qwk": 0.669139389332463,
+          "eye_misses": 19.8,
+          "eye_overcalls": 8.0,
+          "eye_cost": 0.819,
+          "patient_mae": 0.434,
+          "patient_error": 0.336,
+          "patient_macro_f1": 0.6045186001221847,
+          "patient_qwk": 0.8046368837071963,
+          "patient_misses": 11.0,
+          "patient_overcalls": 6.0,
+          "patient_cost": 0.776,
+          "boundary_patient_correct": 3.8,
+          "both_wrong_boundary": 10.8,
+          "discordant_mae": 0.6888888888888889,
+          "discordant_misses": 9.8,
+          "discordant_conflicts": 6.4,
+          "dino_patients": 20.0,
+          "sent_conflicts": 4.8,
+          "repaired_misses": 2.6,
+          "introduced_misses": 1.2,
+          "lower_cost": 5.4,
+          "higher_cost": 3.2,
+          "new_vs_direct": 4.6,
+          "gain_added": -0.6,
+          "gain_removed": 11.6,
+          "zero_recall": 0.9800000000000001
+        },
+        "direct": {
+          "inconsistent": 28.4,
+          "boundary_disagreement": 9.8,
+          "eye_mae": 0.618,
+          "eye_error": 0.42800000000000005,
+          "eye_macro_f1": 0.47199147313467815,
+          "eye_qwk": 0.6706307778220371,
+          "eye_misses": 19.0,
+          "eye_overcalls": 8.6,
+          "eye_cost": 0.808,
+          "patient_mae": 0.39599999999999996,
+          "patient_error": 0.318,
+          "patient_macro_f1": 0.6243247479591221,
+          "patient_qwk": 0.8339402279648847,
+          "patient_misses": 8.4,
+          "patient_overcalls": 6.2,
+          "patient_cost": 0.654,
+          "boundary_patient_correct": 4.4,
+          "both_wrong_boundary": 9.2,
+          "discordant_mae": 0.6088888888888888,
+          "discordant_misses": 7.4,
+          "discordant_conflicts": 6.4,
+          "dino_patients": 20.0,
+          "sent_conflicts": 5.8,
+          "repaired_misses": 4.8,
+          "introduced_misses": 0.8,
+          "lower_cost": 7.0,
+          "higher_cost": 2.2,
+          "new_vs_direct": 0.0,
+          "gain_added": 0.0,
+          "gain_removed": 0.0,
+          "zero_recall": 0.9800000000000001
+        },
+        "boundary_first": {
+          "inconsistent": 25.2,
+          "boundary_disagreement": 5.8,
+          "eye_mae": 0.603,
+          "eye_error": 0.426,
+          "eye_macro_f1": 0.47458221353122365,
+          "eye_qwk": 0.688521240782974,
+          "eye_misses": 18.0,
+          "eye_overcalls": 8.2,
+          "eye_cost": 0.7859999999999999,
+          "patient_mae": 0.36200000000000004,
+          "patient_error": 0.29400000000000004,
+          "patient_macro_f1": 0.6574660738873691,
+          "patient_qwk": 0.8505459501321319,
+          "patient_misses": 8.0,
+          "patient_overcalls": 3.8,
+          "patient_cost": 0.614,
+          "boundary_patient_correct": 3.0,
+          "both_wrong_boundary": 9.0,
+          "discordant_mae": 0.5599999999999999,
+          "discordant_misses": 7.0,
+          "discordant_conflicts": 4.4,
+          "dino_patients": 20.0,
+          "sent_conflicts": 10.4,
+          "repaired_misses": 5.0,
+          "introduced_misses": 0.6,
+          "lower_cost": 8.6,
+          "higher_cost": 1.6,
+          "new_vs_direct": 4.6,
+          "gain_added": 1.6,
+          "gain_removed": -2.4,
+          "zero_recall": 0.9733333333333334
+        },
+        "eye_warning": {
+          "inconsistent": 28.0,
+          "boundary_disagreement": 9.2,
+          "eye_mae": 0.6120000000000001,
+          "eye_error": 0.426,
+          "eye_macro_f1": 0.4736089274707397,
+          "eye_qwk": 0.6754168457656557,
+          "eye_misses": 19.0,
+          "eye_overcalls": 8.0,
+          "eye_cost": 0.806,
+          "patient_mae": 0.382,
+          "patient_error": 0.31000000000000005,
+          "patient_macro_f1": 0.6382193203885442,
+          "patient_qwk": 0.8451020604050188,
+          "patient_misses": 8.0,
+          "patient_overcalls": 6.2,
+          "patient_cost": 0.6300000000000001,
+          "boundary_patient_correct": 4.0,
+          "both_wrong_boundary": 9.0,
+          "discordant_mae": 0.5733333333333335,
+          "discordant_misses": 7.0,
+          "discordant_conflicts": 5.8,
+          "dino_patients": 20.0,
+          "sent_conflicts": 6.6,
+          "repaired_misses": 5.2,
+          "introduced_misses": 0.8,
+          "lower_cost": 7.4,
+          "higher_cost": 1.8,
+          "new_vs_direct": 0.8,
+          "gain_added": 1.8,
+          "gain_removed": -0.6,
+          "zero_recall": 0.9733333333333334
+        },
+        "patient": {
+          "inconsistent": 29.0,
+          "boundary_disagreement": 10.6,
+          "eye_mae": 0.605,
+          "eye_error": 0.426,
+          "eye_macro_f1": 0.47116045291359854,
+          "eye_qwk": 0.6878294192139404,
+          "eye_misses": 18.4,
+          "eye_overcalls": 9.6,
+          "eye_cost": 0.794,
+          "patient_mae": 0.4,
+          "patient_error": 0.324,
+          "patient_macro_f1": 0.6149623318065299,
+          "patient_qwk": 0.83125880130945,
+          "patient_misses": 7.2,
+          "patient_overcalls": 6.8,
+          "patient_cost": 0.612,
+          "boundary_patient_correct": 4.8,
+          "both_wrong_boundary": 8.2,
+          "discordant_mae": 0.5866666666666667,
+          "discordant_misses": 6.2,
+          "discordant_conflicts": 7.4,
+          "dino_patients": 20.0,
+          "sent_conflicts": 4.8,
+          "repaired_misses": 5.2,
+          "introduced_misses": 0.0,
+          "lower_cost": 7.0,
+          "higher_cost": 2.4,
+          "new_vs_direct": 6.4,
+          "gain_added": 1.8,
+          "gain_removed": -2.4,
+          "zero_recall": 0.9733333333333333
+        },
+        "eyes": {
+          "inconsistent": 30.2,
+          "boundary_disagreement": 10.4,
+          "eye_mae": 0.602,
+          "eye_error": 0.42000000000000004,
+          "eye_macro_f1": 0.479948627416429,
+          "eye_qwk": 0.6840130327636735,
+          "eye_misses": 18.2,
+          "eye_overcalls": 9.6,
+          "eye_cost": 0.7840000000000001,
+          "patient_mae": 0.402,
+          "patient_error": 0.328,
+          "patient_macro_f1": 0.6119610054412306,
+          "patient_qwk": 0.8312709491656189,
+          "patient_misses": 7.2,
+          "patient_overcalls": 6.6,
+          "patient_cost": 0.6159999999999999,
+          "boundary_patient_correct": 4.8,
+          "both_wrong_boundary": 8.2,
+          "discordant_mae": 0.6,
+          "discordant_misses": 6.2,
+          "discordant_conflicts": 7.2,
+          "dino_patients": 20.0,
+          "sent_conflicts": 5.2,
+          "repaired_misses": 5.2,
+          "introduced_misses": 0.0,
+          "lower_cost": 6.8,
+          "higher_cost": 2.6,
+          "new_vs_direct": 7.0,
+          "gain_added": 1.2,
+          "gain_removed": -2.6,
+          "zero_recall": 0.9733333333333333
+        },
+        "full": {
+          "inconsistent": 27.6,
+          "boundary_disagreement": 7.6,
+          "eye_mae": 0.593,
+          "eye_error": 0.418,
+          "eye_macro_f1": 0.4806546633512344,
+          "eye_qwk": 0.6900237109644719,
+          "eye_misses": 18.4,
+          "eye_overcalls": 8.8,
+          "eye_cost": 0.786,
+          "patient_mae": 0.4119999999999999,
+          "patient_error": 0.32599999999999996,
+          "patient_macro_f1": 0.6170201265794695,
+          "patient_qwk": 0.8183905991718381,
+          "patient_misses": 8.4,
+          "patient_overcalls": 5.2,
+          "patient_cost": 0.6619999999999999,
+          "boundary_patient_correct": 3.4,
+          "both_wrong_boundary": 9.4,
+          "discordant_mae": 0.6266666666666667,
+          "discordant_misses": 7.2,
+          "discordant_conflicts": 5.4,
+          "dino_patients": 20.0,
+          "sent_conflicts": 7.6,
+          "repaired_misses": 4.2,
+          "introduced_misses": 0.2,
+          "lower_cost": 6.8,
+          "higher_cost": 2.6,
+          "new_vs_direct": 8.6,
+          "gain_added": 1.4,
+          "gain_removed": 2.2,
+          "zero_recall": 0.9666666666666666
+        }
+      },
+      "confusion": {
+        "atto": [
+          [
+            29.4,
+            0.2,
+            0.2,
+            0.0,
+            0.2
+          ],
+          [
+            3.4,
+            11.6,
+            4.8,
+            0.2,
+            0.0
+          ],
+          [
+            0.6,
+            4.6,
+            9.2,
+            4.4,
+            1.2
+          ],
+          [
+            0.0,
+            0.0,
+            7.0,
+            11.6,
+            1.4
+          ],
+          [
+            0.2,
+            2.0,
+            3.2,
+            2.0,
+            2.6
+          ]
+        ],
+        "dino": [
+          [
+            25.6,
+            1.4,
+            2.6,
+            0.4,
+            0.0
+          ],
+          [
+            4.4,
+            10.2,
+            5.4,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            6.6,
+            9.2,
+            3.2,
+            1.0
+          ],
+          [
+            0.0,
+            1.2,
+            5.6,
+            11.8,
+            1.4
+          ],
+          [
+            0.0,
+            1.0,
+            0.4,
+            3.6,
+            5.0
+          ]
+        ],
+        "confidence": [
+          [
+            29.4,
+            0.0,
+            0.2,
+            0.2,
+            0.2
+          ],
+          [
+            3.4,
+            12.4,
+            4.0,
+            0.2,
+            0.0
+          ],
+          [
+            0.0,
+            5.8,
+            8.8,
+            3.8,
+            1.6
+          ],
+          [
+            0.0,
+            0.6,
+            6.0,
+            12.4,
+            1.0
+          ],
+          [
+            0.2,
+            1.4,
+            2.8,
+            2.2,
+            3.4
+          ]
+        ],
+        "direct": [
+          [
+            29.4,
+            0.0,
+            0.2,
+            0.2,
+            0.2
+          ],
+          [
+            3.4,
+            12.6,
+            3.8,
+            0.2,
+            0.0
+          ],
+          [
+            0.0,
+            5.4,
+            9.0,
+            4.0,
+            1.6
+          ],
+          [
+            0.0,
+            0.4,
+            4.8,
+            13.4,
+            1.4
+          ],
+          [
+            0.2,
+            0.8,
+            2.2,
+            3.0,
+            3.8
+          ]
+        ],
+        "boundary_first": [
+          [
+            29.2,
+            0.0,
+            0.2,
+            0.4,
+            0.2
+          ],
+          [
+            3.4,
+            12.6,
+            3.8,
+            0.2,
+            0.0
+          ],
+          [
+            0.2,
+            5.8,
+            11.0,
+            2.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.2,
+            4.8,
+            13.6,
+            1.4
+          ],
+          [
+            0.0,
+            0.6,
+            2.4,
+            2.8,
+            4.2
+          ]
+        ],
+        "eye_warning": [
+          [
+            29.2,
+            0.0,
+            0.2,
+            0.4,
+            0.2
+          ],
+          [
+            3.4,
+            12.8,
+            3.6,
+            0.2,
+            0.0
+          ],
+          [
+            0.0,
+            5.2,
+            9.4,
+            3.8,
+            1.6
+          ],
+          [
+            0.0,
+            0.4,
+            4.8,
+            13.4,
+            1.4
+          ],
+          [
+            0.0,
+            0.6,
+            2.2,
+            3.0,
+            4.2
+          ]
+        ],
+        "patient": [
+          [
+            29.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          [
+            3.4,
+            12.8,
+            3.6,
+            0.2,
+            0.0
+          ],
+          [
+            0.2,
+            6.2,
+            7.4,
+            5.0,
+            1.2
+          ],
+          [
+            0.0,
+            0.0,
+            4.2,
+            14.6,
+            1.2
+          ],
+          [
+            0.2,
+            1.4,
+            1.4,
+            3.4,
+            3.6
+          ]
+        ],
+        "eyes": [
+          [
+            29.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          [
+            3.4,
+            12.4,
+            4.0,
+            0.2,
+            0.0
+          ],
+          [
+            0.2,
+            6.4,
+            7.4,
+            5.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            4.2,
+            14.6,
+            1.2
+          ],
+          [
+            0.2,
+            1.4,
+            1.4,
+            3.4,
+            3.6
+          ]
+        ],
+        "full": [
+          [
+            29.0,
+            0.2,
+            0.2,
+            0.4,
+            0.2
+          ],
+          [
+            3.4,
+            12.2,
+            4.2,
+            0.2,
+            0.0
+          ],
+          [
+            0.6,
+            6.2,
+            8.8,
+            3.4,
+            1.0
+          ],
+          [
+            0.0,
+            0.2,
+            5.0,
+            13.8,
+            1.0
+          ],
+          [
+            0.2,
+            1.4,
+            1.6,
+            3.2,
+            3.6
+          ]
+        ]
+      },
+      "grade_zero": {
+        "both_wrong": 0.0,
+        "atto_only_wrong": 0.02,
+        "dino_only_wrong": 0.14666666666666667,
+        "both_correct": 0.8333333333333334
+      }
+    },
+    "left2_right1": {
+      "sample": {
+        "patients": 100,
+        "patient_grades": [
+          30,
+          20,
+          20,
+          20,
+          10
+        ],
+        "eye_grades": [
+          87,
+          23,
+          46,
+          34,
+          10
+        ],
+        "discordant": 45
+      },
+      "means": {
+        "atto": {
+          "inconsistent": 31.4,
+          "boundary_disagreement": 9.8,
+          "eye_mae": 0.668,
+          "eye_error": 0.434,
+          "eye_macro_f1": 0.4356230937319744,
+          "eye_qwk": 0.5997377028043382,
+          "eye_misses": 22.6,
+          "eye_overcalls": 4.2,
+          "eye_cost": 0.8860000000000001,
+          "patient_mae": 0.42399999999999993,
+          "patient_error": 0.338,
+          "patient_macro_f1": 0.588149967622982,
+          "patient_qwk": 0.8129605119018752,
+          "patient_misses": 12.4,
+          "patient_overcalls": 1.8,
+          "patient_cost": 0.834,
+          "boundary_patient_correct": 5.0,
+          "both_wrong_boundary": 9.4,
+          "discordant_mae": 0.6577777777777778,
+          "discordant_misses": 10.8,
+          "discordant_conflicts": 5.8,
+          "dino_patients": 0.0,
+          "sent_conflicts": 0.0,
+          "repaired_misses": 0.0,
+          "introduced_misses": 0.0,
+          "lower_cost": 0.0,
+          "higher_cost": 0.0,
+          "new_vs_direct": 0.0,
+          "gain_added": 0.0,
+          "gain_removed": 5.6,
+          "zero_recall": 0.96
+        },
+        "dino": {
+          "inconsistent": 27.4,
+          "boundary_disagreement": 9.4,
+          "eye_mae": 0.536,
+          "eye_error": 0.4,
+          "eye_macro_f1": 0.4799267408752634,
+          "eye_qwk": 0.7381659133862224,
+          "eye_misses": 21.6,
+          "eye_overcalls": 9.0,
+          "eye_cost": 0.8320000000000001,
+          "patient_mae": 0.42400000000000004,
+          "patient_error": 0.37799999999999995,
+          "patient_macro_f1": 0.5731673310891912,
+          "patient_qwk": 0.8492637078803084,
+          "patient_misses": 11.6,
+          "patient_overcalls": 3.2,
+          "patient_cost": 0.842,
+          "boundary_patient_correct": 4.4,
+          "both_wrong_boundary": 9.8,
+          "discordant_mae": 0.6355555555555557,
+          "discordant_misses": 9.4,
+          "discordant_conflicts": 6.6,
+          "dino_patients": 100.0,
+          "sent_conflicts": 9.8,
+          "repaired_misses": 4.8,
+          "introduced_misses": 4.0,
+          "lower_cost": 14.6,
+          "higher_cost": 17.4,
+          "new_vs_direct": 80.0,
+          "gain_added": -6.4,
+          "gain_removed": 0.0,
+          "zero_recall": 0.9066666666666666
+        },
+        "confidence": {
+          "inconsistent": 28.2,
+          "boundary_disagreement": 8.8,
+          "eye_mae": 0.58,
+          "eye_error": 0.41000000000000003,
+          "eye_macro_f1": 0.4666307615365561,
+          "eye_qwk": 0.6937140215525816,
+          "eye_misses": 19.8,
+          "eye_overcalls": 5.8,
+          "eye_cost": 0.806,
+          "patient_mae": 0.40800000000000003,
+          "patient_error": 0.328,
+          "patient_macro_f1": 0.5982581073967175,
+          "patient_qwk": 0.8227451491610941,
+          "patient_misses": 13.0,
+          "patient_overcalls": 2.8,
+          "patient_cost": 0.8480000000000001,
+          "boundary_patient_correct": 3.2,
+          "both_wrong_boundary": 10.2,
+          "discordant_mae": 0.6488888888888888,
+          "discordant_misses": 11.0,
+          "discordant_conflicts": 6.0,
+          "dino_patients": 20.0,
+          "sent_conflicts": 4.2,
+          "repaired_misses": 1.4,
+          "introduced_misses": 2.0,
+          "lower_cost": 5.0,
+          "higher_cost": 4.0,
+          "new_vs_direct": 5.2,
+          "gain_added": -3.0,
+          "gain_removed": 4.0,
+          "zero_recall": 0.9800000000000001
+        },
+        "direct": {
+          "inconsistent": 28.2,
+          "boundary_disagreement": 9.0,
+          "eye_mae": 0.571,
+          "eye_error": 0.41200000000000003,
+          "eye_macro_f1": 0.458552451334915,
+          "eye_qwk": 0.7047710606592705,
+          "eye_misses": 20.4,
+          "eye_overcalls": 6.4,
+          "eye_cost": 0.82,
+          "patient_mae": 0.40800000000000003,
+          "patient_error": 0.33,
+          "patient_macro_f1": 0.5927540571747333,
+          "patient_qwk": 0.8259573150951596,
+          "patient_misses": 11.2,
+          "patient_overcalls": 3.4,
+          "patient_cost": 0.7779999999999999,
+          "boundary_patient_correct": 4.0,
+          "both_wrong_boundary": 9.6,
+          "discordant_mae": 0.6444444444444444,
+          "discordant_misses": 9.8,
+          "discordant_conflicts": 5.6,
+          "dino_patients": 20.0,
+          "sent_conflicts": 5.0,
+          "repaired_misses": 2.4,
+          "introduced_misses": 1.2,
+          "lower_cost": 4.8,
+          "higher_cost": 3.4,
+          "new_vs_direct": 0.0,
+          "gain_added": 0.0,
+          "gain_removed": 0.0,
+          "zero_recall": 0.9733333333333334
+        },
+        "boundary_first": {
+          "inconsistent": 26.8,
+          "boundary_disagreement": 4.4,
+          "eye_mae": 0.5700000000000001,
+          "eye_error": 0.42300000000000004,
+          "eye_macro_f1": 0.4518116632509498,
+          "eye_qwk": 0.7174552202601588,
+          "eye_misses": 19.8,
+          "eye_overcalls": 6.4,
+          "eye_cost": 0.819,
+          "patient_mae": 0.40599999999999997,
+          "patient_error": 0.338,
+          "patient_macro_f1": 0.5990431213653824,
+          "patient_qwk": 0.8326024030541312,
+          "patient_misses": 11.2,
+          "patient_overcalls": 2.2,
+          "patient_cost": 0.7859999999999999,
+          "boundary_patient_correct": 1.6,
+          "both_wrong_boundary": 10.6,
+          "discordant_mae": 0.6222222222222222,
+          "discordant_misses": 9.6,
+          "discordant_conflicts": 2.2,
+          "dino_patients": 20.0,
+          "sent_conflicts": 9.8,
+          "repaired_misses": 3.2,
+          "introduced_misses": 2.0,
+          "lower_cost": 5.0,
+          "higher_cost": 4.2,
+          "new_vs_direct": 4.8,
+          "gain_added": -1.6,
+          "gain_removed": -0.8,
+          "zero_recall": 0.9666666666666666
+        },
+        "eye_warning": {
+          "inconsistent": 28.0,
+          "boundary_disagreement": 7.6,
+          "eye_mae": 0.577,
+          "eye_error": 0.41500000000000004,
+          "eye_macro_f1": 0.4542947084672175,
+          "eye_qwk": 0.6996359345499502,
+          "eye_misses": 21.0,
+          "eye_overcalls": 6.0,
+          "eye_cost": 0.835,
+          "patient_mae": 0.39799999999999996,
+          "patient_error": 0.328,
+          "patient_macro_f1": 0.6054692665113761,
+          "patient_qwk": 0.8352225908709464,
+          "patient_misses": 10.4,
+          "patient_overcalls": 3.6,
+          "patient_cost": 0.744,
+          "boundary_patient_correct": 3.8,
+          "both_wrong_boundary": 10.2,
+          "discordant_mae": 0.6088888888888889,
+          "discordant_misses": 9.0,
+          "discordant_conflicts": 4.0,
+          "dino_patients": 20.0,
+          "sent_conflicts": 6.4,
+          "repaired_misses": 3.2,
+          "introduced_misses": 1.2,
+          "lower_cost": 5.0,
+          "higher_cost": 3.4,
+          "new_vs_direct": 1.6,
+          "gain_added": 4.0,
+          "gain_removed": 0.6,
+          "zero_recall": 0.9666666666666666
+        },
+        "patient": {
+          "inconsistent": 30.4,
+          "boundary_disagreement": 9.8,
+          "eye_mae": 0.591,
+          "eye_error": 0.421,
+          "eye_macro_f1": 0.4358422616435516,
+          "eye_qwk": 0.6844910526992539,
+          "eye_misses": 21.8,
+          "eye_overcalls": 6.4,
+          "eye_cost": 0.857,
+          "patient_mae": 0.406,
+          "patient_error": 0.32599999999999996,
+          "patient_macro_f1": 0.5957906329563378,
+          "patient_qwk": 0.8275279130213979,
+          "patient_misses": 9.6,
+          "patient_overcalls": 3.6,
+          "patient_cost": 0.71,
+          "boundary_patient_correct": 5.6,
+          "both_wrong_boundary": 9.0,
+          "discordant_mae": 0.6177777777777778,
+          "discordant_misses": 9.0,
+          "discordant_conflicts": 5.0,
+          "dino_patients": 20.0,
+          "sent_conflicts": 4.0,
+          "repaired_misses": 3.0,
+          "introduced_misses": 0.2,
+          "lower_cost": 5.0,
+          "higher_cost": 2.6,
+          "new_vs_direct": 7.0,
+          "gain_added": 1.4,
+          "gain_removed": -5.4,
+          "zero_recall": 0.9733333333333334
+        },
+        "eyes": {
+          "inconsistent": 30.4,
+          "boundary_disagreement": 10.4,
+          "eye_mae": 0.5880000000000001,
+          "eye_error": 0.414,
+          "eye_macro_f1": 0.4457222712247435,
+          "eye_qwk": 0.6840018088480063,
+          "eye_misses": 21.4,
+          "eye_overcalls": 6.4,
+          "eye_cost": 0.842,
+          "patient_mae": 0.402,
+          "patient_error": 0.324,
+          "patient_macro_f1": 0.6003862999579666,
+          "patient_qwk": 0.8301468598212802,
+          "patient_misses": 9.6,
+          "patient_overcalls": 3.8,
+          "patient_cost": 0.708,
+          "boundary_patient_correct": 5.6,
+          "both_wrong_boundary": 8.6,
+          "discordant_mae": 0.6044444444444445,
+          "discordant_misses": 9.0,
+          "discordant_conflicts": 5.8,
+          "dino_patients": 20.0,
+          "sent_conflicts": 3.6,
+          "repaired_misses": 3.0,
+          "introduced_misses": 0.2,
+          "lower_cost": 5.0,
+          "higher_cost": 2.6,
+          "new_vs_direct": 7.4,
+          "gain_added": 3.0,
+          "gain_removed": -4.0,
+          "zero_recall": 0.9666666666666666
+        },
+        "full": {
+          "inconsistent": 27.8,
+          "boundary_disagreement": 7.4,
+          "eye_mae": 0.592,
+          "eye_error": 0.42300000000000004,
+          "eye_macro_f1": 0.44927776863048613,
+          "eye_qwk": 0.6922550181512817,
+          "eye_misses": 20.2,
+          "eye_overcalls": 6.8,
+          "eye_cost": 0.827,
+          "patient_mae": 0.414,
+          "patient_error": 0.332,
+          "patient_macro_f1": 0.5966456062082124,
+          "patient_qwk": 0.8231815908234973,
+          "patient_misses": 10.8,
+          "patient_overcalls": 2.6,
+          "patient_cost": 0.764,
+          "boundary_patient_correct": 3.4,
+          "both_wrong_boundary": 9.4,
+          "discordant_mae": 0.6399999999999999,
+          "discordant_misses": 9.8,
+          "discordant_conflicts": 4.4,
+          "dino_patients": 20.0,
+          "sent_conflicts": 6.6,
+          "repaired_misses": 2.8,
+          "introduced_misses": 1.2,
+          "lower_cost": 5.0,
+          "higher_cost": 3.8,
+          "new_vs_direct": 7.8,
+          "gain_added": 0.6,
+          "gain_removed": -0.8,
+          "zero_recall": 0.9733333333333334
+        }
+      },
+      "confusion": {
+        "atto": [
+          [
+            28.8,
+            0.2,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            2.8,
+            13.2,
+            4.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            5.6,
+            11.6,
+            1.6,
+            0.2
+          ],
+          [
+            0.0,
+            1.4,
+            7.0,
+            10.6,
+            1.0
+          ],
+          [
+            0.0,
+            1.0,
+            3.0,
+            4.0,
+            2.0
+          ]
+        ],
+        "dino": [
+          [
+            27.2,
+            1.8,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            4.6,
+            10.8,
+            4.6,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            4.6,
+            12.2,
+            2.6,
+            0.6
+          ],
+          [
+            0.0,
+            0.6,
+            8.8,
+            8.0,
+            2.6
+          ],
+          [
+            0.0,
+            0.2,
+            2.0,
+            3.8,
+            4.0
+          ]
+        ],
+        "confidence": [
+          [
+            29.4,
+            0.2,
+            0.4,
+            0.0,
+            0.0
+          ],
+          [
+            3.0,
+            13.8,
+            3.2,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            4.8,
+            11.4,
+            2.6,
+            0.2
+          ],
+          [
+            0.0,
+            1.2,
+            7.6,
+            10.4,
+            0.8
+          ],
+          [
+            0.0,
+            1.0,
+            3.2,
+            3.6,
+            2.2
+          ]
+        ],
+        "direct": [
+          [
+            29.2,
+            0.2,
+            0.6,
+            0.0,
+            0.0
+          ],
+          [
+            3.0,
+            13.2,
+            3.8,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            4.6,
+            11.0,
+            3.2,
+            0.2
+          ],
+          [
+            0.0,
+            1.2,
+            6.2,
+            11.6,
+            1.0
+          ],
+          [
+            0.0,
+            1.0,
+            2.8,
+            4.2,
+            2.0
+          ]
+        ],
+        "boundary_first": [
+          [
+            29.0,
+            0.2,
+            0.8,
+            0.0,
+            0.0
+          ],
+          [
+            2.8,
+            12.8,
+            4.4,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            5.8,
+            11.0,
+            2.0,
+            0.2
+          ],
+          [
+            0.0,
+            0.8,
+            7.4,
+            10.6,
+            1.2
+          ],
+          [
+            0.0,
+            1.0,
+            2.0,
+            4.2,
+            2.8
+          ]
+        ],
+        "eye_warning": [
+          [
+            29.0,
+            0.2,
+            0.8,
+            0.0,
+            0.0
+          ],
+          [
+            3.0,
+            13.0,
+            4.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            4.6,
+            10.8,
+            3.4,
+            0.2
+          ],
+          [
+            0.0,
+            0.8,
+            6.4,
+            11.8,
+            1.0
+          ],
+          [
+            0.0,
+            1.0,
+            2.2,
+            4.2,
+            2.6
+          ]
+        ],
+        "patient": [
+          [
+            29.2,
+            0.2,
+            0.6,
+            0.0,
+            0.0
+          ],
+          [
+            3.0,
+            13.8,
+            3.2,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            5.8,
+            9.6,
+            2.8,
+            0.8
+          ],
+          [
+            0.0,
+            1.2,
+            5.2,
+            12.6,
+            1.0
+          ],
+          [
+            0.0,
+            1.2,
+            2.0,
+            4.6,
+            2.2
+          ]
+        ],
+        "eyes": [
+          [
+            29.0,
+            0.2,
+            0.8,
+            0.0,
+            0.0
+          ],
+          [
+            3.0,
+            14.2,
+            2.8,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            5.6,
+            9.6,
+            3.2,
+            0.6
+          ],
+          [
+            0.0,
+            1.0,
+            5.4,
+            12.4,
+            1.2
+          ],
+          [
+            0.0,
+            1.2,
+            2.0,
+            4.4,
+            2.4
+          ]
+        ],
+        "full": [
+          [
+            29.2,
+            0.2,
+            0.6,
+            0.0,
+            0.0
+          ],
+          [
+            3.0,
+            13.2,
+            3.8,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            6.0,
+            10.4,
+            2.0,
+            0.6
+          ],
+          [
+            0.0,
+            1.2,
+            6.0,
+            11.4,
+            1.4
+          ],
+          [
+            0.0,
+            1.2,
+            2.4,
+            3.8,
+            2.6
+          ]
+        ]
+      },
+      "grade_zero": {
+        "both_wrong": 0.0,
+        "atto_only_wrong": 0.04,
+        "dino_only_wrong": 0.09333333333333334,
+        "both_correct": 0.8666666666666667
+      }
+    },
+    "eyepacs": {
+      "sample": {
+        "patients": 2288,
+        "patient_grades": [
+          1615,
+          186,
+          366,
+          63,
+          58
+        ],
+        "eye_grades": [
+          3410,
+          319,
+          640,
+          113,
+          94
+        ],
+        "discordant": 279
+      },
+      "means": {
+        "atto": {
+          "inconsistent": 912.8,
+          "boundary_disagreement": 285.8,
+          "eye_mae": 1.0285402097902097,
+          "eye_error": 0.5867132867132867,
+          "eye_macro_f1": 0.24935124655974322,
+          "eye_qwk": 0.19887862676163848,
+          "eye_misses": 107.6,
+          "eye_overcalls": 533.2,
+          "eye_cost": 0.6807692307692307,
+          "patient_mae": 1.273513986013986,
+          "patient_error": 0.811013986013986,
+          "patient_macro_f1": 0.20088960707363174,
+          "patient_qwk": 0.17822964892923668,
+          "patient_misses": 47.2,
+          "patient_overcalls": 250.2,
+          "patient_cost": 0.8935314685314685,
+          "boundary_patient_correct": 220.8,
+          "both_wrong_boundary": 232.4,
+          "discordant_mae": 0.8007168458781362,
+          "discordant_misses": 18.8,
+          "discordant_conflicts": 38.4,
+          "dino_patients": 0.0,
+          "sent_conflicts": 0.0,
+          "repaired_misses": 0.0,
+          "introduced_misses": 0.0,
+          "lower_cost": 0.0,
+          "higher_cost": 0.0,
+          "new_vs_direct": 0.0,
+          "gain_added": 0.0,
+          "gain_removed": 1.6,
+          "zero_recall": 0.11021671826625386
+        },
+        "dino": {
+          "inconsistent": 848.8,
+          "boundary_disagreement": 111.2,
+          "eye_mae": 0.874868881118881,
+          "eye_error": 0.5421328671328671,
+          "eye_macro_f1": 0.26605838671468096,
+          "eye_qwk": 0.2499824631584108,
+          "eye_misses": 132.8,
+          "eye_overcalls": 125.4,
+          "eye_cost": 0.6582167832167831,
+          "patient_mae": 1.166346153846154,
+          "patient_error": 0.7749125874125874,
+          "patient_macro_f1": 0.20748833625847482,
+          "patient_qwk": 0.18798921851942557,
+          "patient_misses": 64.6,
+          "patient_overcalls": 78.6,
+          "patient_cost": 0.8878496503496504,
+          "boundary_patient_correct": 69.0,
+          "both_wrong_boundary": 101.0,
+          "discordant_mae": 0.7268817204301076,
+          "discordant_misses": 29.8,
+          "discordant_conflicts": 18.8,
+          "dino_patients": 2288.0,
+          "sent_conflicts": 285.8,
+          "repaired_misses": 10.8,
+          "introduced_misses": 28.2,
+          "lower_cost": 333.8,
+          "higher_cost": 254.8,
+          "new_vs_direct": 1830.0,
+          "gain_added": 11.4,
+          "gain_removed": 0.0,
+          "zero_recall": 0.12755417956656348
+        },
+        "confidence": {
+          "inconsistent": 790.0,
+          "boundary_disagreement": 200.0,
+          "eye_mae": 1.009090909090909,
+          "eye_error": 0.5936188811188812,
+          "eye_macro_f1": 0.25322196596896085,
+          "eye_qwk": 0.20310992008623838,
+          "eye_misses": 113.6,
+          "eye_overcalls": 380.2,
+          "eye_cost": 0.6929195804195805,
+          "patient_mae": 1.2478146853146852,
+          "patient_error": 0.8137237762237763,
+          "patient_macro_f1": 0.202649524639371,
+          "patient_qwk": 0.17471296685416018,
+          "patient_misses": 54.2,
+          "patient_overcalls": 180.2,
+          "patient_cost": 0.908479020979021,
+          "boundary_patient_correct": 155.8,
+          "both_wrong_boundary": 190.2,
+          "discordant_mae": 0.7605734767025091,
+          "discordant_misses": 22.8,
+          "discordant_conflicts": 26.8,
+          "dino_patients": 458.0,
+          "sent_conflicts": 115.6,
+          "repaired_misses": 2.8,
+          "introduced_misses": 9.8,
+          "lower_cost": 67.2,
+          "higher_cost": 75.4,
+          "new_vs_direct": 173.4,
+          "gain_added": -23.0,
+          "gain_removed": 12.8,
+          "zero_recall": 0.0934984520123839
+        },
+        "direct": {
+          "inconsistent": 792.4,
+          "boundary_disagreement": 159.8,
+          "eye_mae": 0.9993444055944056,
+          "eye_error": 0.5941870629370629,
+          "eye_macro_f1": 0.2545597370187509,
+          "eye_qwk": 0.21325072254957728,
+          "eye_misses": 109.4,
+          "eye_overcalls": 370.0,
+          "eye_cost": 0.6898164335664335,
+          "patient_mae": 1.2613636363636362,
+          "patient_error": 0.8162587412587413,
+          "patient_macro_f1": 0.2064518940549711,
+          "patient_qwk": 0.18569207582919992,
+          "patient_misses": 43.8,
+          "patient_overcalls": 229.2,
+          "patient_cost": 0.8928321678321678,
+          "boundary_patient_correct": 106.2,
+          "both_wrong_boundary": 219.4,
+          "discordant_mae": 0.7562724014336917,
+          "discordant_misses": 18.2,
+          "discordant_conflicts": 21.4,
+          "dino_patients": 458.0,
+          "sent_conflicts": 158.0,
+          "repaired_misses": 6.8,
+          "introduced_misses": 3.4,
+          "lower_cost": 53.6,
+          "higher_cost": 62.8,
+          "new_vs_direct": 0.0,
+          "gain_added": 0.0,
+          "gain_removed": 0.0,
+          "zero_recall": 0.09337461300309596
+        },
+        "boundary_first": {
+          "inconsistent": 719.8,
+          "boundary_disagreement": 37.6,
+          "eye_mae": 0.9790646853146854,
+          "eye_error": 0.5885926573426574,
+          "eye_macro_f1": 0.2613908820195697,
+          "eye_qwk": 0.22717837943686936,
+          "eye_misses": 108.4,
+          "eye_overcalls": 327.2,
+          "eye_cost": 0.6833479020979021,
+          "patient_mae": 1.2572552447552447,
+          "patient_error": 0.8172202797202797,
+          "patient_macro_f1": 0.206136056808279,
+          "patient_qwk": 0.19161422236457895,
+          "patient_misses": 45.4,
+          "patient_overcalls": 215.8,
+          "patient_cost": 0.8965909090909092,
+          "boundary_patient_correct": 24.0,
+          "both_wrong_boundary": 247.6,
+          "discordant_mae": 0.7584229390681003,
+          "discordant_misses": 19.6,
+          "discordant_conflicts": 4.4,
+          "dino_patients": 458.0,
+          "sent_conflicts": 285.8,
+          "repaired_misses": 7.6,
+          "introduced_misses": 5.8,
+          "lower_cost": 53.2,
+          "higher_cost": 65.0,
+          "new_vs_direct": 127.8,
+          "gain_added": -12.4,
+          "gain_removed": -3.8,
+          "zero_recall": 0.09201238390092879
+        },
+        "eye_warning": {
+          "inconsistent": 753.4,
+          "boundary_disagreement": 87.4,
+          "eye_mae": 0.9766171328671328,
+          "eye_error": 0.5874125874125874,
+          "eye_macro_f1": 0.26041480092323366,
+          "eye_qwk": 0.2249113503525127,
+          "eye_misses": 112.6,
+          "eye_overcalls": 313.4,
+          "eye_cost": 0.6858391608391609,
+          "patient_mae": 1.275174825174825,
+          "patient_error": 0.8204545454545453,
+          "patient_macro_f1": 0.20189284119066606,
+          "patient_qwk": 0.18950010689252222,
+          "patient_misses": 40.6,
+          "patient_overcalls": 248.4,
+          "patient_cost": 0.8914335664335665,
+          "boundary_patient_correct": 31.2,
+          "both_wrong_boundary": 232.8,
+          "discordant_mae": 0.7548387096774193,
+          "discordant_misses": 16.8,
+          "discordant_conflicts": 10.2,
+          "dino_patients": 458.0,
+          "sent_conflicts": 233.8,
+          "repaired_misses": 8.0,
+          "introduced_misses": 1.4,
+          "lower_cost": 48.8,
+          "higher_cost": 66.2,
+          "new_vs_direct": 83.0,
+          "gain_added": -1.8,
+          "gain_removed": -5.0,
+          "zero_recall": 0.09052631578947369
+        },
+        "patient": {
+          "inconsistent": 837.2,
+          "boundary_disagreement": 172.6,
+          "eye_mae": 0.990297202797203,
+          "eye_error": 0.5881993006993007,
+          "eye_macro_f1": 0.24904584469902566,
+          "eye_qwk": 0.21254403669056582,
+          "eye_misses": 111.2,
+          "eye_overcalls": 397.0,
+          "eye_cost": 0.6854020979020979,
+          "patient_mae": 1.252097902097902,
+          "patient_error": 0.8111013986013986,
+          "patient_macro_f1": 0.19877061467795618,
+          "patient_qwk": 0.1876891899509045,
+          "patient_misses": 42.0,
+          "patient_overcalls": 256.6,
+          "patient_cost": 0.884527972027972,
+          "boundary_patient_correct": 108.4,
+          "both_wrong_boundary": 234.4,
+          "discordant_mae": 0.7870967741935484,
+          "discordant_misses": 18.4,
+          "discordant_conflicts": 21.8,
+          "dino_patients": 458.0,
+          "sent_conflicts": 143.0,
+          "repaired_misses": 6.8,
+          "introduced_misses": 1.6,
+          "lower_cost": 43.6,
+          "higher_cost": 40.8,
+          "new_vs_direct": 133.0,
+          "gain_added": 1.8,
+          "gain_removed": -17.2,
+          "zero_recall": 0.10860681114551082
+        },
+        "eyes": {
+          "inconsistent": 834.8,
+          "boundary_disagreement": 176.6,
+          "eye_mae": 0.9899912587412588,
+          "eye_error": 0.5880244755244755,
+          "eye_macro_f1": 0.2515020813536498,
+          "eye_qwk": 0.21436542530901354,
+          "eye_misses": 110.8,
+          "eye_overcalls": 400.4,
+          "eye_cost": 0.6848776223776225,
+          "patient_mae": 1.2444055944055945,
+          "patient_error": 0.8117132867132868,
+          "patient_macro_f1": 0.20091410053088232,
+          "patient_qwk": 0.1930332386455085,
+          "patient_misses": 42.2,
+          "patient_overcalls": 250.2,
+          "patient_cost": 0.8854895104895105,
+          "boundary_patient_correct": 114.8,
+          "both_wrong_boundary": 230.6,
+          "discordant_mae": 0.775627240143369,
+          "discordant_misses": 18.2,
+          "discordant_conflicts": 22.8,
+          "dino_patients": 458.0,
+          "sent_conflicts": 138.6,
+          "repaired_misses": 6.4,
+          "introduced_misses": 1.4,
+          "lower_cost": 48.0,
+          "higher_cost": 46.4,
+          "new_vs_direct": 158.2,
+          "gain_added": 1.0,
+          "gain_removed": -15.8,
+          "zero_recall": 0.10724458204334367
+        },
+        "full": {
+          "inconsistent": 797.4,
+          "boundary_disagreement": 118.4,
+          "eye_mae": 0.9829545454545455,
+          "eye_error": 0.5859265734265734,
+          "eye_macro_f1": 0.2566770467900687,
+          "eye_qwk": 0.22040675774692256,
+          "eye_misses": 109.6,
+          "eye_overcalls": 372.8,
+          "eye_cost": 0.6817307692307693,
+          "patient_mae": 1.2401223776223775,
+          "patient_error": 0.810402097902098,
+          "patient_macro_f1": 0.20606970427364368,
+          "patient_qwk": 0.19464412221823815,
+          "patient_misses": 44.6,
+          "patient_overcalls": 231.0,
+          "patient_cost": 0.8883741258741258,
+          "boundary_patient_correct": 80.4,
+          "both_wrong_boundary": 237.6,
+          "discordant_mae": 0.7734767025089605,
+          "discordant_misses": 19.4,
+          "discordant_conflicts": 14.8,
+          "dino_patients": 458.0,
+          "sent_conflicts": 199.4,
+          "repaired_misses": 6.4,
+          "introduced_misses": 3.8,
+          "lower_cost": 54.0,
+          "higher_cost": 50.0,
+          "new_vs_direct": 190.4,
+          "gain_added": 2.8,
+          "gain_removed": -7.4,
+          "zero_recall": 0.10575851393188855
+        }
+      },
+      "confusion": {
+        "atto": [
+          [
+            178.0,
+            663.4,
+            617.0,
+            134.0,
+            22.6
+          ],
+          [
+            15.8,
+            68.8,
+            86.0,
+            11.8,
+            3.6
+          ],
+          [
+            29.0,
+            119.0,
+            139.8,
+            56.8,
+            21.4
+          ],
+          [
+            0.8,
+            5.4,
+            23.0,
+            27.0,
+            6.8
+          ],
+          [
+            3.6,
+            3.8,
+            10.6,
+            21.2,
+            18.8
+          ]
+        ],
+        "dino": [
+          [
+            206.0,
+            622.8,
+            750.4,
+            33.2,
+            2.6
+          ],
+          [
+            17.8,
+            83.2,
+            83.2,
+            1.0,
+            0.8
+          ],
+          [
+            28.6,
+            96.8,
+            199.6,
+            39.0,
+            2.0
+          ],
+          [
+            1.0,
+            5.8,
+            35.2,
+            20.8,
+            0.2
+          ],
+          [
+            1.8,
+            3.8,
+            17.0,
+            30.0,
+            5.4
+          ]
+        ],
+        "confidence": [
+          [
+            151.0,
+            678.8,
+            673.6,
+            98.2,
+            13.4
+          ],
+          [
+            14.6,
+            73.4,
+            90.2,
+            6.2,
+            1.6
+          ],
+          [
+            25.4,
+            116.8,
+            163.0,
+            47.4,
+            13.4
+          ],
+          [
+            0.4,
+            5.4,
+            29.4,
+            23.6,
+            4.2
+          ],
+          [
+            2.6,
+            4.4,
+            12.0,
+            23.8,
+            15.2
+          ]
+        ],
+        "direct": [
+          [
+            150.8,
+            692.4,
+            629.6,
+            124.6,
+            17.6
+          ],
+          [
+            13.6,
+            74.2,
+            86.2,
+            9.6,
+            2.4
+          ],
+          [
+            26.4,
+            115.8,
+            148.8,
+            58.2,
+            16.8
+          ],
+          [
+            0.6,
+            5.6,
+            23.6,
+            28.0,
+            5.2
+          ],
+          [
+            2.0,
+            4.4,
+            7.6,
+            25.4,
+            18.6
+          ]
+        ],
+        "boundary_first": [
+          [
+            148.6,
+            694.6,
+            641.2,
+            113.6,
+            17.0
+          ],
+          [
+            12.4,
+            74.2,
+            87.0,
+            8.8,
+            3.6
+          ],
+          [
+            24.6,
+            118.8,
+            149.8,
+            54.0,
+            18.8
+          ],
+          [
+            0.6,
+            6.6,
+            23.4,
+            26.4,
+            6.0
+          ],
+          [
+            0.8,
+            3.8,
+            10.2,
+            24.0,
+            19.2
+          ]
+        ],
+        "eye_warning": [
+          [
+            146.2,
+            688.2,
+            627.2,
+            134.4,
+            19.0
+          ],
+          [
+            11.6,
+            73.0,
+            87.2,
+            10.8,
+            3.4
+          ],
+          [
+            24.4,
+            117.6,
+            143.2,
+            60.8,
+            20.0
+          ],
+          [
+            0.6,
+            6.2,
+            20.8,
+            29.4,
+            6.0
+          ],
+          [
+            0.6,
+            3.8,
+            8.6,
+            26.0,
+            19.0
+          ]
+        ],
+        "patient": [
+          [
+            175.4,
+            707.0,
+            573.8,
+            139.6,
+            19.2
+          ],
+          [
+            16.6,
+            78.0,
+            76.8,
+            11.4,
+            3.2
+          ],
+          [
+            28.4,
+            122.2,
+            132.2,
+            64.6,
+            18.6
+          ],
+          [
+            0.6,
+            6.8,
+            19.6,
+            30.4,
+            5.6
+          ],
+          [
+            3.0,
+            4.6,
+            7.4,
+            26.8,
+            16.2
+          ]
+        ],
+        "eyes": [
+          [
+            173.2,
+            716.6,
+            571.8,
+            137.8,
+            15.6
+          ],
+          [
+            15.8,
+            78.0,
+            78.2,
+            10.8,
+            3.2
+          ],
+          [
+            28.0,
+            121.8,
+            133.4,
+            65.2,
+            17.6
+          ],
+          [
+            0.6,
+            7.2,
+            19.4,
+            30.0,
+            5.8
+          ],
+          [
+            2.6,
+            4.4,
+            8.0,
+            26.8,
+            16.2
+          ]
+        ],
+        "full": [
+          [
+            170.8,
+            710.0,
+            594.0,
+            124.8,
+            15.4
+          ],
+          [
+            14.4,
+            77.4,
+            81.0,
+            10.0,
+            3.2
+          ],
+          [
+            27.4,
+            121.0,
+            140.0,
+            60.2,
+            17.4
+          ],
+          [
+            0.8,
+            7.0,
+            21.4,
+            28.2,
+            5.6
+          ],
+          [
+            2.0,
+            4.2,
+            9.2,
+            25.2,
+            17.4
+          ]
+        ]
+      },
+      "grade_zero": {
+        "both_wrong": 0.7799380804953561,
+        "atto_only_wrong": 0.10984520123839009,
+        "dino_only_wrong": 0.0925077399380805,
+        "both_correct": 0.017708978328173374
+      }
+    },
+    "eyepacs_strict": {
+      "sample": {
+        "patients": 1216,
+        "patient_grades": [
+          871,
+          92,
+          190,
+          29,
+          34
+        ],
+        "eye_grades": [
+          1837,
+          155,
+          336,
+          49,
+          55
+        ],
+        "discordant": 146
+      },
+      "means": {
+        "atto": {
+          "inconsistent": 455.4,
+          "boundary_disagreement": 175.2,
+          "eye_mae": 1.1327302631578948,
+          "eye_error": 0.6152960526315789,
+          "eye_macro_f1": 0.24301468594358874,
+          "eye_qwk": 0.1792119753818981,
+          "eye_misses": 46.8,
+          "eye_overcalls": 355.2,
+          "eye_cost": 0.6922697368421054,
+          "patient_mae": 1.3674342105263158,
+          "patient_error": 0.8003289473684211,
+          "patient_macro_f1": 0.1957161333870176,
+          "patient_qwk": 0.16266394045670432,
+          "patient_misses": 21.6,
+          "patient_overcalls": 168.8,
+          "patient_cost": 0.8713815789473683,
+          "boundary_patient_correct": 136.2,
+          "both_wrong_boundary": 151.4,
+          "discordant_mae": 0.8273972602739725,
+          "discordant_misses": 10.8,
+          "discordant_conflicts": 23.8,
+          "dino_patients": 0.0,
+          "sent_conflicts": 0.0,
+          "repaired_misses": 0.0,
+          "introduced_misses": 0.0,
+          "lower_cost": 0.0,
+          "higher_cost": 0.0,
+          "new_vs_direct": 0.0,
+          "gain_added": 0.0,
+          "gain_removed": -3.6,
+          "zero_recall": 0.12123995407577497
+        },
+        "dino": {
+          "inconsistent": 424.2,
+          "boundary_disagreement": 73.0,
+          "eye_mae": 0.9509868421052632,
+          "eye_error": 0.5762335526315789,
+          "eye_macro_f1": 0.24034210594577937,
+          "eye_qwk": 0.22785914178535643,
+          "eye_misses": 66.0,
+          "eye_overcalls": 99.8,
+          "eye_cost": 0.6847861842105264,
+          "patient_mae": 1.2463815789473682,
+          "patient_error": 0.7921052631578946,
+          "patient_macro_f1": 0.1861813039495786,
+          "patient_qwk": 0.16516659836424089,
+          "patient_misses": 34.0,
+          "patient_overcalls": 58.4,
+          "patient_cost": 0.9039473684210527,
+          "boundary_patient_correct": 47.6,
+          "both_wrong_boundary": 67.0,
+          "discordant_mae": 0.7465753424657533,
+          "discordant_misses": 18.4,
+          "discordant_conflicts": 9.4,
+          "dino_patients": 1216.0,
+          "sent_conflicts": 175.2,
+          "repaired_misses": 5.8,
+          "introduced_misses": 18.2,
+          "lower_cost": 161.6,
+          "higher_cost": 155.6,
+          "new_vs_direct": 972.0,
+          "gain_added": -36.0,
+          "gain_removed": 0.0,
+          "zero_recall": 0.11733639494833525
+        },
+        "confidence": {
+          "inconsistent": 396.4,
+          "boundary_disagreement": 130.4,
+          "eye_mae": 1.1072368421052632,
+          "eye_error": 0.6199013157894736,
+          "eye_macro_f1": 0.24589461738198132,
+          "eye_qwk": 0.1788154073598451,
+          "eye_misses": 51.6,
+          "eye_overcalls": 265.0,
+          "eye_cost": 0.7047697368421052,
+          "patient_mae": 1.3370065789473684,
+          "patient_error": 0.805921052631579,
+          "patient_macro_f1": 0.1956880563837995,
+          "patient_qwk": 0.1612624072902544,
+          "patient_misses": 24.8,
+          "patient_overcalls": 127.6,
+          "patient_cost": 0.8875,
+          "boundary_patient_correct": 102.2,
+          "both_wrong_boundary": 124.2,
+          "discordant_mae": 0.7863013698630137,
+          "discordant_misses": 13.0,
+          "discordant_conflicts": 16.6,
+          "dino_patients": 244.0,
+          "sent_conflicts": 64.0,
+          "repaired_misses": 1.4,
+          "introduced_misses": 4.6,
+          "lower_cost": 34.8,
+          "higher_cost": 41.8,
+          "new_vs_direct": 107.4,
+          "gain_added": -13.8,
+          "gain_removed": 2.2,
+          "zero_recall": 0.1060849598163031
+        },
+        "direct": {
+          "inconsistent": 394.4,
+          "boundary_disagreement": 103.8,
+          "eye_mae": 1.0959703947368422,
+          "eye_error": 0.6196546052631579,
+          "eye_macro_f1": 0.2475445649371017,
+          "eye_qwk": 0.1955287667224454,
+          "eye_misses": 47.6,
+          "eye_overcalls": 266.4,
+          "eye_cost": 0.6979440789473685,
+          "patient_mae": 1.3580592105263158,
+          "patient_error": 0.8092105263157894,
+          "patient_macro_f1": 0.19480377997122306,
+          "patient_qwk": 0.17210343888770338,
+          "patient_misses": 19.8,
+          "patient_overcalls": 163.4,
+          "patient_cost": 0.8743421052631579,
+          "boundary_patient_correct": 69.2,
+          "both_wrong_boundary": 148.6,
+          "discordant_mae": 0.7863013698630137,
+          "discordant_misses": 10.0,
+          "discordant_conflicts": 12.4,
+          "dino_patients": 244.0,
+          "sent_conflicts": 89.8,
+          "repaired_misses": 2.8,
+          "introduced_misses": 1.0,
+          "lower_cost": 25.8,
+          "higher_cost": 34.8,
+          "new_vs_direct": 0.0,
+          "gain_added": 0.0,
+          "gain_removed": 0.0,
+          "zero_recall": 0.10838117106773823
+        },
+        "boundary_first": {
+          "inconsistent": 340.8,
+          "boundary_disagreement": 22.8,
+          "eye_mae": 1.0641447368421053,
+          "eye_error": 0.6097861842105263,
+          "eye_macro_f1": 0.25496478053840976,
+          "eye_qwk": 0.21172674874626005,
+          "eye_misses": 48.6,
+          "eye_overcalls": 233.2,
+          "eye_cost": 0.6897203947368421,
+          "patient_mae": 1.354934210526316,
+          "patient_error": 0.8082236842105264,
+          "patient_macro_f1": 0.19599762971054652,
+          "patient_qwk": 0.1749963448824145,
+          "patient_misses": 21.4,
+          "patient_overcalls": 154.2,
+          "patient_cost": 0.8786184210526315,
+          "boundary_patient_correct": 14.0,
+          "both_wrong_boundary": 166.8,
+          "discordant_mae": 0.784931506849315,
+          "discordant_misses": 10.8,
+          "discordant_conflicts": 2.2,
+          "dino_patients": 244.0,
+          "sent_conflicts": 175.2,
+          "repaired_misses": 3.2,
+          "introduced_misses": 3.0,
+          "lower_cost": 28.2,
+          "higher_cost": 36.6,
+          "new_vs_direct": 85.4,
+          "gain_added": -3.2,
+          "gain_removed": 2.0,
+          "zero_recall": 0.1058553386911596
+        },
+        "eye_warning": {
+          "inconsistent": 364.8,
+          "boundary_disagreement": 54.6,
+          "eye_mae": 1.0634868421052632,
+          "eye_error": 0.609046052631579,
+          "eye_macro_f1": 0.2553286368202191,
+          "eye_qwk": 0.20972013953763868,
+          "eye_misses": 49.0,
+          "eye_overcalls": 226.8,
+          "eye_cost": 0.6896381578947368,
+          "patient_mae": 1.3789473684210527,
+          "patient_error": 0.8133223684210525,
+          "patient_macro_f1": 0.19147412101559777,
+          "patient_qwk": 0.17282917762367384,
+          "patient_misses": 18.2,
+          "patient_overcalls": 178.6,
+          "patient_cost": 0.8731907894736842,
+          "boundary_patient_correct": 16.8,
+          "both_wrong_boundary": 159.0,
+          "discordant_mae": 0.784931506849315,
+          "discordant_misses": 9.0,
+          "discordant_conflicts": 6.2,
+          "dino_patients": 244.0,
+          "sent_conflicts": 141.2,
+          "repaired_misses": 3.6,
+          "introduced_misses": 0.2,
+          "lower_cost": 24.4,
+          "higher_cost": 38.0,
+          "new_vs_direct": 56.2,
+          "gain_added": 1.8,
+          "gain_removed": 0.4,
+          "zero_recall": 0.10332950631458093
+        },
+        "patient": {
+          "inconsistent": 419.0,
+          "boundary_disagreement": 110.8,
+          "eye_mae": 1.090049342105263,
+          "eye_error": 0.615953947368421,
+          "eye_macro_f1": 0.23985942241950084,
+          "eye_qwk": 0.19119254874508512,
+          "eye_misses": 49.2,
+          "eye_overcalls": 278.6,
+          "eye_cost": 0.696875,
+          "patient_mae": 1.3496710526315787,
+          "patient_error": 0.8054276315789475,
+          "patient_macro_f1": 0.18665616878923924,
+          "patient_qwk": 0.16985781105318892,
+          "patient_misses": 19.4,
+          "patient_overcalls": 175.6,
+          "patient_cost": 0.8692434210526316,
+          "boundary_patient_correct": 71.4,
+          "both_wrong_boundary": 155.6,
+          "discordant_mae": 0.8287671232876711,
+          "discordant_misses": 10.8,
+          "discordant_conflicts": 13.8,
+          "dino_patients": 244.0,
+          "sent_conflicts": 81.6,
+          "repaired_misses": 3.0,
+          "introduced_misses": 0.8,
+          "lower_cost": 21.8,
+          "higher_cost": 26.2,
+          "new_vs_direct": 64.0,
+          "gain_added": 1.6,
+          "gain_removed": -4.6,
+          "zero_recall": 0.12009184845005741
+        },
+        "eyes": {
+          "inconsistent": 415.0,
+          "boundary_disagreement": 112.8,
+          "eye_mae": 1.0861842105263158,
+          "eye_error": 0.6143092105263158,
+          "eye_macro_f1": 0.24319886415238923,
+          "eye_qwk": 0.19586843490164835,
+          "eye_misses": 49.2,
+          "eye_overcalls": 280.2,
+          "eye_cost": 0.6952302631578947,
+          "patient_mae": 1.3411184210526315,
+          "patient_error": 0.8041118421052632,
+          "patient_macro_f1": 0.19128634833993094,
+          "patient_qwk": 0.1744207473538883,
+          "patient_misses": 19.4,
+          "patient_overcalls": 171.2,
+          "patient_cost": 0.8679276315789475,
+          "boundary_patient_correct": 75.4,
+          "both_wrong_boundary": 153.2,
+          "discordant_mae": 0.8082191780821917,
+          "discordant_misses": 10.4,
+          "discordant_conflicts": 14.0,
+          "dino_patients": 244.0,
+          "sent_conflicts": 81.0,
+          "repaired_misses": 3.0,
+          "introduced_misses": 0.8,
+          "lower_cost": 24.6,
+          "higher_cost": 27.4,
+          "new_vs_direct": 81.6,
+          "gain_added": 3.4,
+          "gain_removed": -4.4,
+          "zero_recall": 0.11986222732491389
+        },
+        "full": {
+          "inconsistent": 389.6,
+          "boundary_disagreement": 80.0,
+          "eye_mae": 1.0804276315789472,
+          "eye_error": 0.6134868421052632,
+          "eye_macro_f1": 0.2483023415997237,
+          "eye_qwk": 0.20247959606597127,
+          "eye_misses": 48.8,
+          "eye_overcalls": 267.2,
+          "eye_cost": 0.69375,
+          "patient_mae": 1.3355263157894737,
+          "patient_error": 0.8013157894736842,
+          "patient_macro_f1": 0.1978874656083182,
+          "patient_qwk": 0.1773659193953713,
+          "patient_misses": 20.6,
+          "patient_overcalls": 161.2,
+          "patient_cost": 0.8690789473684211,
+          "boundary_patient_correct": 56.0,
+          "both_wrong_boundary": 157.8,
+          "discordant_mae": 0.795890410958904,
+          "discordant_misses": 10.8,
+          "discordant_conflicts": 9.2,
+          "dino_patients": 244.0,
+          "sent_conflicts": 115.0,
+          "repaired_misses": 2.8,
+          "introduced_misses": 1.8,
+          "lower_cost": 28.6,
+          "higher_cost": 28.4,
+          "new_vs_direct": 107.2,
+          "gain_added": 4.2,
+          "gain_removed": -2.2,
+          "zero_recall": 0.1182548794489093
+        }
+      },
+      "confusion": {
+        "atto": [
+          [
+            105.6,
+            264.0,
+            394.8,
+            90.4,
+            16.2
+          ],
+          [
+            10.0,
+            26.4,
+            43.8,
+            8.4,
+            3.4
+          ],
+          [
+            17.2,
+            36.4,
+            86.0,
+            35.2,
+            15.2
+          ],
+          [
+            0.0,
+            2.2,
+            10.2,
+            13.6,
+            3.0
+          ],
+          [
+            2.0,
+            2.4,
+            4.8,
+            13.6,
+            11.2
+          ]
+        ],
+        "dino": [
+          [
+            102.2,
+            287.8,
+            453.4,
+            25.2,
+            2.4
+          ],
+          [
+            12.2,
+            30.0,
+            48.2,
+            0.8,
+            0.8
+          ],
+          [
+            16.2,
+            36.2,
+            108.4,
+            28.2,
+            1.0
+          ],
+          [
+            0.2,
+            1.8,
+            18.6,
+            8.4,
+            0.0
+          ],
+          [
+            1.8,
+            2.6,
+            9.0,
+            16.8,
+            3.8
+          ]
+        ],
+        "confidence": [
+          [
+            92.4,
+            272.8,
+            426.4,
+            69.2,
+            10.2
+          ],
+          [
+            10.4,
+            26.2,
+            49.0,
+            4.8,
+            1.6
+          ],
+          [
+            15.8,
+            35.8,
+            96.6,
+            32.2,
+            9.6
+          ],
+          [
+            0.0,
+            2.4,
+            13.4,
+            11.2,
+            2.0
+          ],
+          [
+            1.4,
+            2.8,
+            4.8,
+            15.4,
+            9.6
+          ]
+        ],
+        "direct": [
+          [
+            94.4,
+            280.0,
+            395.4,
+            88.0,
+            13.2
+          ],
+          [
+            8.8,
+            28.2,
+            45.4,
+            7.2,
+            2.4
+          ],
+          [
+            16.8,
+            35.8,
+            84.8,
+            39.0,
+            13.6
+          ],
+          [
+            0.0,
+            2.2,
+            10.4,
+            13.6,
+            2.8
+          ],
+          [
+            1.2,
+            2.2,
+            3.8,
+            15.8,
+            11.0
+          ]
+        ],
+        "boundary_first": [
+          [
+            92.2,
+            278.0,
+            407.0,
+            79.6,
+            14.2
+          ],
+          [
+            7.6,
+            28.8,
+            45.4,
+            6.8,
+            3.4
+          ],
+          [
+            15.2,
+            36.4,
+            88.2,
+            36.4,
+            13.8
+          ],
+          [
+            0.0,
+            2.8,
+            11.0,
+            12.4,
+            2.8
+          ],
+          [
+            0.4,
+            2.2,
+            5.0,
+            14.8,
+            11.6
+          ]
+        ],
+        "eye_warning": [
+          [
+            90.0,
+            276.8,
+            393.0,
+            95.4,
+            15.8
+          ],
+          [
+            7.4,
+            27.8,
+            45.0,
+            8.4,
+            3.4
+          ],
+          [
+            14.8,
+            36.4,
+            83.2,
+            40.8,
+            14.8
+          ],
+          [
+            0.0,
+            2.4,
+            9.2,
+            14.6,
+            2.8
+          ],
+          [
+            0.4,
+            2.0,
+            4.2,
+            16.0,
+            11.4
+          ]
+        ],
+        "patient": [
+          [
+            104.6,
+            290.2,
+            367.2,
+            94.6,
+            14.4
+          ],
+          [
+            10.0,
+            30.0,
+            40.4,
+            8.4,
+            3.2
+          ],
+          [
+            17.4,
+            39.2,
+            78.4,
+            41.4,
+            13.6
+          ],
+          [
+            0.0,
+            2.6,
+            9.4,
+            14.4,
+            2.6
+          ],
+          [
+            1.8,
+            2.8,
+            2.8,
+            17.4,
+            9.2
+          ]
+        ],
+        "eyes": [
+          [
+            104.4,
+            291.6,
+            369.2,
+            93.6,
+            12.2
+          ],
+          [
+            10.6,
+            30.0,
+            40.2,
+            8.0,
+            3.2
+          ],
+          [
+            17.4,
+            38.6,
+            79.8,
+            41.4,
+            12.8
+          ],
+          [
+            0.0,
+            2.8,
+            9.2,
+            14.6,
+            2.4
+          ],
+          [
+            1.4,
+            2.4,
+            3.6,
+            17.2,
+            9.4
+          ]
+        ],
+        "full": [
+          [
+            103.0,
+            288.2,
+            380.8,
+            86.8,
+            12.2
+          ],
+          [
+            9.8,
+            30.4,
+            41.2,
+            7.4,
+            3.2
+          ],
+          [
+            16.8,
+            37.4,
+            84.2,
+            39.0,
+            12.6
+          ],
+          [
+            0.0,
+            3.0,
+            9.6,
+            13.6,
+            2.8
+          ],
+          [
+            1.0,
+            2.4,
+            4.6,
+            15.6,
+            10.4
+          ]
+        ]
+      },
+      "grade_zero": {
+        "both_wrong": 0.7791044776119403,
+        "atto_only_wrong": 0.09965556831228473,
+        "dino_only_wrong": 0.10355912743972445,
+        "both_correct": 0.017680826636050518
+      }
+    }
+  },
+  "decomposition": {
+    "eyepacs": {
+      "atto": {
+        "patient_error": {
+          "total": 0.497013986013986,
+          "components": {
+            "fields": 0.05000000000000003,
+            "mix": -0.03224968119758859,
+            "within_grade": 0.47926366721157454
+          },
+          "by_grade": {
+            "fields": [
+              0.014000000000000023,
+              0.01299999999999999,
+              -0.0040000000000000036,
+              0.026000000000000002,
+              0.001000000000000012
+            ],
+            "mix": [
+              0.19409078279821312,
+              -0.05906276317768254,
+              -0.022180026940272844,
+              -0.09411663336663338,
+              -0.050981040511212924
+            ],
+            "within_grade": [
+              0.41396865776122743,
+              0.03728653940145876,
+              0.023043663303909202,
+              0.005850899100899095,
+              -0.0008860923559199446
+            ]
+          }
+        },
+        "patient_cost": {
+          "total": 0.21153146853146854,
+          "components": {
+            "fields": 0.186,
+            "mix": -0.44626529728648046,
+            "within_grade": 0.47179676581794905
+          },
+          "by_grade": {
+            "fields": [
+              0.014000000000000023,
+              0.01299999999999999,
+              -0.0040000000000000036,
+              0.11799999999999998,
+              0.04500000000000002
+            ],
+            "mix": [
+              0.19409078279821312,
+              -0.05906276317768254,
+              -0.022180026940272844,
+              -0.4005842629592629,
+              -0.1585290270074753
+            ],
+            "within_grade": [
+              0.41396865776122743,
+              0.03728653940145876,
+              0.023043663303909202,
+              0.02336747974247975,
+              -0.025869574391126127
+            ]
+          }
+        }
+      },
+      "dino": {
+        "patient_error": {
+          "total": 0.40891258741258746,
+          "components": {
+            "fields": 0.013000000000000055,
+            "mix": -0.040891246926088656,
+            "within_grade": 0.436803834338676
+          },
+          "by_grade": {
+            "fields": [
+              -0.0019999999999999797,
+              0.01100000000000001,
+              -0.016999999999999994,
+              0.02200000000000002,
+              -0.0010000000000000009
+            ],
+            "mix": [
+              0.19598394278580034,
+              -0.06277712140010527,
+              -0.018609148706484772,
+              -0.10260300810300813,
+              -0.052885911502290814
+            ],
+            "within_grade": [
+              0.39183773553587786,
+              0.006707191330175207,
+              -0.0036635785662425015,
+              0.01704706404706405,
+              0.024875421991801303
+            ]
+          }
+        },
+        "patient_cost": {
+          "total": 0.21784965034965031,
+          "components": {
+            "fields": 0.06500000000000002,
+            "mix": -0.47811307394963987,
+            "within_grade": 0.63096272429929
+          },
+          "by_grade": {
+            "fields": [
+              -0.0019999999999999797,
+              0.01100000000000001,
+              -0.016999999999999994,
+              0.06999999999999998,
+              0.0030000000000000027
+            ],
+            "mix": [
+              0.19598394278580034,
+              -0.06277712140010527,
+              -0.018609148706484772,
+              -0.4532819125319126,
+              -0.13942883409693757
+            ],
+            "within_grade": [
+              0.39183773553587786,
+              0.006707191330175207,
+              -0.0036635785662425015,
+              0.16115254190254188,
+              0.07492883409693755
+            ]
+          }
+        }
+      },
+      "confidence": {
+        "patient_error": {
+          "total": 0.5077237762237765,
+          "components": {
+            "fields": 0.02499999999999998,
+            "mix": -0.027992762980313182,
+            "within_grade": 0.5107165392040894
+          },
+          "by_grade": {
+            "fields": [
+              0.007999999999999985,
+              0.008000000000000007,
+              -0.018999999999999996,
+              0.030999999999999986,
+              -0.0030000000000000027
+            ],
+            "mix": [
+              0.1934248260769159,
+              -0.05729812391909167,
+              -0.020410722133058213,
+              -0.09488998848373849,
+              -0.048818754521340726
+            ],
+            "within_grade": [
+              0.4324353137832241,
+              0.03451141063237834,
+              0.01613449835683442,
+              0.01711026820401821,
+              0.01052504822763444
+            ]
+          }
+        },
+        "patient_cost": {
+          "total": 0.2744790209790211,
+          "components": {
+            "fields": 0.11299999999999992,
+            "mix": -0.44180713778175695,
+            "within_grade": 0.603286158760778
+          },
+          "by_grade": {
+            "fields": [
+              0.007999999999999985,
+              0.008000000000000007,
+              -0.018999999999999996,
+              0.11499999999999999,
+              0.0009999999999999343
+            ],
+            "mix": [
+              0.1934248260769159,
+              -0.05729812391909167,
+              -0.020410722133058213,
+              -0.4135122967310467,
+              -0.14401082107547625
+            ],
+            "within_grade": [
+              0.4324353137832241,
+              0.03451141063237834,
+              0.01613449835683442,
+              0.105271037989788,
+              0.014933897998553186
+            ]
+          }
+        }
+      },
+      "direct": {
+        "patient_error": {
+          "total": 0.5262587412587412,
+          "components": {
+            "fields": 0.04499999999999998,
+            "mix": -0.01762692643352933,
+            "within_grade": 0.4988856676922705
+          },
+          "by_grade": {
+            "fields": [
+              0.007999999999999985,
+              0.014999999999999993,
+              -0.013000000000000012,
+              0.03400000000000001,
+              0.0010000000000000009
+            ],
+            "mix": [
+              0.19344995651922894,
+              -0.057933138769832325,
+              -0.022388405651725327,
+              -0.08412461149961152,
+              -0.046630727031589096
+            ],
+            "within_grade": [
+              0.4324975959283235,
+              0.03179677513346869,
+              0.012318475581795241,
+              0.015421814296814294,
+              0.006851006751868818
+            ]
+          }
+        },
+        "patient_cost": {
+          "total": 0.36283216783216776,
+          "components": {
+            "fields": 0.13700000000000007,
+            "mix": -0.35440896288366924,
+            "within_grade": 0.580241130715837
+          },
+          "by_grade": {
+            "fields": [
+              0.007999999999999985,
+              0.014999999999999993,
+              -0.013000000000000012,
+              0.11000000000000006,
+              0.01700000000000004
+            ],
+            "mix": [
+              0.19344995651922894,
+              -0.057933138769832325,
+              -0.022388405651725327,
+              -0.3490363802863803,
+              -0.11850099469496023
+            ],
+            "within_grade": [
+              0.4324975959283235,
+              0.03179677513346869,
+              0.012318475581795241,
+              0.0964314851814852,
+              0.007196798890764382
+            ]
+          }
+        }
+      },
+      "boundary_first": {
+        "patient_error": {
+          "total": 0.5212202797202796,
+          "components": {
+            "fields": 0.04900000000000008,
+            "mix": -0.020597741901524698,
+            "within_grade": 0.4928180216218044
+          },
+          "by_grade": {
+            "fields": [
+              0.013000000000000034,
+              0.02100000000000002,
+              -0.013000000000000012,
+              0.031000000000000028,
+              -0.002999999999999992
+            ],
+            "mix": [
+              0.19575567460145635,
+              -0.0585266702383638,
+              -0.022133538251366106,
+              -0.09019510697635699,
+              -0.04549810103689415
+            ],
+            "within_grade": [
+              0.42815341630763454,
+              0.030390306602000136,
+              0.013626545244373144,
+              0.013191610472860469,
+              0.007456142994936095
+            ]
+          }
+        },
+        "patient_cost": {
+          "total": 0.32059090909090904,
+          "components": {
+            "fields": 0.14500000000000005,
+            "mix": -0.38302195992488064,
+            "within_grade": 0.5586128690157898
+          },
+          "by_grade": {
+            "fields": [
+              0.013000000000000034,
+              0.02100000000000002,
+              -0.013000000000000012,
+              0.10699999999999998,
+              0.017000000000000015
+            ],
+            "mix": [
+              0.19575567460145635,
+              -0.0585266702383638,
+              -0.022133538251366106,
+              -0.38018274433899435,
+              -0.11793468169761273
+            ],
+            "within_grade": [
+              0.42815341630763454,
+              0.030390306602000136,
+              0.013626545244373144,
+              0.07267575133200133,
+              0.013766849529780554
+            ]
+          }
+        }
+      },
+      "eye_warning": {
+        "patient_error": {
+          "total": 0.5284545454545455,
+          "components": {
+            "fields": 0.04599999999999999,
+            "mix": -0.015069606955794596,
+            "within_grade": 0.49752415241034015
+          },
+          "by_grade": {
+            "fields": [
+              0.009000000000000008,
+              0.015999999999999993,
+              -0.011000000000000032,
+              0.03500000000000001,
+              -0.002999999999999992
+            ],
+            "mix": [
+              0.19470438443135818,
+              -0.05861282803218288,
+              -0.02289485889793267,
+              -0.08263949592074595,
+              -0.045626808536291294
+            ],
+            "within_grade": [
+              0.4322536575266838,
+              0.03200093992029478,
+              0.01327248127555507,
+              0.012324810606060613,
+              0.007672263081745838
+            ]
+          }
+        },
+        "patient_cost": {
+          "total": 0.3514335664335665,
+          "components": {
+            "fields": 0.13000000000000003,
+            "mix": -0.33769560308610114,
+            "within_grade": 0.5591291695196676
+          },
+          "by_grade": {
+            "fields": [
+              0.009000000000000008,
+              0.015999999999999993,
+              -0.011000000000000032,
+              0.11900000000000005,
+              -0.0029999999999999805
+            ],
+            "mix": [
+              0.19470438443135818,
+              -0.05861282803218288,
+              -0.02289485889793267,
+              -0.3389553883616384,
+              -0.11193691222570534
+            ],
+            "within_grade": [
+              0.4322536575266838,
+              0.03200093992029478,
+              0.01327248127555507,
+              0.07289245129870128,
+              0.008709639498432587
+            ]
+          }
+        }
+      },
+      "patient": {
+        "patient_error": {
+          "total": 0.5131013986013984,
+          "components": {
+            "fields": 0.04100000000000002,
+            "mix": -0.012281473949056737,
+            "within_grade": 0.48438287255045515
+          },
+          "by_grade": {
+            "fields": [
+              0.014000000000000023,
+              0.015999999999999993,
+              -0.009000000000000008,
+              0.027000000000000003,
+              -0.006999999999999996
+            ],
+            "mix": [
+              0.19306462307042796,
+              -0.05583025039476653,
+              -0.02449735135083496,
+              -0.07609677475302476,
+              -0.048921720520858455
+            ],
+            "within_grade": [
+              0.41813118112537606,
+              0.031033047597563722,
+              0.009682666036149645,
+              0.01734502650127651,
+              0.008190951290089215
+            ]
+          }
+        },
+        "patient_cost": {
+          "total": 0.3705279720279717,
+          "components": {
+            "fields": 0.10900000000000003,
+            "mix": -0.3158432742177536,
+            "within_grade": 0.5773712462457254
+          },
+          "by_grade": {
+            "fields": [
+              0.014000000000000023,
+              0.015999999999999993,
+              -0.009000000000000008,
+              0.08300000000000002,
+              0.0050000000000000044
+            ],
+            "mix": [
+              0.19306462307042796,
+              -0.05583025039476653,
+              -0.02449735135083496,
+              -0.30670716436341444,
+              -0.12187313117916566
+            ],
+            "within_grade": [
+              0.41813118112537606,
+              0.031033047597563722,
+              0.009682666036149645,
+              0.10315821331446333,
+              0.015366138172172644
+            ]
+          }
+        }
+      },
+      "eyes": {
+        "patient_error": {
+          "total": 0.5137132867132868,
+          "components": {
+            "fields": 0.045,
+            "mix": -0.015011027346260676,
+            "within_grade": 0.48372431405954724
+          },
+          "by_grade": {
+            "fields": [
+              0.015000000000000013,
+              0.014999999999999993,
+              -0.009000000000000008,
+              0.028000000000000004,
+              -0.0040000000000000036
+            ],
+            "mix": [
+              0.19266463019694438,
+              -0.05612701612903226,
+              -0.024431720260613687,
+              -0.0770754453879454,
+              -0.050041475765613706
+            ],
+            "within_grade": [
+              0.42049271246039815,
+              0.030329813331829453,
+              0.009092559421452874,
+              0.017498522311022315,
+              0.006310706534844466
+            ]
+          }
+        },
+        "patient_cost": {
+          "total": 0.3634895104895104,
+          "components": {
+            "fields": 0.12499999999999999,
+            "mix": -0.32713287867500856,
+            "within_grade": 0.5656223891645189
+          },
+          "by_grade": {
+            "fields": [
+              0.015000000000000013,
+              0.014999999999999993,
+              -0.009000000000000008,
+              0.09200000000000003,
+              0.011999999999999967
+            ],
+            "mix": [
+              0.19266463019694438,
+              -0.05612701612903226,
+              -0.024431720260613687,
+              -0.3087808510933511,
+              -0.13045792138895587
+            ],
+            "within_grade": [
+              0.42049271246039815,
+              0.030329813331829453,
+              0.009092559421452874,
+              0.10475637556887556,
+              0.0009509283819628833
+            ]
+          }
+        }
+      },
+      "full": {
+        "patient_error": {
+          "total": 0.5004020979020978,
+          "components": {
+            "fields": 0.045000000000000026,
+            "mix": -0.022649253347741517,
+            "within_grade": 0.47805135124983944
+          },
+          "by_grade": {
+            "fields": [
+              0.014000000000000023,
+              0.020999999999999998,
+              -0.013000000000000012,
+              0.027000000000000024,
+              -0.0040000000000000036
+            ],
+            "mix": [
+              0.19364262324362944,
+              -0.05869260376720055,
+              -0.023069875138522697,
+              -0.08600667041292043,
+              -0.048522727272727266
+            ],
+            "within_grade": [
+              0.4195636704626643,
+              0.025157638732235504,
+              0.014846098914746473,
+              0.01221646062271062,
+              0.006267482517482516
+            ]
+          }
+        },
+        "patient_cost": {
+          "total": 0.2903741258741257,
+          "components": {
+            "fields": 0.129,
+            "mix": -0.37630162492252694,
+            "within_grade": 0.5376757507966528
+          },
+          "by_grade": {
+            "fields": [
+              0.014000000000000023,
+              0.020999999999999998,
+              -0.013000000000000012,
+              0.09899999999999998,
+              0.008000000000000007
+            ],
+            "mix": [
+              0.19364262324362944,
+              -0.05869260376720055,
+              -0.023069875138522697,
+              -0.3597059433621934,
+              -0.1284758258982397
+            ],
+            "within_grade": [
+              0.4195636704626643,
+              0.025157638732235504,
+              0.014846098914746473,
+              0.07296468462093463,
+              0.0051436580660718535
+            ]
+          }
+        }
+      }
+    },
+    "eyepacs_strict": {
+      "atto": {
+        "patient_error": {
+          "total": 0.4863289473684212,
+          "components": {
+            "fields": 0.05000000000000003,
+            "mix": -0.0345116314219553,
+            "within_grade": 0.4708405787903764
+          },
+          "by_grade": {
+            "fields": [
+              0.014000000000000023,
+              0.01299999999999999,
+              -0.0040000000000000036,
+              0.026000000000000002,
+              0.001000000000000012
+            ],
+            "mix": [
+              0.19678248433943646,
+              -0.06702309782608697,
+              -0.02269243421052632,
+              -0.09257055353901997,
+              -0.04900803018575852
+            ],
+            "within_grade": [
+              0.4126583051342478,
+              0.04797046624713959,
+              0.010218749999999988,
+              0.0012350272232304826,
+              -0.001241969814241486
+            ]
+          }
+        },
+        "patient_cost": {
+          "total": 0.1893815789473685,
+          "components": {
+            "fields": 0.186,
+            "mix": -0.432938432292031,
+            "within_grade": 0.43632001123939956
+          },
+          "by_grade": {
+            "fields": [
+              0.014000000000000023,
+              0.01299999999999999,
+              -0.0040000000000000036,
+              0.11799999999999998,
+              0.04500000000000002
+            ],
+            "mix": [
+              0.19678248433943646,
+              -0.06702309782608697,
+              -0.02269243421052632,
+              -0.39293891787658797,
+              -0.14706646671826626
+            ],
+            "within_grade": [
+              0.4126583051342478,
+              0.04797046624713959,
+              0.010218749999999988,
+              0.002392865245009082,
+              -0.036920375386996905
+            ]
+          }
+        }
+      },
+      "dino": {
+        "patient_error": {
+          "total": 0.4261052631578948,
+          "components": {
+            "fields": 0.013000000000000055,
+            "mix": -0.04866170879814901,
+            "within_grade": 0.4617669719560437
+          },
+          "by_grade": {
+            "fields": [
+              -0.0019999999999999797,
+              0.01100000000000001,
+              -0.016999999999999994,
+              0.02200000000000002,
+              -0.0010000000000000009
+            ],
+            "mix": [
+              0.2031454153826012,
+              -0.07329426487414188,
+              -0.01978536184210527,
+              -0.10836343012704173,
+              -0.0503640673374613
+            ],
+            "within_grade": [
+              0.40109142672266196,
+              0.023281106979405032,
+              -0.008109374999999992,
+              0.02130421960072595,
+              0.024199593653250768
+            ]
+          }
+        },
+        "patient_cost": {
+          "total": 0.23394736842105268,
+          "components": {
+            "fields": 0.06500000000000002,
+            "mix": -0.5063830376654491,
+            "within_grade": 0.6753304060865019
+          },
+          "by_grade": {
+            "fields": [
+              -0.0019999999999999797,
+              0.01100000000000001,
+              -0.016999999999999994,
+              0.06999999999999998,
+              0.0030000000000000027
+            ],
+            "mix": [
+              0.2031454153826012,
+              -0.07329426487414188,
+              -0.01978536184210527,
+              -0.4819257032667877,
+              -0.1345231230650155
+            ],
+            "within_grade": [
+              0.40109142672266196,
+              0.023281106979405032,
+              -0.008109374999999992,
+              0.18262965063520875,
+              0.07643759674922601
+            ]
+          }
+        }
+      },
+      "confidence": {
+        "patient_error": {
+          "total": 0.4999210526315789,
+          "components": {
+            "fields": 0.02499999999999998,
+            "mix": -0.03427540076855477,
+            "within_grade": 0.5091964534001338
+          },
+          "by_grade": {
+            "fields": [
+              0.007999999999999985,
+              0.008000000000000007,
+              -0.018999999999999996,
+              0.030999999999999986,
+              -0.0030000000000000027
+            ],
+            "mix": [
+              0.19577403783209463,
+              -0.06684739702517165,
+              -0.020925164473684227,
+              -0.09589616889745917,
+              -0.04638070820433436
+            ],
+            "within_grade": [
+              0.4305220147994844,
+              0.04895923913043477,
+              0.004734374999999996,
+              0.015534326792196011,
+              0.009446497678018579
+            ]
+          }
+        },
+        "patient_cost": {
+          "total": 0.2534999999999997,
+          "components": {
+            "fields": 0.11299999999999992,
+            "mix": -0.4376130722482174,
+            "within_grade": 0.5781130722482174
+          },
+          "by_grade": {
+            "fields": [
+              0.007999999999999985,
+              0.008000000000000007,
+              -0.018999999999999996,
+              0.11499999999999999,
+              0.0009999999999999343
+            ],
+            "mix": [
+              0.19577403783209463,
+              -0.06684739702517165,
+              -0.020925164473684227,
+              -0.4164308218012704,
+              -0.12918372678018575
+            ],
+            "within_grade": [
+              0.4305220147994844,
+              0.04895923913043477,
+              0.004734374999999996,
+              0.09604266390653358,
+              -0.002145220588235275
+            ]
+          }
+        }
+      },
+      "direct": {
+        "patient_error": {
+          "total": 0.5192105263157893,
+          "components": {
+            "fields": 0.04499999999999998,
+            "mix": -0.023389064517931372,
+            "within_grade": 0.49759959083372085
+          },
+          "by_grade": {
+            "fields": [
+              0.007999999999999985,
+              0.014999999999999993,
+              -0.013000000000000012,
+              0.03400000000000001,
+              0.0010000000000000009
+            ],
+            "mix": [
+              0.19529610109875725,
+              -0.06642841819221969,
+              -0.023596217105263183,
+              -0.08376298774954628,
+              -0.04489754256965945
+            ],
+            "within_grade": [
+              0.42935521469071647,
+              0.04389552345537759,
+              0.005109374999999993,
+              0.012427461433756809,
+              0.006812016253869974
+            ]
+          }
+        },
+        "patient_cost": {
+          "total": 0.3443421052631579,
+          "components": {
+            "fields": 0.13700000000000007,
+            "mix": -0.34547754335320413,
+            "within_grade": 0.552819648616362
+          },
+          "by_grade": {
+            "fields": [
+              0.007999999999999985,
+              0.014999999999999993,
+              -0.013000000000000012,
+              0.11000000000000006,
+              0.01700000000000004
+            ],
+            "mix": [
+              0.19529610109875725,
+              -0.06642841819221969,
+              -0.023596217105263183,
+              -0.3407616833030853,
+              -0.1099873258513932
+            ],
+            "within_grade": [
+              0.42935521469071647,
+              0.04389552345537759,
+              0.005109374999999993,
+              0.07487352540834843,
+              -0.0004139899380805166
+            ]
+          }
+        }
+      },
+      "boundary_first": {
+        "patient_error": {
+          "total": 0.5122236842105261,
+          "components": {
+            "fields": 0.04900000000000008,
+            "mix": -0.02663984684415468,
+            "within_grade": 0.4898635310546809
+          },
+          "by_grade": {
+            "fields": [
+              0.013000000000000034,
+              0.02100000000000002,
+              -0.013000000000000012,
+              0.031000000000000028,
+              -0.002999999999999992
+            ],
+            "mix": [
+              0.19790324597911252,
+              -0.06664466533180781,
+              -0.02298601973684211,
+              -0.09137090233666062,
+              -0.04354150541795667
+            ],
+            "within_grade": [
+              0.4255572803366769,
+              0.041618349542334086,
+              0.0037031250000000293,
+              0.012022218126134297,
+              0.0069625580495356
+            ]
+          }
+        },
+        "patient_cost": {
+          "total": 0.3026184210526315,
+          "components": {
+            "fields": 0.14500000000000005,
+            "mix": -0.3846987804675132,
+            "within_grade": 0.5423172015201447
+          },
+          "by_grade": {
+            "fields": [
+              0.013000000000000034,
+              0.02100000000000002,
+              -0.013000000000000012,
+              0.10699999999999998,
+              0.017000000000000015
+            ],
+            "mix": [
+              0.19790324597911252,
+              -0.06664466533180781,
+              -0.02298601973684211,
+              -0.38408579571234114,
+              -0.1088855456656347
+            ],
+            "within_grade": [
+              0.4255572803366769,
+              0.041618349542334086,
+              0.0037031250000000293,
+              0.06613184834392014,
+              0.005306598297213626
+            ]
+          }
+        }
+      },
+      "eye_warning": {
+        "patient_error": {
+          "total": 0.5213223684210525,
+          "components": {
+            "fields": 0.04599999999999999,
+            "mix": -0.018887053885168384,
+            "within_grade": 0.49420942230622095
+          },
+          "by_grade": {
+            "fields": [
+              0.009000000000000008,
+              0.015999999999999993,
+              -0.011000000000000032,
+              0.03500000000000001,
+              -0.002999999999999992
+            ],
+            "mix": [
+              0.1970413667366608,
+              -0.06700958237986271,
+              -0.02399917763157895,
+              -0.08116627438747731,
+              -0.04375338622291022
+            ],
+            "within_grade": [
+              0.4302283701054444,
+              0.043805635011441656,
+              0.004828125000000002,
+              0.008008379650635203,
+              0.007338912538699685
+            ]
+          }
+        },
+        "patient_cost": {
+          "total": 0.3331907894736842,
+          "components": {
+            "fields": 0.13000000000000003,
+            "mix": -0.3269260438232489,
+            "within_grade": 0.530116833296933
+          },
+          "by_grade": {
+            "fields": [
+              0.009000000000000008,
+              0.015999999999999993,
+              -0.011000000000000032,
+              0.11900000000000005,
+              -0.0029999999999999805
+            ],
+            "mix": [
+              0.1970413667366608,
+              -0.06700958237986271,
+              -0.02399917763157895,
+              -0.3295396296506352,
+              -0.10341902089783282
+            ],
+            "within_grade": [
+              0.4302283701054444,
+              0.043805635011441656,
+              0.004828125000000002,
+              0.05053962965063519,
+              0.0007150735294117536
+            ]
+          }
+        }
+      },
+      "patient": {
+        "patient_error": {
+          "total": 0.5074276315789474,
+          "components": {
+            "fields": 0.04100000000000002,
+            "mix": -0.01830519619129213,
+            "within_grade": 0.4847328277702395
+          },
+          "by_grade": {
+            "fields": [
+              0.014000000000000023,
+              0.015999999999999993,
+              -0.009000000000000008,
+              0.027000000000000003,
+              -0.006999999999999996
+            ],
+            "mix": [
+              0.19563384305698234,
+              -0.06427946224256294,
+              -0.02564555921052632,
+              -0.07648915324410163,
+              -0.047524864551083595
+            ],
+            "within_grade": [
+              0.4166293148377545,
+              0.0432663043478261,
+              0.00042187499999999934,
+              0.015495732191470058,
+              0.008919601393188854
+            ]
+          }
+        },
+        "patient_cost": {
+          "total": 0.3552434210526316,
+          "components": {
+            "fields": 0.10900000000000003,
+            "mix": -0.3131347440721504,
+            "within_grade": 0.5593781651247821
+          },
+          "by_grade": {
+            "fields": [
+              0.014000000000000023,
+              0.015999999999999993,
+              -0.009000000000000008,
+              0.08300000000000002,
+              0.0050000000000000044
+            ],
+            "mix": [
+              0.19563384305698234,
+              -0.06427946224256294,
+              -0.02564555921052632,
+              -0.30682218409709616,
+              -0.11202138157894738
+            ],
+            "within_grade": [
+              0.4166293148377545,
+              0.0432663043478261,
+              0.00042187499999999934,
+              0.09330244725499096,
+              0.005758223684210531
+            ]
+          }
+        }
+      },
+      "eyes": {
+        "patient_error": {
+          "total": 0.506111842105263,
+          "components": {
+            "fields": 0.045,
+            "mix": -0.01980254965462626,
+            "within_grade": 0.48091439175988937
+          },
+          "by_grade": {
+            "fields": [
+              0.015000000000000013,
+              0.014999999999999993,
+              -0.009000000000000008,
+              0.028000000000000004,
+              -0.0040000000000000036
+            ],
+            "mix": [
+              0.19498783190575458,
+              -0.06459031750572083,
+              -0.025484375000000007,
+              -0.0763221132032668,
+              -0.0483935758513932
+            ],
+            "within_grade": [
+              0.4184397996731927,
+              0.042577159610983996,
+              -0.0008906249999999811,
+              0.014164218466424681,
+              0.006623839009287925
+            ]
+          }
+        },
+        "patient_cost": {
+          "total": 0.34592763157894724,
+          "components": {
+            "fields": 0.12499999999999999,
+            "mix": -0.32183604490390566,
+            "within_grade": 0.542763676482853
+          },
+          "by_grade": {
+            "fields": [
+              0.015000000000000013,
+              0.014999999999999993,
+              -0.009000000000000008,
+              0.09200000000000003,
+              0.011999999999999967
+            ],
+            "mix": [
+              0.19498783190575458,
+              -0.06459031750572083,
+              -0.025484375000000007,
+              -0.3066551440562614,
+              -0.12009404024767804
+            ],
+            "within_grade": [
+              0.4184397996731927,
+              0.042577159610983996,
+              -0.0008906249999999811,
+              0.09197093352994552,
+              -0.009333591331269328
+            ]
+          }
+        }
+      },
+      "full": {
+        "patient_error": {
+          "total": 0.4913157894736842,
+          "components": {
+            "fields": 0.045000000000000026,
+            "mix": -0.02725336058217622,
+            "within_grade": 0.47356915005586037
+          },
+          "by_grade": {
+            "fields": [
+              0.014000000000000023,
+              0.020999999999999998,
+              -0.013000000000000012,
+              0.027000000000000024,
+              -0.0040000000000000036
+            ],
+            "mix": [
+              0.1960161924436522,
+              -0.06680685068649886,
+              -0.023884046052631582,
+              -0.0859648791969147,
+              -0.04661377708978328
+            ],
+            "within_grade": [
+              0.4175627549247688,
+              0.03646474542334097,
+              0.0038906249999999983,
+              0.009629352881125215,
+              0.006021671826625386
+            ]
+          }
+        },
+        "patient_cost": {
+          "total": 0.271078947368421,
+          "components": {
+            "fields": 0.129,
+            "mix": -0.3693848928230217,
+            "within_grade": 0.5114638401914428
+          },
+          "by_grade": {
+            "fields": [
+              0.014000000000000023,
+              0.020999999999999998,
+              -0.013000000000000012,
+              0.09899999999999998,
+              0.008000000000000007
+            ],
+            "mix": [
+              0.1960161924436522,
+              -0.06680685068649886,
+              -0.023884046052631582,
+              -0.35529416685571685,
+              -0.11941602167182663
+            ],
+            "within_grade": [
+              0.4175627549247688,
+              0.03646474542334097,
+              0.0038906249999999983,
+              0.05640600896098004,
+              -0.002860294117647071
+            ]
+          }
+        }
+      }
+    }
+  },
+  "bootstrap": {
+    "patient": {
+      "field_change": {
+        "zero_recall": {
+          "per_seed": [
+            -0.06666666666666665,
+            -0.04999999999999993,
+            -0.050000000000000044,
+            -0.01666666666666672,
+            -0.050000000000000044
+          ],
+          "delta": -0.046666666666666676,
+          "ci95": [
+            -0.10999999999999999,
+            -0.0033333333333333214
+          ],
+          "draws": 2000
+        },
+        "patient_error": {
+          "per_seed": [
+            0.07499999999999996,
+            0.019999999999999962,
+            0.05499999999999999,
+            0.04500000000000004,
+            0.010000000000000009
+          ],
+          "delta": 0.040999999999999995,
+          "ci95": [
+            0.006999999999999994,
+            0.074
+          ],
+          "draws": 2000
+        },
+        "patient_cost": {
+          "per_seed": [
+            0.195,
+            1.1102230246251565e-16,
+            0.19500000000000006,
+            0.06500000000000006,
+            0.08999999999999997
+          ],
+          "delta": 0.10900000000000003,
+          "ci95": [
+            0.020000000000000007,
+            0.19102499999999992
+          ],
+          "draws": 2000
+        }
+      },
+      "eyepacs": {
+        "zero_recall": {
+          "per_seed": [
+            -0.873890608875129,
+            -0.7891124871001033,
+            -0.7865325077399381,
+            -0.8657894736842104,
+            -0.8416408668730649
+          ],
+          "delta": -0.8313931888544891,
+          "ci95": [
+            -0.8833704850361197,
+            -0.7629834881320952
+          ],
+          "draws": 2000
+        },
+        "patient_error": {
+          "per_seed": [
+            0.49022727272727273,
+            0.4585139860139861,
+            0.432534965034965,
+            0.49454545454545457,
+            0.48468531468531467
+          ],
+          "delta": 0.4721013986013986,
+          "ci95": [
+            0.40994431818181815,
+            0.5289861013986014
+          ],
+          "draws": 2000
+        },
+        "patient_cost": {
+          "per_seed": [
+            0.2976398601398601,
+            0.27368881118881105,
+            0.17819930069930068,
+            0.26447552447552447,
+            0.2936363636363637
+          ],
+          "delta": 0.261527972027972,
+          "ci95": [
+            0.08081066433566436,
+            0.41301477272727266
+          ],
+          "draws": 2000
+        }
+      },
+      "eyepacs_strict": {
+        "zero_recall": {
+          "per_seed": [
+            -0.8701875239188672,
+            -0.7765977803291237,
+            -0.7663030998851894,
+            -0.8535591274397244,
+            -0.8328932261768083
+          ],
+          "delta": -0.8199081515499426,
+          "ci95": [
+            -0.8729997129735936,
+            -0.7529885189437431
+          ],
+          "draws": 2000
+        },
+        "patient_error": {
+          "per_seed": [
+            0.49463815789473686,
+            0.45276315789473687,
+            0.4214473684210527,
+            0.4857236842105263,
+            0.47756578947368417
+          ],
+          "delta": 0.4664276315789474,
+          "ci95": [
+            0.4017980263157895,
+            0.5255353618421053
+          ],
+          "draws": 2000
+        },
+        "patient_cost": {
+          "per_seed": [
+            0.2870065789473685,
+            0.2651315789473684,
+            0.15052631578947362,
+            0.24822368421052632,
+            0.28032894736842107
+          ],
+          "delta": 0.24624342105263156,
+          "ci95": [
+            0.06464687500000002,
+            0.39713256578947354
+          ],
+          "draws": 2000
+        }
+      }
+    },
+    "direct": {
+      "field_change": {
+        "zero_recall": {
+          "per_seed": [
+            -0.06666666666666665,
+            -0.033333333333333326,
+            -0.033333333333333326,
+            0.0,
+            0.0
+          ],
+          "delta": -0.02666666666666666,
+          "ci95": [
+            -0.08008333333333333,
+            2.2204460492503132e-17
+          ],
+          "draws": 2000
+        },
+        "patient_error": {
+          "per_seed": [
+            0.06999999999999995,
+            -5.551115123125783e-17,
+            0.06,
+            0.04999999999999999,
+            0.04499999999999993
+          ],
+          "delta": 0.044999999999999964,
+          "ci95": [
+            0.01000000000000002,
+            0.076
+          ],
+          "draws": 2000
+        },
+        "patient_cost": {
+          "per_seed": [
+            0.22999999999999993,
+            -0.07999999999999996,
+            0.20000000000000007,
+            0.17000000000000004,
+            0.16499999999999998
+          ],
+          "delta": 0.137,
+          "ci95": [
+            0.04897499999999998,
+            0.20800000000000002
+          ],
+          "draws": 2000
+        }
+      },
+      "eyepacs": {
+        "zero_recall": {
+          "per_seed": [
+            -0.8844169246646028,
+            -0.7848297213622292,
+            -0.8316821465428277,
+            -0.9275541795665635,
+            -0.8713106295149639
+          ],
+          "delta": -0.8599587203302373,
+          "ci95": [
+            -0.8932925696594428,
+            -0.8078400412796698
+          ],
+          "draws": 2000
+        },
+        "patient_error": {
+          "per_seed": [
+            0.500909090909091,
+            0.4615734265734266,
+            0.4397727272727273,
+            0.5126048951048952,
+            0.4914335664335665
+          ],
+          "delta": 0.4812587412587413,
+          "ci95": [
+            0.42104178321678326,
+            0.5387233391608391
+          ],
+          "draws": 2000
+        },
+        "patient_cost": {
+          "per_seed": [
+            0.27181818181818185,
+            0.2184965034965035,
+            0.11068181818181821,
+            0.262534965034965,
+            0.26562937062937064
+          ],
+          "delta": 0.22583216783216783,
+          "ci95": [
+            0.03667902097902099,
+            0.3925268356643354
+          ],
+          "draws": 2000
+        }
+      },
+      "eyepacs_strict": {
+        "zero_recall": {
+          "per_seed": [
+            -0.875928052047455,
+            -0.7656716417910447,
+            -0.8059318790662074,
+            -0.9104477611940298,
+            -0.8667814772292384
+          ],
+          "delta": -0.8449521622655951,
+          "ci95": [
+            -0.8806852277076159,
+            -0.792278702640643
+          ],
+          "draws": 2000
+        },
+        "patient_error": {
+          "per_seed": [
+            0.5012828947368422,
+            0.4519407894736842,
+            0.42549342105263155,
+            0.499078947368421,
+            0.4932565789473685
+          ],
+          "delta": 0.4742105263157895,
+          "ci95": [
+            0.41138519736842105,
+            0.5347776315789473
+          ],
+          "draws": 2000
+        },
+        "patient_cost": {
+          "per_seed": [
+            0.26023026315789477,
+            0.2043092105263158,
+            0.08115131578947365,
+            0.235,
+            0.2560197368421053
+          ],
+          "delta": 0.20734210526315788,
+          "ci95": [
+            0.016807401315789484,
+            0.3686157894736842
+          ],
+          "draws": 2000
+        }
+      }
+    }
+  }
+}
