@@ -90,11 +90,13 @@ def compare(samples, means, candidate, references):
         return tuple(np.stack(v) for v in zip(*samples[name], strict=True))
 
     paired = {}
+    trial = inputs(candidate)
+    n = trial[0].shape[1]
     for reference in references:
-        changes = hm.paired(inputs(candidate), inputs(reference))
+        changes = hm.paired(trial, inputs(reference))
         for key, item in changes.items():
             factor = (
-                100
+                n
                 if key
                 in (
                     "boundary_disagreement",
