@@ -104,7 +104,7 @@ def summarize(rows):
 
 
 @torch.no_grad()
-def evaluate():
+def compute():
     audit = oof.inputs()[0]
     held = oof.restore(audit)
     routers = study.read(folds.OUTPUT / "routers.json")
@@ -197,12 +197,17 @@ def evaluate():
         "means": means,
         "gain_5_minus_soft": changes,
     }
+    return report, rows
+
+
+def evaluate():
+    report, rows = compute()
     save_result("comparison.json", report, directory=folds.OUTPUT)
     with (folds.OUTPUT / "runs.csv").open("w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
-    print(len(rows), "rows", changes)
+    print(len(rows), "rows", report["gain_5_minus_soft"])
 
 
 if __name__ == "__main__":
