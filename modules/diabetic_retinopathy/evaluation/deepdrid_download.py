@@ -5,6 +5,7 @@ import hashlib
 import json
 import re
 from concurrent.futures import ThreadPoolExecutor
+from http.client import IncompleteRead
 from io import StringIO
 from pathlib import Path
 from time import sleep
@@ -76,7 +77,7 @@ def fetch(url):
         try:
             with urlopen(url, timeout=60) as response:
                 return response.read()
-        except OSError:
+        except (OSError, IncompleteRead):
             if attempt == 4:
                 raise
             sleep(2**attempt)
