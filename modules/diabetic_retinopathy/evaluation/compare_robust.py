@@ -117,12 +117,16 @@ def analyze(site, raw, y, fields, models, routers, prior, previous, results):
         if site in SITES:
             outcomes[arm]["confusion"] = confusion
         results.extend({"site": site, "arm": arm, **r} for r in rows)
-        if arm in ("original", train.PRIMARY, "mixture"):
+        if arm in ("original", train.PRIMARY, "mixture", "geometry"):
             samples[arm] = trial["patient"]
     report = {"sample": data.counts(y), "outcomes": outcomes}
     if site in SITES:
         report["paired_consistent_minus"] = metrics.paired(
-            samples, truth, train.PRIMARY
+            {k: v for k, v in samples.items() if k != "geometry"}, truth, train.PRIMARY
+        )
+    if site in old.TARGETS:
+        report["posthoc_geometry_minus"] = metrics.paired(
+            {k: v for k, v in samples.items() if k != "mixture"}, truth, "geometry"
         )
     print("Evaluated", site, flush=True)
     return report
