@@ -1,0 +1,5558 @@
+{
+  "audit": {
+    "split": "c6b7689df7e7ef2acf5b734458c0a646201d3242af16b75bcea51967fe79e8aa",
+    "images": {
+      "xray": "1a080272ca8b5b77ecbac7cf2858825136e5dab7086d2f5850430b19ea9afb2b",
+      "blur": "6a157068b5fedc537fb5f6311fb9949968eb4e92af8fa84210b78e3df349a8b0",
+      "ungradable": "901abb5bf33c7e9eb98dacab0ab793209c0e8017b2b7222b5191254462fe7047",
+      "messidor2": "49bfb22e847c99fd304165e137b30bb23c5fb3efa221b553cdb11c21565d3ca6",
+      "ddr": "7a8a2770c05a8ee987a696ab1941e7aaf59daccef73905a154e2c2472ce897ef"
+    },
+    "n": {
+      "train": 2634,
+      "aptos": 280,
+      "cal": 280,
+      "xray": 128,
+      "blur": 280,
+      "ungradable": 60,
+      "messidor2": 216,
+      "ddr": 215
+    }
+  },
+  "teacher": {
+    "detection": {
+      "xray": {
+        "confidence": {
+          "auroc": 0.47148437500000007,
+          "fpr95": 0.9464285714285714,
+          "negative_flag": 0.075,
+          "positive_flag": 0.015625
+        },
+        "entropy": {
+          "auroc": 0.5114397321428572,
+          "fpr95": 0.9357142857142857,
+          "negative_flag": 0.05714285714285714,
+          "positive_flag": 0.015625
+        },
+        "energy": {
+          "auroc": 0.31515066964285715,
+          "fpr95": 0.9464285714285714,
+          "negative_flag": 0.075,
+          "positive_flag": 0.0
+        },
+        "disagreement": {
+          "auroc": 0.9955636160714285,
+          "fpr95": 0.007142857142857143,
+          "negative_flag": 0.02142857142857143,
+          "positive_flag": 0.9609375
+        },
+        "knn": {
+          "auroc": 1.0,
+          "fpr95": 0.0,
+          "negative_flag": 0.09285714285714286,
+          "positive_flag": 1.0
+        },
+        "mahalanobis": {
+          "auroc": 1.0,
+          "fpr95": 0.0,
+          "negative_flag": 0.06785714285714285,
+          "positive_flag": 1.0
+        }
+      },
+      "blur": {
+        "confidence": {
+          "auroc": 0.44196428571428575,
+          "fpr95": 0.8821428571428571,
+          "negative_flag": 0.075,
+          "positive_flag": 0.0
+        },
+        "entropy": {
+          "auroc": 0.4770918367346938,
+          "fpr95": 0.875,
+          "negative_flag": 0.05714285714285714,
+          "positive_flag": 0.0035714285714285713
+        },
+        "energy": {
+          "auroc": 0.4614923469387755,
+          "fpr95": 0.9857142857142858,
+          "negative_flag": 0.075,
+          "positive_flag": 0.0035714285714285713
+        },
+        "disagreement": {
+          "auroc": 0.9640561224489796,
+          "fpr95": 0.24642857142857144,
+          "negative_flag": 0.02142857142857143,
+          "positive_flag": 0.75
+        },
+        "knn": {
+          "auroc": 0.9969260204081632,
+          "fpr95": 0.0035714285714285713,
+          "negative_flag": 0.09285714285714286,
+          "positive_flag": 1.0
+        },
+        "mahalanobis": {
+          "auroc": 0.9986989795918367,
+          "fpr95": 0.0035714285714285713,
+          "negative_flag": 0.06785714285714285,
+          "positive_flag": 1.0
+        }
+      },
+      "ungradable": {
+        "confidence": {
+          "auroc": 0.53,
+          "fpr95": 0.9255813953488372,
+          "negative_flag": 0.09302325581395349,
+          "positive_flag": 0.1
+        },
+        "entropy": {
+          "auroc": 0.508217054263566,
+          "fpr95": 0.9209302325581395,
+          "negative_flag": 0.08837209302325581,
+          "positive_flag": 0.06666666666666667
+        },
+        "energy": {
+          "auroc": 0.39945736434108525,
+          "fpr95": 0.9767441860465116,
+          "negative_flag": 0.13488372093023257,
+          "positive_flag": 0.016666666666666666
+        },
+        "disagreement": {
+          "auroc": 0.7788372093023256,
+          "fpr95": 0.7627906976744186,
+          "negative_flag": 0.11162790697674418,
+          "positive_flag": 0.48333333333333334
+        },
+        "knn": {
+          "auroc": 0.9715503875968992,
+          "fpr95": 0.11162790697674418,
+          "negative_flag": 0.386046511627907,
+          "positive_flag": 1.0
+        },
+        "mahalanobis": {
+          "auroc": 0.9575193798449613,
+          "fpr95": 0.13488372093023257,
+          "negative_flag": 0.4,
+          "positive_flag": 1.0
+        }
+      },
+      "ungradable_vs_aptos": {
+        "confidence": {
+          "auroc": 0.49809523809523815,
+          "fpr95": 0.9821428571428571,
+          "negative_flag": 0.075,
+          "positive_flag": 0.1
+        },
+        "entropy": {
+          "auroc": 0.4936904761904762,
+          "fpr95": 0.9785714285714285,
+          "negative_flag": 0.05714285714285714,
+          "positive_flag": 0.06666666666666667
+        },
+        "energy": {
+          "auroc": 0.41708333333333336,
+          "fpr95": 1.0,
+          "negative_flag": 0.075,
+          "positive_flag": 0.016666666666666666
+        },
+        "disagreement": {
+          "auroc": 0.8753571428571428,
+          "fpr95": 0.5285714285714286,
+          "negative_flag": 0.02142857142857143,
+          "positive_flag": 0.48333333333333334
+        },
+        "knn": {
+          "auroc": 0.996904761904762,
+          "fpr95": 0.007142857142857143,
+          "negative_flag": 0.09285714285714286,
+          "positive_flag": 1.0
+        },
+        "mahalanobis": {
+          "auroc": 0.9954166666666666,
+          "fpr95": 0.007142857142857143,
+          "negative_flag": 0.06785714285714285,
+          "positive_flag": 1.0
+        }
+      },
+      "messidor2": {
+        "confidence": {
+          "auroc": 0.6015707671957672,
+          "fpr95": 0.8785714285714286,
+          "negative_flag": 0.075,
+          "positive_flag": 0.1388888888888889
+        },
+        "entropy": {
+          "auroc": 0.6523478835978836,
+          "fpr95": 0.8392857142857143,
+          "negative_flag": 0.05714285714285714,
+          "positive_flag": 0.12962962962962962
+        },
+        "energy": {
+          "auroc": 0.7239583333333335,
+          "fpr95": 0.7428571428571429,
+          "negative_flag": 0.075,
+          "positive_flag": 0.18981481481481483
+        },
+        "disagreement": {
+          "auroc": 0.636656746031746,
+          "fpr95": 0.8214285714285714,
+          "negative_flag": 0.02142857142857143,
+          "positive_flag": 0.041666666666666664
+        },
+        "knn": {
+          "auroc": 0.7042658730158731,
+          "fpr95": 0.5571428571428572,
+          "negative_flag": 0.09285714285714286,
+          "positive_flag": 0.10648148148148148
+        },
+        "mahalanobis": {
+          "auroc": 0.7665509259259258,
+          "fpr95": 0.475,
+          "negative_flag": 0.06785714285714285,
+          "positive_flag": 0.08796296296296297
+        }
+      },
+      "ddr": {
+        "confidence": {
+          "auroc": 0.46313953488372095,
+          "fpr95": 0.9821428571428571,
+          "negative_flag": 0.075,
+          "positive_flag": 0.09302325581395349
+        },
+        "entropy": {
+          "auroc": 0.48516611295681056,
+          "fpr95": 0.9821428571428571,
+          "negative_flag": 0.05714285714285714,
+          "positive_flag": 0.08837209302325581
+        },
+        "energy": {
+          "auroc": 0.5193189368770763,
+          "fpr95": 0.9928571428571429,
+          "negative_flag": 0.075,
+          "positive_flag": 0.13488372093023257
+        },
+        "disagreement": {
+          "auroc": 0.6538538205980067,
+          "fpr95": 0.9321428571428572,
+          "negative_flag": 0.02142857142857143,
+          "positive_flag": 0.11162790697674418
+        },
+        "knn": {
+          "auroc": 0.8186378737541529,
+          "fpr95": 0.45357142857142857,
+          "negative_flag": 0.09285714285714286,
+          "positive_flag": 0.386046511627907
+        },
+        "mahalanobis": {
+          "auroc": 0.8524086378737541,
+          "fpr95": 0.41785714285714287,
+          "negative_flag": 0.06785714285714285,
+          "positive_flag": 0.4
+        }
+      }
+    },
+    "grading": {
+      "aptos": {
+        "macro_f1": 0.5794799672860533,
+        "qwk": 0.8522221652091687,
+        "brier": 0.3393283120949361,
+        "aurc": 0.08142620936760943,
+        "uncertainty_mae": 0.0,
+        "agreement": 1.0,
+        "retention": 0.7857142857142857,
+        "risk": 0.1409090909090909,
+        "severe_misses": 3,
+        "severe": 34
+      },
+      "messidor2": {
+        "macro_f1": 0.4553147744164945,
+        "qwk": 0.5808857099376046,
+        "brier": 0.5175920532588614,
+        "aurc": 0.2543137054294681,
+        "uncertainty_mae": 0.0,
+        "agreement": 1.0,
+        "retention": 0.6574074074074074,
+        "risk": 0.29577464788732394,
+        "severe_misses": 0,
+        "severe": 13
+      },
+      "ddr": {
+        "macro_f1": 0.3037436990221124,
+        "qwk": 0.5419555104316637,
+        "brier": 0.8591920342111338,
+        "aurc": 0.5421807607226989,
+        "uncertainty_mae": 0.0,
+        "agreement": 1.0,
+        "retention": 0.8232558139534883,
+        "risk": 0.6045197740112994,
+        "severe_misses": 31,
+        "severe": 92
+      }
+    }
+  },
+  "runs": {
+    "10": {
+      "hard": {
+        "grading": {
+          "aptos": {
+            "macro_f1": 0.5579674640411282,
+            "qwk": 0.8628167543472149,
+            "brier": 0.36629479280399535,
+            "aurc": 0.0740578417949496,
+            "uncertainty_mae": 0.27816798847258284,
+            "agreement": 0.7,
+            "retention": 0.75,
+            "risk": 0.13333333333333333,
+            "severe_misses": 10,
+            "severe": 34
+          },
+          "messidor2": {
+            "macro_f1": 0.3257031857031857,
+            "qwk": 0.35826334970686113,
+            "brier": 0.7980485707382056,
+            "aurc": 0.3566765401284052,
+            "uncertainty_mae": 0.335913241362737,
+            "agreement": 0.6064814814814815,
+            "retention": 0.6898148148148148,
+            "risk": 0.40268456375838924,
+            "severe_misses": 2,
+            "severe": 13
+          },
+          "ddr": {
+            "macro_f1": 0.28213819312051447,
+            "qwk": 0.44559231451278336,
+            "brier": 1.2132192599639666,
+            "aurc": 0.6358856634668871,
+            "uncertainty_mae": 0.25652433264150076,
+            "agreement": 0.7488372093023256,
+            "retention": 0.7302325581395349,
+            "risk": 0.6496815286624203,
+            "severe_misses": 28,
+            "severe": 92
+          }
+        },
+        "detection": {
+          "xray": {
+            "confidence": {
+              "auroc": 0.5366908482142856,
+              "fpr95": 0.8642857142857143,
+              "negative_flag": 0.05714285714285714,
+              "positive_flag": 0.03125
+            },
+            "entropy": {
+              "auroc": 0.5350446428571429,
+              "fpr95": 0.8642857142857143,
+              "negative_flag": 0.05357142857142857,
+              "positive_flag": 0.0234375
+            },
+            "energy": {
+              "auroc": 0.6431919642857142,
+              "fpr95": 0.8071428571428572,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.1328125
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            }
+          },
+          "blur": {
+            "confidence": {
+              "auroc": 0.8432015306122449,
+              "fpr95": 0.4035714285714286,
+              "negative_flag": 0.05714285714285714,
+              "positive_flag": 0.2642857142857143
+            },
+            "entropy": {
+              "auroc": 0.856313775510204,
+              "fpr95": 0.4,
+              "negative_flag": 0.05357142857142857,
+              "positive_flag": 0.3607142857142857
+            },
+            "energy": {
+              "auroc": 0.9142602040816328,
+              "fpr95": 0.2785714285714286,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.34285714285714286
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            }
+          },
+          "ungradable": {
+            "confidence": {
+              "auroc": 0.6143410852713178,
+              "fpr95": 0.8976744186046511,
+              "negative_flag": 0.046511627906976744,
+              "positive_flag": 0.11666666666666667
+            },
+            "entropy": {
+              "auroc": 0.6154263565891473,
+              "fpr95": 0.8976744186046511,
+              "negative_flag": 0.06511627906976744,
+              "positive_flag": 0.08333333333333333
+            },
+            "energy": {
+              "auroc": 0.6199224806201551,
+              "fpr95": 0.8186046511627907,
+              "negative_flag": 0.16744186046511628,
+              "positive_flag": 0.23333333333333334
+            },
+            "knn": {
+              "auroc": 0.9286046511627907,
+              "fpr95": 0.3302325581395349,
+              "negative_flag": 0.4,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9251937984496125,
+              "fpr95": 0.3813953488372093,
+              "negative_flag": 0.18604651162790697,
+              "positive_flag": 0.9166666666666666
+            }
+          },
+          "ungradable_vs_aptos": {
+            "confidence": {
+              "auroc": 0.6736309523809524,
+              "fpr95": 0.7535714285714286,
+              "negative_flag": 0.05714285714285714,
+              "positive_flag": 0.11666666666666667
+            },
+            "entropy": {
+              "auroc": 0.676904761904762,
+              "fpr95": 0.7535714285714286,
+              "negative_flag": 0.05357142857142857,
+              "positive_flag": 0.08333333333333333
+            },
+            "energy": {
+              "auroc": 0.7769642857142858,
+              "fpr95": 0.6571428571428571,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.23333333333333334
+            },
+            "knn": {
+              "auroc": 0.9895238095238096,
+              "fpr95": 0.06785714285714285,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9725595238095238,
+              "fpr95": 0.12857142857142856,
+              "negative_flag": 0.075,
+              "positive_flag": 0.9166666666666666
+            }
+          },
+          "messidor2": {
+            "confidence": {
+              "auroc": 0.634920634920635,
+              "fpr95": 0.7178571428571429,
+              "negative_flag": 0.05714285714285714,
+              "positive_flag": 0.05555555555555555
+            },
+            "entropy": {
+              "auroc": 0.6321924603174605,
+              "fpr95": 0.7178571428571429,
+              "negative_flag": 0.05357142857142857,
+              "positive_flag": 0.018518518518518517
+            },
+            "energy": {
+              "auroc": 0.6950396825396825,
+              "fpr95": 0.6892857142857143,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.06018518518518518
+            },
+            "knn": {
+              "auroc": 0.9039186507936507,
+              "fpr95": 0.23214285714285715,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.5092592592592593
+            },
+            "mahalanobis": {
+              "auroc": 0.7472883597883598,
+              "fpr95": 0.6535714285714286,
+              "negative_flag": 0.075,
+              "positive_flag": 0.09259259259259259
+            }
+          },
+          "ddr": {
+            "confidence": {
+              "auroc": 0.5754983388704319,
+              "fpr95": 0.8535714285714285,
+              "negative_flag": 0.05714285714285714,
+              "positive_flag": 0.046511627906976744
+            },
+            "entropy": {
+              "auroc": 0.5770598006644518,
+              "fpr95": 0.8535714285714285,
+              "negative_flag": 0.05357142857142857,
+              "positive_flag": 0.06511627906976744
+            },
+            "energy": {
+              "auroc": 0.6473421926910299,
+              "fpr95": 0.9428571428571428,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.16744186046511628
+            },
+            "knn": {
+              "auroc": 0.8717607973421927,
+              "fpr95": 0.4,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.4
+            },
+            "mahalanobis": {
+              "auroc": 0.7708970099667773,
+              "fpr95": 0.7107142857142857,
+              "negative_flag": 0.075,
+              "positive_flag": 0.18604651162790697
+            }
+          }
+        }
+      },
+      "soft": {
+        "grading": {
+          "aptos": {
+            "macro_f1": 0.6050852249624096,
+            "qwk": 0.8591035881830861,
+            "brier": 0.32665734709765964,
+            "aurc": 0.09155830700118783,
+            "uncertainty_mae": 0.12782312282154668,
+            "agreement": 0.8071428571428572,
+            "retention": 0.7928571428571428,
+            "risk": 0.13963963963963963,
+            "severe_misses": 11,
+            "severe": 34
+          },
+          "messidor2": {
+            "macro_f1": 0.3300363338118994,
+            "qwk": 0.4635485117897178,
+            "brier": 0.5688956484827398,
+            "aurc": 0.27487916454866135,
+            "uncertainty_mae": 0.13605059570358555,
+            "agreement": 0.6990740740740741,
+            "retention": 0.5509259259259259,
+            "risk": 0.31932773109243695,
+            "severe_misses": 1,
+            "severe": 13
+          },
+          "ddr": {
+            "macro_f1": 0.2888890759434634,
+            "qwk": 0.48744337515395697,
+            "brier": 0.8689822090070923,
+            "aurc": 0.5847907152006793,
+            "uncertainty_mae": 0.15524805937995967,
+            "agreement": 0.7023255813953488,
+            "retention": 0.6372093023255814,
+            "risk": 0.5985401459854015,
+            "severe_misses": 15,
+            "severe": 92
+          }
+        },
+        "detection": {
+          "xray": {
+            "confidence": {
+              "auroc": 0.45198102678571433,
+              "fpr95": 1.0,
+              "negative_flag": 0.03214285714285714,
+              "positive_flag": 0.03125
+            },
+            "entropy": {
+              "auroc": 0.4987165178571429,
+              "fpr95": 1.0,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.0546875
+            },
+            "energy": {
+              "auroc": 0.8536551339285714,
+              "fpr95": 0.7714285714285715,
+              "negative_flag": 0.017857142857142856,
+              "positive_flag": 0.5390625
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            }
+          },
+          "blur": {
+            "confidence": {
+              "auroc": 0.5633418367346938,
+              "fpr95": 0.8642857142857143,
+              "negative_flag": 0.03214285714285714,
+              "positive_flag": 0.014285714285714285
+            },
+            "entropy": {
+              "auroc": 0.5490178571428572,
+              "fpr95": 0.85,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.017857142857142856
+            },
+            "energy": {
+              "auroc": 0.6634821428571428,
+              "fpr95": 0.7357142857142858,
+              "negative_flag": 0.017857142857142856,
+              "positive_flag": 0.010714285714285714
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            }
+          },
+          "ungradable": {
+            "confidence": {
+              "auroc": 0.48387596899224805,
+              "fpr95": 0.9209302325581395,
+              "negative_flag": 0.14883720930232558,
+              "positive_flag": 0.05
+            },
+            "entropy": {
+              "auroc": 0.4977519379844962,
+              "fpr95": 0.9395348837209302,
+              "negative_flag": 0.17674418604651163,
+              "positive_flag": 0.13333333333333333
+            },
+            "energy": {
+              "auroc": 0.6636434108527132,
+              "fpr95": 0.827906976744186,
+              "negative_flag": 0.19534883720930232,
+              "positive_flag": 0.4
+            },
+            "knn": {
+              "auroc": 0.9286046511627907,
+              "fpr95": 0.3302325581395349,
+              "negative_flag": 0.4,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9251937984496125,
+              "fpr95": 0.3813953488372093,
+              "negative_flag": 0.18604651162790697,
+              "positive_flag": 0.9166666666666666
+            }
+          },
+          "ungradable_vs_aptos": {
+            "confidence": {
+              "auroc": 0.6261904761904762,
+              "fpr95": 0.8821428571428571,
+              "negative_flag": 0.03214285714285714,
+              "positive_flag": 0.05
+            },
+            "entropy": {
+              "auroc": 0.6339285714285714,
+              "fpr95": 0.9035714285714286,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.13333333333333333
+            },
+            "energy": {
+              "auroc": 0.8046428571428571,
+              "fpr95": 0.6928571428571428,
+              "negative_flag": 0.017857142857142856,
+              "positive_flag": 0.4
+            },
+            "knn": {
+              "auroc": 0.9895238095238096,
+              "fpr95": 0.06785714285714285,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9725595238095238,
+              "fpr95": 0.12857142857142856,
+              "negative_flag": 0.075,
+              "positive_flag": 0.9166666666666666
+            }
+          },
+          "messidor2": {
+            "confidence": {
+              "auroc": 0.7168154761904761,
+              "fpr95": 0.7821428571428571,
+              "negative_flag": 0.03214285714285714,
+              "positive_flag": 0.1527777777777778
+            },
+            "entropy": {
+              "auroc": 0.7417328042328042,
+              "fpr95": 0.7571428571428571,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.16666666666666666
+            },
+            "energy": {
+              "auroc": 0.7748181216931217,
+              "fpr95": 0.6892857142857143,
+              "negative_flag": 0.017857142857142856,
+              "positive_flag": 0.18055555555555555
+            },
+            "knn": {
+              "auroc": 0.9039186507936507,
+              "fpr95": 0.23214285714285715,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.5092592592592593
+            },
+            "mahalanobis": {
+              "auroc": 0.7472883597883598,
+              "fpr95": 0.6535714285714286,
+              "negative_flag": 0.075,
+              "positive_flag": 0.09259259259259259
+            }
+          },
+          "ddr": {
+            "confidence": {
+              "auroc": 0.6345348837209301,
+              "fpr95": 0.9357142857142857,
+              "negative_flag": 0.03214285714285714,
+              "positive_flag": 0.14883720930232558
+            },
+            "entropy": {
+              "auroc": 0.6319601328903655,
+              "fpr95": 0.9214285714285714,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.17674418604651163
+            },
+            "energy": {
+              "auroc": 0.6567109634551496,
+              "fpr95": 0.9392857142857143,
+              "negative_flag": 0.017857142857142856,
+              "positive_flag": 0.19534883720930232
+            },
+            "knn": {
+              "auroc": 0.8717607973421927,
+              "fpr95": 0.4,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.4
+            },
+            "mahalanobis": {
+              "auroc": 0.7708970099667773,
+              "fpr95": 0.7107142857142857,
+              "negative_flag": 0.075,
+              "positive_flag": 0.18604651162790697
+            }
+          }
+        }
+      },
+      "structure": {
+        "grading": {
+          "aptos": {
+            "macro_f1": 0.6162148729983665,
+            "qwk": 0.8616854299623141,
+            "brier": 0.32577950530580946,
+            "aurc": 0.08888997511013678,
+            "uncertainty_mae": 0.1226063833394956,
+            "agreement": 0.8107142857142857,
+            "retention": 0.8321428571428572,
+            "risk": 0.15450643776824036,
+            "severe_misses": 11,
+            "severe": 34
+          },
+          "messidor2": {
+            "macro_f1": 0.3395725717753252,
+            "qwk": 0.4458569459335274,
+            "brier": 0.5871542787419503,
+            "aurc": 0.30652541705043984,
+            "uncertainty_mae": 0.13972061618683884,
+            "agreement": 0.7083333333333334,
+            "retention": 0.6342592592592593,
+            "risk": 0.38686131386861317,
+            "severe_misses": 1,
+            "severe": 13
+          },
+          "ddr": {
+            "macro_f1": 0.3062728614591049,
+            "qwk": 0.5291307289024184,
+            "brier": 0.8750508213799039,
+            "aurc": 0.5907387796798543,
+            "uncertainty_mae": 0.1453894626599063,
+            "agreement": 0.7441860465116279,
+            "retention": 0.6976744186046512,
+            "risk": 0.62,
+            "severe_misses": 22,
+            "severe": 92
+          }
+        },
+        "detection": {
+          "xray": {
+            "confidence": {
+              "auroc": 0.4181640625000001,
+              "fpr95": 1.0,
+              "negative_flag": 0.03571428571428571,
+              "positive_flag": 0.0234375
+            },
+            "entropy": {
+              "auroc": 0.4678571428571429,
+              "fpr95": 1.0,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.0546875
+            },
+            "energy": {
+              "auroc": 0.8105189732142857,
+              "fpr95": 0.8357142857142857,
+              "negative_flag": 0.025,
+              "positive_flag": 0.40625
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            }
+          },
+          "blur": {
+            "confidence": {
+              "auroc": 0.5100637755102041,
+              "fpr95": 0.9142857142857143,
+              "negative_flag": 0.03571428571428571,
+              "positive_flag": 0.017857142857142856
+            },
+            "entropy": {
+              "auroc": 0.5137882653061224,
+              "fpr95": 0.8928571428571429,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.010714285714285714
+            },
+            "energy": {
+              "auroc": 0.6384311224489796,
+              "fpr95": 0.8357142857142857,
+              "negative_flag": 0.025,
+              "positive_flag": 0.010714285714285714
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            }
+          },
+          "ungradable": {
+            "confidence": {
+              "auroc": 0.47054263565891474,
+              "fpr95": 0.9534883720930233,
+              "negative_flag": 0.09302325581395349,
+              "positive_flag": 0.03333333333333333
+            },
+            "entropy": {
+              "auroc": 0.4815503875968992,
+              "fpr95": 0.9302325581395349,
+              "negative_flag": 0.16279069767441862,
+              "positive_flag": 0.1
+            },
+            "energy": {
+              "auroc": 0.658062015503876,
+              "fpr95": 0.8651162790697674,
+              "negative_flag": 0.17674418604651163,
+              "positive_flag": 0.4
+            },
+            "knn": {
+              "auroc": 0.9286046511627907,
+              "fpr95": 0.3302325581395349,
+              "negative_flag": 0.4,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9251937984496125,
+              "fpr95": 0.3813953488372093,
+              "negative_flag": 0.18604651162790697,
+              "positive_flag": 0.9166666666666666
+            }
+          },
+          "ungradable_vs_aptos": {
+            "confidence": {
+              "auroc": 0.5894642857142857,
+              "fpr95": 0.9214285714285714,
+              "negative_flag": 0.03571428571428571,
+              "positive_flag": 0.03333333333333333
+            },
+            "entropy": {
+              "auroc": 0.6108928571428571,
+              "fpr95": 0.8928571428571429,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.1
+            },
+            "energy": {
+              "auroc": 0.8,
+              "fpr95": 0.7821428571428571,
+              "negative_flag": 0.025,
+              "positive_flag": 0.4
+            },
+            "knn": {
+              "auroc": 0.9895238095238096,
+              "fpr95": 0.06785714285714285,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9725595238095238,
+              "fpr95": 0.12857142857142856,
+              "negative_flag": 0.075,
+              "positive_flag": 0.9166666666666666
+            }
+          },
+          "messidor2": {
+            "confidence": {
+              "auroc": 0.7100859788359789,
+              "fpr95": 0.7642857142857142,
+              "negative_flag": 0.03571428571428571,
+              "positive_flag": 0.17592592592592593
+            },
+            "entropy": {
+              "auroc": 0.7401620370370371,
+              "fpr95": 0.7464285714285714,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.17592592592592593
+            },
+            "energy": {
+              "auroc": 0.805191798941799,
+              "fpr95": 0.7035714285714286,
+              "negative_flag": 0.025,
+              "positive_flag": 0.2037037037037037
+            },
+            "knn": {
+              "auroc": 0.9039186507936507,
+              "fpr95": 0.23214285714285715,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.5092592592592593
+            },
+            "mahalanobis": {
+              "auroc": 0.7472883597883598,
+              "fpr95": 0.6535714285714286,
+              "negative_flag": 0.075,
+              "positive_flag": 0.09259259259259259
+            }
+          },
+          "ddr": {
+            "confidence": {
+              "auroc": 0.6153156146179402,
+              "fpr95": 0.9214285714285714,
+              "negative_flag": 0.03571428571428571,
+              "positive_flag": 0.09302325581395349
+            },
+            "entropy": {
+              "auroc": 0.6214784053156146,
+              "fpr95": 0.9321428571428572,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.16279069767441862
+            },
+            "energy": {
+              "auroc": 0.6633720930232558,
+              "fpr95": 0.9392857142857143,
+              "negative_flag": 0.025,
+              "positive_flag": 0.17674418604651163
+            },
+            "knn": {
+              "auroc": 0.8717607973421927,
+              "fpr95": 0.4,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.4
+            },
+            "mahalanobis": {
+              "auroc": 0.7708970099667773,
+              "fpr95": 0.7107142857142857,
+              "negative_flag": 0.075,
+              "positive_flag": 0.18604651162790697
+            }
+          }
+        }
+      },
+      "uncertainty": {
+        "grading": {
+          "aptos": {
+            "macro_f1": 0.6208576322703621,
+            "qwk": 0.862596599690881,
+            "brier": 0.328936127566771,
+            "aurc": 0.08729490463467049,
+            "uncertainty_mae": 0.10945274593074224,
+            "agreement": 0.7678571428571429,
+            "retention": 0.825,
+            "risk": 0.15584415584415584,
+            "severe_misses": 10,
+            "severe": 34
+          },
+          "messidor2": {
+            "macro_f1": 0.28839234235824296,
+            "qwk": 0.40595533498759295,
+            "brier": 0.5434834543528074,
+            "aurc": 0.3213490922881486,
+            "uncertainty_mae": 0.13926290137959907,
+            "agreement": 0.6805555555555556,
+            "retention": 0.8379629629629629,
+            "risk": 0.4088397790055249,
+            "severe_misses": 2,
+            "severe": 13
+          },
+          "ddr": {
+            "macro_f1": 0.2876339121546177,
+            "qwk": 0.4881627071732183,
+            "brier": 0.8987530722386126,
+            "aurc": 0.6132799201216974,
+            "uncertainty_mae": 0.13729809340204194,
+            "agreement": 0.8186046511627907,
+            "retention": 0.8558139534883721,
+            "risk": 0.657608695652174,
+            "severe_misses": 37,
+            "severe": 92
+          }
+        },
+        "detection": {
+          "xray": {
+            "confidence": {
+              "auroc": 0.7766183035714287,
+              "fpr95": 0.825,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.296875
+            },
+            "entropy": {
+              "auroc": 0.8142020089285714,
+              "fpr95": 0.8142857142857143,
+              "negative_flag": 0.04642857142857143,
+              "positive_flag": 0.453125
+            },
+            "energy": {
+              "auroc": 0.9217912946428571,
+              "fpr95": 0.6357142857142857,
+              "negative_flag": 0.03214285714285714,
+              "positive_flag": 0.765625
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            },
+            "transfer": {
+              "auroc": 0.64375,
+              "fpr95": 0.8178571428571428,
+              "negative_flag": 0.014285714285714285,
+              "positive_flag": 0.078125
+            }
+          },
+          "blur": {
+            "confidence": {
+              "auroc": 0.510625,
+              "fpr95": 0.8428571428571429,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.007142857142857143
+            },
+            "entropy": {
+              "auroc": 0.5195790816326531,
+              "fpr95": 0.825,
+              "negative_flag": 0.04642857142857143,
+              "positive_flag": 0.010714285714285714
+            },
+            "energy": {
+              "auroc": 0.6837372448979592,
+              "fpr95": 0.6607142857142857,
+              "negative_flag": 0.03214285714285714,
+              "positive_flag": 0.05
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            },
+            "transfer": {
+              "auroc": 0.3094642857142857,
+              "fpr95": 0.9,
+              "negative_flag": 0.014285714285714285,
+              "positive_flag": 0.0
+            }
+          },
+          "ungradable": {
+            "confidence": {
+              "auroc": 0.47155038759689927,
+              "fpr95": 0.9720930232558139,
+              "negative_flag": 0.10697674418604651,
+              "positive_flag": 0.03333333333333333
+            },
+            "entropy": {
+              "auroc": 0.45418604651162786,
+              "fpr95": 0.9767441860465116,
+              "negative_flag": 0.16279069767441862,
+              "positive_flag": 0.05
+            },
+            "energy": {
+              "auroc": 0.556201550387597,
+              "fpr95": 0.9441860465116279,
+              "negative_flag": 0.17674418604651163,
+              "positive_flag": 0.26666666666666666
+            },
+            "knn": {
+              "auroc": 0.9286046511627907,
+              "fpr95": 0.3302325581395349,
+              "negative_flag": 0.4,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9251937984496125,
+              "fpr95": 0.3813953488372093,
+              "negative_flag": 0.18604651162790697,
+              "positive_flag": 0.9166666666666666
+            },
+            "transfer": {
+              "auroc": 0.24829457364341084,
+              "fpr95": 0.9906976744186047,
+              "negative_flag": 0.009302325581395349,
+              "positive_flag": 0.0
+            }
+          },
+          "ungradable_vs_aptos": {
+            "confidence": {
+              "auroc": 0.5529761904761905,
+              "fpr95": 0.9642857142857143,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.03333333333333333
+            },
+            "entropy": {
+              "auroc": 0.5455357142857142,
+              "fpr95": 0.9607142857142857,
+              "negative_flag": 0.04642857142857143,
+              "positive_flag": 0.05
+            },
+            "energy": {
+              "auroc": 0.690595238095238,
+              "fpr95": 0.9285714285714286,
+              "negative_flag": 0.03214285714285714,
+              "positive_flag": 0.26666666666666666
+            },
+            "knn": {
+              "auroc": 0.9895238095238096,
+              "fpr95": 0.06785714285714285,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9725595238095238,
+              "fpr95": 0.12857142857142856,
+              "negative_flag": 0.075,
+              "positive_flag": 0.9166666666666666
+            },
+            "transfer": {
+              "auroc": 0.2957142857142857,
+              "fpr95": 0.9607142857142857,
+              "negative_flag": 0.014285714285714285,
+              "positive_flag": 0.0
+            }
+          },
+          "messidor2": {
+            "confidence": {
+              "auroc": 0.6385416666666667,
+              "fpr95": 0.825,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.10648148148148148
+            },
+            "entropy": {
+              "auroc": 0.6636243386243387,
+              "fpr95": 0.8214285714285714,
+              "negative_flag": 0.04642857142857143,
+              "positive_flag": 0.125
+            },
+            "energy": {
+              "auroc": 0.7133928571428572,
+              "fpr95": 0.7321428571428571,
+              "negative_flag": 0.03214285714285714,
+              "positive_flag": 0.10185185185185185
+            },
+            "knn": {
+              "auroc": 0.9039186507936507,
+              "fpr95": 0.23214285714285715,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.5092592592592593
+            },
+            "mahalanobis": {
+              "auroc": 0.7472883597883598,
+              "fpr95": 0.6535714285714286,
+              "negative_flag": 0.075,
+              "positive_flag": 0.09259259259259259
+            },
+            "transfer": {
+              "auroc": 0.5526289682539682,
+              "fpr95": 0.8142857142857143,
+              "negative_flag": 0.014285714285714285,
+              "positive_flag": 0.009259259259259259
+            }
+          },
+          "ddr": {
+            "confidence": {
+              "auroc": 0.5774584717607973,
+              "fpr95": 0.9428571428571428,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.10697674418604651
+            },
+            "entropy": {
+              "auroc": 0.5874750830564783,
+              "fpr95": 0.9392857142857143,
+              "negative_flag": 0.04642857142857143,
+              "positive_flag": 0.16279069767441862
+            },
+            "energy": {
+              "auroc": 0.6328073089700996,
+              "fpr95": 0.9464285714285714,
+              "negative_flag": 0.03214285714285714,
+              "positive_flag": 0.17674418604651163
+            },
+            "knn": {
+              "auroc": 0.8717607973421927,
+              "fpr95": 0.4,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.4
+            },
+            "mahalanobis": {
+              "auroc": 0.7708970099667773,
+              "fpr95": 0.7107142857142857,
+              "negative_flag": 0.075,
+              "positive_flag": 0.18604651162790697
+            },
+            "transfer": {
+              "auroc": 0.5157973421926909,
+              "fpr95": 0.8428571428571429,
+              "negative_flag": 0.014285714285714285,
+              "positive_flag": 0.009302325581395349
+            }
+          }
+        },
+        "confidence_only": {
+          "aptos": {
+            "macro_f1": 0.6208576322703621,
+            "qwk": 0.862596599690881,
+            "brier": 0.328936127566771,
+            "aurc": 0.09249633819842032,
+            "uncertainty_mae": 0.12693181558644062,
+            "agreement": 0.7857142857142857,
+            "retention": 0.8357142857142857,
+            "risk": 0.16666666666666666,
+            "severe_misses": 10,
+            "severe": 34
+          },
+          "messidor2": {
+            "macro_f1": 0.28839234235824296,
+            "qwk": 0.40595533498759295,
+            "brier": 0.5434834543528074,
+            "aurc": 0.26031412176632196,
+            "uncertainty_mae": 0.14137900832878486,
+            "agreement": 0.7268518518518519,
+            "retention": 0.7175925925925926,
+            "risk": 0.3161290322580645,
+            "severe_misses": 0,
+            "severe": 13
+          },
+          "ddr": {
+            "macro_f1": 0.2876339121546177,
+            "qwk": 0.4881627071732183,
+            "brier": 0.8987530722386126,
+            "aurc": 0.6070821199052181,
+            "uncertainty_mae": 0.1484372620319345,
+            "agreement": 0.7302325581395349,
+            "retention": 0.7116279069767442,
+            "risk": 0.6339869281045751,
+            "severe_misses": 24,
+            "severe": 92
+          }
+        }
+      }
+    },
+    "20": {
+      "hard": {
+        "grading": {
+          "aptos": {
+            "macro_f1": 0.5586191379195125,
+            "qwk": 0.85184108057454,
+            "brier": 0.35552284882383933,
+            "aurc": 0.07342220731279812,
+            "uncertainty_mae": 0.27820942459099385,
+            "agreement": 0.7071428571428572,
+            "retention": 0.7785714285714286,
+            "risk": 0.13302752293577982,
+            "severe_misses": 13,
+            "severe": 34
+          },
+          "messidor2": {
+            "macro_f1": 0.2652964959568733,
+            "qwk": 0.38713745271122324,
+            "brier": 0.7203496363171747,
+            "aurc": 0.32499249684802806,
+            "uncertainty_mae": 0.35078568855611064,
+            "agreement": 0.6203703703703703,
+            "retention": 0.7962962962962963,
+            "risk": 0.36046511627906974,
+            "severe_misses": 3,
+            "severe": 13
+          },
+          "ddr": {
+            "macro_f1": 0.24786330344538898,
+            "qwk": 0.4152891317010464,
+            "brier": 1.27551091844467,
+            "aurc": 0.652900461892301,
+            "uncertainty_mae": 0.2569736284818366,
+            "agreement": 0.7162790697674418,
+            "retention": 0.7534883720930232,
+            "risk": 0.6790123456790124,
+            "severe_misses": 34,
+            "severe": 92
+          }
+        },
+        "detection": {
+          "xray": {
+            "confidence": {
+              "auroc": 0.5815290178571428,
+              "fpr95": 0.7964285714285714,
+              "negative_flag": 0.06428571428571428,
+              "positive_flag": 0.03125
+            },
+            "entropy": {
+              "auroc": 0.5799386160714286,
+              "fpr95": 0.7964285714285714,
+              "negative_flag": 0.03571428571428571,
+              "positive_flag": 0.0
+            },
+            "energy": {
+              "auroc": 0.7327566964285714,
+              "fpr95": 0.6428571428571429,
+              "negative_flag": 0.014285714285714285,
+              "positive_flag": 0.1171875
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            }
+          },
+          "blur": {
+            "confidence": {
+              "auroc": 0.8516071428571428,
+              "fpr95": 0.35714285714285715,
+              "negative_flag": 0.06428571428571428,
+              "positive_flag": 0.29285714285714287
+            },
+            "entropy": {
+              "auroc": 0.8653698979591836,
+              "fpr95": 0.35714285714285715,
+              "negative_flag": 0.03571428571428571,
+              "positive_flag": 0.24285714285714285
+            },
+            "energy": {
+              "auroc": 0.9333673469387754,
+              "fpr95": 0.17857142857142858,
+              "negative_flag": 0.014285714285714285,
+              "positive_flag": 0.16785714285714284
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            }
+          },
+          "ungradable": {
+            "confidence": {
+              "auroc": 0.6088372093023255,
+              "fpr95": 0.813953488372093,
+              "negative_flag": 0.07906976744186046,
+              "positive_flag": 0.06666666666666667
+            },
+            "entropy": {
+              "auroc": 0.6033333333333333,
+              "fpr95": 0.8186046511627907,
+              "negative_flag": 0.05116279069767442,
+              "positive_flag": 0.05
+            },
+            "energy": {
+              "auroc": 0.544263565891473,
+              "fpr95": 0.7581395348837209,
+              "negative_flag": 0.12093023255813953,
+              "positive_flag": 0.05
+            },
+            "knn": {
+              "auroc": 0.9286046511627907,
+              "fpr95": 0.3302325581395349,
+              "negative_flag": 0.4,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9251937984496125,
+              "fpr95": 0.3813953488372093,
+              "negative_flag": 0.18604651162790697,
+              "positive_flag": 0.9166666666666666
+            }
+          },
+          "ungradable_vs_aptos": {
+            "confidence": {
+              "auroc": 0.6485119047619047,
+              "fpr95": 0.7285714285714285,
+              "negative_flag": 0.06428571428571428,
+              "positive_flag": 0.06666666666666667
+            },
+            "entropy": {
+              "auroc": 0.6461309523809524,
+              "fpr95": 0.7285714285714285,
+              "negative_flag": 0.03571428571428571,
+              "positive_flag": 0.05
+            },
+            "energy": {
+              "auroc": 0.7192261904761905,
+              "fpr95": 0.6035714285714285,
+              "negative_flag": 0.014285714285714285,
+              "positive_flag": 0.05
+            },
+            "knn": {
+              "auroc": 0.9895238095238096,
+              "fpr95": 0.06785714285714285,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9725595238095238,
+              "fpr95": 0.12857142857142856,
+              "negative_flag": 0.075,
+              "positive_flag": 0.9166666666666666
+            }
+          },
+          "messidor2": {
+            "confidence": {
+              "auroc": 0.5580853174603174,
+              "fpr95": 0.7535714285714286,
+              "negative_flag": 0.06428571428571428,
+              "positive_flag": 0.032407407407407406
+            },
+            "entropy": {
+              "auroc": 0.555406746031746,
+              "fpr95": 0.75,
+              "negative_flag": 0.03571428571428571,
+              "positive_flag": 0.009259259259259259
+            },
+            "energy": {
+              "auroc": 0.6539517195767195,
+              "fpr95": 0.7071428571428572,
+              "negative_flag": 0.014285714285714285,
+              "positive_flag": 0.018518518518518517
+            },
+            "knn": {
+              "auroc": 0.9039186507936507,
+              "fpr95": 0.23214285714285715,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.5092592592592593
+            },
+            "mahalanobis": {
+              "auroc": 0.7472883597883598,
+              "fpr95": 0.6535714285714286,
+              "negative_flag": 0.075,
+              "positive_flag": 0.09259259259259259
+            }
+          },
+          "ddr": {
+            "confidence": {
+              "auroc": 0.5487707641196014,
+              "fpr95": 0.8642857142857143,
+              "negative_flag": 0.06428571428571428,
+              "positive_flag": 0.07906976744186046
+            },
+            "entropy": {
+              "auroc": 0.5503322259136212,
+              "fpr95": 0.8642857142857143,
+              "negative_flag": 0.03571428571428571,
+              "positive_flag": 0.05116279069767442
+            },
+            "energy": {
+              "auroc": 0.6485548172757475,
+              "fpr95": 0.9214285714285714,
+              "negative_flag": 0.014285714285714285,
+              "positive_flag": 0.12093023255813953
+            },
+            "knn": {
+              "auroc": 0.8717607973421927,
+              "fpr95": 0.4,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.4
+            },
+            "mahalanobis": {
+              "auroc": 0.7708970099667773,
+              "fpr95": 0.7107142857142857,
+              "negative_flag": 0.075,
+              "positive_flag": 0.18604651162790697
+            }
+          }
+        }
+      },
+      "soft": {
+        "grading": {
+          "aptos": {
+            "macro_f1": 0.5914705696602248,
+            "qwk": 0.845725100015172,
+            "brier": 0.3396201734824578,
+            "aurc": 0.09228004520722574,
+            "uncertainty_mae": 0.1304478255546419,
+            "agreement": 0.7285714285714285,
+            "retention": 0.7928571428571428,
+            "risk": 0.16666666666666666,
+            "severe_misses": 12,
+            "severe": 34
+          },
+          "messidor2": {
+            "macro_f1": 0.3054078138924065,
+            "qwk": 0.44371033643397384,
+            "brier": 0.5332523633401522,
+            "aurc": 0.24145006945214983,
+            "uncertainty_mae": 0.1456908493077342,
+            "agreement": 0.6620370370370371,
+            "retention": 0.7546296296296297,
+            "risk": 0.34355828220858897,
+            "severe_misses": 2,
+            "severe": 13
+          },
+          "ddr": {
+            "macro_f1": 0.29133184235486026,
+            "qwk": 0.4829227557411273,
+            "brier": 0.9076819970168651,
+            "aurc": 0.6022784766706848,
+            "uncertainty_mae": 0.155137401813267,
+            "agreement": 0.7348837209302326,
+            "retention": 0.7255813953488373,
+            "risk": 0.6282051282051282,
+            "severe_misses": 24,
+            "severe": 92
+          }
+        },
+        "detection": {
+          "xray": {
+            "confidence": {
+              "auroc": 0.6911272321428572,
+              "fpr95": 0.8142857142857143,
+              "negative_flag": 0.05,
+              "positive_flag": 0.1015625
+            },
+            "entropy": {
+              "auroc": 0.7101841517857144,
+              "fpr95": 0.8142857142857143,
+              "negative_flag": 0.05357142857142857,
+              "positive_flag": 0.109375
+            },
+            "energy": {
+              "auroc": 0.9551897321428572,
+              "fpr95": 0.2714285714285714,
+              "negative_flag": 0.017857142857142856,
+              "positive_flag": 0.7734375
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            }
+          },
+          "blur": {
+            "confidence": {
+              "auroc": 0.6813775510204082,
+              "fpr95": 0.6892857142857143,
+              "negative_flag": 0.05,
+              "positive_flag": 0.02857142857142857
+            },
+            "entropy": {
+              "auroc": 0.6455612244897959,
+              "fpr95": 0.7107142857142857,
+              "negative_flag": 0.05357142857142857,
+              "positive_flag": 0.03214285714285714
+            },
+            "energy": {
+              "auroc": 0.8286352040816326,
+              "fpr95": 0.5357142857142857,
+              "negative_flag": 0.017857142857142856,
+              "positive_flag": 0.20714285714285716
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            }
+          },
+          "ungradable": {
+            "confidence": {
+              "auroc": 0.547906976744186,
+              "fpr95": 0.8604651162790697,
+              "negative_flag": 0.07441860465116279,
+              "positive_flag": 0.08333333333333333
+            },
+            "entropy": {
+              "auroc": 0.5475193798449612,
+              "fpr95": 0.8604651162790697,
+              "negative_flag": 0.10697674418604651,
+              "positive_flag": 0.05
+            },
+            "energy": {
+              "auroc": 0.5554263565891473,
+              "fpr95": 0.8465116279069768,
+              "negative_flag": 0.2558139534883721,
+              "positive_flag": 0.3333333333333333
+            },
+            "knn": {
+              "auroc": 0.9286046511627907,
+              "fpr95": 0.3302325581395349,
+              "negative_flag": 0.4,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9251937984496125,
+              "fpr95": 0.3813953488372093,
+              "negative_flag": 0.18604651162790697,
+              "positive_flag": 0.9166666666666666
+            }
+          },
+          "ungradable_vs_aptos": {
+            "confidence": {
+              "auroc": 0.627202380952381,
+              "fpr95": 0.8071428571428572,
+              "negative_flag": 0.05,
+              "positive_flag": 0.08333333333333333
+            },
+            "entropy": {
+              "auroc": 0.6389285714285715,
+              "fpr95": 0.7892857142857143,
+              "negative_flag": 0.05357142857142857,
+              "positive_flag": 0.05
+            },
+            "energy": {
+              "auroc": 0.812797619047619,
+              "fpr95": 0.6392857142857142,
+              "negative_flag": 0.017857142857142856,
+              "positive_flag": 0.3333333333333333
+            },
+            "knn": {
+              "auroc": 0.9895238095238096,
+              "fpr95": 0.06785714285714285,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9725595238095238,
+              "fpr95": 0.12857142857142856,
+              "negative_flag": 0.075,
+              "positive_flag": 0.9166666666666666
+            }
+          },
+          "messidor2": {
+            "confidence": {
+              "auroc": 0.5964781746031746,
+              "fpr95": 0.8535714285714285,
+              "negative_flag": 0.05,
+              "positive_flag": 0.06481481481481481
+            },
+            "entropy": {
+              "auroc": 0.6267691798941799,
+              "fpr95": 0.8357142857142857,
+              "negative_flag": 0.05357142857142857,
+              "positive_flag": 0.0787037037037037
+            },
+            "energy": {
+              "auroc": 0.7841269841269841,
+              "fpr95": 0.6285714285714286,
+              "negative_flag": 0.017857142857142856,
+              "positive_flag": 0.13425925925925927
+            },
+            "knn": {
+              "auroc": 0.9039186507936507,
+              "fpr95": 0.23214285714285715,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.5092592592592593
+            },
+            "mahalanobis": {
+              "auroc": 0.7472883597883598,
+              "fpr95": 0.6535714285714286,
+              "negative_flag": 0.075,
+              "positive_flag": 0.09259259259259259
+            }
+          },
+          "ddr": {
+            "confidence": {
+              "auroc": 0.5701495016611295,
+              "fpr95": 0.9142857142857143,
+              "negative_flag": 0.05,
+              "positive_flag": 0.07441860465116279
+            },
+            "entropy": {
+              "auroc": 0.5834551495016611,
+              "fpr95": 0.9035714285714286,
+              "negative_flag": 0.05357142857142857,
+              "positive_flag": 0.10697674418604651
+            },
+            "energy": {
+              "auroc": 0.733139534883721,
+              "fpr95": 0.9071428571428571,
+              "negative_flag": 0.017857142857142856,
+              "positive_flag": 0.2558139534883721
+            },
+            "knn": {
+              "auroc": 0.8717607973421927,
+              "fpr95": 0.4,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.4
+            },
+            "mahalanobis": {
+              "auroc": 0.7708970099667773,
+              "fpr95": 0.7107142857142857,
+              "negative_flag": 0.075,
+              "positive_flag": 0.18604651162790697
+            }
+          }
+        }
+      },
+      "structure": {
+        "grading": {
+          "aptos": {
+            "macro_f1": 0.5974250840857622,
+            "qwk": 0.8443623334453029,
+            "brier": 0.3456087828502226,
+            "aurc": 0.09691409886786985,
+            "uncertainty_mae": 0.12673766351259397,
+            "agreement": 0.7642857142857142,
+            "retention": 0.8071428571428572,
+            "risk": 0.17699115044247787,
+            "severe_misses": 13,
+            "severe": 34
+          },
+          "messidor2": {
+            "macro_f1": 0.29111328168161266,
+            "qwk": 0.49568640589664126,
+            "brier": 0.5421920128900636,
+            "aurc": 0.24713628383072558,
+            "uncertainty_mae": 0.14358790599842822,
+            "agreement": 0.6805555555555556,
+            "retention": 0.7546296296296297,
+            "risk": 0.3558282208588957,
+            "severe_misses": 1,
+            "severe": 13
+          },
+          "ddr": {
+            "macro_f1": 0.27718701028333503,
+            "qwk": 0.4663220500049152,
+            "brier": 0.8997614996207579,
+            "aurc": 0.5843336085635125,
+            "uncertainty_mae": 0.14503360485979633,
+            "agreement": 0.786046511627907,
+            "retention": 0.7674418604651163,
+            "risk": 0.6363636363636364,
+            "severe_misses": 25,
+            "severe": 92
+          }
+        },
+        "detection": {
+          "xray": {
+            "confidence": {
+              "auroc": 0.6423828125,
+              "fpr95": 0.8642857142857143,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.0703125
+            },
+            "entropy": {
+              "auroc": 0.6687220982142856,
+              "fpr95": 0.8678571428571429,
+              "negative_flag": 0.05357142857142857,
+              "positive_flag": 0.1171875
+            },
+            "energy": {
+              "auroc": 0.9441964285714286,
+              "fpr95": 0.375,
+              "negative_flag": 0.03571428571428571,
+              "positive_flag": 0.8046875
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            }
+          },
+          "blur": {
+            "confidence": {
+              "auroc": 0.5941709183673469,
+              "fpr95": 0.8178571428571428,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.03214285714285714
+            },
+            "entropy": {
+              "auroc": 0.6081377551020408,
+              "fpr95": 0.7821428571428571,
+              "negative_flag": 0.05357142857142857,
+              "positive_flag": 0.06428571428571428
+            },
+            "energy": {
+              "auroc": 0.8505739795918367,
+              "fpr95": 0.5035714285714286,
+              "negative_flag": 0.03571428571428571,
+              "positive_flag": 0.32857142857142857
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            }
+          },
+          "ungradable": {
+            "confidence": {
+              "auroc": 0.5765891472868216,
+              "fpr95": 0.8837209302325582,
+              "negative_flag": 0.07441860465116279,
+              "positive_flag": 0.06666666666666667
+            },
+            "entropy": {
+              "auroc": 0.5671317829457365,
+              "fpr95": 0.8418604651162791,
+              "negative_flag": 0.10232558139534884,
+              "positive_flag": 0.05
+            },
+            "energy": {
+              "auroc": 0.5172868217054264,
+              "fpr95": 0.8372093023255814,
+              "negative_flag": 0.3302325581395349,
+              "positive_flag": 0.23333333333333334
+            },
+            "knn": {
+              "auroc": 0.9286046511627907,
+              "fpr95": 0.3302325581395349,
+              "negative_flag": 0.4,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9251937984496125,
+              "fpr95": 0.3813953488372093,
+              "negative_flag": 0.18604651162790697,
+              "positive_flag": 0.9166666666666666
+            }
+          },
+          "ungradable_vs_aptos": {
+            "confidence": {
+              "auroc": 0.6364880952380952,
+              "fpr95": 0.8071428571428572,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.06666666666666667
+            },
+            "entropy": {
+              "auroc": 0.6436904761904761,
+              "fpr95": 0.7642857142857142,
+              "negative_flag": 0.05357142857142857,
+              "positive_flag": 0.05
+            },
+            "energy": {
+              "auroc": 0.8076785714285715,
+              "fpr95": 0.575,
+              "negative_flag": 0.03571428571428571,
+              "positive_flag": 0.23333333333333334
+            },
+            "knn": {
+              "auroc": 0.9895238095238096,
+              "fpr95": 0.06785714285714285,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9725595238095238,
+              "fpr95": 0.12857142857142856,
+              "negative_flag": 0.075,
+              "positive_flag": 0.9166666666666666
+            }
+          },
+          "messidor2": {
+            "confidence": {
+              "auroc": 0.5930059523809524,
+              "fpr95": 0.8464285714285714,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.046296296296296294
+            },
+            "entropy": {
+              "auroc": 0.627959656084656,
+              "fpr95": 0.8035714285714286,
+              "negative_flag": 0.05357142857142857,
+              "positive_flag": 0.09259259259259259
+            },
+            "energy": {
+              "auroc": 0.8402447089947089,
+              "fpr95": 0.5571428571428572,
+              "negative_flag": 0.03571428571428571,
+              "positive_flag": 0.3194444444444444
+            },
+            "knn": {
+              "auroc": 0.9039186507936507,
+              "fpr95": 0.23214285714285715,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.5092592592592593
+            },
+            "mahalanobis": {
+              "auroc": 0.7472883597883598,
+              "fpr95": 0.6535714285714286,
+              "negative_flag": 0.075,
+              "positive_flag": 0.09259259259259259
+            }
+          },
+          "ddr": {
+            "confidence": {
+              "auroc": 0.5601328903654484,
+              "fpr95": 0.9214285714285714,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.07441860465116279
+            },
+            "entropy": {
+              "auroc": 0.5719102990033222,
+              "fpr95": 0.8857142857142857,
+              "negative_flag": 0.05357142857142857,
+              "positive_flag": 0.10232558139534884
+            },
+            "energy": {
+              "auroc": 0.75,
+              "fpr95": 0.8785714285714286,
+              "negative_flag": 0.03571428571428571,
+              "positive_flag": 0.3302325581395349
+            },
+            "knn": {
+              "auroc": 0.8717607973421927,
+              "fpr95": 0.4,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.4
+            },
+            "mahalanobis": {
+              "auroc": 0.7708970099667773,
+              "fpr95": 0.7107142857142857,
+              "negative_flag": 0.075,
+              "positive_flag": 0.18604651162790697
+            }
+          }
+        }
+      },
+      "uncertainty": {
+        "grading": {
+          "aptos": {
+            "macro_f1": 0.5929110370240392,
+            "qwk": 0.8280071363735955,
+            "brier": 0.345113967690696,
+            "aurc": 0.09175454110986246,
+            "uncertainty_mae": 0.10299314610195705,
+            "agreement": 0.7928571428571428,
+            "retention": 0.8142857142857143,
+            "risk": 0.16228070175438597,
+            "severe_misses": 8,
+            "severe": 34
+          },
+          "messidor2": {
+            "macro_f1": 0.3062277119580136,
+            "qwk": 0.48009138381201044,
+            "brier": 0.5440258340945138,
+            "aurc": 0.28710305870812797,
+            "uncertainty_mae": 0.14161608354037364,
+            "agreement": 0.6805555555555556,
+            "retention": 0.7175925925925926,
+            "risk": 0.3548387096774194,
+            "severe_misses": 2,
+            "severe": 13
+          },
+          "ddr": {
+            "macro_f1": 0.31394511430426086,
+            "qwk": 0.5018057324175937,
+            "brier": 0.8909179780089305,
+            "aurc": 0.5684962627083737,
+            "uncertainty_mae": 0.14664501193329935,
+            "agreement": 0.7953488372093023,
+            "retention": 0.8325581395348837,
+            "risk": 0.6424581005586593,
+            "severe_misses": 40,
+            "severe": 92
+          }
+        },
+        "detection": {
+          "xray": {
+            "confidence": {
+              "auroc": 0.7693917410714285,
+              "fpr95": 0.6071428571428571,
+              "negative_flag": 0.05714285714285714,
+              "positive_flag": 0.203125
+            },
+            "entropy": {
+              "auroc": 0.7829520089285714,
+              "fpr95": 0.6071428571428571,
+              "negative_flag": 0.03214285714285714,
+              "positive_flag": 0.1484375
+            },
+            "energy": {
+              "auroc": 0.963364955357143,
+              "fpr95": 0.42857142857142855,
+              "negative_flag": 0.017857142857142856,
+              "positive_flag": 0.84375
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            },
+            "transfer": {
+              "auroc": 0.41160714285714284,
+              "fpr95": 0.9321428571428572,
+              "negative_flag": 0.02857142857142857,
+              "positive_flag": 0.0078125
+            }
+          },
+          "blur": {
+            "confidence": {
+              "auroc": 0.7636607142857142,
+              "fpr95": 0.5428571428571428,
+              "negative_flag": 0.05714285714285714,
+              "positive_flag": 0.08571428571428572
+            },
+            "entropy": {
+              "auroc": 0.7379846938775511,
+              "fpr95": 0.5464285714285714,
+              "negative_flag": 0.03214285714285714,
+              "positive_flag": 0.06428571428571428
+            },
+            "energy": {
+              "auroc": 0.8490816326530612,
+              "fpr95": 0.55,
+              "negative_flag": 0.017857142857142856,
+              "positive_flag": 0.3464285714285714
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            },
+            "transfer": {
+              "auroc": 0.40434948979591845,
+              "fpr95": 0.8892857142857142,
+              "negative_flag": 0.02857142857142857,
+              "positive_flag": 0.0
+            }
+          },
+          "ungradable": {
+            "confidence": {
+              "auroc": 0.5637984496124031,
+              "fpr95": 0.9674418604651163,
+              "negative_flag": 0.09767441860465116,
+              "positive_flag": 0.08333333333333333
+            },
+            "entropy": {
+              "auroc": 0.567906976744186,
+              "fpr95": 0.9674418604651163,
+              "negative_flag": 0.10697674418604651,
+              "positive_flag": 0.06666666666666667
+            },
+            "energy": {
+              "auroc": 0.5228682170542636,
+              "fpr95": 0.8744186046511628,
+              "negative_flag": 0.2558139534883721,
+              "positive_flag": 0.25
+            },
+            "knn": {
+              "auroc": 0.9286046511627907,
+              "fpr95": 0.3302325581395349,
+              "negative_flag": 0.4,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9251937984496125,
+              "fpr95": 0.3813953488372093,
+              "negative_flag": 0.18604651162790697,
+              "positive_flag": 0.9166666666666666
+            },
+            "transfer": {
+              "auroc": 0.20387596899224808,
+              "fpr95": 0.9906976744186047,
+              "negative_flag": 0.046511627906976744,
+              "positive_flag": 0.0
+            }
+          },
+          "ungradable_vs_aptos": {
+            "confidence": {
+              "auroc": 0.6513095238095239,
+              "fpr95": 0.9357142857142857,
+              "negative_flag": 0.05714285714285714,
+              "positive_flag": 0.08333333333333333
+            },
+            "entropy": {
+              "auroc": 0.6763690476190476,
+              "fpr95": 0.9285714285714286,
+              "negative_flag": 0.03214285714285714,
+              "positive_flag": 0.06666666666666667
+            },
+            "energy": {
+              "auroc": 0.7697023809523809,
+              "fpr95": 0.7071428571428572,
+              "negative_flag": 0.017857142857142856,
+              "positive_flag": 0.25
+            },
+            "knn": {
+              "auroc": 0.9895238095238096,
+              "fpr95": 0.06785714285714285,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9725595238095238,
+              "fpr95": 0.12857142857142856,
+              "negative_flag": 0.075,
+              "positive_flag": 0.9166666666666666
+            },
+            "transfer": {
+              "auroc": 0.25125,
+              "fpr95": 0.9571428571428572,
+              "negative_flag": 0.02857142857142857,
+              "positive_flag": 0.0
+            }
+          },
+          "messidor2": {
+            "confidence": {
+              "auroc": 0.6500330687830688,
+              "fpr95": 0.8035714285714286,
+              "negative_flag": 0.05714285714285714,
+              "positive_flag": 0.09722222222222222
+            },
+            "entropy": {
+              "auroc": 0.6789186507936509,
+              "fpr95": 0.75,
+              "negative_flag": 0.03214285714285714,
+              "positive_flag": 0.10648148148148148
+            },
+            "energy": {
+              "auroc": 0.8280588624338624,
+              "fpr95": 0.5964285714285714,
+              "negative_flag": 0.017857142857142856,
+              "positive_flag": 0.24537037037037038
+            },
+            "knn": {
+              "auroc": 0.9039186507936507,
+              "fpr95": 0.23214285714285715,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.5092592592592593
+            },
+            "mahalanobis": {
+              "auroc": 0.7472883597883598,
+              "fpr95": 0.6535714285714286,
+              "negative_flag": 0.075,
+              "positive_flag": 0.09259259259259259
+            },
+            "transfer": {
+              "auroc": 0.6029761904761906,
+              "fpr95": 0.7928571428571428,
+              "negative_flag": 0.02857142857142857,
+              "positive_flag": 0.08333333333333333
+            }
+          },
+          "ddr": {
+            "confidence": {
+              "auroc": 0.5906146179401993,
+              "fpr95": 0.9,
+              "negative_flag": 0.05714285714285714,
+              "positive_flag": 0.09767441860465116
+            },
+            "entropy": {
+              "auroc": 0.6041196013289036,
+              "fpr95": 0.8857142857142857,
+              "negative_flag": 0.03214285714285714,
+              "positive_flag": 0.10697674418604651
+            },
+            "energy": {
+              "auroc": 0.712641196013289,
+              "fpr95": 0.9178571428571428,
+              "negative_flag": 0.017857142857142856,
+              "positive_flag": 0.2558139534883721
+            },
+            "knn": {
+              "auroc": 0.8717607973421927,
+              "fpr95": 0.4,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.4
+            },
+            "mahalanobis": {
+              "auroc": 0.7708970099667773,
+              "fpr95": 0.7107142857142857,
+              "negative_flag": 0.075,
+              "positive_flag": 0.18604651162790697
+            },
+            "transfer": {
+              "auroc": 0.5150332225913621,
+              "fpr95": 0.875,
+              "negative_flag": 0.02857142857142857,
+              "positive_flag": 0.046511627906976744
+            }
+          }
+        },
+        "confidence_only": {
+          "aptos": {
+            "macro_f1": 0.5929110370240392,
+            "qwk": 0.8280071363735955,
+            "brier": 0.345113967690696,
+            "aurc": 0.0920653007595493,
+            "uncertainty_mae": 0.12665302479834972,
+            "agreement": 0.775,
+            "retention": 0.8035714285714286,
+            "risk": 0.17777777777777778,
+            "severe_misses": 14,
+            "severe": 34
+          },
+          "messidor2": {
+            "macro_f1": 0.3062277119580136,
+            "qwk": 0.48009138381201044,
+            "brier": 0.5440258340945138,
+            "aurc": 0.25763412210714404,
+            "uncertainty_mae": 0.13414753871486804,
+            "agreement": 0.7314814814814815,
+            "retention": 0.7129629629629629,
+            "risk": 0.34415584415584416,
+            "severe_misses": 2,
+            "severe": 13
+          },
+          "ddr": {
+            "macro_f1": 0.31394511430426086,
+            "qwk": 0.5018057324175937,
+            "brier": 0.8909179780089305,
+            "aurc": 0.6142951946350356,
+            "uncertainty_mae": 0.14417446531542602,
+            "agreement": 0.7441860465116279,
+            "retention": 0.7348837209302326,
+            "risk": 0.6139240506329114,
+            "severe_misses": 22,
+            "severe": 92
+          }
+        }
+      }
+    },
+    "30": {
+      "hard": {
+        "grading": {
+          "aptos": {
+            "macro_f1": 0.5397285023078541,
+            "qwk": 0.8456268768768769,
+            "brier": 0.3803609672184374,
+            "aurc": 0.07370565232780897,
+            "uncertainty_mae": 0.27369587578738075,
+            "agreement": 0.7035714285714286,
+            "retention": 0.7607142857142857,
+            "risk": 0.13145539906103287,
+            "severe_misses": 9,
+            "severe": 34
+          },
+          "messidor2": {
+            "macro_f1": 0.2745171339563863,
+            "qwk": 0.4318080057311722,
+            "brier": 0.7128585341225849,
+            "aurc": 0.2862529946774623,
+            "uncertainty_mae": 0.35557596137555936,
+            "agreement": 0.6388888888888888,
+            "retention": 0.8240740740740741,
+            "risk": 0.3539325842696629,
+            "severe_misses": 3,
+            "severe": 13
+          },
+          "ddr": {
+            "macro_f1": 0.25891105557401445,
+            "qwk": 0.4193112761647536,
+            "brier": 1.258730146732721,
+            "aurc": 0.6708031841747836,
+            "uncertainty_mae": 0.273101747725114,
+            "agreement": 0.7395348837209302,
+            "retention": 0.7581395348837209,
+            "risk": 0.6748466257668712,
+            "severe_misses": 34,
+            "severe": 92
+          }
+        },
+        "detection": {
+          "xray": {
+            "confidence": {
+              "auroc": 0.6653459821428571,
+              "fpr95": 0.6535714285714286,
+              "negative_flag": 0.05714285714285714,
+              "positive_flag": 0.1015625
+            },
+            "entropy": {
+              "auroc": 0.6677176339285713,
+              "fpr95": 0.6535714285714286,
+              "negative_flag": 0.060714285714285714,
+              "positive_flag": 0.109375
+            },
+            "energy": {
+              "auroc": 0.8517857142857144,
+              "fpr95": 0.4928571428571429,
+              "negative_flag": 0.03214285714285714,
+              "positive_flag": 0.375
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            }
+          },
+          "blur": {
+            "confidence": {
+              "auroc": 0.7954081632653062,
+              "fpr95": 0.4035714285714286,
+              "negative_flag": 0.05714285714285714,
+              "positive_flag": 0.18928571428571428
+            },
+            "entropy": {
+              "auroc": 0.8058545918367348,
+              "fpr95": 0.4,
+              "negative_flag": 0.060714285714285714,
+              "positive_flag": 0.2571428571428571
+            },
+            "energy": {
+              "auroc": 0.9123724489795919,
+              "fpr95": 0.25357142857142856,
+              "negative_flag": 0.03214285714285714,
+              "positive_flag": 0.3357142857142857
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            }
+          },
+          "ungradable": {
+            "confidence": {
+              "auroc": 0.6324806201550387,
+              "fpr95": 0.8651162790697674,
+              "negative_flag": 0.06976744186046512,
+              "positive_flag": 0.08333333333333333
+            },
+            "entropy": {
+              "auroc": 0.6323255813953488,
+              "fpr95": 0.8651162790697674,
+              "negative_flag": 0.07441860465116279,
+              "positive_flag": 0.11666666666666667
+            },
+            "energy": {
+              "auroc": 0.5965116279069766,
+              "fpr95": 0.7953488372093023,
+              "negative_flag": 0.14418604651162792,
+              "positive_flag": 0.1
+            },
+            "knn": {
+              "auroc": 0.9286046511627907,
+              "fpr95": 0.3302325581395349,
+              "negative_flag": 0.4,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9251937984496125,
+              "fpr95": 0.3813953488372093,
+              "negative_flag": 0.18604651162790697,
+              "positive_flag": 0.9166666666666666
+            }
+          },
+          "ungradable_vs_aptos": {
+            "confidence": {
+              "auroc": 0.6616666666666667,
+              "fpr95": 0.7571428571428571,
+              "negative_flag": 0.05714285714285714,
+              "positive_flag": 0.08333333333333333
+            },
+            "entropy": {
+              "auroc": 0.6614880952380953,
+              "fpr95": 0.7535714285714286,
+              "negative_flag": 0.060714285714285714,
+              "positive_flag": 0.11666666666666667
+            },
+            "energy": {
+              "auroc": 0.7286309523809524,
+              "fpr95": 0.6428571428571429,
+              "negative_flag": 0.03214285714285714,
+              "positive_flag": 0.1
+            },
+            "knn": {
+              "auroc": 0.9895238095238096,
+              "fpr95": 0.06785714285714285,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9725595238095238,
+              "fpr95": 0.12857142857142856,
+              "negative_flag": 0.075,
+              "positive_flag": 0.9166666666666666
+            }
+          },
+          "messidor2": {
+            "confidence": {
+              "auroc": 0.5421957671957672,
+              "fpr95": 0.7857142857142857,
+              "negative_flag": 0.05714285714285714,
+              "positive_flag": 0.05092592592592592
+            },
+            "entropy": {
+              "auroc": 0.5403439153439153,
+              "fpr95": 0.7857142857142857,
+              "negative_flag": 0.060714285714285714,
+              "positive_flag": 0.041666666666666664
+            },
+            "energy": {
+              "auroc": 0.6133101851851852,
+              "fpr95": 0.7535714285714286,
+              "negative_flag": 0.03214285714285714,
+              "positive_flag": 0.041666666666666664
+            },
+            "knn": {
+              "auroc": 0.9039186507936507,
+              "fpr95": 0.23214285714285715,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.5092592592592593
+            },
+            "mahalanobis": {
+              "auroc": 0.7472883597883598,
+              "fpr95": 0.6535714285714286,
+              "negative_flag": 0.075,
+              "positive_flag": 0.09259259259259259
+            }
+          },
+          "ddr": {
+            "confidence": {
+              "auroc": 0.5463621262458471,
+              "fpr95": 0.825,
+              "negative_flag": 0.05714285714285714,
+              "positive_flag": 0.06976744186046512
+            },
+            "entropy": {
+              "auroc": 0.5468936877076411,
+              "fpr95": 0.825,
+              "negative_flag": 0.060714285714285714,
+              "positive_flag": 0.07441860465116279
+            },
+            "energy": {
+              "auroc": 0.6172757475083057,
+              "fpr95": 0.9,
+              "negative_flag": 0.03214285714285714,
+              "positive_flag": 0.14418604651162792
+            },
+            "knn": {
+              "auroc": 0.8717607973421927,
+              "fpr95": 0.4,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.4
+            },
+            "mahalanobis": {
+              "auroc": 0.7708970099667773,
+              "fpr95": 0.7107142857142857,
+              "negative_flag": 0.075,
+              "positive_flag": 0.18604651162790697
+            }
+          }
+        }
+      },
+      "soft": {
+        "grading": {
+          "aptos": {
+            "macro_f1": 0.5896742152587017,
+            "qwk": 0.859852003715924,
+            "brier": 0.3373644561783289,
+            "aurc": 0.0881538352918659,
+            "uncertainty_mae": 0.13399752702055232,
+            "agreement": 0.7571428571428571,
+            "retention": 0.8142857142857143,
+            "risk": 0.17543859649122806,
+            "severe_misses": 11,
+            "severe": 34
+          },
+          "messidor2": {
+            "macro_f1": 0.3039136374435733,
+            "qwk": 0.48284477015323124,
+            "brier": 0.5275050615328587,
+            "aurc": 0.2495499486087672,
+            "uncertainty_mae": 0.1404598770882516,
+            "agreement": 0.6944444444444444,
+            "retention": 0.7592592592592593,
+            "risk": 0.3231707317073171,
+            "severe_misses": 1,
+            "severe": 13
+          },
+          "ddr": {
+            "macro_f1": 0.3107498860401994,
+            "qwk": 0.49487398547629213,
+            "brier": 0.9154006714789086,
+            "aurc": 0.6223861644136617,
+            "uncertainty_mae": 0.153882480957715,
+            "agreement": 0.7116279069767442,
+            "retention": 0.7674418604651163,
+            "risk": 0.6545454545454545,
+            "severe_misses": 30,
+            "severe": 92
+          }
+        },
+        "detection": {
+          "xray": {
+            "confidence": {
+              "auroc": 0.7292968750000001,
+              "fpr95": 0.8392857142857143,
+              "negative_flag": 0.03571428571428571,
+              "positive_flag": 0.1640625
+            },
+            "entropy": {
+              "auroc": 0.7710379464285714,
+              "fpr95": 0.8321428571428572,
+              "negative_flag": 0.05,
+              "positive_flag": 0.2578125
+            },
+            "energy": {
+              "auroc": 0.973046875,
+              "fpr95": 0.13214285714285715,
+              "negative_flag": 0.02142857142857143,
+              "positive_flag": 0.875
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            }
+          },
+          "blur": {
+            "confidence": {
+              "auroc": 0.5472959183673469,
+              "fpr95": 0.9,
+              "negative_flag": 0.03571428571428571,
+              "positive_flag": 0.017857142857142856
+            },
+            "entropy": {
+              "auroc": 0.5748724489795919,
+              "fpr95": 0.8642857142857143,
+              "negative_flag": 0.05,
+              "positive_flag": 0.02857142857142857
+            },
+            "energy": {
+              "auroc": 0.8460204081632653,
+              "fpr95": 0.5464285714285714,
+              "negative_flag": 0.02142857142857143,
+              "positive_flag": 0.35714285714285715
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            }
+          },
+          "ungradable": {
+            "confidence": {
+              "auroc": 0.6551937984496125,
+              "fpr95": 0.8186046511627907,
+              "negative_flag": 0.05581395348837209,
+              "positive_flag": 0.08333333333333333
+            },
+            "entropy": {
+              "auroc": 0.6371317829457365,
+              "fpr95": 0.813953488372093,
+              "negative_flag": 0.11627906976744186,
+              "positive_flag": 0.13333333333333333
+            },
+            "energy": {
+              "auroc": 0.6765116279069767,
+              "fpr95": 0.7581395348837209,
+              "negative_flag": 0.20930232558139536,
+              "positive_flag": 0.48333333333333334
+            },
+            "knn": {
+              "auroc": 0.9286046511627907,
+              "fpr95": 0.3302325581395349,
+              "negative_flag": 0.4,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9251937984496125,
+              "fpr95": 0.3813953488372093,
+              "negative_flag": 0.18604651162790697,
+              "positive_flag": 0.9166666666666666
+            }
+          },
+          "ungradable_vs_aptos": {
+            "confidence": {
+              "auroc": 0.7121428571428571,
+              "fpr95": 0.7821428571428571,
+              "negative_flag": 0.03571428571428571,
+              "positive_flag": 0.08333333333333333
+            },
+            "entropy": {
+              "auroc": 0.7315476190476192,
+              "fpr95": 0.775,
+              "negative_flag": 0.05,
+              "positive_flag": 0.13333333333333333
+            },
+            "energy": {
+              "auroc": 0.8502380952380952,
+              "fpr95": 0.5464285714285714,
+              "negative_flag": 0.02142857142857143,
+              "positive_flag": 0.48333333333333334
+            },
+            "knn": {
+              "auroc": 0.9895238095238096,
+              "fpr95": 0.06785714285714285,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9725595238095238,
+              "fpr95": 0.12857142857142856,
+              "negative_flag": 0.075,
+              "positive_flag": 0.9166666666666666
+            }
+          },
+          "messidor2": {
+            "confidence": {
+              "auroc": 0.6363756613756615,
+              "fpr95": 0.8142857142857143,
+              "negative_flag": 0.03571428571428571,
+              "positive_flag": 0.0787037037037037
+            },
+            "entropy": {
+              "auroc": 0.6617559523809524,
+              "fpr95": 0.7857142857142857,
+              "negative_flag": 0.05,
+              "positive_flag": 0.10648148148148148
+            },
+            "energy": {
+              "auroc": 0.7657572751322751,
+              "fpr95": 0.6785714285714286,
+              "negative_flag": 0.02142857142857143,
+              "positive_flag": 0.16666666666666666
+            },
+            "knn": {
+              "auroc": 0.9039186507936507,
+              "fpr95": 0.23214285714285715,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.5092592592592593
+            },
+            "mahalanobis": {
+              "auroc": 0.7472883597883598,
+              "fpr95": 0.6535714285714286,
+              "negative_flag": 0.075,
+              "positive_flag": 0.09259259259259259
+            }
+          },
+          "ddr": {
+            "confidence": {
+              "auroc": 0.5551162790697675,
+              "fpr95": 0.9821428571428571,
+              "negative_flag": 0.03571428571428571,
+              "positive_flag": 0.05581395348837209
+            },
+            "entropy": {
+              "auroc": 0.5812126245847176,
+              "fpr95": 0.9678571428571429,
+              "negative_flag": 0.05,
+              "positive_flag": 0.11627906976744186
+            },
+            "energy": {
+              "auroc": 0.6823588039867109,
+              "fpr95": 0.95,
+              "negative_flag": 0.02142857142857143,
+              "positive_flag": 0.20930232558139536
+            },
+            "knn": {
+              "auroc": 0.8717607973421927,
+              "fpr95": 0.4,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.4
+            },
+            "mahalanobis": {
+              "auroc": 0.7708970099667773,
+              "fpr95": 0.7107142857142857,
+              "negative_flag": 0.075,
+              "positive_flag": 0.18604651162790697
+            }
+          }
+        }
+      },
+      "structure": {
+        "grading": {
+          "aptos": {
+            "macro_f1": 0.6246756282875511,
+            "qwk": 0.8779376649491014,
+            "brier": 0.3326902057281391,
+            "aurc": 0.08927954640936311,
+            "uncertainty_mae": 0.12888219509158752,
+            "agreement": 0.775,
+            "retention": 0.8035714285714286,
+            "risk": 0.15555555555555556,
+            "severe_misses": 10,
+            "severe": 34
+          },
+          "messidor2": {
+            "macro_f1": 0.31097835497835496,
+            "qwk": 0.5220455663006065,
+            "brier": 0.5175860471751081,
+            "aurc": 0.23698073277578516,
+            "uncertainty_mae": 0.13220939246541355,
+            "agreement": 0.7222222222222222,
+            "retention": 0.7037037037037037,
+            "risk": 0.3092105263157895,
+            "severe_misses": 1,
+            "severe": 13
+          },
+          "ddr": {
+            "macro_f1": 0.32901447061037853,
+            "qwk": 0.5155491346086757,
+            "brier": 0.882480961729881,
+            "aurc": 0.6056110770150905,
+            "uncertainty_mae": 0.15105465253430814,
+            "agreement": 0.7534883720930232,
+            "retention": 0.7348837209302326,
+            "risk": 0.6329113924050633,
+            "severe_misses": 24,
+            "severe": 92
+          }
+        },
+        "detection": {
+          "xray": {
+            "confidence": {
+              "auroc": 0.7633928571428572,
+              "fpr95": 0.8107142857142857,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.2109375
+            },
+            "entropy": {
+              "auroc": 0.8074497767857143,
+              "fpr95": 0.7678571428571429,
+              "negative_flag": 0.04642857142857143,
+              "positive_flag": 0.2421875
+            },
+            "energy": {
+              "auroc": 0.9725167410714285,
+              "fpr95": 0.060714285714285714,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.9140625
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            }
+          },
+          "blur": {
+            "confidence": {
+              "auroc": 0.5239668367346939,
+              "fpr95": 0.9392857142857143,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.025
+            },
+            "entropy": {
+              "auroc": 0.5691071428571429,
+              "fpr95": 0.9214285714285714,
+              "negative_flag": 0.04642857142857143,
+              "positive_flag": 0.02857142857142857
+            },
+            "energy": {
+              "auroc": 0.8300127551020408,
+              "fpr95": 0.5785714285714286,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.37857142857142856
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            }
+          },
+          "ungradable": {
+            "confidence": {
+              "auroc": 0.5949612403100775,
+              "fpr95": 0.8232558139534883,
+              "negative_flag": 0.06511627906976744,
+              "positive_flag": 0.1
+            },
+            "entropy": {
+              "auroc": 0.5654263565891473,
+              "fpr95": 0.8093023255813954,
+              "negative_flag": 0.08372093023255814,
+              "positive_flag": 0.1
+            },
+            "energy": {
+              "auroc": 0.5754263565891472,
+              "fpr95": 0.8511627906976744,
+              "negative_flag": 0.18604651162790697,
+              "positive_flag": 0.25
+            },
+            "knn": {
+              "auroc": 0.9286046511627907,
+              "fpr95": 0.3302325581395349,
+              "negative_flag": 0.4,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9251937984496125,
+              "fpr95": 0.3813953488372093,
+              "negative_flag": 0.18604651162790697,
+              "positive_flag": 0.9166666666666666
+            }
+          },
+          "ungradable_vs_aptos": {
+            "confidence": {
+              "auroc": 0.6783928571428571,
+              "fpr95": 0.7892857142857143,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.1
+            },
+            "entropy": {
+              "auroc": 0.6833333333333333,
+              "fpr95": 0.7678571428571429,
+              "negative_flag": 0.04642857142857143,
+              "positive_flag": 0.1
+            },
+            "energy": {
+              "auroc": 0.7526785714285714,
+              "fpr95": 0.75,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.25
+            },
+            "knn": {
+              "auroc": 0.9895238095238096,
+              "fpr95": 0.06785714285714285,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9725595238095238,
+              "fpr95": 0.12857142857142856,
+              "negative_flag": 0.075,
+              "positive_flag": 0.9166666666666666
+            }
+          },
+          "messidor2": {
+            "confidence": {
+              "auroc": 0.6415178571428571,
+              "fpr95": 0.7821428571428571,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.06018518518518518
+            },
+            "entropy": {
+              "auroc": 0.6690310846560845,
+              "fpr95": 0.7678571428571429,
+              "negative_flag": 0.04642857142857143,
+              "positive_flag": 0.0787037037037037
+            },
+            "energy": {
+              "auroc": 0.7016038359788359,
+              "fpr95": 0.75,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.06944444444444445
+            },
+            "knn": {
+              "auroc": 0.9039186507936507,
+              "fpr95": 0.23214285714285715,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.5092592592592593
+            },
+            "mahalanobis": {
+              "auroc": 0.7472883597883598,
+              "fpr95": 0.6535714285714286,
+              "negative_flag": 0.075,
+              "positive_flag": 0.09259259259259259
+            }
+          },
+          "ddr": {
+            "confidence": {
+              "auroc": 0.5750664451827243,
+              "fpr95": 0.9571428571428572,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.06511627906976744
+            },
+            "entropy": {
+              "auroc": 0.6002159468438537,
+              "fpr95": 0.95,
+              "negative_flag": 0.04642857142857143,
+              "positive_flag": 0.08372093023255814
+            },
+            "energy": {
+              "auroc": 0.659485049833887,
+              "fpr95": 0.9535714285714286,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.18604651162790697
+            },
+            "knn": {
+              "auroc": 0.8717607973421927,
+              "fpr95": 0.4,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.4
+            },
+            "mahalanobis": {
+              "auroc": 0.7708970099667773,
+              "fpr95": 0.7107142857142857,
+              "negative_flag": 0.075,
+              "positive_flag": 0.18604651162790697
+            }
+          }
+        }
+      },
+      "uncertainty": {
+        "grading": {
+          "aptos": {
+            "macro_f1": 0.5755516500950532,
+            "qwk": 0.8374832497117393,
+            "brier": 0.3418947851366711,
+            "aurc": 0.09563118714047306,
+            "uncertainty_mae": 0.10777548799109667,
+            "agreement": 0.7892857142857143,
+            "retention": 0.825,
+            "risk": 0.17316017316017315,
+            "severe_misses": 8,
+            "severe": 34
+          },
+          "messidor2": {
+            "macro_f1": 0.2741482155494894,
+            "qwk": 0.4952184026880331,
+            "brier": 0.5293203996847546,
+            "aurc": 0.27195266109232236,
+            "uncertainty_mae": 0.1463235531618181,
+            "agreement": 0.6805555555555556,
+            "retention": 0.8379629629629629,
+            "risk": 0.3259668508287293,
+            "severe_misses": 2,
+            "severe": 13
+          },
+          "ddr": {
+            "macro_f1": 0.3060014168605484,
+            "qwk": 0.4747334146331448,
+            "brier": 0.9400087934754358,
+            "aurc": 0.606469426958812,
+            "uncertainty_mae": 0.14259507773046703,
+            "agreement": 0.7627906976744186,
+            "retention": 0.8558139534883721,
+            "risk": 0.6521739130434783,
+            "severe_misses": 38,
+            "severe": 92
+          }
+        },
+        "detection": {
+          "xray": {
+            "confidence": {
+              "auroc": 0.7523158482142857,
+              "fpr95": 0.6857142857142857,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.125
+            },
+            "entropy": {
+              "auroc": 0.7775948660714287,
+              "fpr95": 0.6321428571428571,
+              "negative_flag": 0.06428571428571428,
+              "positive_flag": 0.328125
+            },
+            "energy": {
+              "auroc": 0.9508649553571429,
+              "fpr95": 0.29642857142857143,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.8515625
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            },
+            "transfer": {
+              "auroc": 0.49595424107142855,
+              "fpr95": 0.8321428571428572,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.0234375
+            }
+          },
+          "blur": {
+            "confidence": {
+              "auroc": 0.4435714285714286,
+              "fpr95": 0.9535714285714286,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.02142857142857143
+            },
+            "entropy": {
+              "auroc": 0.5031505102040816,
+              "fpr95": 0.9392857142857143,
+              "negative_flag": 0.06428571428571428,
+              "positive_flag": 0.04642857142857143
+            },
+            "energy": {
+              "auroc": 0.7088392857142857,
+              "fpr95": 0.6464285714285715,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.125
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            },
+            "transfer": {
+              "auroc": 0.282219387755102,
+              "fpr95": 0.8714285714285714,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.0
+            }
+          },
+          "ungradable": {
+            "confidence": {
+              "auroc": 0.5468217054263566,
+              "fpr95": 0.9209302325581395,
+              "negative_flag": 0.04186046511627907,
+              "positive_flag": 0.08333333333333333
+            },
+            "entropy": {
+              "auroc": 0.5444186046511628,
+              "fpr95": 0.8976744186046511,
+              "negative_flag": 0.12558139534883722,
+              "positive_flag": 0.1
+            },
+            "energy": {
+              "auroc": 0.5368217054263567,
+              "fpr95": 0.9162790697674419,
+              "negative_flag": 0.13023255813953488,
+              "positive_flag": 0.1
+            },
+            "knn": {
+              "auroc": 0.9286046511627907,
+              "fpr95": 0.3302325581395349,
+              "negative_flag": 0.4,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9251937984496125,
+              "fpr95": 0.3813953488372093,
+              "negative_flag": 0.18604651162790697,
+              "positive_flag": 0.9166666666666666
+            },
+            "transfer": {
+              "auroc": 0.29527131782945737,
+              "fpr95": 0.9906976744186047,
+              "negative_flag": 0.04186046511627907,
+              "positive_flag": 0.0
+            }
+          },
+          "ungradable_vs_aptos": {
+            "confidence": {
+              "auroc": 0.5749404761904763,
+              "fpr95": 0.9285714285714286,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.08333333333333333
+            },
+            "entropy": {
+              "auroc": 0.598452380952381,
+              "fpr95": 0.9,
+              "negative_flag": 0.06428571428571428,
+              "positive_flag": 0.1
+            },
+            "energy": {
+              "auroc": 0.6632738095238095,
+              "fpr95": 0.8607142857142858,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.1
+            },
+            "knn": {
+              "auroc": 0.9895238095238096,
+              "fpr95": 0.06785714285714285,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9725595238095238,
+              "fpr95": 0.12857142857142856,
+              "negative_flag": 0.075,
+              "positive_flag": 0.9166666666666666
+            },
+            "transfer": {
+              "auroc": 0.3232738095238095,
+              "fpr95": 0.9571428571428572,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.0
+            }
+          },
+          "messidor2": {
+            "confidence": {
+              "auroc": 0.5607308201058201,
+              "fpr95": 0.8178571428571428,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.037037037037037035
+            },
+            "entropy": {
+              "auroc": 0.6082837301587302,
+              "fpr95": 0.8,
+              "negative_flag": 0.06428571428571428,
+              "positive_flag": 0.10648148148148148
+            },
+            "energy": {
+              "auroc": 0.6784060846560847,
+              "fpr95": 0.7607142857142857,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.10648148148148148
+            },
+            "knn": {
+              "auroc": 0.9039186507936507,
+              "fpr95": 0.23214285714285715,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.5092592592592593
+            },
+            "mahalanobis": {
+              "auroc": 0.7472883597883598,
+              "fpr95": 0.6535714285714286,
+              "negative_flag": 0.075,
+              "positive_flag": 0.09259259259259259
+            },
+            "transfer": {
+              "auroc": 0.5487268518518519,
+              "fpr95": 0.7857142857142857,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.018518518518518517
+            }
+          },
+          "ddr": {
+            "confidence": {
+              "auroc": 0.5216777408637874,
+              "fpr95": 0.9607142857142857,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.04186046511627907
+            },
+            "entropy": {
+              "auroc": 0.5429235880398671,
+              "fpr95": 0.9535714285714286,
+              "negative_flag": 0.06428571428571428,
+              "positive_flag": 0.12558139534883722
+            },
+            "energy": {
+              "auroc": 0.6145847176079734,
+              "fpr95": 0.9464285714285714,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.13023255813953488
+            },
+            "knn": {
+              "auroc": 0.8717607973421927,
+              "fpr95": 0.4,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.4
+            },
+            "mahalanobis": {
+              "auroc": 0.7708970099667773,
+              "fpr95": 0.7107142857142857,
+              "negative_flag": 0.075,
+              "positive_flag": 0.18604651162790697
+            },
+            "transfer": {
+              "auroc": 0.4990531561461794,
+              "fpr95": 0.8535714285714285,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.04186046511627907
+            }
+          }
+        },
+        "confidence_only": {
+          "aptos": {
+            "macro_f1": 0.5755516500950532,
+            "qwk": 0.8374832497117393,
+            "brier": 0.3418947851366711,
+            "aurc": 0.08986593489130613,
+            "uncertainty_mae": 0.1253501855968875,
+            "agreement": 0.7678571428571429,
+            "retention": 0.7964285714285714,
+            "risk": 0.14798206278026907,
+            "severe_misses": 10,
+            "severe": 34
+          },
+          "messidor2": {
+            "macro_f1": 0.2741482155494894,
+            "qwk": 0.4952184026880331,
+            "brier": 0.5293203996847546,
+            "aurc": 0.26561580675152696,
+            "uncertainty_mae": 0.1509923836598487,
+            "agreement": 0.6944444444444444,
+            "retention": 0.7962962962962963,
+            "risk": 0.32558139534883723,
+            "severe_misses": 2,
+            "severe": 13
+          },
+          "ddr": {
+            "macro_f1": 0.3060014168605484,
+            "qwk": 0.4747334146331448,
+            "brier": 0.9400087934754358,
+            "aurc": 0.6141894438610311,
+            "uncertainty_mae": 0.15351535935887867,
+            "agreement": 0.7302325581395349,
+            "retention": 0.7395348837209302,
+            "risk": 0.660377358490566,
+            "severe_misses": 29,
+            "severe": 92
+          }
+        }
+      }
+    },
+    "40": {
+      "hard": {
+        "grading": {
+          "aptos": {
+            "macro_f1": 0.5242696790898538,
+            "qwk": 0.834560181195992,
+            "brier": 0.38192246956681714,
+            "aurc": 0.07591980029562775,
+            "uncertainty_mae": 0.28120623640221754,
+            "agreement": 0.7321428571428571,
+            "retention": 0.7821428571428571,
+            "risk": 0.1461187214611872,
+            "severe_misses": 12,
+            "severe": 34
+          },
+          "messidor2": {
+            "macro_f1": 0.25006060606060604,
+            "qwk": 0.3170170827858082,
+            "brier": 0.7811896486162224,
+            "aurc": 0.34558707225167845,
+            "uncertainty_mae": 0.3340777256367234,
+            "agreement": 0.5740740740740741,
+            "retention": 0.7407407407407407,
+            "risk": 0.4,
+            "severe_misses": 1,
+            "severe": 13
+          },
+          "ddr": {
+            "macro_f1": 0.24472203157172273,
+            "qwk": 0.3905993005764655,
+            "brier": 1.2462278339907635,
+            "aurc": 0.673025972638789,
+            "uncertainty_mae": 0.2538110509399885,
+            "agreement": 0.7069767441860465,
+            "retention": 0.6976744186046512,
+            "risk": 0.6933333333333334,
+            "severe_misses": 27,
+            "severe": 92
+          }
+        },
+        "detection": {
+          "xray": {
+            "confidence": {
+              "auroc": 0.7273158482142857,
+              "fpr95": 0.5892857142857143,
+              "negative_flag": 0.060714285714285714,
+              "positive_flag": 0.109375
+            },
+            "entropy": {
+              "auroc": 0.7373604910714286,
+              "fpr95": 0.5892857142857143,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.1796875
+            },
+            "energy": {
+              "auroc": 0.9459821428571429,
+              "fpr95": 0.29285714285714287,
+              "negative_flag": 0.014285714285714285,
+              "positive_flag": 0.671875
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            }
+          },
+          "blur": {
+            "confidence": {
+              "auroc": 0.8126147959183674,
+              "fpr95": 0.48928571428571427,
+              "negative_flag": 0.060714285714285714,
+              "positive_flag": 0.2642857142857143
+            },
+            "entropy": {
+              "auroc": 0.8234566326530611,
+              "fpr95": 0.475,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.4
+            },
+            "energy": {
+              "auroc": 0.939094387755102,
+              "fpr95": 0.29285714285714287,
+              "negative_flag": 0.014285714285714285,
+              "positive_flag": 0.5571428571428572
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            }
+          },
+          "ungradable": {
+            "confidence": {
+              "auroc": 0.5568992248062016,
+              "fpr95": 0.8930232558139535,
+              "negative_flag": 0.06976744186046512,
+              "positive_flag": 0.03333333333333333
+            },
+            "entropy": {
+              "auroc": 0.5536434108527132,
+              "fpr95": 0.8930232558139535,
+              "negative_flag": 0.08837209302325581,
+              "positive_flag": 0.05
+            },
+            "energy": {
+              "auroc": 0.5986821705426356,
+              "fpr95": 0.8093023255813954,
+              "negative_flag": 0.15813953488372093,
+              "positive_flag": 0.21666666666666667
+            },
+            "knn": {
+              "auroc": 0.9286046511627907,
+              "fpr95": 0.3302325581395349,
+              "negative_flag": 0.4,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9251937984496125,
+              "fpr95": 0.3813953488372093,
+              "negative_flag": 0.18604651162790697,
+              "positive_flag": 0.9166666666666666
+            }
+          },
+          "ungradable_vs_aptos": {
+            "confidence": {
+              "auroc": 0.6289880952380953,
+              "fpr95": 0.7678571428571429,
+              "negative_flag": 0.060714285714285714,
+              "positive_flag": 0.03333333333333333
+            },
+            "entropy": {
+              "auroc": 0.6274404761904762,
+              "fpr95": 0.7678571428571429,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.05
+            },
+            "energy": {
+              "auroc": 0.7516071428571429,
+              "fpr95": 0.6785714285714286,
+              "negative_flag": 0.014285714285714285,
+              "positive_flag": 0.21666666666666667
+            },
+            "knn": {
+              "auroc": 0.9895238095238096,
+              "fpr95": 0.06785714285714285,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9725595238095238,
+              "fpr95": 0.12857142857142856,
+              "negative_flag": 0.075,
+              "positive_flag": 0.9166666666666666
+            }
+          },
+          "messidor2": {
+            "confidence": {
+              "auroc": 0.6119378306878307,
+              "fpr95": 0.7642857142857142,
+              "negative_flag": 0.060714285714285714,
+              "positive_flag": 0.06018518518518518
+            },
+            "entropy": {
+              "auroc": 0.6108630952380952,
+              "fpr95": 0.7607142857142857,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.05555555555555555
+            },
+            "energy": {
+              "auroc": 0.6760747354497354,
+              "fpr95": 0.6857142857142857,
+              "negative_flag": 0.014285714285714285,
+              "positive_flag": 0.046296296296296294
+            },
+            "knn": {
+              "auroc": 0.9039186507936507,
+              "fpr95": 0.23214285714285715,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.5092592592592593
+            },
+            "mahalanobis": {
+              "auroc": 0.7472883597883598,
+              "fpr95": 0.6535714285714286,
+              "negative_flag": 0.075,
+              "positive_flag": 0.09259259259259259
+            }
+          },
+          "ddr": {
+            "confidence": {
+              "auroc": 0.5724252491694353,
+              "fpr95": 0.8892857142857142,
+              "negative_flag": 0.060714285714285714,
+              "positive_flag": 0.06976744186046512
+            },
+            "entropy": {
+              "auroc": 0.575514950166113,
+              "fpr95": 0.8892857142857142,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.08837209302325581
+            },
+            "energy": {
+              "auroc": 0.6465780730897009,
+              "fpr95": 0.9,
+              "negative_flag": 0.014285714285714285,
+              "positive_flag": 0.15813953488372093
+            },
+            "knn": {
+              "auroc": 0.8717607973421927,
+              "fpr95": 0.4,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.4
+            },
+            "mahalanobis": {
+              "auroc": 0.7708970099667773,
+              "fpr95": 0.7107142857142857,
+              "negative_flag": 0.075,
+              "positive_flag": 0.18604651162790697
+            }
+          }
+        }
+      },
+      "soft": {
+        "grading": {
+          "aptos": {
+            "macro_f1": 0.5780851891186829,
+            "qwk": 0.8578150167019749,
+            "brier": 0.33877147044848777,
+            "aurc": 0.0948819879915595,
+            "uncertainty_mae": 0.1311538069604045,
+            "agreement": 0.7857142857142857,
+            "retention": 0.8,
+            "risk": 0.16964285714285715,
+            "severe_misses": 9,
+            "severe": 34
+          },
+          "messidor2": {
+            "macro_f1": 0.343506404256851,
+            "qwk": 0.5095018836333194,
+            "brier": 0.5221523204637551,
+            "aurc": 0.25622195719779745,
+            "uncertainty_mae": 0.14964701335223887,
+            "agreement": 0.6990740740740741,
+            "retention": 0.6805555555555556,
+            "risk": 0.3197278911564626,
+            "severe_misses": 1,
+            "severe": 13
+          },
+          "ddr": {
+            "macro_f1": 0.2927182646413416,
+            "qwk": 0.5239663591277852,
+            "brier": 0.8834167257301332,
+            "aurc": 0.6289348187331617,
+            "uncertainty_mae": 0.15855066811187674,
+            "agreement": 0.6837209302325581,
+            "retention": 0.6744186046511628,
+            "risk": 0.6275862068965518,
+            "severe_misses": 25,
+            "severe": 92
+          }
+        },
+        "detection": {
+          "xray": {
+            "confidence": {
+              "auroc": 0.7782924107142857,
+              "fpr95": 0.575,
+              "negative_flag": 0.04642857142857143,
+              "positive_flag": 0.140625
+            },
+            "entropy": {
+              "auroc": 0.7998325892857143,
+              "fpr95": 0.55,
+              "negative_flag": 0.05357142857142857,
+              "positive_flag": 0.2734375
+            },
+            "energy": {
+              "auroc": 0.9669363839285714,
+              "fpr95": 0.175,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.859375
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            }
+          },
+          "blur": {
+            "confidence": {
+              "auroc": 0.6655994897959184,
+              "fpr95": 0.6571428571428571,
+              "negative_flag": 0.04642857142857143,
+              "positive_flag": 0.025
+            },
+            "entropy": {
+              "auroc": 0.5899362244897959,
+              "fpr95": 0.6821428571428572,
+              "negative_flag": 0.05357142857142857,
+              "positive_flag": 0.04285714285714286
+            },
+            "energy": {
+              "auroc": 0.7560586734693877,
+              "fpr95": 0.5607142857142857,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.11785714285714285
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            }
+          },
+          "ungradable": {
+            "confidence": {
+              "auroc": 0.5409302325581395,
+              "fpr95": 0.8930232558139535,
+              "negative_flag": 0.09302325581395349,
+              "positive_flag": 0.1
+            },
+            "entropy": {
+              "auroc": 0.5257364341085271,
+              "fpr95": 0.8837209302325582,
+              "negative_flag": 0.16744186046511628,
+              "positive_flag": 0.16666666666666666
+            },
+            "energy": {
+              "auroc": 0.7930232558139534,
+              "fpr95": 0.6139534883720931,
+              "negative_flag": 0.29767441860465116,
+              "positive_flag": 0.6333333333333333
+            },
+            "knn": {
+              "auroc": 0.9286046511627907,
+              "fpr95": 0.3302325581395349,
+              "negative_flag": 0.4,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9251937984496125,
+              "fpr95": 0.3813953488372093,
+              "negative_flag": 0.18604651162790697,
+              "positive_flag": 0.9166666666666666
+            }
+          },
+          "ungradable_vs_aptos": {
+            "confidence": {
+              "auroc": 0.6635714285714286,
+              "fpr95": 0.8071428571428572,
+              "negative_flag": 0.04642857142857143,
+              "positive_flag": 0.1
+            },
+            "entropy": {
+              "auroc": 0.6644642857142857,
+              "fpr95": 0.7714285714285715,
+              "negative_flag": 0.05357142857142857,
+              "positive_flag": 0.16666666666666666
+            },
+            "energy": {
+              "auroc": 0.9117857142857143,
+              "fpr95": 0.37142857142857144,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.6333333333333333
+            },
+            "knn": {
+              "auroc": 0.9895238095238096,
+              "fpr95": 0.06785714285714285,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9725595238095238,
+              "fpr95": 0.12857142857142856,
+              "negative_flag": 0.075,
+              "positive_flag": 0.9166666666666666
+            }
+          },
+          "messidor2": {
+            "confidence": {
+              "auroc": 0.6286871693121693,
+              "fpr95": 0.8821428571428571,
+              "negative_flag": 0.04642857142857143,
+              "positive_flag": 0.0787037037037037
+            },
+            "entropy": {
+              "auroc": 0.6493882275132276,
+              "fpr95": 0.8607142857142858,
+              "negative_flag": 0.05357142857142857,
+              "positive_flag": 0.12037037037037036
+            },
+            "energy": {
+              "auroc": 0.6802579365079365,
+              "fpr95": 0.8142857142857143,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.125
+            },
+            "knn": {
+              "auroc": 0.9039186507936507,
+              "fpr95": 0.23214285714285715,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.5092592592592593
+            },
+            "mahalanobis": {
+              "auroc": 0.7472883597883598,
+              "fpr95": 0.6535714285714286,
+              "negative_flag": 0.075,
+              "positive_flag": 0.09259259259259259
+            }
+          },
+          "ddr": {
+            "confidence": {
+              "auroc": 0.6182558139534884,
+              "fpr95": 0.8821428571428571,
+              "negative_flag": 0.04642857142857143,
+              "positive_flag": 0.09302325581395349
+            },
+            "entropy": {
+              "auroc": 0.6301993355481728,
+              "fpr95": 0.8571428571428571,
+              "negative_flag": 0.05357142857142857,
+              "positive_flag": 0.16744186046511628
+            },
+            "energy": {
+              "auroc": 0.6938372093023256,
+              "fpr95": 0.875,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.29767441860465116
+            },
+            "knn": {
+              "auroc": 0.8717607973421927,
+              "fpr95": 0.4,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.4
+            },
+            "mahalanobis": {
+              "auroc": 0.7708970099667773,
+              "fpr95": 0.7107142857142857,
+              "negative_flag": 0.075,
+              "positive_flag": 0.18604651162790697
+            }
+          }
+        }
+      },
+      "structure": {
+        "grading": {
+          "aptos": {
+            "macro_f1": 0.5981131013076656,
+            "qwk": 0.8533717359739116,
+            "brier": 0.3413267924697893,
+            "aurc": 0.09475188105185384,
+            "uncertainty_mae": 0.12612366673825381,
+            "agreement": 0.7892857142857143,
+            "retention": 0.8107142857142857,
+            "risk": 0.16740088105726872,
+            "severe_misses": 9,
+            "severe": 34
+          },
+          "messidor2": {
+            "macro_f1": 0.3789011832778029,
+            "qwk": 0.48823250671299956,
+            "brier": 0.5269415688121355,
+            "aurc": 0.25934004086981843,
+            "uncertainty_mae": 0.15400268899932887,
+            "agreement": 0.6990740740740741,
+            "retention": 0.7361111111111112,
+            "risk": 0.32075471698113206,
+            "severe_misses": 1,
+            "severe": 13
+          },
+          "ddr": {
+            "macro_f1": 0.2980210615584524,
+            "qwk": 0.5403817667654188,
+            "brier": 0.9018176250672721,
+            "aurc": 0.61086004308166,
+            "uncertainty_mae": 0.15821992328662396,
+            "agreement": 0.7162790697674418,
+            "retention": 0.7162790697674418,
+            "risk": 0.6493506493506493,
+            "severe_misses": 27,
+            "severe": 92
+          }
+        },
+        "detection": {
+          "xray": {
+            "confidence": {
+              "auroc": 0.7894531249999999,
+              "fpr95": 0.49642857142857144,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.1328125
+            },
+            "entropy": {
+              "auroc": 0.795703125,
+              "fpr95": 0.5142857142857142,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.21875
+            },
+            "energy": {
+              "auroc": 0.9507254464285715,
+              "fpr95": 0.29285714285714287,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.7578125
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            }
+          },
+          "blur": {
+            "confidence": {
+              "auroc": 0.5108545918367347,
+              "fpr95": 0.8214285714285714,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.025
+            },
+            "entropy": {
+              "auroc": 0.5089923469387755,
+              "fpr95": 0.8071428571428572,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.039285714285714285
+            },
+            "energy": {
+              "auroc": 0.7265306122448979,
+              "fpr95": 0.6142857142857143,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.06785714285714285
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            }
+          },
+          "ungradable": {
+            "confidence": {
+              "auroc": 0.5772093023255814,
+              "fpr95": 0.8558139534883721,
+              "negative_flag": 0.09767441860465116,
+              "positive_flag": 0.13333333333333333
+            },
+            "entropy": {
+              "auroc": 0.5744186046511627,
+              "fpr95": 0.8558139534883721,
+              "negative_flag": 0.15813953488372093,
+              "positive_flag": 0.16666666666666666
+            },
+            "energy": {
+              "auroc": 0.8200775193798449,
+              "fpr95": 0.5069767441860465,
+              "negative_flag": 0.24186046511627907,
+              "positive_flag": 0.6333333333333333
+            },
+            "knn": {
+              "auroc": 0.9286046511627907,
+              "fpr95": 0.3302325581395349,
+              "negative_flag": 0.4,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9251937984496125,
+              "fpr95": 0.3813953488372093,
+              "negative_flag": 0.18604651162790697,
+              "positive_flag": 0.9166666666666666
+            }
+          },
+          "ungradable_vs_aptos": {
+            "confidence": {
+              "auroc": 0.665,
+              "fpr95": 0.8214285714285714,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.13333333333333333
+            },
+            "entropy": {
+              "auroc": 0.6828571428571428,
+              "fpr95": 0.8,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.16666666666666666
+            },
+            "energy": {
+              "auroc": 0.9233928571428571,
+              "fpr95": 0.3,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.6333333333333333
+            },
+            "knn": {
+              "auroc": 0.9895238095238096,
+              "fpr95": 0.06785714285714285,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9725595238095238,
+              "fpr95": 0.12857142857142856,
+              "negative_flag": 0.075,
+              "positive_flag": 0.9166666666666666
+            }
+          },
+          "messidor2": {
+            "confidence": {
+              "auroc": 0.580109126984127,
+              "fpr95": 0.9035714285714286,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.06018518518518518
+            },
+            "entropy": {
+              "auroc": 0.6046957671957671,
+              "fpr95": 0.9,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.1111111111111111
+            },
+            "energy": {
+              "auroc": 0.6230324074074074,
+              "fpr95": 0.875,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.13425925925925927
+            },
+            "knn": {
+              "auroc": 0.9039186507936507,
+              "fpr95": 0.23214285714285715,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.5092592592592593
+            },
+            "mahalanobis": {
+              "auroc": 0.7472883597883598,
+              "fpr95": 0.6535714285714286,
+              "negative_flag": 0.075,
+              "positive_flag": 0.09259259259259259
+            }
+          },
+          "ddr": {
+            "confidence": {
+              "auroc": 0.5771262458471761,
+              "fpr95": 0.9214285714285714,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.09767441860465116
+            },
+            "entropy": {
+              "auroc": 0.5922757475083056,
+              "fpr95": 0.9142857142857143,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.15813953488372093
+            },
+            "energy": {
+              "auroc": 0.6536378737541528,
+              "fpr95": 0.8964285714285715,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.24186046511627907
+            },
+            "knn": {
+              "auroc": 0.8717607973421927,
+              "fpr95": 0.4,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.4
+            },
+            "mahalanobis": {
+              "auroc": 0.7708970099667773,
+              "fpr95": 0.7107142857142857,
+              "negative_flag": 0.075,
+              "positive_flag": 0.18604651162790697
+            }
+          }
+        }
+      },
+      "uncertainty": {
+        "grading": {
+          "aptos": {
+            "macro_f1": 0.6095833095333296,
+            "qwk": 0.8542557021869472,
+            "brier": 0.3392237174966264,
+            "aurc": 0.0864166405466656,
+            "uncertainty_mae": 0.10712357989004351,
+            "agreement": 0.7785714285714286,
+            "retention": 0.8357142857142857,
+            "risk": 0.1623931623931624,
+            "severe_misses": 5,
+            "severe": 34
+          },
+          "messidor2": {
+            "macro_f1": 0.35023966643684956,
+            "qwk": 0.5401352782984272,
+            "brier": 0.539920399586594,
+            "aurc": 0.27400405237708414,
+            "uncertainty_mae": 0.13485052536912454,
+            "agreement": 0.6666666666666666,
+            "retention": 0.7407407407407407,
+            "risk": 0.3375,
+            "severe_misses": 1,
+            "severe": 13
+          },
+          "ddr": {
+            "macro_f1": 0.2773474139125096,
+            "qwk": 0.48472300646213695,
+            "brier": 0.8551101798401766,
+            "aurc": 0.5855304245692973,
+            "uncertainty_mae": 0.14731202775452806,
+            "agreement": 0.7534883720930232,
+            "retention": 0.8,
+            "risk": 0.6569767441860465,
+            "severe_misses": 36,
+            "severe": 92
+          }
+        },
+        "detection": {
+          "xray": {
+            "confidence": {
+              "auroc": 0.702650669642857,
+              "fpr95": 0.7285714285714285,
+              "negative_flag": 0.06428571428571428,
+              "positive_flag": 0.125
+            },
+            "entropy": {
+              "auroc": 0.7360212053571429,
+              "fpr95": 0.6464285714285715,
+              "negative_flag": 0.06428571428571428,
+              "positive_flag": 0.21875
+            },
+            "energy": {
+              "auroc": 0.9281529017857144,
+              "fpr95": 0.4392857142857143,
+              "negative_flag": 0.02857142857142857,
+              "positive_flag": 0.6015625
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            },
+            "transfer": {
+              "auroc": 0.8291294642857142,
+              "fpr95": 0.7,
+              "negative_flag": 0.02857142857142857,
+              "positive_flag": 0.3515625
+            }
+          },
+          "blur": {
+            "confidence": {
+              "auroc": 0.7272321428571429,
+              "fpr95": 0.6892857142857143,
+              "negative_flag": 0.06428571428571428,
+              "positive_flag": 0.10357142857142858
+            },
+            "entropy": {
+              "auroc": 0.6737882653061225,
+              "fpr95": 0.6714285714285714,
+              "negative_flag": 0.06428571428571428,
+              "positive_flag": 0.05357142857142857
+            },
+            "energy": {
+              "auroc": 0.7397066326530612,
+              "fpr95": 0.6428571428571429,
+              "negative_flag": 0.02857142857142857,
+              "positive_flag": 0.060714285714285714
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            },
+            "transfer": {
+              "auroc": 0.23274234693877546,
+              "fpr95": 0.9428571428571428,
+              "negative_flag": 0.02857142857142857,
+              "positive_flag": 0.0
+            }
+          },
+          "ungradable": {
+            "confidence": {
+              "auroc": 0.5611627906976744,
+              "fpr95": 0.8930232558139535,
+              "negative_flag": 0.15348837209302327,
+              "positive_flag": 0.15
+            },
+            "entropy": {
+              "auroc": 0.5349612403100775,
+              "fpr95": 0.9069767441860465,
+              "negative_flag": 0.1813953488372093,
+              "positive_flag": 0.13333333333333333
+            },
+            "energy": {
+              "auroc": 0.6919379844961241,
+              "fpr95": 0.7813953488372093,
+              "negative_flag": 0.26976744186046514,
+              "positive_flag": 0.48333333333333334
+            },
+            "knn": {
+              "auroc": 0.9286046511627907,
+              "fpr95": 0.3302325581395349,
+              "negative_flag": 0.4,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9251937984496125,
+              "fpr95": 0.3813953488372093,
+              "negative_flag": 0.18604651162790697,
+              "positive_flag": 0.9166666666666666
+            },
+            "transfer": {
+              "auroc": 0.4143410852713178,
+              "fpr95": 0.986046511627907,
+              "negative_flag": 0.037209302325581395,
+              "positive_flag": 0.05
+            }
+          },
+          "ungradable_vs_aptos": {
+            "confidence": {
+              "auroc": 0.7011309523809525,
+              "fpr95": 0.8142857142857143,
+              "negative_flag": 0.06428571428571428,
+              "positive_flag": 0.15
+            },
+            "entropy": {
+              "auroc": 0.7010714285714286,
+              "fpr95": 0.8142857142857143,
+              "negative_flag": 0.06428571428571428,
+              "positive_flag": 0.13333333333333333
+            },
+            "energy": {
+              "auroc": 0.8745238095238095,
+              "fpr95": 0.55,
+              "negative_flag": 0.02857142857142857,
+              "positive_flag": 0.48333333333333334
+            },
+            "knn": {
+              "auroc": 0.9895238095238096,
+              "fpr95": 0.06785714285714285,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9725595238095238,
+              "fpr95": 0.12857142857142856,
+              "negative_flag": 0.075,
+              "positive_flag": 0.9166666666666666
+            },
+            "transfer": {
+              "auroc": 0.4942857142857143,
+              "fpr95": 0.925,
+              "negative_flag": 0.02857142857142857,
+              "positive_flag": 0.05
+            }
+          },
+          "messidor2": {
+            "confidence": {
+              "auroc": 0.6267857142857143,
+              "fpr95": 0.8357142857142857,
+              "negative_flag": 0.06428571428571428,
+              "positive_flag": 0.10185185185185185
+            },
+            "entropy": {
+              "auroc": 0.6439980158730159,
+              "fpr95": 0.825,
+              "negative_flag": 0.06428571428571428,
+              "positive_flag": 0.12962962962962962
+            },
+            "energy": {
+              "auroc": 0.7236607142857142,
+              "fpr95": 0.7464285714285714,
+              "negative_flag": 0.02857142857142857,
+              "positive_flag": 0.16666666666666666
+            },
+            "knn": {
+              "auroc": 0.9039186507936507,
+              "fpr95": 0.23214285714285715,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.5092592592592593
+            },
+            "mahalanobis": {
+              "auroc": 0.7472883597883598,
+              "fpr95": 0.6535714285714286,
+              "negative_flag": 0.075,
+              "positive_flag": 0.09259259259259259
+            },
+            "transfer": {
+              "auroc": 0.6356150793650793,
+              "fpr95": 0.7107142857142857,
+              "negative_flag": 0.02857142857142857,
+              "positive_flag": 0.027777777777777776
+            }
+          },
+          "ddr": {
+            "confidence": {
+              "auroc": 0.6293853820598007,
+              "fpr95": 0.9178571428571428,
+              "negative_flag": 0.06428571428571428,
+              "positive_flag": 0.15348837209302327
+            },
+            "entropy": {
+              "auroc": 0.6429401993355481,
+              "fpr95": 0.9178571428571428,
+              "negative_flag": 0.06428571428571428,
+              "positive_flag": 0.1813953488372093
+            },
+            "energy": {
+              "auroc": 0.7290199335548173,
+              "fpr95": 0.8357142857142857,
+              "negative_flag": 0.02857142857142857,
+              "positive_flag": 0.26976744186046514
+            },
+            "knn": {
+              "auroc": 0.8717607973421927,
+              "fpr95": 0.4,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.4
+            },
+            "mahalanobis": {
+              "auroc": 0.7708970099667773,
+              "fpr95": 0.7107142857142857,
+              "negative_flag": 0.075,
+              "positive_flag": 0.18604651162790697
+            },
+            "transfer": {
+              "auroc": 0.5675249169435216,
+              "fpr95": 0.8642857142857143,
+              "negative_flag": 0.02857142857142857,
+              "positive_flag": 0.037209302325581395
+            }
+          }
+        },
+        "confidence_only": {
+          "aptos": {
+            "macro_f1": 0.6095833095333296,
+            "qwk": 0.8542557021869472,
+            "brier": 0.3392237174966264,
+            "aurc": 0.09146191975884238,
+            "uncertainty_mae": 0.12192153320262179,
+            "agreement": 0.8035714285714286,
+            "retention": 0.8321428571428572,
+            "risk": 0.16738197424892703,
+            "severe_misses": 8,
+            "severe": 34
+          },
+          "messidor2": {
+            "macro_f1": 0.35023966643684956,
+            "qwk": 0.5401352782984272,
+            "brier": 0.539920399586594,
+            "aurc": 0.27824787869460127,
+            "uncertainty_mae": 0.14684095030251332,
+            "agreement": 0.6898148148148148,
+            "retention": 0.6898148148148148,
+            "risk": 0.3221476510067114,
+            "severe_misses": 0,
+            "severe": 13
+          },
+          "ddr": {
+            "macro_f1": 0.2773474139125096,
+            "qwk": 0.48472300646213695,
+            "brier": 0.8551101798401766,
+            "aurc": 0.5881595621553733,
+            "uncertainty_mae": 0.16207089983570527,
+            "agreement": 0.6837209302325581,
+            "retention": 0.6372093023255814,
+            "risk": 0.5985401459854015,
+            "severe_misses": 17,
+            "severe": 92
+          }
+        }
+      }
+    },
+    "50": {
+      "hard": {
+        "grading": {
+          "aptos": {
+            "macro_f1": 0.5502678595089844,
+            "qwk": 0.8574441777583824,
+            "brier": 0.3608182583840135,
+            "aurc": 0.07424452590785757,
+            "uncertainty_mae": 0.27503491328500057,
+            "agreement": 0.7285714285714285,
+            "retention": 0.7714285714285715,
+            "risk": 0.14351851851851852,
+            "severe_misses": 11,
+            "severe": 34
+          },
+          "messidor2": {
+            "macro_f1": 0.2884241847119117,
+            "qwk": 0.4289044289044288,
+            "brier": 0.7162196563243519,
+            "aurc": 0.2987443485174229,
+            "uncertainty_mae": 0.3471324191286407,
+            "agreement": 0.6342592592592593,
+            "retention": 0.8101851851851852,
+            "risk": 0.35428571428571426,
+            "severe_misses": 2,
+            "severe": 13
+          },
+          "ddr": {
+            "macro_f1": 0.28569561288202433,
+            "qwk": 0.4594245401037713,
+            "brier": 1.1995471907746864,
+            "aurc": 0.6468195509159008,
+            "uncertainty_mae": 0.25499004826943245,
+            "agreement": 0.7302325581395349,
+            "retention": 0.7488372093023256,
+            "risk": 0.6335403726708074,
+            "severe_misses": 28,
+            "severe": 92
+          }
+        },
+        "detection": {
+          "xray": {
+            "confidence": {
+              "auroc": 0.7484933035714285,
+              "fpr95": 0.5178571428571429,
+              "negative_flag": 0.07142857142857142,
+              "positive_flag": 0.078125
+            },
+            "entropy": {
+              "auroc": 0.7423549107142857,
+              "fpr95": 0.5178571428571429,
+              "negative_flag": 0.07142857142857142,
+              "positive_flag": 0.0703125
+            },
+            "energy": {
+              "auroc": 0.7765904017857144,
+              "fpr95": 0.5464285714285714,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.1796875
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            }
+          },
+          "blur": {
+            "confidence": {
+              "auroc": 0.754375,
+              "fpr95": 0.5428571428571428,
+              "negative_flag": 0.07142857142857142,
+              "positive_flag": 0.12857142857142856
+            },
+            "entropy": {
+              "auroc": 0.7638520408163265,
+              "fpr95": 0.5428571428571428,
+              "negative_flag": 0.07142857142857142,
+              "positive_flag": 0.2
+            },
+            "energy": {
+              "auroc": 0.8774107142857143,
+              "fpr95": 0.42857142857142855,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.3357142857142857
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            }
+          },
+          "ungradable": {
+            "confidence": {
+              "auroc": 0.6038759689922482,
+              "fpr95": 0.8697674418604651,
+              "negative_flag": 0.046511627906976744,
+              "positive_flag": 0.016666666666666666
+            },
+            "entropy": {
+              "auroc": 0.6051162790697674,
+              "fpr95": 0.8697674418604651,
+              "negative_flag": 0.08372093023255814,
+              "positive_flag": 0.05
+            },
+            "energy": {
+              "auroc": 0.6510077519379844,
+              "fpr95": 0.7255813953488373,
+              "negative_flag": 0.12558139534883722,
+              "positive_flag": 0.18333333333333332
+            },
+            "knn": {
+              "auroc": 0.9286046511627907,
+              "fpr95": 0.3302325581395349,
+              "negative_flag": 0.4,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9251937984496125,
+              "fpr95": 0.3813953488372093,
+              "negative_flag": 0.18604651162790697,
+              "positive_flag": 0.9166666666666666
+            }
+          },
+          "ungradable_vs_aptos": {
+            "confidence": {
+              "auroc": 0.6618452380952381,
+              "fpr95": 0.6857142857142857,
+              "negative_flag": 0.07142857142857142,
+              "positive_flag": 0.016666666666666666
+            },
+            "entropy": {
+              "auroc": 0.6682738095238095,
+              "fpr95": 0.6857142857142857,
+              "negative_flag": 0.07142857142857142,
+              "positive_flag": 0.05
+            },
+            "energy": {
+              "auroc": 0.7549404761904762,
+              "fpr95": 0.6071428571428571,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.18333333333333332
+            },
+            "knn": {
+              "auroc": 0.9895238095238096,
+              "fpr95": 0.06785714285714285,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9725595238095238,
+              "fpr95": 0.12857142857142856,
+              "negative_flag": 0.075,
+              "positive_flag": 0.9166666666666666
+            }
+          },
+          "messidor2": {
+            "confidence": {
+              "auroc": 0.5751157407407407,
+              "fpr95": 0.7285714285714285,
+              "negative_flag": 0.07142857142857142,
+              "positive_flag": 0.032407407407407406
+            },
+            "entropy": {
+              "auroc": 0.575165343915344,
+              "fpr95": 0.7321428571428571,
+              "negative_flag": 0.07142857142857142,
+              "positive_flag": 0.041666666666666664
+            },
+            "energy": {
+              "auroc": 0.5620205026455027,
+              "fpr95": 0.7821428571428571,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.009259259259259259
+            },
+            "knn": {
+              "auroc": 0.9039186507936507,
+              "fpr95": 0.23214285714285715,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.5092592592592593
+            },
+            "mahalanobis": {
+              "auroc": 0.7472883597883598,
+              "fpr95": 0.6535714285714286,
+              "negative_flag": 0.075,
+              "positive_flag": 0.09259259259259259
+            }
+          },
+          "ddr": {
+            "confidence": {
+              "auroc": 0.5791029900332226,
+              "fpr95": 0.7928571428571428,
+              "negative_flag": 0.07142857142857142,
+              "positive_flag": 0.046511627906976744
+            },
+            "entropy": {
+              "auroc": 0.5825747508305648,
+              "fpr95": 0.7928571428571428,
+              "negative_flag": 0.07142857142857142,
+              "positive_flag": 0.08372093023255814
+            },
+            "energy": {
+              "auroc": 0.6011295681063122,
+              "fpr95": 0.9,
+              "negative_flag": 0.039285714285714285,
+              "positive_flag": 0.12558139534883722
+            },
+            "knn": {
+              "auroc": 0.8717607973421927,
+              "fpr95": 0.4,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.4
+            },
+            "mahalanobis": {
+              "auroc": 0.7708970099667773,
+              "fpr95": 0.7107142857142857,
+              "negative_flag": 0.075,
+              "positive_flag": 0.18604651162790697
+            }
+          }
+        }
+      },
+      "soft": {
+        "grading": {
+          "aptos": {
+            "macro_f1": 0.6150210053368889,
+            "qwk": 0.8664854683737453,
+            "brier": 0.33582504345328945,
+            "aurc": 0.0965364298938921,
+            "uncertainty_mae": 0.13093979266398184,
+            "agreement": 0.7821428571428571,
+            "retention": 0.8392857142857143,
+            "risk": 0.17446808510638298,
+            "severe_misses": 13,
+            "severe": 34
+          },
+          "messidor2": {
+            "macro_f1": 0.3476118931496506,
+            "qwk": 0.5000812083807049,
+            "brier": 0.5451545622190979,
+            "aurc": 0.2583436125501372,
+            "uncertainty_mae": 0.14161987872398274,
+            "agreement": 0.7037037037037037,
+            "retention": 0.7592592592592593,
+            "risk": 0.36585365853658536,
+            "severe_misses": 1,
+            "severe": 13
+          },
+          "ddr": {
+            "macro_f1": 0.31411522492052735,
+            "qwk": 0.49895026006327314,
+            "brier": 0.8843233416822244,
+            "aurc": 0.5875927017144447,
+            "uncertainty_mae": 0.15166524276298046,
+            "agreement": 0.786046511627907,
+            "retention": 0.7767441860465116,
+            "risk": 0.6047904191616766,
+            "severe_misses": 28,
+            "severe": 92
+          }
+        },
+        "detection": {
+          "xray": {
+            "confidence": {
+              "auroc": 0.6058314732142858,
+              "fpr95": 0.875,
+              "negative_flag": 0.04642857142857143,
+              "positive_flag": 0.0703125
+            },
+            "entropy": {
+              "auroc": 0.6237444196428571,
+              "fpr95": 0.8428571428571429,
+              "negative_flag": 0.060714285714285714,
+              "positive_flag": 0.078125
+            },
+            "energy": {
+              "auroc": 0.8029017857142857,
+              "fpr95": 0.6142857142857143,
+              "negative_flag": 0.04642857142857143,
+              "positive_flag": 0.265625
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            }
+          },
+          "blur": {
+            "confidence": {
+              "auroc": 0.7077678571428573,
+              "fpr95": 0.6285714285714286,
+              "negative_flag": 0.04642857142857143,
+              "positive_flag": 0.05714285714285714
+            },
+            "entropy": {
+              "auroc": 0.660280612244898,
+              "fpr95": 0.6392857142857142,
+              "negative_flag": 0.060714285714285714,
+              "positive_flag": 0.02857142857142857
+            },
+            "energy": {
+              "auroc": 0.7150892857142858,
+              "fpr95": 0.6107142857142858,
+              "negative_flag": 0.04642857142857143,
+              "positive_flag": 0.05714285714285714
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            }
+          },
+          "ungradable": {
+            "confidence": {
+              "auroc": 0.6087596899224806,
+              "fpr95": 0.8837209302325582,
+              "negative_flag": 0.08372093023255814,
+              "positive_flag": 0.13333333333333333
+            },
+            "entropy": {
+              "auroc": 0.5893023255813954,
+              "fpr95": 0.8744186046511628,
+              "negative_flag": 0.09302325581395349,
+              "positive_flag": 0.11666666666666667
+            },
+            "energy": {
+              "auroc": 0.7405426356589148,
+              "fpr95": 0.7302325581395349,
+              "negative_flag": 0.12093023255813953,
+              "positive_flag": 0.3333333333333333
+            },
+            "knn": {
+              "auroc": 0.9286046511627907,
+              "fpr95": 0.3302325581395349,
+              "negative_flag": 0.4,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9251937984496125,
+              "fpr95": 0.3813953488372093,
+              "negative_flag": 0.18604651162790697,
+              "positive_flag": 0.9166666666666666
+            }
+          },
+          "ungradable_vs_aptos": {
+            "confidence": {
+              "auroc": 0.6880952380952381,
+              "fpr95": 0.8464285714285714,
+              "negative_flag": 0.04642857142857143,
+              "positive_flag": 0.13333333333333333
+            },
+            "entropy": {
+              "auroc": 0.6900595238095238,
+              "fpr95": 0.8071428571428572,
+              "negative_flag": 0.060714285714285714,
+              "positive_flag": 0.11666666666666667
+            },
+            "energy": {
+              "auroc": 0.7988690476190476,
+              "fpr95": 0.6535714285714286,
+              "negative_flag": 0.04642857142857143,
+              "positive_flag": 0.3333333333333333
+            },
+            "knn": {
+              "auroc": 0.9895238095238096,
+              "fpr95": 0.06785714285714285,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9725595238095238,
+              "fpr95": 0.12857142857142856,
+              "negative_flag": 0.075,
+              "positive_flag": 0.9166666666666666
+            }
+          },
+          "messidor2": {
+            "confidence": {
+              "auroc": 0.641765873015873,
+              "fpr95": 0.8357142857142857,
+              "negative_flag": 0.04642857142857143,
+              "positive_flag": 0.05092592592592592
+            },
+            "entropy": {
+              "auroc": 0.6701058201058201,
+              "fpr95": 0.8071428571428572,
+              "negative_flag": 0.060714285714285714,
+              "positive_flag": 0.05092592592592592
+            },
+            "energy": {
+              "auroc": 0.612119708994709,
+              "fpr95": 0.7464285714285714,
+              "negative_flag": 0.04642857142857143,
+              "positive_flag": 0.041666666666666664
+            },
+            "knn": {
+              "auroc": 0.9039186507936507,
+              "fpr95": 0.23214285714285715,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.5092592592592593
+            },
+            "mahalanobis": {
+              "auroc": 0.7472883597883598,
+              "fpr95": 0.6535714285714286,
+              "negative_flag": 0.075,
+              "positive_flag": 0.09259259259259259
+            }
+          },
+          "ddr": {
+            "confidence": {
+              "auroc": 0.5812790697674418,
+              "fpr95": 0.9178571428571428,
+              "negative_flag": 0.04642857142857143,
+              "positive_flag": 0.08372093023255814
+            },
+            "entropy": {
+              "auroc": 0.5980897009966777,
+              "fpr95": 0.9178571428571428,
+              "negative_flag": 0.060714285714285714,
+              "positive_flag": 0.09302325581395349
+            },
+            "energy": {
+              "auroc": 0.5471926910299003,
+              "fpr95": 0.9714285714285714,
+              "negative_flag": 0.04642857142857143,
+              "positive_flag": 0.12093023255813953
+            },
+            "knn": {
+              "auroc": 0.8717607973421927,
+              "fpr95": 0.4,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.4
+            },
+            "mahalanobis": {
+              "auroc": 0.7708970099667773,
+              "fpr95": 0.7107142857142857,
+              "negative_flag": 0.075,
+              "positive_flag": 0.18604651162790697
+            }
+          }
+        }
+      },
+      "structure": {
+        "grading": {
+          "aptos": {
+            "macro_f1": 0.6183173018484154,
+            "qwk": 0.857831097676176,
+            "brier": 0.3364322296197258,
+            "aurc": 0.09451164728358624,
+            "uncertainty_mae": 0.1288074604321276,
+            "agreement": 0.7464285714285714,
+            "retention": 0.825,
+            "risk": 0.1645021645021645,
+            "severe_misses": 12,
+            "severe": 34
+          },
+          "messidor2": {
+            "macro_f1": 0.3415115344177129,
+            "qwk": 0.49372318449070385,
+            "brier": 0.5428663396615188,
+            "aurc": 0.2645295726943891,
+            "uncertainty_mae": 0.13770695766002022,
+            "agreement": 0.7129629629629629,
+            "retention": 0.7777777777777778,
+            "risk": 0.3392857142857143,
+            "severe_misses": 1,
+            "severe": 13
+          },
+          "ddr": {
+            "macro_f1": 0.3204984373700704,
+            "qwk": 0.49579711977290986,
+            "brier": 0.8697904091426811,
+            "aurc": 0.5687672271511197,
+            "uncertainty_mae": 0.14470135418551577,
+            "agreement": 0.7627906976744186,
+            "retention": 0.7534883720930232,
+            "risk": 0.5987654320987654,
+            "severe_misses": 21,
+            "severe": 92
+          }
+        },
+        "detection": {
+          "xray": {
+            "confidence": {
+              "auroc": 0.671484375,
+              "fpr95": 0.7964285714285714,
+              "negative_flag": 0.05357142857142857,
+              "positive_flag": 0.1171875
+            },
+            "entropy": {
+              "auroc": 0.6835379464285716,
+              "fpr95": 0.7892857142857143,
+              "negative_flag": 0.07142857142857142,
+              "positive_flag": 0.1171875
+            },
+            "energy": {
+              "auroc": 0.8587890625,
+              "fpr95": 0.5714285714285714,
+              "negative_flag": 0.05357142857142857,
+              "positive_flag": 0.4609375
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            }
+          },
+          "blur": {
+            "confidence": {
+              "auroc": 0.648673469387755,
+              "fpr95": 0.7892857142857143,
+              "negative_flag": 0.05357142857142857,
+              "positive_flag": 0.014285714285714285
+            },
+            "entropy": {
+              "auroc": 0.589591836734694,
+              "fpr95": 0.8142857142857143,
+              "negative_flag": 0.07142857142857142,
+              "positive_flag": 0.017857142857142856
+            },
+            "energy": {
+              "auroc": 0.686313775510204,
+              "fpr95": 0.7178571428571429,
+              "negative_flag": 0.05357142857142857,
+              "positive_flag": 0.08214285714285714
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            }
+          },
+          "ungradable": {
+            "confidence": {
+              "auroc": 0.622093023255814,
+              "fpr95": 0.8883720930232558,
+              "negative_flag": 0.05116279069767442,
+              "positive_flag": 0.13333333333333333
+            },
+            "entropy": {
+              "auroc": 0.6041860465116279,
+              "fpr95": 0.9023255813953488,
+              "negative_flag": 0.09302325581395349,
+              "positive_flag": 0.13333333333333333
+            },
+            "energy": {
+              "auroc": 0.7084496124031008,
+              "fpr95": 0.7488372093023256,
+              "negative_flag": 0.14418604651162792,
+              "positive_flag": 0.36666666666666664
+            },
+            "knn": {
+              "auroc": 0.9286046511627907,
+              "fpr95": 0.3302325581395349,
+              "negative_flag": 0.4,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9251937984496125,
+              "fpr95": 0.3813953488372093,
+              "negative_flag": 0.18604651162790697,
+              "positive_flag": 0.9166666666666666
+            }
+          },
+          "ungradable_vs_aptos": {
+            "confidence": {
+              "auroc": 0.6873809523809524,
+              "fpr95": 0.8142857142857143,
+              "negative_flag": 0.05357142857142857,
+              "positive_flag": 0.13333333333333333
+            },
+            "entropy": {
+              "auroc": 0.6951785714285715,
+              "fpr95": 0.7964285714285714,
+              "negative_flag": 0.07142857142857142,
+              "positive_flag": 0.13333333333333333
+            },
+            "energy": {
+              "auroc": 0.7851190476190476,
+              "fpr95": 0.6214285714285714,
+              "negative_flag": 0.05357142857142857,
+              "positive_flag": 0.36666666666666664
+            },
+            "knn": {
+              "auroc": 0.9895238095238096,
+              "fpr95": 0.06785714285714285,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9725595238095238,
+              "fpr95": 0.12857142857142856,
+              "negative_flag": 0.075,
+              "positive_flag": 0.9166666666666666
+            }
+          },
+          "messidor2": {
+            "confidence": {
+              "auroc": 0.6256117724867725,
+              "fpr95": 0.8035714285714286,
+              "negative_flag": 0.05357142857142857,
+              "positive_flag": 0.05555555555555555
+            },
+            "entropy": {
+              "auroc": 0.6572751322751322,
+              "fpr95": 0.7464285714285714,
+              "negative_flag": 0.07142857142857142,
+              "positive_flag": 0.06944444444444445
+            },
+            "energy": {
+              "auroc": 0.6742559523809524,
+              "fpr95": 0.7035714285714286,
+              "negative_flag": 0.05357142857142857,
+              "positive_flag": 0.12962962962962962
+            },
+            "knn": {
+              "auroc": 0.9039186507936507,
+              "fpr95": 0.23214285714285715,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.5092592592592593
+            },
+            "mahalanobis": {
+              "auroc": 0.7472883597883598,
+              "fpr95": 0.6535714285714286,
+              "negative_flag": 0.075,
+              "positive_flag": 0.09259259259259259
+            }
+          },
+          "ddr": {
+            "confidence": {
+              "auroc": 0.5743355481727574,
+              "fpr95": 0.8892857142857142,
+              "negative_flag": 0.05357142857142857,
+              "positive_flag": 0.05116279069767442
+            },
+            "entropy": {
+              "auroc": 0.5947674418604649,
+              "fpr95": 0.8821428571428571,
+              "negative_flag": 0.07142857142857142,
+              "positive_flag": 0.09302325581395349
+            },
+            "energy": {
+              "auroc": 0.5820099667774087,
+              "fpr95": 0.9071428571428571,
+              "negative_flag": 0.05357142857142857,
+              "positive_flag": 0.14418604651162792
+            },
+            "knn": {
+              "auroc": 0.8717607973421927,
+              "fpr95": 0.4,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.4
+            },
+            "mahalanobis": {
+              "auroc": 0.7708970099667773,
+              "fpr95": 0.7107142857142857,
+              "negative_flag": 0.075,
+              "positive_flag": 0.18604651162790697
+            }
+          }
+        }
+      },
+      "uncertainty": {
+        "grading": {
+          "aptos": {
+            "macro_f1": 0.6031796314217485,
+            "qwk": 0.8593849520667636,
+            "brier": 0.33774142329900664,
+            "aurc": 0.09564596865148398,
+            "uncertainty_mae": 0.10886505176357948,
+            "agreement": 0.7428571428571429,
+            "retention": 0.8142857142857143,
+            "risk": 0.16666666666666666,
+            "severe_misses": 8,
+            "severe": 34
+          },
+          "messidor2": {
+            "macro_f1": 0.31134482758620685,
+            "qwk": 0.48171261553045264,
+            "brier": 0.5482197650260834,
+            "aurc": 0.30658436972099207,
+            "uncertainty_mae": 0.14359638649509682,
+            "agreement": 0.6527777777777778,
+            "retention": 0.8564814814814815,
+            "risk": 0.3675675675675676,
+            "severe_misses": 2,
+            "severe": 13
+          },
+          "ddr": {
+            "macro_f1": 0.3152780001581371,
+            "qwk": 0.5029301671719653,
+            "brier": 0.8565939531758783,
+            "aurc": 0.5547250177615394,
+            "uncertainty_mae": 0.14227403638883562,
+            "agreement": 0.8046511627906977,
+            "retention": 0.8604651162790697,
+            "risk": 0.6324324324324324,
+            "severe_misses": 37,
+            "severe": 92
+          }
+        },
+        "detection": {
+          "xray": {
+            "confidence": {
+              "auroc": 0.7532924107142858,
+              "fpr95": 0.6821428571428572,
+              "negative_flag": 0.04642857142857143,
+              "positive_flag": 0.15625
+            },
+            "entropy": {
+              "auroc": 0.7689174107142858,
+              "fpr95": 0.6357142857142857,
+              "negative_flag": 0.05357142857142857,
+              "positive_flag": 0.1875
+            },
+            "energy": {
+              "auroc": 0.9250837053571428,
+              "fpr95": 0.42142857142857143,
+              "negative_flag": 0.05,
+              "positive_flag": 0.71875
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            },
+            "transfer": {
+              "auroc": 0.5342354910714285,
+              "fpr95": 0.825,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.0546875
+            }
+          },
+          "blur": {
+            "confidence": {
+              "auroc": 0.6405357142857144,
+              "fpr95": 0.8857142857142857,
+              "negative_flag": 0.04642857142857143,
+              "positive_flag": 0.08571428571428572
+            },
+            "entropy": {
+              "auroc": 0.6086734693877551,
+              "fpr95": 0.8857142857142857,
+              "negative_flag": 0.05357142857142857,
+              "positive_flag": 0.014285714285714285
+            },
+            "energy": {
+              "auroc": 0.723125,
+              "fpr95": 0.5821428571428572,
+              "negative_flag": 0.05,
+              "positive_flag": 0.06785714285714285
+            },
+            "knn": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 1.0
+            },
+            "mahalanobis": {
+              "auroc": 1.0,
+              "fpr95": 0.0,
+              "negative_flag": 0.075,
+              "positive_flag": 1.0
+            },
+            "transfer": {
+              "auroc": 0.3967219387755102,
+              "fpr95": 0.8178571428571428,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.007142857142857143
+            }
+          },
+          "ungradable": {
+            "confidence": {
+              "auroc": 0.562015503875969,
+              "fpr95": 0.958139534883721,
+              "negative_flag": 0.05116279069767442,
+              "positive_flag": 0.05
+            },
+            "entropy": {
+              "auroc": 0.5451937984496124,
+              "fpr95": 0.9441860465116279,
+              "negative_flag": 0.12093023255813953,
+              "positive_flag": 0.06666666666666667
+            },
+            "energy": {
+              "auroc": 0.7549612403100775,
+              "fpr95": 0.641860465116279,
+              "negative_flag": 0.14418604651162792,
+              "positive_flag": 0.45
+            },
+            "knn": {
+              "auroc": 0.9286046511627907,
+              "fpr95": 0.3302325581395349,
+              "negative_flag": 0.4,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9251937984496125,
+              "fpr95": 0.3813953488372093,
+              "negative_flag": 0.18604651162790697,
+              "positive_flag": 0.9166666666666666
+            },
+            "transfer": {
+              "auroc": 0.45666666666666667,
+              "fpr95": 0.9813953488372092,
+              "negative_flag": 0.018604651162790697,
+              "positive_flag": 0.05
+            }
+          },
+          "ungradable_vs_aptos": {
+            "confidence": {
+              "auroc": 0.6742261904761905,
+              "fpr95": 0.8892857142857142,
+              "negative_flag": 0.04642857142857143,
+              "positive_flag": 0.05
+            },
+            "entropy": {
+              "auroc": 0.6780952380952381,
+              "fpr95": 0.8785714285714286,
+              "negative_flag": 0.05357142857142857,
+              "positive_flag": 0.06666666666666667
+            },
+            "energy": {
+              "auroc": 0.8229761904761905,
+              "fpr95": 0.5571428571428572,
+              "negative_flag": 0.05,
+              "positive_flag": 0.45
+            },
+            "knn": {
+              "auroc": 0.9895238095238096,
+              "fpr95": 0.06785714285714285,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.9666666666666667
+            },
+            "mahalanobis": {
+              "auroc": 0.9725595238095238,
+              "fpr95": 0.12857142857142856,
+              "negative_flag": 0.075,
+              "positive_flag": 0.9166666666666666
+            },
+            "transfer": {
+              "auroc": 0.47047619047619055,
+              "fpr95": 0.9142857142857143,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.05
+            }
+          },
+          "messidor2": {
+            "confidence": {
+              "auroc": 0.6902777777777778,
+              "fpr95": 0.6964285714285714,
+              "negative_flag": 0.04642857142857143,
+              "positive_flag": 0.06944444444444445
+            },
+            "entropy": {
+              "auroc": 0.7131944444444445,
+              "fpr95": 0.6821428571428572,
+              "negative_flag": 0.05357142857142857,
+              "positive_flag": 0.1111111111111111
+            },
+            "energy": {
+              "auroc": 0.5969246031746032,
+              "fpr95": 0.775,
+              "negative_flag": 0.05,
+              "positive_flag": 0.032407407407407406
+            },
+            "knn": {
+              "auroc": 0.9039186507936507,
+              "fpr95": 0.23214285714285715,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.5092592592592593
+            },
+            "mahalanobis": {
+              "auroc": 0.7472883597883598,
+              "fpr95": 0.6535714285714286,
+              "negative_flag": 0.075,
+              "positive_flag": 0.09259259259259259
+            },
+            "transfer": {
+              "auroc": 0.542228835978836,
+              "fpr95": 0.7964285714285714,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.009259259259259259
+            }
+          },
+          "ddr": {
+            "confidence": {
+              "auroc": 0.6127740863787375,
+              "fpr95": 0.8892857142857142,
+              "negative_flag": 0.04642857142857143,
+              "positive_flag": 0.05116279069767442
+            },
+            "entropy": {
+              "auroc": 0.6254485049833887,
+              "fpr95": 0.8928571428571429,
+              "negative_flag": 0.05357142857142857,
+              "positive_flag": 0.12093023255813953
+            },
+            "energy": {
+              "auroc": 0.5664285714285715,
+              "fpr95": 0.9642857142857143,
+              "negative_flag": 0.05,
+              "positive_flag": 0.14418604651162792
+            },
+            "knn": {
+              "auroc": 0.8717607973421927,
+              "fpr95": 0.4,
+              "negative_flag": 0.07857142857142857,
+              "positive_flag": 0.4
+            },
+            "mahalanobis": {
+              "auroc": 0.7708970099667773,
+              "fpr95": 0.7107142857142857,
+              "negative_flag": 0.075,
+              "positive_flag": 0.18604651162790697
+            },
+            "transfer": {
+              "auroc": 0.5048504983388704,
+              "fpr95": 0.85,
+              "negative_flag": 0.04285714285714286,
+              "positive_flag": 0.018604651162790697
+            }
+          }
+        },
+        "confidence_only": {
+          "aptos": {
+            "macro_f1": 0.6031796314217485,
+            "qwk": 0.8593849520667636,
+            "brier": 0.33774142329900664,
+            "aurc": 0.09798996142684015,
+            "uncertainty_mae": 0.12806916093079718,
+            "agreement": 0.7857142857142857,
+            "retention": 0.8357142857142857,
+            "risk": 0.1623931623931624,
+            "severe_misses": 11,
+            "severe": 34
+          },
+          "messidor2": {
+            "macro_f1": 0.31134482758620685,
+            "qwk": 0.48171261553045264,
+            "brier": 0.5482197650260834,
+            "aurc": 0.25410847226948013,
+            "uncertainty_mae": 0.1293008274971578,
+            "agreement": 0.7222222222222222,
+            "retention": 0.6851851851851852,
+            "risk": 0.32432432432432434,
+            "severe_misses": 1,
+            "severe": 13
+          },
+          "ddr": {
+            "macro_f1": 0.3152780001581371,
+            "qwk": 0.5029301671719653,
+            "brier": 0.8565939531758783,
+            "aurc": 0.567598954039757,
+            "uncertainty_mae": 0.14723873228126202,
+            "agreement": 0.7534883720930232,
+            "retention": 0.7162790697674418,
+            "risk": 0.5974025974025974,
+            "severe_misses": 23,
+            "severe": 92
+          }
+        }
+      }
+    }
+  },
+  "means": {
+    "hard": {
+      "aptos": {
+        "macro_f1": 0.5461705285734666,
+        "qwk": 0.8504578141506013,
+        "brier": 0.3689838673594205,
+        "aurc": 0.07427000552780841,
+        "uncertainty_mae": 0.2772628877076351,
+        "agreement": 0.7142857142857143,
+        "retention": 0.7685714285714285,
+        "risk": 0.13749069906197037,
+        "severe_misses": 11.0,
+        "severe": 34.0
+      },
+      "messidor2": {
+        "macro_f1": 0.28080032127779264,
+        "qwk": 0.3846260639678988,
+        "brier": 0.7457332092237079,
+        "aurc": 0.3224506904845994,
+        "uncertainty_mae": 0.34469700721195423,
+        "agreement": 0.6148148148148149,
+        "retention": 0.7722222222222221,
+        "risk": 0.3742735957185672,
+        "severe_misses": 2.2,
+        "severe": 13.0
+      },
+      "ddr": {
+        "macro_f1": 0.263866039318733,
+        "qwk": 0.4260433126117641,
+        "brier": 1.2386470699813616,
+        "aurc": 0.6558869666177323,
+        "uncertainty_mae": 0.25908016161157443,
+        "agreement": 0.7283720930232558,
+        "retention": 0.7376744186046511,
+        "risk": 0.666082841222489,
+        "severe_misses": 30.2,
+        "severe": 92.0
+      }
+    },
+    "soft": {
+      "aptos": {
+        "macro_f1": 0.5958672408673815,
+        "qwk": 0.8577962353979804,
+        "brier": 0.33564769813204476,
+        "aurc": 0.09268212107714621,
+        "uncertainty_mae": 0.13087241500422545,
+        "agreement": 0.772142857142857,
+        "retention": 0.8078571428571429,
+        "risk": 0.16517116900935488,
+        "severe_misses": 11.2,
+        "severe": 34.0
+      },
+      "messidor2": {
+        "macro_f1": 0.32609521651087614,
+        "qwk": 0.4799373420781894,
+        "brier": 0.5393919912077207,
+        "aurc": 0.2560889504715026,
+        "uncertainty_mae": 0.1426936428351586,
+        "agreement": 0.6916666666666667,
+        "retention": 0.700925925925926,
+        "risk": 0.3343276589402782,
+        "severe_misses": 1.2,
+        "severe": 13.0
+      },
+      "ddr": {
+        "macro_f1": 0.2995608587800784,
+        "qwk": 0.497631347112487,
+        "brier": 0.8919609889830447,
+        "aurc": 0.6051965753465265,
+        "uncertainty_mae": 0.15489677060515977,
+        "agreement": 0.7237209302325581,
+        "retention": 0.7162790697674419,
+        "risk": 0.6227334709588425,
+        "severe_misses": 24.4,
+        "severe": 92.0
+      }
+    },
+    "structure": {
+      "aptos": {
+        "macro_f1": 0.6109491977055521,
+        "qwk": 0.8590376524013612,
+        "brier": 0.33636750319473724,
+        "aurc": 0.09286942974456197,
+        "uncertainty_mae": 0.12663147382281167,
+        "agreement": 0.7771428571428571,
+        "retention": 0.8157142857142858,
+        "risk": 0.1637912378651414,
+        "severe_misses": 11.0,
+        "severe": 34.0
+      },
+      "messidor2": {
+        "macro_f1": 0.3324153852261617,
+        "qwk": 0.4891089218668957,
+        "brier": 0.5433480494561552,
+        "aurc": 0.2629024094442316,
+        "uncertainty_mae": 0.1414455122620059,
+        "agreement": 0.7046296296296296,
+        "retention": 0.7212962962962963,
+        "risk": 0.3423880984620289,
+        "severe_misses": 1.0,
+        "severe": 13.0
+      },
+      "ddr": {
+        "macro_f1": 0.30619876825626824,
+        "qwk": 0.5094361600108676,
+        "brier": 0.8857802633880993,
+        "aurc": 0.5920621470982473,
+        "uncertainty_mae": 0.1488797995052301,
+        "agreement": 0.7525581395348837,
+        "retention": 0.733953488372093,
+        "risk": 0.6274782220436228,
+        "severe_misses": 23.8,
+        "severe": 92.0
+      }
+    },
+    "uncertainty": {
+      "aptos": {
+        "macro_f1": 0.6004166520689065,
+        "qwk": 0.8483455280059852,
+        "brier": 0.33858200423795426,
+        "aurc": 0.09134864841663111,
+        "uncertainty_mae": 0.1072420023354838,
+        "agreement": 0.7742857142857142,
+        "retention": 0.822857142857143,
+        "risk": 0.1640689719637088,
+        "severe_misses": 7.8,
+        "severe": 34.0
+      },
+      "messidor2": {
+        "macro_f1": 0.3060705527777604,
+        "qwk": 0.4806226030633033,
+        "brier": 0.5409939705489506,
+        "aurc": 0.29219864683733504,
+        "uncertainty_mae": 0.14112988998920245,
+        "agreement": 0.6722222222222223,
+        "retention": 0.798148148148148,
+        "risk": 0.35894258141584817,
+        "severe_misses": 1.8,
+        "severe": 13.0
+      },
+      "ddr": {
+        "macro_f1": 0.3000411714780148,
+        "qwk": 0.4904710055716118,
+        "brier": 0.8882767953478066,
+        "aurc": 0.5857002104239439,
+        "uncertainty_mae": 0.1432248494418344,
+        "agreement": 0.7869767441860465,
+        "retention": 0.8409302325581395,
+        "risk": 0.648329977174558,
+        "severe_misses": 37.6,
+        "severe": 92.0
+      }
+    },
+    "uncertainty_confidence": {
+      "aptos": {
+        "macro_f1": 0.6004166520689065,
+        "qwk": 0.8483455280059852,
+        "brier": 0.33858200423795426,
+        "aurc": 0.09277589100699166,
+        "uncertainty_mae": 0.12578514402301938,
+        "agreement": 0.7835714285714286,
+        "retention": 0.8207142857142857,
+        "risk": 0.16444032877336057,
+        "severe_misses": 10.6,
+        "severe": 34.0
+      },
+      "messidor2": {
+        "macro_f1": 0.3060705527777604,
+        "qwk": 0.4806226030633033,
+        "brier": 0.5409939705489506,
+        "aurc": 0.2631840803178149,
+        "uncertainty_mae": 0.14053214170063452,
+        "agreement": 0.712962962962963,
+        "retention": 0.7203703703703703,
+        "risk": 0.3264676494187563,
+        "severe_misses": 1.0,
+        "severe": 13.0
+      },
+      "ddr": {
+        "macro_f1": 0.3000411714780148,
+        "qwk": 0.4904710055716118,
+        "brier": 0.8882767953478066,
+        "aurc": 0.5982650549192832,
+        "uncertainty_mae": 0.1510873437646413,
+        "agreement": 0.7283720930232558,
+        "retention": 0.707906976744186,
+        "risk": 0.6208462161232103,
+        "severe_misses": 23.0,
+        "severe": 92.0
+      }
+    }
+  },
+  "cpu_one_thread": {
+    "dinov3": {
+      "parameters": 21596569,
+      "median_ms": 287.1714000000338,
+      "p90_ms": 351.00704999996424
+    },
+    "convnextv2": {
+      "parameters": 3429262,
+      "median_ms": 70.45900000002803,
+      "p90_ms": 134.20118000002503
+    }
+  }
+}
