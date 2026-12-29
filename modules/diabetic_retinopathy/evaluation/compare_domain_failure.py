@@ -68,7 +68,8 @@ def replay(name, rows, matrices, prior_matrices):
     with (root / "runs.csv").open(encoding="utf-8") as f:
         records = [r for r in csv.DictReader(f) if orig or r["cohort"] == name]
     for r, expected in zip(rows, records, strict=True):
-        if r != {
+        # The new per-seed grade-zero recall has no column in the older CSV.
+        if {k: v for k, v in r.items() if k != "zero_recall"} != {
             k: v if k == "method" else float(v)
             for k, v in expected.items()
             if k != "cohort"
@@ -79,25 +80,31 @@ def replay(name, rows, matrices, prior_matrices):
     return len(rows)
 
 
+def score(raw, y, fields):
+    matrices = defaultdict(list)
+    rows, samples = frozen.evaluate(raw, y, fields, matrices=matrices)
+    for row in rows:
+        index = frozen.mv.SEEDS.index(row["seed"])
+        matrix = matrices[row["method"]][index]
+        row["zero_recall"] = float(matrix[0, 0] / matrix[0].sum())
+    avg = {k: np.mean(v, axis=0).tolist() for k, v in matrices.items()}
+    return rows, samples, avg
+
+
 def evaluate():
     previous = oof.study.read(old.cohort.OUTPUT / "confusion.json")
     cohorts_out, labels, trials = {}, {}, {}
     runs = []
     count = 0
     for name, raw, y, fields in cohorts():
-        matrices = defaultdict(list)
-        rows, samples = frozen.evaluate(raw, y, fields, matrices=matrices)
+        rows, samples, avg = score(raw, y, fields)
         truth = y.amax(1).numpy()
-        avg = {k: np.mean(v, axis=0).tolist() for k, v in matrices.items()}
         if name not in VIEWS:
             count += replay(name, rows, avg, previous)
         if name in ("both", "field1", "field2", *TARGETS):
             labels[name] = truth
             trials[name] = samples
         for row in rows:
-            index = frozen.mv.SEEDS.index(row["seed"])
-            matrix = matrices[row["method"]][index]
-            row["zero_recall"] = float(matrix[0, 0] / matrix[0].sum())
             runs.append({"cohort": name, **row})
         cohorts_out[name] = {
             "sample": data.counts(y),

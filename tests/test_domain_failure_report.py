@@ -26,6 +26,7 @@ def test_field_report_matches_paired_inputs_and_historical_results():
         assert len(rows[name]) == 45
         assert study.old.prior.base.summarize(rows[name]) == means
         if name not in study.VIEWS:
+            assert study.replay(name, rows[name], record["confusion"], previous) == 45
             assert (
                 record["confusion"] == previous["deepdrid" if name == "both" else name]
             )
