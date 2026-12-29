@@ -1,3 +1,4 @@
 -r requirements-foundation.txt
 pyarrow==26.0.1
 openpyxl==3.1.5
+requests>=2.32

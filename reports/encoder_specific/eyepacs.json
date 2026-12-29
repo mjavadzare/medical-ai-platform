@@ -1,0 +1,3396 @@
+{
+  "plans": {
+    "specific": [
+      "frame",
+      "filter"
+    ],
+    "swapped": [
+      "filter",
+      "frame"
+    ],
+    "both_frame": [
+      "frame",
+      "frame"
+    ],
+    "both_filter": [
+      "filter",
+      "filter"
+    ]
+  },
+  "sites": {
+    "eyepacs": {
+      "sample": {
+        "patients": 2288,
+        "patient_grades": [
+          1615,
+          186,
+          366,
+          63,
+          58
+        ],
+        "eye_grades": [
+          3410,
+          319,
+          640,
+          113,
+          94
+        ],
+        "discordant": 279
+      },
+      "budget": 458,
+      "outcomes": {
+        "original": {
+          "atto": {
+            "patient_error": 0.811013986013986,
+            "zero_recall": 0.11021671826625386,
+            "patient_mae": 1.273513986013986,
+            "patient_cost": 0.8935314685314685,
+            "patient_misses": 47.2,
+            "patient_overcalls": 250.2,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7749125874125874,
+            "zero_recall": 0.12755417956656348,
+            "patient_mae": 1.166346153846154,
+            "patient_cost": 0.8878496503496504,
+            "patient_misses": 64.6,
+            "patient_overcalls": 78.6,
+            "dino_patients": 2288.0
+          },
+          "confidence": {
+            "patient_error": 0.8137237762237763,
+            "zero_recall": 0.0934984520123839,
+            "patient_mae": 1.2478146853146852,
+            "patient_cost": 0.908479020979021,
+            "patient_misses": 54.2,
+            "patient_overcalls": 180.2,
+            "dino_patients": 458.0
+          },
+          "direct": {
+            "patient_error": 0.8162587412587413,
+            "zero_recall": 0.09337461300309596,
+            "patient_mae": 1.2613636363636362,
+            "patient_cost": 0.8928321678321678,
+            "patient_misses": 43.8,
+            "patient_overcalls": 229.2,
+            "dino_patients": 458.0
+          },
+          "boundary_first": {
+            "patient_error": 0.8172202797202797,
+            "zero_recall": 0.09201238390092879,
+            "patient_mae": 1.2572552447552447,
+            "patient_cost": 0.8965909090909092,
+            "patient_misses": 45.4,
+            "patient_overcalls": 215.8,
+            "dino_patients": 458.0
+          },
+          "eye_warning": {
+            "patient_error": 0.8204545454545453,
+            "zero_recall": 0.09052631578947369,
+            "patient_mae": 1.275174825174825,
+            "patient_cost": 0.8914335664335665,
+            "patient_misses": 40.6,
+            "patient_overcalls": 248.4,
+            "dino_patients": 458.0
+          },
+          "patient": {
+            "patient_error": 0.8111013986013986,
+            "zero_recall": 0.10860681114551082,
+            "patient_mae": 1.252097902097902,
+            "patient_cost": 0.884527972027972,
+            "patient_misses": 42.0,
+            "patient_overcalls": 256.6,
+            "dino_patients": 458.0
+          },
+          "eyes": {
+            "patient_error": 0.8117132867132868,
+            "zero_recall": 0.10724458204334367,
+            "patient_mae": 1.2444055944055945,
+            "patient_cost": 0.8854895104895105,
+            "patient_misses": 42.2,
+            "patient_overcalls": 250.2,
+            "dino_patients": 458.0
+          },
+          "full": {
+            "patient_error": 0.810402097902098,
+            "zero_recall": 0.10575851393188855,
+            "patient_mae": 1.2401223776223775,
+            "patient_cost": 0.8883741258741258,
+            "patient_misses": 44.6,
+            "patient_overcalls": 231.0,
+            "dino_patients": 458.0
+          },
+          "patient_confusion": [
+            [
+              175.4,
+              707.0,
+              573.8,
+              139.6,
+              19.2
+            ],
+            [
+              16.6,
+              78.0,
+              76.8,
+              11.4,
+              3.2
+            ],
+            [
+              28.4,
+              122.2,
+              132.2,
+              64.6,
+              18.6
+            ],
+            [
+              0.6,
+              6.8,
+              19.6,
+              30.4,
+              5.6
+            ],
+            [
+              3.0,
+              4.6,
+              7.4,
+              26.8,
+              16.2
+            ]
+          ]
+        },
+        "resolution": {
+          "atto": {
+            "patient_error": 0.8090034965034965,
+            "zero_recall": 0.10959752321981427,
+            "patient_mae": 1.3430944055944056,
+            "patient_cost": 0.8901223776223777,
+            "patient_misses": 46.4,
+            "patient_overcalls": 370.2,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7582167832167832,
+            "zero_recall": 0.1730030959752322,
+            "patient_mae": 1.1000874125874127,
+            "patient_cost": 0.838986013986014,
+            "patient_misses": 46.2,
+            "patient_overcalls": 165.2,
+            "dino_patients": 2288.0
+          },
+          "confidence": {
+            "patient_error": 0.7988636363636366,
+            "zero_recall": 0.11616099071207428,
+            "patient_mae": 1.2803321678321677,
+            "patient_cost": 0.8757867132867133,
+            "patient_misses": 44.0,
+            "patient_overcalls": 313.2,
+            "dino_patients": 458.0
+          },
+          "direct": {
+            "patient_error": 0.8097027972027971,
+            "zero_recall": 0.11083591331269352,
+            "patient_mae": 1.3127622377622377,
+            "patient_cost": 0.8712412587412587,
+            "patient_misses": 35.2,
+            "patient_overcalls": 380.8,
+            "dino_patients": 458.0
+          },
+          "boundary_first": {
+            "patient_error": 0.805944055944056,
+            "zero_recall": 0.11294117647058824,
+            "patient_mae": 1.2932692307692306,
+            "patient_cost": 0.8706293706293706,
+            "patient_misses": 37.0,
+            "patient_overcalls": 345.0,
+            "dino_patients": 458.0
+          },
+          "eye_warning": {
+            "patient_error": 0.811451048951049,
+            "zero_recall": 0.11009287925696594,
+            "patient_mae": 1.323951048951049,
+            "patient_cost": 0.8698426573426573,
+            "patient_misses": 33.4,
+            "patient_overcalls": 397.2,
+            "dino_patients": 458.0
+          },
+          "patient": {
+            "patient_error": 0.808479020979021,
+            "zero_recall": 0.11962848297213621,
+            "patient_mae": 1.3112762237762237,
+            "patient_cost": 0.866520979020979,
+            "patient_misses": 33.2,
+            "patient_overcalls": 406.4,
+            "dino_patients": 458.0
+          },
+          "eyes": {
+            "patient_error": 0.8062062937062938,
+            "zero_recall": 0.1223529411764706,
+            "patient_mae": 1.2974650349650347,
+            "patient_cost": 0.8670454545454545,
+            "patient_misses": 34.8,
+            "patient_overcalls": 397.4,
+            "dino_patients": 458.0
+          },
+          "full": {
+            "patient_error": 0.801048951048951,
+            "zero_recall": 0.1219814241486068,
+            "patient_mae": 1.2786713286713287,
+            "patient_cost": 0.865034965034965,
+            "patient_misses": 36.6,
+            "patient_overcalls": 357.4,
+            "dino_patients": 458.0
+          },
+          "patient_confusion": [
+            [
+              193.2,
+              663.4,
+              490.4,
+              247.2,
+              20.8
+            ],
+            [
+              17.0,
+              76.8,
+              62.6,
+              27.0,
+              2.6
+            ],
+            [
+              28.6,
+              110.6,
+              118.0,
+              92.0,
+              16.8
+            ],
+            [
+              1.2,
+              5.2,
+              15.6,
+              36.8,
+              4.2
+            ],
+            [
+              1.8,
+              3.2,
+              6.2,
+              33.4,
+              13.4
+            ]
+          ]
+        },
+        "geometry": {
+          "atto": {
+            "patient_error": 0.7491258741258742,
+            "zero_recall": 0.19356037151702785,
+            "patient_mae": 1.2534965034965035,
+            "patient_cost": 0.8298951048951049,
+            "patient_misses": 46.2,
+            "patient_overcalls": 286.4,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.8207167832167833,
+            "zero_recall": 0.05411764705882353,
+            "patient_mae": 1.2085664335664337,
+            "patient_cost": 0.9319055944055943,
+            "patient_misses": 63.6,
+            "patient_overcalls": 71.6,
+            "dino_patients": 2288.0
+          },
+          "confidence": {
+            "patient_error": 0.7645104895104895,
+            "zero_recall": 0.16111455108359135,
+            "patient_mae": 1.2280594405594405,
+            "patient_cost": 0.8522727272727272,
+            "patient_misses": 50.2,
+            "patient_overcalls": 217.2,
+            "dino_patients": 458.0
+          },
+          "direct": {
+            "patient_error": 0.7689685314685315,
+            "zero_recall": 0.1623529411764706,
+            "patient_mae": 1.2511363636363637,
+            "patient_cost": 0.8409965034965035,
+            "patient_misses": 41.2,
+            "patient_overcalls": 284.2,
+            "dino_patients": 458.0
+          },
+          "boundary_first": {
+            "patient_error": 0.7631118881118881,
+            "zero_recall": 0.16594427244582044,
+            "patient_mae": 1.228758741258741,
+            "patient_cost": 0.838986013986014,
+            "patient_misses": 43.4,
+            "patient_overcalls": 234.8,
+            "dino_patients": 458.0
+          },
+          "eye_warning": {
+            "patient_error": 0.7733391608391609,
+            "zero_recall": 0.1590092879256966,
+            "patient_mae": 1.267395104895105,
+            "patient_cost": 0.8418706293706293,
+            "patient_misses": 39.2,
+            "patient_overcalls": 298.8,
+            "dino_patients": 458.0
+          },
+          "patient": {
+            "patient_error": 0.7613636363636364,
+            "zero_recall": 0.18179566563467492,
+            "patient_mae": 1.2320804195804196,
+            "patient_cost": 0.833041958041958,
+            "patient_misses": 41.0,
+            "patient_overcalls": 291.4,
+            "dino_patients": 458.0
+          },
+          "eyes": {
+            "patient_error": 0.761451048951049,
+            "zero_recall": 0.18018575851393187,
+            "patient_mae": 1.230332167832168,
+            "patient_cost": 0.8338286713286713,
+            "patient_misses": 41.4,
+            "patient_overcalls": 290.2,
+            "dino_patients": 458.0
+          },
+          "full": {
+            "patient_error": 0.7592657342657343,
+            "zero_recall": 0.1773374613003096,
+            "patient_mae": 1.2201048951048952,
+            "patient_cost": 0.8358391608391609,
+            "patient_misses": 43.8,
+            "patient_overcalls": 256.0,
+            "dino_patients": 458.0
+          },
+          "patient_confusion": [
+            [
+              293.6,
+              569.6,
+              569.4,
+              155.0,
+              27.4
+            ],
+            [
+              27.0,
+              64.4,
+              78.2,
+              14.2,
+              2.2
+            ],
+            [
+              46.8,
+              85.4,
+              141.2,
+              72.6,
+              20.0
+            ],
+            [
+              1.8,
+              4.0,
+              19.6,
+              32.6,
+              5.0
+            ],
+            [
+              2.2,
+              2.4,
+              11.0,
+              28.2,
+              14.2
+            ]
+          ]
+        },
+        "interpolation": {
+          "atto": {
+            "patient_error": 0.808479020979021,
+            "zero_recall": 0.11628482972136223,
+            "patient_mae": 1.28006993006993,
+            "patient_cost": 0.8941433566433566,
+            "patient_misses": 49.0,
+            "patient_overcalls": 259.8,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7743006993006994,
+            "zero_recall": 0.13052631578947368,
+            "patient_mae": 1.1430944055944054,
+            "patient_cost": 0.8917832167832168,
+            "patient_misses": 67.2,
+            "patient_overcalls": 67.8,
+            "dino_patients": 2288.0
+          },
+          "confidence": {
+            "patient_error": 0.8072552447552447,
+            "zero_recall": 0.10476780185758514,
+            "patient_mae": 1.2384615384615385,
+            "patient_cost": 0.8988636363636363,
+            "patient_misses": 52.4,
+            "patient_overcalls": 185.2,
+            "dino_patients": 458.0
+          },
+          "direct": {
+            "patient_error": 0.813548951048951,
+            "zero_recall": 0.10080495356037152,
+            "patient_mae": 1.2603146853146854,
+            "patient_cost": 0.8929195804195803,
+            "patient_misses": 45.4,
+            "patient_overcalls": 231.6,
+            "dino_patients": 458.0
+          },
+          "boundary_first": {
+            "patient_error": 0.8109265734265734,
+            "zero_recall": 0.10340557275541795,
+            "patient_mae": 1.2511363636363635,
+            "patient_cost": 0.8927447552447554,
+            "patient_misses": 46.8,
+            "patient_overcalls": 216.0,
+            "dino_patients": 458.0
+          },
+          "eye_warning": {
+            "patient_error": 0.8138986013986014,
+            "zero_recall": 0.10068111455108357,
+            "patient_mae": 1.268006993006993,
+            "patient_cost": 0.8883741258741258,
+            "patient_misses": 42.6,
+            "patient_overcalls": 245.4,
+            "dino_patients": 458.0
+          },
+          "patient": {
+            "patient_error": 0.8083041958041957,
+            "zero_recall": 0.11554179566563468,
+            "patient_mae": 1.251048951048951,
+            "patient_cost": 0.8831293706293707,
+            "patient_misses": 42.8,
+            "patient_overcalls": 261.6,
+            "dino_patients": 458.0
+          },
+          "eyes": {
+            "patient_error": 0.8075174825174825,
+            "zero_recall": 0.11888544891640866,
+            "patient_mae": 1.2416083916083918,
+            "patient_cost": 0.887937062937063,
+            "patient_misses": 46.0,
+            "patient_overcalls": 254.0,
+            "dino_patients": 458.0
+          },
+          "full": {
+            "patient_error": 0.8079545454545455,
+            "zero_recall": 0.11504643962848297,
+            "patient_mae": 1.2384615384615383,
+            "patient_cost": 0.8901223776223777,
+            "patient_misses": 47.0,
+            "patient_overcalls": 232.2,
+            "dino_patients": 458.0
+          },
+          "patient_confusion": [
+            [
+              186.6,
+              700.4,
+              562.4,
+              143.4,
+              22.2
+            ],
+            [
+              18.0,
+              77.0,
+              75.6,
+              12.2,
+              3.2
+            ],
+            [
+              30.2,
+              124.4,
+              130.8,
+              62.4,
+              18.2
+            ],
+            [
+              0.8,
+              6.4,
+              21.2,
+              29.2,
+              5.4
+            ],
+            [
+              1.8,
+              4.2,
+              8.4,
+              28.6,
+              15.0
+            ]
+          ]
+        },
+        "mixture": {
+          "atto": {
+            "patient_error": 0.7797202797202798,
+            "zero_recall": 0.14712074303405573,
+            "patient_mae": 1.2952797202797204,
+            "patient_cost": 0.8611888111888112,
+            "patient_misses": 46.6,
+            "patient_overcalls": 300.2,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.788548951048951,
+            "zero_recall": 0.11244582043343654,
+            "patient_mae": 1.120979020979021,
+            "patient_cost": 0.8752622377622377,
+            "patient_misses": 49.6,
+            "patient_overcalls": 116.8,
+            "dino_patients": 2288.0
+          },
+          "confidence": {
+            "patient_error": 0.7855769230769231,
+            "zero_recall": 0.13040247678018574,
+            "patient_mae": 1.2505244755244755,
+            "patient_cost": 0.8663461538461539,
+            "patient_misses": 46.2,
+            "patient_overcalls": 244.2,
+            "dino_patients": 458.0
+          },
+          "direct": {
+            "patient_error": 0.7899475524475525,
+            "zero_recall": 0.13349845201238392,
+            "patient_mae": 1.2719405594405593,
+            "patient_cost": 0.8525349650349652,
+            "patient_misses": 35.8,
+            "patient_overcalls": 308.6,
+            "dino_patients": 458.0
+          },
+          "boundary_first": {
+            "patient_error": 0.7819055944055944,
+            "zero_recall": 0.13622291021671826,
+            "patient_mae": 1.2429195804195803,
+            "patient_cost": 0.8493881118881118,
+            "patient_misses": 38.6,
+            "patient_overcalls": 257.0,
+            "dino_patients": 458.0
+          },
+          "eye_warning": {
+            "patient_error": 0.7920454545454547,
+            "zero_recall": 0.12891640866873066,
+            "patient_mae": 1.283041958041958,
+            "patient_cost": 0.8493881118881118,
+            "patient_misses": 32.8,
+            "patient_overcalls": 321.8,
+            "dino_patients": 458.0
+          },
+          "patient": {
+            "patient_error": 0.7835664335664336,
+            "zero_recall": 0.1474922600619195,
+            "patient_mae": 1.258479020979021,
+            "patient_cost": 0.841958041958042,
+            "patient_misses": 33.4,
+            "patient_overcalls": 321.6,
+            "dino_patients": 458.0
+          },
+          "eyes": {
+            "patient_error": 0.7821678321678321,
+            "zero_recall": 0.14798761609907118,
+            "patient_mae": 1.251048951048951,
+            "patient_cost": 0.8437062937062937,
+            "patient_misses": 35.2,
+            "patient_overcalls": 316.0,
+            "dino_patients": 458.0
+          },
+          "full": {
+            "patient_error": 0.7797202797202797,
+            "zero_recall": 0.1451393188854489,
+            "patient_mae": 1.234353146853147,
+            "patient_cost": 0.8479020979020978,
+            "patient_misses": 39.0,
+            "patient_overcalls": 274.0,
+            "dino_patients": 458.0
+          },
+          "patient_confusion": [
+            [
+              238.2,
+              617.0,
+              555.2,
+              183.4,
+              21.2
+            ],
+            [
+              21.4,
+              71.6,
+              71.2,
+              18.8,
+              3.0
+            ],
+            [
+              36.8,
+              98.8,
+              135.2,
+              81.2,
+              14.0
+            ],
+            [
+              1.0,
+              5.4,
+              15.6,
+              36.6,
+              4.4
+            ],
+            [
+              2.0,
+              2.6,
+              6.8,
+              33.0,
+              13.6
+            ]
+          ]
+        },
+        "consistent": {
+          "atto": {
+            "patient_error": 0.7781468531468532,
+            "zero_recall": 0.1469969040247678,
+            "patient_mae": 1.302097902097902,
+            "patient_cost": 0.8624125874125873,
+            "patient_misses": 48.2,
+            "patient_overcalls": 307.2,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7908216783216784,
+            "zero_recall": 0.11083591331269349,
+            "patient_mae": 1.1173951048951047,
+            "patient_cost": 0.8768356643356643,
+            "patient_misses": 49.2,
+            "patient_overcalls": 116.6,
+            "dino_patients": 2288.0
+          },
+          "confidence": {
+            "patient_error": 0.7841783216783216,
+            "zero_recall": 0.131640866873065,
+            "patient_mae": 1.2500874125874126,
+            "patient_cost": 0.8652972027972028,
+            "patient_misses": 46.4,
+            "patient_overcalls": 245.0,
+            "dino_patients": 458.0
+          },
+          "direct": {
+            "patient_error": 0.7886363636363636,
+            "zero_recall": 0.1348606811145511,
+            "patient_mae": 1.274562937062937,
+            "patient_cost": 0.8498251748251748,
+            "patient_misses": 35.0,
+            "patient_overcalls": 317.4,
+            "dino_patients": 458.0
+          },
+          "boundary_first": {
+            "patient_error": 0.7791083916083916,
+            "zero_recall": 0.13845201238390092,
+            "patient_mae": 1.2432692307692308,
+            "patient_cost": 0.845541958041958,
+            "patient_misses": 38.0,
+            "patient_overcalls": 262.4,
+            "dino_patients": 458.0
+          },
+          "eye_warning": {
+            "patient_error": 0.7876748251748252,
+            "zero_recall": 0.13411764705882354,
+            "patient_mae": 1.2793706293706293,
+            "patient_cost": 0.8450174825174825,
+            "patient_misses": 32.8,
+            "patient_overcalls": 329.2,
+            "dino_patients": 458.0
+          },
+          "patient": {
+            "patient_error": 0.7822552447552448,
+            "zero_recall": 0.14699690402476778,
+            "patient_mae": 1.2624125874125873,
+            "patient_cost": 0.8406468531468532,
+            "patient_misses": 33.4,
+            "patient_overcalls": 327.4,
+            "dino_patients": 458.0
+          },
+          "eyes": {
+            "patient_error": 0.7813811188811188,
+            "zero_recall": 0.14724458204334365,
+            "patient_mae": 1.2557692307692307,
+            "patient_cost": 0.8429195804195805,
+            "patient_misses": 35.2,
+            "patient_overcalls": 323.6,
+            "dino_patients": 458.0
+          },
+          "full": {
+            "patient_error": 0.7759615384615384,
+            "zero_recall": 0.14773993808049538,
+            "patient_mae": 1.2327797202797202,
+            "patient_cost": 0.8430944055944056,
+            "patient_misses": 38.4,
+            "patient_overcalls": 278.6,
+            "dino_patients": 458.0
+          },
+          "patient_confusion": [
+            [
+              237.4,
+              605.6,
+              562.6,
+              189.4,
+              20.0
+            ],
+            [
+              21.4,
+              71.8,
+              71.4,
+              19.4,
+              2.0
+            ],
+            [
+              35.8,
+              96.0,
+              137.6,
+              82.4,
+              14.2
+            ],
+            [
+              1.0,
+              4.8,
+              16.2,
+              37.4,
+              3.6
+            ],
+            [
+              1.6,
+              2.4,
+              7.4,
+              32.6,
+              14.0
+            ]
+          ]
+        },
+        "specific": {
+          "atto": {
+            "patient_error": 0.7673076923076924,
+            "zero_recall": 0.16458204334365326,
+            "patient_mae": 1.2929195804195803,
+            "patient_cost": 0.847027972027972,
+            "patient_misses": 45.6,
+            "patient_overcalls": 325.2,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7611888111888111,
+            "zero_recall": 0.1654489164086687,
+            "patient_mae": 1.0921328671328672,
+            "patient_cost": 0.8489510489510488,
+            "patient_misses": 50.2,
+            "patient_overcalls": 130.8,
+            "dino_patients": 2288.0
+          },
+          "confidence": {
+            "patient_error": 0.7719405594405594,
+            "zero_recall": 0.15504643962848297,
+            "patient_mae": 1.251923076923077,
+            "patient_cost": 0.8516608391608391,
+            "patient_misses": 45.6,
+            "patient_overcalls": 276.0,
+            "dino_patients": 458.0
+          },
+          "direct": {
+            "patient_error": 0.7778846153846154,
+            "zero_recall": 0.15578947368421053,
+            "patient_mae": 1.277972027972028,
+            "patient_cost": 0.8362762237762237,
+            "patient_misses": 33.4,
+            "patient_overcalls": 348.0,
+            "dino_patients": 458.0
+          },
+          "boundary_first": {
+            "patient_error": 0.7734265734265734,
+            "zero_recall": 0.15665634674922602,
+            "patient_mae": 1.2497377622377621,
+            "patient_cost": 0.8388111888111889,
+            "patient_misses": 37.4,
+            "patient_overcalls": 291.0,
+            "dino_patients": 458.0
+          },
+          "eye_warning": {
+            "patient_error": 0.7814685314685315,
+            "zero_recall": 0.15157894736842106,
+            "patient_mae": 1.2891608391608393,
+            "patient_cost": 0.8367132867132867,
+            "patient_misses": 31.6,
+            "patient_overcalls": 361.0,
+            "dino_patients": 458.0
+          },
+          "patient": {
+            "patient_error": 0.7746503496503496,
+            "zero_recall": 0.16643962848297214,
+            "patient_mae": 1.265472027972028,
+            "patient_cost": 0.833041958041958,
+            "patient_misses": 33.4,
+            "patient_overcalls": 355.8,
+            "dino_patients": 458.0
+          },
+          "eyes": {
+            "patient_error": 0.770979020979021,
+            "zero_recall": 0.16978328173374616,
+            "patient_mae": 1.256555944055944,
+            "patient_cost": 0.8307692307692307,
+            "patient_misses": 34.2,
+            "patient_overcalls": 349.8,
+            "dino_patients": 458.0
+          },
+          "full": {
+            "patient_error": 0.76756993006993,
+            "zero_recall": 0.16842105263157897,
+            "patient_mae": 1.2405594405594407,
+            "patient_cost": 0.8347027972027972,
+            "patient_misses": 38.4,
+            "patient_overcalls": 312.2,
+            "dino_patients": 458.0
+          },
+          "patient_confusion": [
+            [
+              268.8,
+              578.8,
+              537.2,
+              211.6,
+              18.6
+            ],
+            [
+              24.4,
+              67.0,
+              71.8,
+              21.2,
+              1.6
+            ],
+            [
+              41.6,
+              93.2,
+              128.4,
+              91.0,
+              11.8
+            ],
+            [
+              1.8,
+              5.2,
+              14.0,
+              38.2,
+              3.8
+            ],
+            [
+              3.0,
+              1.8,
+              7.6,
+              32.4,
+              13.2
+            ]
+          ]
+        },
+        "swapped": {
+          "atto": {
+            "patient_error": 0.8027097902097902,
+            "zero_recall": 0.1156656346749226,
+            "patient_mae": 1.3189685314685318,
+            "patient_cost": 0.884527972027972,
+            "patient_misses": 46.8,
+            "patient_overcalls": 327.0,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.8021853146853146,
+            "zero_recall": 0.09077399380804954,
+            "patient_mae": 1.1437937062937062,
+            "patient_cost": 0.8892482517482518,
+            "patient_misses": 49.8,
+            "patient_overcalls": 113.8,
+            "dino_patients": 2288.0
+          },
+          "confidence": {
+            "patient_error": 0.8051573426573426,
+            "zero_recall": 0.1026625386996904,
+            "patient_mae": 1.2712412587412587,
+            "patient_cost": 0.8859265734265735,
+            "patient_misses": 46.2,
+            "patient_overcalls": 265.0,
+            "dino_patients": 458.0
+          },
+          "direct": {
+            "patient_error": 0.809527972027972,
+            "zero_recall": 0.1041486068111455,
+            "patient_mae": 1.29527972027972,
+            "patient_cost": 0.8742132867132867,
+            "patient_misses": 37.0,
+            "patient_overcalls": 325.4,
+            "dino_patients": 458.0
+          },
+          "boundary_first": {
+            "patient_error": 0.8050699300699302,
+            "zero_recall": 0.10452012383900929,
+            "patient_mae": 1.2749125874125873,
+            "patient_cost": 0.8732517482517483,
+            "patient_misses": 39.0,
+            "patient_overcalls": 288.0,
+            "dino_patients": 458.0
+          },
+          "eye_warning": {
+            "patient_error": 0.8111013986013986,
+            "zero_recall": 0.10154798761609907,
+            "patient_mae": 1.3057692307692306,
+            "patient_cost": 0.8722902097902099,
+            "patient_misses": 35.0,
+            "patient_overcalls": 340.2,
+            "dino_patients": 458.0
+          },
+          "patient": {
+            "patient_error": 0.8078671328671329,
+            "zero_recall": 0.11380804953560371,
+            "patient_mae": 1.2875,
+            "patient_cost": 0.870104895104895,
+            "patient_misses": 35.6,
+            "patient_overcalls": 345.4,
+            "dino_patients": 458.0
+          },
+          "eyes": {
+            "patient_error": 0.8077797202797201,
+            "zero_recall": 0.11430340557275542,
+            "patient_mae": 1.283041958041958,
+            "patient_cost": 0.8728146853146853,
+            "patient_misses": 37.2,
+            "patient_overcalls": 345.2,
+            "dino_patients": 458.0
+          },
+          "full": {
+            "patient_error": 0.8037587412587414,
+            "zero_recall": 0.11356037151702787,
+            "patient_mae": 1.2658216783216782,
+            "patient_cost": 0.8740384615384615,
+            "patient_misses": 40.2,
+            "patient_overcalls": 307.4,
+            "dino_patients": 458.0
+          },
+          "patient_confusion": [
+            [
+              183.8,
+              669.8,
+              536.0,
+              207.4,
+              18.0
+            ],
+            [
+              16.6,
+              75.8,
+              71.4,
+              19.8,
+              2.4
+            ],
+            [
+              27.8,
+              108.8,
+              131.6,
+              82.6,
+              15.2
+            ],
+            [
+              0.8,
+              5.6,
+              17.0,
+              35.6,
+              4.0
+            ],
+            [
+              1.4,
+              2.8,
+              8.0,
+              33.0,
+              12.8
+            ]
+          ]
+        },
+        "both_frame": {
+          "atto": {
+            "patient_error": 0.7673076923076924,
+            "zero_recall": 0.16458204334365326,
+            "patient_mae": 1.2929195804195803,
+            "patient_cost": 0.847027972027972,
+            "patient_misses": 45.6,
+            "patient_overcalls": 325.2,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.8021853146853146,
+            "zero_recall": 0.09077399380804954,
+            "patient_mae": 1.1437937062937062,
+            "patient_cost": 0.8892482517482518,
+            "patient_misses": 49.8,
+            "patient_overcalls": 113.8,
+            "dino_patients": 2288.0
+          },
+          "confidence": {
+            "patient_error": 0.778846153846154,
+            "zero_recall": 0.1413003095975232,
+            "patient_mae": 1.259527972027972,
+            "patient_cost": 0.8592657342657344,
+            "patient_misses": 46.0,
+            "patient_overcalls": 271.4,
+            "dino_patients": 458.0
+          },
+          "direct": {
+            "patient_error": 0.7826048951048951,
+            "zero_recall": 0.1456346749226006,
+            "patient_mae": 1.2812062937062938,
+            "patient_cost": 0.8430944055944055,
+            "patient_misses": 34.6,
+            "patient_overcalls": 342.4,
+            "dino_patients": 458.0
+          },
+          "boundary_first": {
+            "patient_error": 0.7767482517482518,
+            "zero_recall": 0.14736842105263157,
+            "patient_mae": 1.2511363636363637,
+            "patient_cost": 0.8431818181818181,
+            "patient_misses": 38.0,
+            "patient_overcalls": 284.0,
+            "dino_patients": 458.0
+          },
+          "eye_warning": {
+            "patient_error": 0.7857517482517482,
+            "zero_recall": 0.14154798761609907,
+            "patient_mae": 1.2902972027972028,
+            "patient_cost": 0.8423951048951048,
+            "patient_misses": 32.4,
+            "patient_overcalls": 354.2,
+            "dino_patients": 458.0
+          },
+          "patient": {
+            "patient_error": 0.7767482517482518,
+            "zero_recall": 0.15863777089783282,
+            "patient_mae": 1.265909090909091,
+            "patient_cost": 0.8365384615384615,
+            "patient_misses": 34.2,
+            "patient_overcalls": 349.4,
+            "dino_patients": 458.0
+          },
+          "eyes": {
+            "patient_error": 0.7753496503496503,
+            "zero_recall": 0.15925696594427247,
+            "patient_mae": 1.2617132867132868,
+            "patient_cost": 0.8372377622377621,
+            "patient_misses": 35.4,
+            "patient_overcalls": 346.6,
+            "dino_patients": 458.0
+          },
+          "full": {
+            "patient_error": 0.772202797202797,
+            "zero_recall": 0.15814241486068115,
+            "patient_mae": 1.2466783216783217,
+            "patient_cost": 0.8414335664335664,
+            "patient_misses": 39.6,
+            "patient_overcalls": 310.0,
+            "dino_patients": 458.0
+          },
+          "patient_confusion": [
+            [
+              256.2,
+              583.8,
+              550.8,
+              205.8,
+              18.4
+            ],
+            [
+              21.8,
+              68.2,
+              73.4,
+              20.8,
+              1.8
+            ],
+            [
+              38.2,
+              89.4,
+              135.8,
+              90.8,
+              11.8
+            ],
+            [
+              1.0,
+              5.2,
+              15.6,
+              37.4,
+              3.8
+            ],
+            [
+              3.0,
+              1.6,
+              7.8,
+              32.4,
+              13.2
+            ]
+          ]
+        },
+        "both_filter": {
+          "atto": {
+            "patient_error": 0.8027097902097902,
+            "zero_recall": 0.1156656346749226,
+            "patient_mae": 1.3189685314685318,
+            "patient_cost": 0.884527972027972,
+            "patient_misses": 46.8,
+            "patient_overcalls": 327.0,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7611888111888111,
+            "zero_recall": 0.1654489164086687,
+            "patient_mae": 1.0921328671328672,
+            "patient_cost": 0.8489510489510488,
+            "patient_misses": 50.2,
+            "patient_overcalls": 130.8,
+            "dino_patients": 2288.0
+          },
+          "confidence": {
+            "patient_error": 0.7993881118881119,
+            "zero_recall": 0.11492260061919504,
+            "patient_mae": 1.2640734265734266,
+            "patient_cost": 0.8787587412587413,
+            "patient_misses": 45.4,
+            "patient_overcalls": 270.8,
+            "dino_patients": 458.0
+          },
+          "direct": {
+            "patient_error": 0.8062937062937063,
+            "zero_recall": 0.11219814241486067,
+            "patient_mae": 1.291958041958042,
+            "patient_cost": 0.870979020979021,
+            "patient_misses": 37.0,
+            "patient_overcalls": 331.4,
+            "dino_patients": 458.0
+          },
+          "boundary_first": {
+            "patient_error": 0.8032342657342658,
+            "zero_recall": 0.11219814241486067,
+            "patient_mae": 1.2744755244755246,
+            "patient_cost": 0.871416083916084,
+            "patient_misses": 39.0,
+            "patient_overcalls": 294.2,
+            "dino_patients": 458.0
+          },
+          "eye_warning": {
+            "patient_error": 0.80743006993007,
+            "zero_recall": 0.10996904024767802,
+            "patient_mae": 1.3022727272727272,
+            "patient_cost": 0.8682692307692308,
+            "patient_misses": 34.8,
+            "patient_overcalls": 346.4,
+            "dino_patients": 458.0
+          },
+          "patient": {
+            "patient_error": 0.80506993006993,
+            "zero_recall": 0.12086687306501549,
+            "patient_mae": 1.2850524475524476,
+            "patient_cost": 0.868006993006993,
+            "patient_misses": 36.0,
+            "patient_overcalls": 349.8,
+            "dino_patients": 458.0
+          },
+          "eyes": {
+            "patient_error": 0.803583916083916,
+            "zero_recall": 0.12445820433436532,
+            "patient_mae": 1.277097902097902,
+            "patient_cost": 0.8689685314685315,
+            "patient_misses": 37.4,
+            "patient_overcalls": 347.2,
+            "dino_patients": 458.0
+          },
+          "full": {
+            "patient_error": 0.7993881118881119,
+            "zero_recall": 0.12458204334365326,
+            "patient_mae": 1.2598776223776222,
+            "patient_cost": 0.8693181818181817,
+            "patient_misses": 40.0,
+            "patient_overcalls": 309.0,
+            "dino_patients": 458.0
+          },
+          "patient_confusion": [
+            [
+              195.2,
+              666.6,
+              523.6,
+              212.0,
+              17.6
+            ],
+            [
+              19.0,
+              74.4,
+              70.6,
+              19.6,
+              2.4
+            ],
+            [
+              31.2,
+              108.4,
+              128.2,
+              82.8,
+              15.4
+            ],
+            [
+              1.2,
+              6.2,
+              16.2,
+              35.4,
+              4.0
+            ],
+            [
+              1.4,
+              3.0,
+              8.0,
+              32.8,
+              12.8
+            ]
+          ]
+        }
+      },
+      "specific_minus": {
+        "original": {
+          "zero_recall": {
+            "delta": 0.0578328173374613,
+            "per_seed": [
+              0.08916408668730649,
+              0.08916408668730649,
+              -0.013003095975232193,
+              0.03095975232198142,
+              0.09287925696594426
+            ],
+            "ci95": [
+              0.0486687306501548,
+              0.06761609907120741
+            ],
+            "draws": 2000
+          },
+          "patient_error": {
+            "delta": -0.036451048951048934,
+            "per_seed": [
+              -0.05244755244755239,
+              -0.055069930069930106,
+              0.009615384615384692,
+              -0.020104895104895104,
+              -0.06424825174825177
+            ],
+            "ci95": [
+              -0.046678321678321644,
+              -0.027185314685314595
+            ],
+            "draws": 2000
+          },
+          "patient_cost": {
+            "delta": -0.051486013986013976,
+            "per_seed": [
+              -0.08216783216783208,
+              -0.07430069930069927,
+              -0.014860139860139898,
+              -0.0323426573426574,
+              -0.05375874125874125
+            ],
+            "ci95": [
+              -0.06678321678321664,
+              -0.03732517482517483
+            ],
+            "draws": 2000
+          },
+          "severe_miss_rate": {
+            "delta": -0.07107438016528926,
+            "per_seed": [
+              -0.14049586776859507,
+              -0.09090909090909088,
+              -0.11570247933884298,
+              -0.05785123966942152,
+              0.049586776859504134
+            ],
+            "ci95": [
+              -0.11900826446280977,
+              -0.031404958677685946
+            ],
+            "draws": 2000
+          },
+          "overcall_rate": {
+            "delta": 0.045777572681125984,
+            "per_seed": [
+              0.0576834333179511,
+              0.02722658052607292,
+              0.07937240424550068,
+              0.06506691278264881,
+              -0.0004614674665436025
+            ],
+            "ci95": [
+              0.038114905399169334,
+              0.053530226119058597
+            ],
+            "draws": 2000
+          }
+        },
+        "geometry": {
+          "zero_recall": {
+            "delta": -0.015356037151702787,
+            "per_seed": [
+              0.030340557275541788,
+              -0.029102167182662536,
+              -0.09597523219814241,
+              -0.0018575851393188847,
+              0.019814241486068113
+            ],
+            "ci95": [
+              -0.023777089783281746,
+              -0.007058823529411756
+            ],
+            "draws": 2000
+          },
+          "patient_error": {
+            "delta": 0.013286713286713292,
+            "per_seed": [
+              -0.01573426573426573,
+              0.028846153846153855,
+              0.062062937062937085,
+              0.004370629370629375,
+              -0.013111888111888126
+            ],
+            "ci95": [
+              0.005854458041958064,
+              0.02054195804195802
+            ],
+            "draws": 2000
+          },
+          "patient_cost": {
+            "delta": 2.2204460492503132e-17,
+            "per_seed": [
+              -0.029720279720279685,
+              0.006118881118881148,
+              0.046328671328671356,
+              -0.006118881118881148,
+              -0.01660839160839156
+            ],
+            "ci95": [
+              -0.01276442307692315,
+              0.012499999999999845
+            ],
+            "draws": 2000
+          },
+          "severe_miss_rate": {
+            "delta": -0.0628099173553719,
+            "per_seed": [
+              -0.06611570247933884,
+              -0.1074380165289256,
+              -0.07438016528925623,
+              -0.049586776859504134,
+              -0.01652892561983471
+            ],
+            "ci95": [
+              -0.10743801652892565,
+              -0.019834710743801692
+            ],
+            "draws": 2000
+          },
+          "overcall_rate": {
+            "delta": 0.0297185048454084,
+            "per_seed": [
+              0.022611905860636827,
+              0.024457775726811265,
+              0.03322565759113982,
+              0.060913705583756333,
+              0.007383479464697751
+            ],
+            "ci95": [
+              0.023071065989847685,
+              0.03645592985694504
+            ],
+            "draws": 2000
+          }
+        },
+        "consistent": {
+          "zero_recall": {
+            "delta": 0.019442724458204334,
+            "per_seed": [
+              0.031578947368421054,
+              0.08173374613003095,
+              -0.03095975232198142,
+              0.000619195046439619,
+              0.014241486068111459
+            ],
+            "ci95": [
+              0.01411764705882354,
+              0.024523219814241493
+            ],
+            "draws": 2000
+          },
+          "patient_error": {
+            "delta": -0.00760489510489506,
+            "per_seed": [
+              -0.010489510489510412,
+              -0.04982517482517479,
+              0.02840909090909094,
+              0.00043706293706302635,
+              -0.006555944055944063
+            ],
+            "ci95": [
+              -0.012849650349650354,
+              -0.002969842657342701
+            ],
+            "draws": 2000
+          },
+          "patient_cost": {
+            "delta": -0.007604895104895126,
+            "per_seed": [
+              -0.022727272727272707,
+              -0.053321678321678334,
+              0.0301573426573426,
+              0.0126748251748251,
+              -0.004807692307692291
+            ],
+            "ci95": [
+              -0.015297202797202819,
+              -0.0006971153846153858
+            ],
+            "draws": 2000
+          },
+          "severe_miss_rate": {
+            "delta": -1.1102230246251566e-17,
+            "per_seed": [
+              -0.05785123966942152,
+              -0.01652892561983471,
+              0.008264462809917328,
+              0.05785123966942146,
+              0.008264462809917383
+            ],
+            "ci95": [
+              -0.02314049586776859,
+              0.019834710743801665
+            ],
+            "draws": 2000
+          },
+          "overcall_rate": {
+            "delta": 0.013105676049838491,
+            "per_seed": [
+              0.041993539455468396,
+              0.012459621596677434,
+              0.017074296262113514,
+              -0.0004614674665436025,
+              -0.005537609598523285
+            ],
+            "ci95": [
+              0.008860175357637307,
+              0.017258883248730983
+            ],
+            "draws": 2000
+          }
+        },
+        "swapped": {
+          "zero_recall": {
+            "delta": 0.05263157894736843,
+            "per_seed": [
+              0.05634674922600619,
+              0.06996904024767803,
+              0.04520123839009288,
+              0.030340557275541788,
+              0.06130030959752322
+            ],
+            "ci95": [
+              0.044086687306501574,
+              0.06142724458204332
+            ],
+            "draws": 2000
+          },
+          "patient_error": {
+            "delta": -0.03321678321678319,
+            "per_seed": [
+              -0.034527972027971976,
+              -0.0450174825174825,
+              -0.029720279720279685,
+              -0.022727272727272707,
+              -0.03409090909090906
+            ],
+            "ci95": [
+              -0.041520979020979065,
+              -0.025349650349650418
+            ],
+            "draws": 2000
+          },
+          "patient_cost": {
+            "delta": -0.03706293706293706,
+            "per_seed": [
+              -0.041520979020978954,
+              -0.059003496503496566,
+              -0.03146853146853146,
+              -0.02447552447552448,
+              -0.028846153846153855
+            ],
+            "ci95": [
+              -0.04790209790209777,
+              -0.0263964160839162
+            ],
+            "draws": 2000
+          },
+          "severe_miss_rate": {
+            "delta": -0.018181818181818188,
+            "per_seed": [
+              -0.03305785123966942,
+              -0.06611570247933884,
+              -0.008264462809917383,
+              -0.008264462809917383,
+              0.024793388429752095
+            ],
+            "ci95": [
+              -0.0479338842975206,
+              0.008264462809917383
+            ],
+            "draws": 2000
+          },
+          "overcall_rate": {
+            "delta": 0.00479926165205353,
+            "per_seed": [
+              0.025380710659898484,
+              -0.01845869866174435,
+              0.008767881864328558,
+              0.021227503461005992,
+              -0.012921089063221036
+            ],
+            "ci95": [
+              -0.002032764190124596,
+              0.011352099676972788
+            ],
+            "draws": 2000
+          }
+        },
+        "both_frame": {
+          "zero_recall": {
+            "delta": 0.00780185758513931,
+            "per_seed": [
+              0.006191950464396273,
+              0.016718266253869962,
+              0.004334365325077388,
+              0.006191950464396273,
+              0.005572755417956654
+            ],
+            "ci95": [
+              0.005448916408668736,
+              0.010278637770897853
+            ],
+            "draws": 2000
+          },
+          "patient_error": {
+            "delta": -0.0020979020979020823,
+            "per_seed": [
+              -0.004807692307692291,
+              -0.0030594405594405183,
+              -0.0004370629370629153,
+              -0.0004370629370629153,
+              -0.0017482517482517723
+            ],
+            "ci95": [
+              -0.004720279720279663,
+              8.741258741262747e-05
+            ],
+            "draws": 2000
+          },
+          "patient_cost": {
+            "delta": -0.0034965034965035004,
+            "per_seed": [
+              -0.001311188811188746,
+              -0.006555944055944063,
+              -0.005681818181818232,
+              -0.00043706293706302635,
+              -0.0034965034965034336
+            ],
+            "ci95": [
+              -0.00760489510489504,
+              8.959790209803393e-05
+            ],
+            "draws": 2000
+          },
+          "severe_miss_rate": {
+            "delta": -0.006611570247933884,
+            "per_seed": [
+              0.01652892561983471,
+              -0.01652892561983471,
+              -0.024793388429752095,
+              0.0,
+              -0.008264462809917328
+            ],
+            "ci95": [
+              -0.019834710743801637,
+              0.006611570247933851
+            ],
+            "draws": 2000
+          },
+          "overcall_rate": {
+            "delta": 0.0029533917858791,
+            "per_seed": [
+              -0.005999077065066888,
+              0.0036917397323488754,
+              0.0027688047992616427,
+              0.005076142131979683,
+              0.009229349330872189
+            ],
+            "ci95": [
+              0.0011998154130133942,
+              0.004614674665436108
+            ],
+            "draws": 2000
+          }
+        },
+        "both_filter": {
+          "zero_recall": {
+            "delta": 0.04557275541795665,
+            "per_seed": [
+              0.05325077399380805,
+              0.053869969040247684,
+              0.03962848297213621,
+              0.026006191950464386,
+              0.05510835913312692
+            ],
+            "ci95": [
+              0.0371486068111455,
+              0.0539938080495356
+            ],
+            "draws": 2000
+          },
+          "patient_error": {
+            "delta": -0.030419580419580393,
+            "per_seed": [
+              -0.031031468531468542,
+              -0.04108391608391604,
+              -0.027097902097902082,
+              -0.021853146853146765,
+              -0.031031468531468542
+            ],
+            "ci95": [
+              -0.038463723776223965,
+              -0.022637674825174887
+            ],
+            "draws": 2000
+          },
+          "patient_cost": {
+            "delta": -0.03496503496503496,
+            "per_seed": [
+              -0.043269230769230727,
+              -0.053321678321678334,
+              -0.027097902097902082,
+              -0.02534965034965042,
+              -0.025786713286713225
+            ],
+            "ci95": [
+              -0.04589379370629386,
+              -0.02412587412587397
+            ],
+            "draws": 2000
+          },
+          "severe_miss_rate": {
+            "delta": -0.02148760330578512,
+            "per_seed": [
+              -0.05785123966942152,
+              -0.05785123966942146,
+              0.0,
+              -0.01652892561983471,
+              0.024793388429752095
+            ],
+            "ci95": [
+              -0.05123966942148761,
+              0.008264462809917383
+            ],
+            "draws": 2000
+          },
+          "overcall_rate": {
+            "delta": 0.0027688047992616483,
+            "per_seed": [
+              0.031841255191509016,
+              -0.022150438394093225,
+              0.007844946931241326,
+              0.017074296262113514,
+              -0.02076603599446239
+            ],
+            "ci95": [
+              -0.003691739732348903,
+              0.008954776188278704
+            ],
+            "draws": 2000
+          }
+        }
+      }
+    },
+    "eyepacs_strict": {
+      "sample": {
+        "patients": 1216,
+        "patient_grades": [
+          871,
+          92,
+          190,
+          29,
+          34
+        ],
+        "eye_grades": [
+          1837,
+          155,
+          336,
+          49,
+          55
+        ],
+        "discordant": 146
+      },
+      "budget": 244,
+      "outcomes": {
+        "original": {
+          "atto": {
+            "patient_error": 0.8003289473684211,
+            "zero_recall": 0.12123995407577497,
+            "patient_mae": 1.3674342105263158,
+            "patient_cost": 0.8713815789473683,
+            "patient_misses": 21.6,
+            "patient_overcalls": 168.8,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7921052631578946,
+            "zero_recall": 0.11733639494833525,
+            "patient_mae": 1.2463815789473682,
+            "patient_cost": 0.9039473684210527,
+            "patient_misses": 34.0,
+            "patient_overcalls": 58.4,
+            "dino_patients": 1216.0
+          },
+          "confidence": {
+            "patient_error": 0.805921052631579,
+            "zero_recall": 0.1060849598163031,
+            "patient_mae": 1.3370065789473684,
+            "patient_cost": 0.8875,
+            "patient_misses": 24.8,
+            "patient_overcalls": 127.6,
+            "dino_patients": 244.0
+          },
+          "direct": {
+            "patient_error": 0.8092105263157894,
+            "zero_recall": 0.10838117106773823,
+            "patient_mae": 1.3580592105263158,
+            "patient_cost": 0.8743421052631579,
+            "patient_misses": 19.8,
+            "patient_overcalls": 163.4,
+            "dino_patients": 244.0
+          },
+          "boundary_first": {
+            "patient_error": 0.8082236842105264,
+            "zero_recall": 0.1058553386911596,
+            "patient_mae": 1.354934210526316,
+            "patient_cost": 0.8786184210526315,
+            "patient_misses": 21.4,
+            "patient_overcalls": 154.2,
+            "dino_patients": 244.0
+          },
+          "eye_warning": {
+            "patient_error": 0.8133223684210525,
+            "zero_recall": 0.10332950631458093,
+            "patient_mae": 1.3789473684210527,
+            "patient_cost": 0.8731907894736842,
+            "patient_misses": 18.2,
+            "patient_overcalls": 178.6,
+            "dino_patients": 244.0
+          },
+          "patient": {
+            "patient_error": 0.8054276315789475,
+            "zero_recall": 0.12009184845005741,
+            "patient_mae": 1.3496710526315787,
+            "patient_cost": 0.8692434210526316,
+            "patient_misses": 19.4,
+            "patient_overcalls": 175.6,
+            "dino_patients": 244.0
+          },
+          "eyes": {
+            "patient_error": 0.8041118421052632,
+            "zero_recall": 0.11986222732491389,
+            "patient_mae": 1.3411184210526315,
+            "patient_cost": 0.8679276315789475,
+            "patient_misses": 19.4,
+            "patient_overcalls": 171.2,
+            "dino_patients": 244.0
+          },
+          "full": {
+            "patient_error": 0.8013157894736842,
+            "zero_recall": 0.1182548794489093,
+            "patient_mae": 1.3355263157894737,
+            "patient_cost": 0.8690789473684211,
+            "patient_misses": 20.6,
+            "patient_overcalls": 161.2,
+            "dino_patients": 244.0
+          },
+          "patient_confusion": [
+            [
+              104.6,
+              290.2,
+              367.2,
+              94.6,
+              14.4
+            ],
+            [
+              10.0,
+              30.0,
+              40.4,
+              8.4,
+              3.2
+            ],
+            [
+              17.4,
+              39.2,
+              78.4,
+              41.4,
+              13.6
+            ],
+            [
+              0.0,
+              2.6,
+              9.4,
+              14.4,
+              2.6
+            ],
+            [
+              1.8,
+              2.8,
+              2.8,
+              17.4,
+              9.2
+            ]
+          ]
+        },
+        "resolution": {
+          "atto": {
+            "patient_error": 0.8050986842105263,
+            "zero_recall": 0.11687715269804821,
+            "patient_mae": 1.4226973684210527,
+            "patient_cost": 0.8807565789473684,
+            "patient_misses": 23.0,
+            "patient_overcalls": 217.0,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7807565789473685,
+            "zero_recall": 0.15430539609644087,
+            "patient_mae": 1.188157894736842,
+            "patient_cost": 0.8603618421052632,
+            "patient_misses": 24.2,
+            "patient_overcalls": 117.6,
+            "dino_patients": 1216.0
+          },
+          "confidence": {
+            "patient_error": 0.7995065789473684,
+            "zero_recall": 0.11848450057405283,
+            "patient_mae": 1.3626644736842106,
+            "patient_cost": 0.8692434210526315,
+            "patient_misses": 21.2,
+            "patient_overcalls": 187.2,
+            "dino_patients": 244.0
+          },
+          "direct": {
+            "patient_error": 0.8095394736842106,
+            "zero_recall": 0.11779563719862227,
+            "patient_mae": 1.4013157894736843,
+            "patient_cost": 0.8628289473684211,
+            "patient_misses": 16.2,
+            "patient_overcalls": 235.2,
+            "dino_patients": 244.0
+          },
+          "boundary_first": {
+            "patient_error": 0.8008223684210526,
+            "zero_recall": 0.12422502870264063,
+            "patient_mae": 1.3712171052631579,
+            "patient_cost": 0.8587171052631579,
+            "patient_misses": 17.6,
+            "patient_overcalls": 209.4,
+            "dino_patients": 244.0
+          },
+          "eye_warning": {
+            "patient_error": 0.8113486842105264,
+            "zero_recall": 0.11756601607347876,
+            "patient_mae": 1.4149671052631578,
+            "patient_cost": 0.8600328947368421,
+            "patient_misses": 14.8,
+            "patient_overcalls": 245.6,
+            "dino_patients": 244.0
+          },
+          "patient": {
+            "patient_error": 0.8064144736842105,
+            "zero_recall": 0.1272101033295063,
+            "patient_mae": 1.3944078947368421,
+            "patient_cost": 0.8570723684210526,
+            "patient_misses": 15.4,
+            "patient_overcalls": 244.0,
+            "dino_patients": 244.0
+          },
+          "eyes": {
+            "patient_error": 0.8046052631578948,
+            "zero_recall": 0.12950631458094147,
+            "patient_mae": 1.3838815789473684,
+            "patient_cost": 0.8598684210526317,
+            "patient_misses": 16.8,
+            "patient_overcalls": 239.4,
+            "dino_patients": 244.0
+          },
+          "full": {
+            "patient_error": 0.7975328947368421,
+            "zero_recall": 0.1304247990815155,
+            "patient_mae": 1.3588815789473683,
+            "patient_cost": 0.8554276315789474,
+            "patient_misses": 17.6,
+            "patient_overcalls": 215.8,
+            "dino_patients": 244.0
+          },
+          "patient_confusion": [
+            [
+              110.8,
+              282.6,
+              319.6,
+              141.8,
+              16.2
+            ],
+            [
+              11.2,
+              27.2,
+              35.2,
+              16.4,
+              2.0
+            ],
+            [
+              18.2,
+              34.4,
+              69.8,
+              56.4,
+              11.2
+            ],
+            [
+              0.0,
+              2.6,
+              6.8,
+              17.6,
+              2.0
+            ],
+            [
+              1.2,
+              2.4,
+              2.4,
+              18.0,
+              10.0
+            ]
+          ]
+        },
+        "geometry": {
+          "atto": {
+            "patient_error": 0.7684210526315789,
+            "zero_recall": 0.17129735935706086,
+            "patient_mae": 1.3641447368421051,
+            "patient_cost": 0.8486842105263157,
+            "patient_misses": 24.4,
+            "patient_overcalls": 184.6,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.8315789473684211,
+            "zero_recall": 0.0505166475315729,
+            "patient_mae": 1.2758223684210528,
+            "patient_cost": 0.9467105263157896,
+            "patient_misses": 35.0,
+            "patient_overcalls": 49.4,
+            "dino_patients": 1216.0
+          },
+          "confidence": {
+            "patient_error": 0.7817434210526316,
+            "zero_recall": 0.14144661308840414,
+            "patient_mae": 1.322532894736842,
+            "patient_cost": 0.8666118421052632,
+            "patient_misses": 25.8,
+            "patient_overcalls": 138.4,
+            "dino_patients": 244.0
+          },
+          "direct": {
+            "patient_error": 0.790625,
+            "zero_recall": 0.14029850746268657,
+            "patient_mae": 1.3662828947368422,
+            "patient_cost": 0.8610197368421053,
+            "patient_misses": 21.4,
+            "patient_overcalls": 187.8,
+            "dino_patients": 244.0
+          },
+          "boundary_first": {
+            "patient_error": 0.7814144736842106,
+            "zero_recall": 0.14626865671641792,
+            "patient_mae": 1.3358552631578946,
+            "patient_cost": 0.8518092105263158,
+            "patient_misses": 21.4,
+            "patient_overcalls": 158.4,
+            "dino_patients": 244.0
+          },
+          "eye_warning": {
+            "patient_error": 0.7925986842105264,
+            "zero_recall": 0.13800229621125143,
+            "patient_mae": 1.3827302631578948,
+            "patient_cost": 0.859046052631579,
+            "patient_misses": 20.2,
+            "patient_overcalls": 195.6,
+            "dino_patients": 244.0
+          },
+          "patient": {
+            "patient_error": 0.7832236842105263,
+            "zero_recall": 0.15935706084959816,
+            "patient_mae": 1.3483552631578948,
+            "patient_cost": 0.8542763157894736,
+            "patient_misses": 21.6,
+            "patient_overcalls": 190.6,
+            "dino_patients": 244.0
+          },
+          "eyes": {
+            "patient_error": 0.7835526315789474,
+            "zero_recall": 0.15820895522388062,
+            "patient_mae": 1.3447368421052632,
+            "patient_cost": 0.8572368421052632,
+            "patient_misses": 22.4,
+            "patient_overcalls": 188.0,
+            "dino_patients": 244.0
+          },
+          "full": {
+            "patient_error": 0.777796052631579,
+            "zero_recall": 0.15843857634902409,
+            "patient_mae": 1.3300986842105265,
+            "patient_cost": 0.852138157894737,
+            "patient_misses": 22.6,
+            "patient_overcalls": 171.0,
+            "dino_patients": 244.0
+          },
+          "patient_confusion": [
+            [
+              138.8,
+              259.6,
+              349.6,
+              98.6,
+              24.4
+            ],
+            [
+              14.4,
+              23.4,
+              42.6,
+              10.0,
+              1.6
+            ],
+            [
+              26.0,
+              30.8,
+              77.2,
+              41.8,
+              14.2
+            ],
+            [
+              0.2,
+              2.2,
+              11.8,
+              12.6,
+              2.2
+            ],
+            [
+              1.2,
+              1.4,
+              4.8,
+              15.0,
+              11.6
+            ]
+          ]
+        },
+        "interpolation": {
+          "atto": {
+            "patient_error": 0.7929276315789473,
+            "zero_recall": 0.1322617680826636,
+            "patient_mae": 1.3638157894736842,
+            "patient_cost": 0.865953947368421,
+            "patient_misses": 22.2,
+            "patient_overcalls": 169.0,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.790296052631579,
+            "zero_recall": 0.12123995407577497,
+            "patient_mae": 1.2213815789473683,
+            "patient_cost": 0.9080592105263158,
+            "patient_misses": 35.8,
+            "patient_overcalls": 52.4,
+            "dino_patients": 1216.0
+          },
+          "confidence": {
+            "patient_error": 0.7968750000000001,
+            "zero_recall": 0.12032146957520092,
+            "patient_mae": 1.321875,
+            "patient_cost": 0.877138157894737,
+            "patient_misses": 24.4,
+            "patient_overcalls": 127.8,
+            "dino_patients": 244.0
+          },
+          "direct": {
+            "patient_error": 0.7991776315789474,
+            "zero_recall": 0.12101033295063146,
+            "patient_mae": 1.3434210526315788,
+            "patient_cost": 0.8669407894736842,
+            "patient_misses": 20.6,
+            "patient_overcalls": 159.2,
+            "dino_patients": 244.0
+          },
+          "boundary_first": {
+            "patient_error": 0.7965460526315791,
+            "zero_recall": 0.12399540757749712,
+            "patient_mae": 1.338815789473684,
+            "patient_cost": 0.8682565789473685,
+            "patient_misses": 21.8,
+            "patient_overcalls": 151.4,
+            "dino_patients": 244.0
+          },
+          "eye_warning": {
+            "patient_error": 0.8009868421052632,
+            "zero_recall": 0.11848450057405283,
+            "patient_mae": 1.3631578947368421,
+            "patient_cost": 0.8621710526315788,
+            "patient_misses": 18.6,
+            "patient_overcalls": 172.6,
+            "dino_patients": 244.0
+          },
+          "patient": {
+            "patient_error": 0.7962171052631578,
+            "zero_recall": 0.13318025258323768,
+            "patient_mae": 1.3398026315789475,
+            "patient_cost": 0.8606907894736843,
+            "patient_misses": 19.6,
+            "patient_overcalls": 173.6,
+            "dino_patients": 244.0
+          },
+          "eyes": {
+            "patient_error": 0.7942434210526316,
+            "zero_recall": 0.13616532721010333,
+            "patient_mae": 1.3300986842105265,
+            "patient_cost": 0.8646381578947369,
+            "patient_misses": 21.4,
+            "patient_overcalls": 170.2,
+            "dino_patients": 244.0
+          },
+          "full": {
+            "patient_error": 0.7962171052631579,
+            "zero_recall": 0.13134328358208952,
+            "patient_mae": 1.3299342105263157,
+            "patient_cost": 0.8692434210526315,
+            "patient_misses": 22.2,
+            "patient_overcalls": 158.6,
+            "dino_patients": 244.0
+          },
+          "patient_confusion": [
+            [
+              116.0,
+              282.4,
+              361.8,
+              94.2,
+              16.6
+            ],
+            [
+              11.4,
+              28.8,
+              40.8,
+              8.2,
+              2.8
+            ],
+            [
+              18.2,
+              40.6,
+              79.4,
+              38.4,
+              13.4
+            ],
+            [
+              0.0,
+              3.2,
+              9.2,
+              14.0,
+              2.6
+            ],
+            [
+              1.4,
+              2.4,
+              3.4,
+              17.2,
+              9.6
+            ]
+          ]
+        },
+        "mixture": {
+          "atto": {
+            "patient_error": 0.7851973684210527,
+            "zero_recall": 0.14443168771526982,
+            "patient_mae": 1.3810855263157893,
+            "patient_cost": 0.8667763157894737,
+            "patient_misses": 24.8,
+            "patient_overcalls": 180.8,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.8044407894736842,
+            "zero_recall": 0.10401836969001146,
+            "patient_mae": 1.188157894736842,
+            "patient_cost": 0.8886513157894737,
+            "patient_misses": 25.6,
+            "patient_overcalls": 82.4,
+            "dino_patients": 1216.0
+          },
+          "confidence": {
+            "patient_error": 0.792763157894737,
+            "zero_recall": 0.1288174512055109,
+            "patient_mae": 1.325,
+            "patient_cost": 0.8736842105263157,
+            "patient_misses": 24.6,
+            "patient_overcalls": 146.2,
+            "dino_patients": 244.0
+          },
+          "direct": {
+            "patient_error": 0.7963815789473684,
+            "zero_recall": 0.1322617680826636,
+            "patient_mae": 1.357236842105263,
+            "patient_cost": 0.8575657894736842,
+            "patient_misses": 18.6,
+            "patient_overcalls": 191.2,
+            "dino_patients": 244.0
+          },
+          "boundary_first": {
+            "patient_error": 0.787828947368421,
+            "zero_recall": 0.1352468427095293,
+            "patient_mae": 1.3320723684210527,
+            "patient_cost": 0.850328947368421,
+            "patient_misses": 19.0,
+            "patient_overcalls": 165.6,
+            "dino_patients": 244.0
+          },
+          "eye_warning": {
+            "patient_error": 0.7981907894736842,
+            "zero_recall": 0.12812858783008035,
+            "patient_mae": 1.3712171052631579,
+            "patient_cost": 0.8514802631578948,
+            "patient_misses": 16.2,
+            "patient_overcalls": 199.8,
+            "dino_patients": 244.0
+          },
+          "patient": {
+            "patient_error": 0.7901315789473685,
+            "zero_recall": 0.14512055109070035,
+            "patient_mae": 1.34375,
+            "patient_cost": 0.8460526315789474,
+            "patient_misses": 17.0,
+            "patient_overcalls": 197.6,
+            "dino_patients": 244.0
+          },
+          "eyes": {
+            "patient_error": 0.7884868421052632,
+            "zero_recall": 0.14718714121699195,
+            "patient_mae": 1.3381578947368422,
+            "patient_cost": 0.8490131578947369,
+            "patient_misses": 18.4,
+            "patient_overcalls": 194.8,
+            "dino_patients": 244.0
+          },
+          "full": {
+            "patient_error": 0.7856907894736842,
+            "zero_recall": 0.14397244546498278,
+            "patient_mae": 1.3238486842105264,
+            "patient_cost": 0.8488486842105264,
+            "patient_misses": 19.2,
+            "patient_overcalls": 173.8,
+            "dino_patients": 244.0
+          },
+          "patient_confusion": [
+            [
+              126.4,
+              274.4,
+              344.8,
+              109.8,
+              15.6
+            ],
+            [
+              11.6,
+              26.4,
+              39.8,
+              11.4,
+              2.8
+            ],
+            [
+              21.8,
+              34.2,
+              76.0,
+              47.6,
+              10.4
+            ],
+            [
+              0.0,
+              2.4,
+              9.0,
+              15.4,
+              2.2
+            ],
+            [
+              1.4,
+              2.0,
+              2.2,
+              17.4,
+              11.0
+            ]
+          ]
+        },
+        "consistent": {
+          "atto": {
+            "patient_error": 0.7840460526315789,
+            "zero_recall": 0.1442020665901263,
+            "patient_mae": 1.3866776315789475,
+            "patient_cost": 0.8695723684210528,
+            "patient_misses": 26.0,
+            "patient_overcalls": 182.0,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.8064144736842105,
+            "zero_recall": 0.10241102181400688,
+            "patient_mae": 1.1853618421052634,
+            "patient_cost": 0.889967105263158,
+            "patient_misses": 25.4,
+            "patient_overcalls": 82.6,
+            "dino_patients": 1216.0
+          },
+          "confidence": {
+            "patient_error": 0.7917763157894737,
+            "zero_recall": 0.12812858783008035,
+            "patient_mae": 1.3263157894736841,
+            "patient_cost": 0.8740131578947368,
+            "patient_misses": 25.0,
+            "patient_overcalls": 147.2,
+            "dino_patients": 244.0
+          },
+          "direct": {
+            "patient_error": 0.7958881578947369,
+            "zero_recall": 0.1324913892078071,
+            "patient_mae": 1.362828947368421,
+            "patient_cost": 0.8557565789473683,
+            "patient_misses": 18.2,
+            "patient_overcalls": 194.4,
+            "dino_patients": 244.0
+          },
+          "boundary_first": {
+            "patient_error": 0.7850328947368421,
+            "zero_recall": 0.13777267508610794,
+            "patient_mae": 1.3304276315789474,
+            "patient_cost": 0.8475328947368421,
+            "patient_misses": 19.0,
+            "patient_overcalls": 166.4,
+            "dino_patients": 244.0
+          },
+          "eye_warning": {
+            "patient_error": 0.7953947368421053,
+            "zero_recall": 0.13019517795637198,
+            "patient_mae": 1.3710526315789473,
+            "patient_cost": 0.8513157894736842,
+            "patient_misses": 17.0,
+            "patient_overcalls": 203.0,
+            "dino_patients": 244.0
+          },
+          "patient": {
+            "patient_error": 0.7899671052631579,
+            "zero_recall": 0.1439724454649828,
+            "patient_mae": 1.3481907894736842,
+            "patient_cost": 0.8478618421052632,
+            "patient_misses": 17.6,
+            "patient_overcalls": 198.4,
+            "dino_patients": 244.0
+          },
+          "eyes": {
+            "patient_error": 0.7879934210526316,
+            "zero_recall": 0.14535017221584384,
+            "patient_mae": 1.340296052631579,
+            "patient_cost": 0.8498355263157895,
+            "patient_misses": 18.8,
+            "patient_overcalls": 196.0,
+            "dino_patients": 244.0
+          },
+          "full": {
+            "patient_error": 0.7835526315789474,
+            "zero_recall": 0.14557979334098736,
+            "patient_mae": 1.3226973684210526,
+            "patient_cost": 0.8486842105263157,
+            "patient_misses": 19.8,
+            "patient_overcalls": 174.2,
+            "dino_patients": 244.0
+          },
+          "patient_confusion": [
+            [
+              125.4,
+              269.0,
+              350.2,
+              111.0,
+              15.4
+            ],
+            [
+              11.8,
+              26.4,
+              40.0,
+              12.0,
+              1.8
+            ],
+            [
+              21.6,
+              32.6,
+              77.6,
+              47.4,
+              10.8
+            ],
+            [
+              0.2,
+              2.2,
+              9.6,
+              14.8,
+              2.2
+            ],
+            [
+              1.2,
+              1.8,
+              2.6,
+              17.2,
+              11.2
+            ]
+          ]
+        },
+        "specific": {
+          "atto": {
+            "patient_error": 0.7743421052631578,
+            "zero_recall": 0.15729047072330654,
+            "patient_mae": 1.3731907894736843,
+            "patient_cost": 0.8559210526315789,
+            "patient_misses": 24.8,
+            "patient_overcalls": 189.4,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7777960526315789,
+            "zero_recall": 0.15246842709529276,
+            "patient_mae": 1.1730263157894736,
+            "patient_cost": 0.8639802631578947,
+            "patient_misses": 26.2,
+            "patient_overcalls": 96.2,
+            "dino_patients": 1216.0
+          },
+          "confidence": {
+            "patient_error": 0.784703947368421,
+            "zero_recall": 0.14190585533869116,
+            "patient_mae": 1.334046052631579,
+            "patient_cost": 0.8636513157894736,
+            "patient_misses": 24.0,
+            "patient_overcalls": 162.0,
+            "dino_patients": 244.0
+          },
+          "direct": {
+            "patient_error": 0.786842105263158,
+            "zero_recall": 0.14879448909299658,
+            "patient_mae": 1.3643092105263155,
+            "patient_cost": 0.8407894736842106,
+            "patient_misses": 16.4,
+            "patient_overcalls": 211.2,
+            "dino_patients": 244.0
+          },
+          "boundary_first": {
+            "patient_error": 0.7779605263157896,
+            "zero_recall": 0.15407577497129737,
+            "patient_mae": 1.3300986842105262,
+            "patient_cost": 0.8398026315789474,
+            "patient_misses": 18.8,
+            "patient_overcalls": 181.6,
+            "dino_patients": 244.0
+          },
+          "eye_warning": {
+            "patient_error": 0.7881578947368422,
+            "zero_recall": 0.14535017221584384,
+            "patient_mae": 1.374342105263158,
+            "patient_cost": 0.8407894736842106,
+            "patient_misses": 16.0,
+            "patient_overcalls": 217.6,
+            "dino_patients": 244.0
+          },
+          "patient": {
+            "patient_error": 0.7804276315789473,
+            "zero_recall": 0.16027554535017222,
+            "patient_mae": 1.3483552631578948,
+            "patient_cost": 0.8356907894736842,
+            "patient_misses": 16.8,
+            "patient_overcalls": 213.4,
+            "dino_patients": 244.0
+          },
+          "eyes": {
+            "patient_error": 0.7786184210526316,
+            "zero_recall": 0.16280137772675082,
+            "patient_mae": 1.3419407894736843,
+            "patient_cost": 0.837171052631579,
+            "patient_misses": 17.8,
+            "patient_overcalls": 209.6,
+            "dino_patients": 244.0
+          },
+          "full": {
+            "patient_error": 0.7761513157894736,
+            "zero_recall": 0.16188289322617683,
+            "patient_mae": 1.3264802631578945,
+            "patient_cost": 0.8432565789473683,
+            "patient_misses": 20.4,
+            "patient_overcalls": 190.8,
+            "dino_patients": 244.0
+          },
+          "patient_confusion": [
+            [
+              139.6,
+              255.6,
+              337.0,
+              125.0,
+              13.8
+            ],
+            [
+              12.4,
+              25.0,
+              40.6,
+              13.0,
+              1.0
+            ],
+            [
+              24.4,
+              30.4,
+              74.6,
+              51.8,
+              8.8
+            ],
+            [
+              0.0,
+              2.4,
+              8.4,
+              16.8,
+              1.4
+            ],
+            [
+              2.2,
+              1.2,
+              2.6,
+              17.0,
+              11.0
+            ]
+          ]
+        },
+        "swapped": {
+          "atto": {
+            "patient_error": 0.7970394736842106,
+            "zero_recall": 0.12330654420206662,
+            "patient_mae": 1.3935855263157895,
+            "patient_cost": 0.8740131578947368,
+            "patient_misses": 23.4,
+            "patient_overcalls": 194.8,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.81875,
+            "zero_recall": 0.08197474167623423,
+            "patient_mae": 1.2139802631578949,
+            "patient_cost": 0.90625,
+            "patient_misses": 26.6,
+            "patient_overcalls": 79.2,
+            "dino_patients": 1216.0
+          },
+          "confidence": {
+            "patient_error": 0.8032894736842107,
+            "zero_recall": 0.10769230769230768,
+            "patient_mae": 1.3417763157894735,
+            "patient_cost": 0.8763157894736843,
+            "patient_misses": 22.2,
+            "patient_overcalls": 157.4,
+            "dino_patients": 244.0
+          },
+          "direct": {
+            "patient_error": 0.80625,
+            "zero_recall": 0.1129735935706085,
+            "patient_mae": 1.372203947368421,
+            "patient_cost": 0.8674342105263158,
+            "patient_misses": 18.6,
+            "patient_overcalls": 200.6,
+            "dino_patients": 244.0
+          },
+          "boundary_first": {
+            "patient_error": 0.8,
+            "zero_recall": 0.11549942594718714,
+            "patient_mae": 1.3508223684210525,
+            "patient_cost": 0.8618421052631579,
+            "patient_misses": 18.8,
+            "patient_overcalls": 178.0,
+            "dino_patients": 244.0
+          },
+          "eye_warning": {
+            "patient_error": 0.8074013157894738,
+            "zero_recall": 0.1095292766934558,
+            "patient_mae": 1.3855263157894737,
+            "patient_cost": 0.8613486842105263,
+            "patient_misses": 16.4,
+            "patient_overcalls": 209.4,
+            "dino_patients": 244.0
+          },
+          "patient": {
+            "patient_error": 0.8060855263157893,
+            "zero_recall": 0.12078071182548795,
+            "patient_mae": 1.3669407894736842,
+            "patient_cost": 0.8633223684210527,
+            "patient_misses": 17.4,
+            "patient_overcalls": 209.4,
+            "dino_patients": 244.0
+          },
+          "eyes": {
+            "patient_error": 0.8065789473684211,
+            "zero_recall": 0.12078071182548795,
+            "patient_mae": 1.3654605263157895,
+            "patient_cost": 0.8677631578947368,
+            "patient_misses": 18.6,
+            "patient_overcalls": 208.4,
+            "dino_patients": 244.0
+          },
+          "full": {
+            "patient_error": 0.8003289473684211,
+            "zero_recall": 0.12192881745120551,
+            "patient_mae": 1.3449013157894736,
+            "patient_cost": 0.8654605263157895,
+            "patient_misses": 19.8,
+            "patient_overcalls": 189.2,
+            "dino_patients": 244.0
+          },
+          "patient_confusion": [
+            [
+              105.2,
+              289.8,
+              339.8,
+              122.4,
+              13.8
+            ],
+            [
+              11.0,
+              28.8,
+              38.8,
+              11.6,
+              1.8
+            ],
+            [
+              18.0,
+              35.8,
+              76.4,
+              49.2,
+              10.6
+            ],
+            [
+              0.0,
+              2.4,
+              9.0,
+              15.8,
+              1.8
+            ],
+            [
+              0.8,
+              2.2,
+              3.0,
+              18.4,
+              9.6
+            ]
+          ]
+        },
+        "both_frame": {
+          "atto": {
+            "patient_error": 0.7743421052631578,
+            "zero_recall": 0.15729047072330654,
+            "patient_mae": 1.3731907894736843,
+            "patient_cost": 0.8559210526315789,
+            "patient_misses": 24.8,
+            "patient_overcalls": 189.4,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.81875,
+            "zero_recall": 0.08197474167623423,
+            "patient_mae": 1.2139802631578949,
+            "patient_cost": 0.90625,
+            "patient_misses": 26.6,
+            "patient_overcalls": 79.2,
+            "dino_patients": 1216.0
+          },
+          "confidence": {
+            "patient_error": 0.787828947368421,
+            "zero_recall": 0.1336394948335247,
+            "patient_mae": 1.3345394736842104,
+            "patient_cost": 0.868092105263158,
+            "patient_misses": 24.4,
+            "patient_overcalls": 157.4,
+            "dino_patients": 244.0
+          },
+          "direct": {
+            "patient_error": 0.7904605263157896,
+            "zero_recall": 0.14167623421354764,
+            "patient_mae": 1.362828947368421,
+            "patient_cost": 0.849013157894737,
+            "patient_misses": 17.8,
+            "patient_overcalls": 205.8,
+            "dino_patients": 244.0
+          },
+          "boundary_first": {
+            "patient_error": 0.7827302631578947,
+            "zero_recall": 0.1444316877152698,
+            "patient_mae": 1.3294407894736842,
+            "patient_cost": 0.8472039473684211,
+            "patient_misses": 19.6,
+            "patient_overcalls": 175.2,
+            "dino_patients": 244.0
+          },
+          "eye_warning": {
+            "patient_error": 0.7929276315789473,
+            "zero_recall": 0.13685419058553386,
+            "patient_mae": 1.3723684210526317,
+            "patient_cost": 0.8488486842105264,
+            "patient_misses": 17.0,
+            "patient_overcalls": 210.8,
+            "dino_patients": 244.0
+          },
+          "patient": {
+            "patient_error": 0.7848684210526317,
+            "zero_recall": 0.1524684270952928,
+            "patient_mae": 1.3491776315789474,
+            "patient_cost": 0.844078947368421,
+            "patient_misses": 18.0,
+            "patient_overcalls": 209.0,
+            "dino_patients": 244.0
+          },
+          "eyes": {
+            "patient_error": 0.784046052631579,
+            "zero_recall": 0.15361653272101033,
+            "patient_mae": 1.3457236842105265,
+            "patient_cost": 0.8472039473684211,
+            "patient_misses": 19.2,
+            "patient_overcalls": 205.8,
+            "dino_patients": 244.0
+          },
+          "full": {
+            "patient_error": 0.78125,
+            "zero_recall": 0.15223880597014924,
+            "patient_mae": 1.3310855263157895,
+            "patient_cost": 0.8509868421052632,
+            "patient_misses": 21.2,
+            "patient_overcalls": 187.8,
+            "dino_patients": 244.0
+          },
+          "patient_confusion": [
+            [
+              132.8,
+              260.8,
+              343.0,
+              120.4,
+              14.0
+            ],
+            [
+              11.2,
+              25.6,
+              41.0,
+              13.0,
+              1.2
+            ],
+            [
+              22.2,
+              31.0,
+              76.4,
+              51.8,
+              8.6
+            ],
+            [
+              0.0,
+              2.4,
+              9.4,
+              15.8,
+              1.4
+            ],
+            [
+              2.2,
+              1.2,
+              2.8,
+              16.8,
+              11.0
+            ]
+          ]
+        },
+        "both_filter": {
+          "atto": {
+            "patient_error": 0.7970394736842106,
+            "zero_recall": 0.12330654420206662,
+            "patient_mae": 1.3935855263157895,
+            "patient_cost": 0.8740131578947368,
+            "patient_misses": 23.4,
+            "patient_overcalls": 194.8,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7777960526315789,
+            "zero_recall": 0.15246842709529276,
+            "patient_mae": 1.1730263157894736,
+            "patient_cost": 0.8639802631578947,
+            "patient_misses": 26.2,
+            "patient_overcalls": 96.2,
+            "dino_patients": 1216.0
+          },
+          "confidence": {
+            "patient_error": 0.7991776315789474,
+            "zero_recall": 0.11756601607347876,
+            "patient_mae": 1.3407894736842105,
+            "patient_cost": 0.8715460526315789,
+            "patient_misses": 22.0,
+            "patient_overcalls": 162.8,
+            "dino_patients": 244.0
+          },
+          "direct": {
+            "patient_error": 0.8037828947368422,
+            "zero_recall": 0.12009184845005741,
+            "patient_mae": 1.372532894736842,
+            "patient_cost": 0.8636513157894736,
+            "patient_misses": 18.2,
+            "patient_overcalls": 205.4,
+            "dino_patients": 244.0
+          },
+          "boundary_first": {
+            "patient_error": 0.7978618421052631,
+            "zero_recall": 0.12376578645235362,
+            "patient_mae": 1.352796052631579,
+            "patient_cost": 0.8583881578947368,
+            "patient_misses": 18.4,
+            "patient_overcalls": 183.6,
+            "dino_patients": 244.0
+          },
+          "eye_warning": {
+            "patient_error": 0.8041118421052632,
+            "zero_recall": 0.11733639494833525,
+            "patient_mae": 1.3853618421052634,
+            "patient_cost": 0.8567434210526315,
+            "patient_misses": 16.0,
+            "patient_overcalls": 214.4,
+            "dino_patients": 244.0
+          },
+          "patient": {
+            "patient_error": 0.803125,
+            "zero_recall": 0.12743972445464982,
+            "patient_mae": 1.3662828947368422,
+            "patient_cost": 0.859046052631579,
+            "patient_misses": 17.0,
+            "patient_overcalls": 213.6,
+            "dino_patients": 244.0
+          },
+          "eyes": {
+            "patient_error": 0.8026315789473685,
+            "zero_recall": 0.12996555683122848,
+            "patient_mae": 1.3623355263157895,
+            "patient_cost": 0.8625,
+            "patient_misses": 18.2,
+            "patient_overcalls": 210.8,
+            "dino_patients": 244.0
+          },
+          "full": {
+            "patient_error": 0.7967105263157894,
+            "zero_recall": 0.1308840413318025,
+            "patient_mae": 1.3425986842105262,
+            "patient_cost": 0.8605263157894736,
+            "patient_misses": 19.4,
+            "patient_overcalls": 192.0,
+            "dino_patients": 244.0
+          },
+          "patient_confusion": [
+            [
+              111.0,
+              287.0,
+              333.4,
+              126.2,
+              13.4
+            ],
+            [
+              12.6,
+              27.4,
+              38.4,
+              11.8,
+              1.8
+            ],
+            [
+              20.0,
+              34.4,
+              75.2,
+              49.6,
+              10.8
+            ],
+            [
+              0.0,
+              2.8,
+              8.2,
+              16.2,
+              1.8
+            ],
+            [
+              0.8,
+              2.2,
+              3.0,
+              18.4,
+              9.6
+            ]
+          ]
+        }
+      },
+      "specific_minus": {
+        "original": {
+          "zero_recall": {
+            "delta": 0.04018369690011481,
+            "per_seed": [
+              0.0642939150401837,
+              0.07921928817451207,
+              -0.03788748564867969,
+              0.01607347876004593,
+              0.07921928817451204
+            ],
+            "ci95": [
+              0.029161882893226174,
+              0.051435132032146946
+            ],
+            "draws": 2000
+          },
+          "patient_error": {
+            "delta": -0.025,
+            "per_seed": [
+              -0.03947368421052633,
+              -0.050986842105263164,
+              0.025493421052631526,
+              -0.006578947368421018,
+              -0.05345394736842102
+            ],
+            "ci95": [
+              -0.03585526315789478,
+              -0.012171052631579023
+            ],
+            "draws": 2000
+          },
+          "patient_cost": {
+            "delta": -0.03355263157894739,
+            "per_seed": [
+              -0.05592105263157898,
+              -0.06743421052631582,
+              0.009046052631578982,
+              -0.009868421052631637,
+              -0.04358552631578949
+            ],
+            "ci95": [
+              -0.05148026315789467,
+              -0.01430921052631573
+            ],
+            "draws": 2000
+          },
+          "severe_miss_rate": {
+            "delta": -0.04126984126984127,
+            "per_seed": [
+              -0.07936507936507936,
+              -0.07936507936507936,
+              -0.07936507936507936,
+              -0.015873015873015872,
+              0.047619047619047616
+            ],
+            "ci95": [
+              -0.10158730158730161,
+              0.015873015873015872
+            ],
+            "draws": 2000
+          },
+          "overcall_rate": {
+            "delta": 0.03278404163052906,
+            "per_seed": [
+              0.045099739809193407,
+              0.013876843018213347,
+              0.07285342584562013,
+              0.0494362532523851,
+              -0.017346053772766684
+            ],
+            "ci95": [
+              0.02324371205550735,
+              0.043538594969644406
+            ],
+            "draws": 2000
+          }
+        },
+        "geometry": {
+          "zero_recall": {
+            "delta": 0.0009184845005740516,
+            "per_seed": [
+              0.03788748564867968,
+              0.0,
+              -0.08610792192881744,
+              0.01492537313432836,
+              0.037887485648679664
+            ],
+            "ci95": [
+              -0.009873708381171076,
+              0.01148105625717566
+            ],
+            "draws": 2000
+          },
+          "patient_error": {
+            "delta": -0.0027960526315789604,
+            "per_seed": [
+              -0.027138157894736836,
+              -0.00164473684210531,
+              0.05592105263157887,
+              -0.010690789473684181,
+              -0.030427631578947345
+            ],
+            "ci95": [
+              -0.012828947368420999,
+              0.0074013157894736725
+            ],
+            "draws": 2000
+          },
+          "patient_cost": {
+            "delta": -0.01858552631578947,
+            "per_seed": [
+              -0.046875,
+              -0.02467105263157887,
+              0.03618421052631582,
+              -0.02055921052631582,
+              -0.037006578947368474
+            ],
+            "ci95": [
+              -0.037175164473684415,
+              -0.0009868421052631193
+            ],
+            "draws": 2000
+          },
+          "severe_miss_rate": {
+            "delta": -0.07619047619047618,
+            "per_seed": [
+              -0.09523809523809523,
+              -0.1111111111111111,
+              -0.09523809523809523,
+              -0.047619047619047616,
+              -0.031746031746031744
+            ],
+            "ci95": [
+              -0.14285714285714285,
+              -0.0158730158730159
+            ],
+            "draws": 2000
+          },
+          "overcall_rate": {
+            "delta": 0.019774501300954032,
+            "per_seed": [
+              0.01821335646140501,
+              0.01300954032957502,
+              0.02081526452732005,
+              0.05377276669557676,
+              -0.006938421509106674
+            ],
+            "ci95": [
+              0.011101474414570711,
+              0.02983521248915874
+            ],
+            "draws": 2000
+          }
+        },
+        "consistent": {
+          "zero_recall": {
+            "delta": 0.016303099885189437,
+            "per_seed": [
+              0.029850746268656705,
+              0.08610792192881747,
+              -0.04362801377726752,
+              -0.006888633754305387,
+              0.016073478760045917
+            ],
+            "ci95": [
+              0.009184845005740488,
+              0.023191733639494838
+            ],
+            "draws": 2000
+          },
+          "patient_error": {
+            "delta": -0.009539473684210553,
+            "per_seed": [
+              -0.012335526315789491,
+              -0.05592105263157898,
+              0.0328947368421052,
+              0.000822368421052655,
+              -0.013157894736842146
+            ],
+            "ci95": [
+              -0.01595394736842104,
+              -0.002960526315789469
+            ],
+            "draws": 2000
+          },
+          "patient_cost": {
+            "delta": -0.012171052631578938,
+            "per_seed": [
+              -0.028782894736842035,
+              -0.0625,
+              0.0296052631578948,
+              0.010690789473684181,
+              -0.009868421052631637
+            ],
+            "ci95": [
+              -0.02121710526315779,
+              -0.0032894736842103978
+            ],
+            "draws": 2000
+          },
+          "severe_miss_rate": {
+            "delta": -0.012698412698412698,
+            "per_seed": [
+              -0.07936507936507936,
+              -0.031746031746031744,
+              -0.015873015873015872,
+              0.047619047619047616,
+              0.015873015873015872
+            ],
+            "ci95": [
+              -0.04126984126984129,
+              0.015873015873015872
+            ],
+            "draws": 2000
+          },
+          "overcall_rate": {
+            "delta": 0.013009540329575015,
+            "per_seed": [
+              0.04423243712055505,
+              0.012142237640936665,
+              0.025151777970511713,
+              0.0,
+              -0.016478751084128357
+            ],
+            "ci95": [
+              0.006938421509106674,
+              0.018213356461405067
+            ],
+            "draws": 2000
+          }
+        },
+        "swapped": {
+          "zero_recall": {
+            "delta": 0.03949483352468427,
+            "per_seed": [
+              0.039035591274397236,
+              0.05855338691159587,
+              0.030998851894374277,
+              0.01262916188289323,
+              0.056257175660160724
+            ],
+            "ci95": [
+              0.028932261768082695,
+              0.05005740528128588
+            ],
+            "draws": 2000
+          },
+          "patient_error": {
+            "delta": -0.025657894736842123,
+            "per_seed": [
+              -0.024671052631578982,
+              -0.044407894736842146,
+              -0.019736842105263164,
+              -0.006578947368421018,
+              -0.03289473684210531
+            ],
+            "ci95": [
+              -0.03552631578947363,
+              -0.015625000000000108
+            ],
+            "draws": 2000
+          },
+          "patient_cost": {
+            "delta": -0.02763157894736845,
+            "per_seed": [
+              -0.024671052631578982,
+              -0.05756578947368418,
+              -0.023026315789473673,
+              -0.006578947368421129,
+              -0.026315789473684292
+            ],
+            "ci95": [
+              -0.04013157894736841,
+              -0.014967105263157917
+            ],
+            "draws": 2000
+          },
+          "severe_miss_rate": {
+            "delta": -0.009523809523809523,
+            "per_seed": [
+              0.0,
+              -0.06349206349206349,
+              -0.015873015873015872,
+              0.0,
+              0.031746031746031744
+            ],
+            "ci95": [
+              -0.04126984126984132,
+              0.022222222222222227
+            ],
+            "draws": 2000
+          },
+          "overcall_rate": {
+            "delta": 0.003469210754553337,
+            "per_seed": [
+              0.022549869904596703,
+              -0.024284475281873386,
+              0.016478751084128357,
+              0.016478751084128357,
+              -0.013876843018213347
+            ],
+            "ci95": [
+              -0.005203816131829991,
+              0.013183000867302647
+            ],
+            "draws": 2000
+          }
+        },
+        "both_frame": {
+          "zero_recall": {
+            "delta": 0.00780711825487945,
+            "per_seed": [
+              0.004592422502870258,
+              0.01836969001148106,
+              0.004592422502870258,
+              0.0057405281285878434,
+              0.00574052812858783
+            ],
+            "ci95": [
+              0.004822043628013778,
+              0.01148105625717566
+            ],
+            "draws": 2000
+          },
+          "patient_error": {
+            "delta": -0.0044407894736842035,
+            "per_seed": [
+              -0.004111842105263164,
+              -0.0074013157894736725,
+              -0.00164473684210531,
+              -0.004934210526315708,
+              -0.004111842105263164
+            ],
+            "ci95": [
+              -0.00740542763157915,
+              -0.0013157894736841563
+            ],
+            "draws": 2000
+          },
+          "patient_cost": {
+            "delta": -0.008388157894736858,
+            "per_seed": [
+              -0.004111842105263164,
+              -0.010690789473684181,
+              -0.011513157894736836,
+              -0.008223684210526327,
+              -0.0074013157894737835
+            ],
+            "ci95": [
+              -0.013655427631579129,
+              -0.0036184210526315486
+            ],
+            "draws": 2000
+          },
+          "severe_miss_rate": {
+            "delta": -0.019047619047619046,
+            "per_seed": [
+              0.0,
+              -0.015873015873015872,
+              -0.047619047619047616,
+              -0.015873015873015872,
+              -0.015873015873015872
+            ],
+            "ci95": [
+              -0.03809523809523807,
+              -0.0031746031746031633
+            ],
+            "draws": 2000
+          },
+          "overcall_rate": {
+            "delta": 0.0038161318300086733,
+            "per_seed": [
+              -0.005203816131830019,
+              0.003469210754553337,
+              0.003469210754553337,
+              0.007805724197745029,
+              0.009540329575021683
+            ],
+            "ci95": [
+              0.0015611448395490002,
+              0.006591500433651337
+            ],
+            "draws": 2000
+          }
+        },
+        "both_filter": {
+          "zero_recall": {
+            "delta": 0.03283582089552238,
+            "per_seed": [
+              0.035591274397244535,
+              0.04822043628013778,
+              0.021814006888633747,
+              0.008036739380022973,
+              0.050516647531572895
+            ],
+            "ci95": [
+              0.022273249138920787,
+              0.04294489092996555
+            ],
+            "draws": 2000
+          },
+          "patient_error": {
+            "delta": -0.022697368421052633,
+            "per_seed": [
+              -0.019736842105263164,
+              -0.04358552631578949,
+              -0.013980263157894801,
+              -0.006578947368421018,
+              -0.02960526315789469
+            ],
+            "ci95": [
+              -0.03223684210526312,
+              -0.012664473684210531
+            ],
+            "draws": 2000
+          },
+          "patient_cost": {
+            "delta": -0.023355263157894757,
+            "per_seed": [
+              -0.019736842105263164,
+              -0.05345394736842102,
+              -0.01398026315789469,
+              -0.006578947368421129,
+              -0.023026315789473784
+            ],
+            "ci95": [
+              -0.037006578947368474,
+              -0.009375000000000022
+            ],
+            "draws": 2000
+          },
+          "severe_miss_rate": {
+            "delta": -0.0031746031746031746,
+            "per_seed": [
+              0.0,
+              -0.047619047619047616,
+              0.0,
+              0.0,
+              0.031746031746031744
+            ],
+            "ci95": [
+              -0.04444444444444445,
+              0.0317460317460318
+            ],
+            "draws": 2000
+          },
+          "overcall_rate": {
+            "delta": -0.000173460537727671,
+            "per_seed": [
+              0.027753686036426695,
+              -0.030355594102341732,
+              0.014744145706851702,
+              0.009540329575021683,
+              -0.022549869904596703
+            ],
+            "ci95": [
+              -0.008326105810928047,
+              0.009197745013009542
+            ],
+            "draws": 2000
+          }
+        }
+      }
+    }
+  }
+}

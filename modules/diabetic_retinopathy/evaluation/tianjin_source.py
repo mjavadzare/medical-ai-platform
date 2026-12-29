@@ -9,8 +9,6 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import quote
 
-import requests
-
 ROOT = Path("data/external/tianjin")
 DATASET = "usama10/retinal-dr-longitudinal"
 REV = "d6e13e91dae69f3080259afd478db92412c7f32d"
@@ -20,6 +18,8 @@ MANIFEST = "b2ae3c5e5f7c291d00d0e9cea862c45325e2cd8d23e07b758315be1063ac9b4e"
 
 
 def fetch(path, key, digest):
+    import requests
+
     if path.exists() and hashlib.sha256(path.read_bytes()).hexdigest() == digest:
         return
     for attempt in range(6):
@@ -61,6 +61,7 @@ def select(rows, manifest):
 
 def records(download=False):
     import openpyxl
+    import requests
 
     ROOT.mkdir(parents=True, exist_ok=True)
     index = ROOT / "index.json"
