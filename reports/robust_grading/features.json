@@ -1,0 +1,138 @@
+{
+  "audit": {
+    "key": {
+      "reference": {
+        "revision": "56d8af71319803150d0e7b90533e0918c7bf85ee",
+        "manifest": "54c2f11bf0647fe3cc64496cd83646ea4a4fdf0aab82b1cd4891ad998f220332",
+        "inventory": "33ac859c70c6eb894f8fdc7b041f6345c95edd5aa8a7df18a8fe43a0629d361f",
+        "resize": "full-frame-lanczos-224-v1",
+        "preprocessing": {
+          "version": 1,
+          "image_size": 224,
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ]
+        },
+        "timm": "1.0.32",
+        "encoders": {
+          "dinov3": {
+            "model": "vit_small_patch16_dinov3.lvd1689m",
+            "revision": "3bf4720a82ec2066db88137180ff1f83a675cef0",
+            "weights": "2a1ec16ae28ffa07bc0ead0241ee7df9fc26451fe6f9f839b7b3afa0a906b040",
+            "width": 384,
+            "prefix": 5
+          },
+          "convnextv2": {
+            "model": "convnextv2_atto.fcmae_ft_in1k",
+            "revision": "2de59190576d00653aabde4bcd4af7525a93ad1b",
+            "weights": "6389c2f5a427b01a922e66e6d352c707424cccb62390c6936bc612e3d10b7ebb",
+            "width": 320,
+            "prefix": 0
+          }
+        }
+      },
+      "validation_sha256": {
+        "grades": "2a35b8f8c6554a00203fe831bf29a95ba9a99849b90523c3bd10da8ce5e90f50",
+        "patients": "b0c6ad834b5053f4cff96c379ce3a41364662d3cb8f674319f3f6922f7b3ba2e",
+        "strict": "cfc6a22946bb2e38251d519e4d3e5222b4cc198dd3d2180ae552b669231dc0d2",
+        "dinov3": "9e53f8df4d3159d0619f0883639e49ae9d8aca649a5092012afbd54433a2018d",
+        "convnextv2": "447dc333d25d6b08b0c643692c7f3a5fabd22c028d7b2107a5067575fe086ded"
+      },
+      "csv": "0f26db5cd2cf14939f6a96732a7e9e5aef243ae70a29e099e678d412cb4c47b6",
+      "inventory": "6e2390310f1b7b6a07219236db44f78e5e7784e02b12b645874c034d007b790a",
+      "nonstandard": 4,
+      "screen": {
+        "exact_rows_internal": 0,
+        "exact_rows_cross": 0,
+        "candidate_rows_cross": 112,
+        "candidate_pairs_internal": 251
+      },
+      "screened_out": 96,
+      "train": {
+        "patients": 200,
+        "patient_grades": [
+          51,
+          41,
+          44,
+          42,
+          22
+        ],
+        "eye_grades": [
+          165,
+          49,
+          85,
+          74,
+          27
+        ],
+        "discordant": 93
+      },
+      "validation": {
+        "patients": 100,
+        "patient_grades": [
+          30,
+          20,
+          20,
+          20,
+          10
+        ],
+        "eye_grades": [
+          87,
+          23,
+          46,
+          34,
+          10
+        ],
+        "discordant": 45
+      },
+      "images": "f0b241ff4fe1c0cc0165995d0f21aa4a9b34e8ac1f8e06547a7897eaafd43534",
+      "labels": "a2457852f1f2c1e2882efe4a9c5d82d64414662d2c33efbbc4df8685798b9cb2"
+    },
+    "features": {
+      "convnextv2": "d8943657ad038bc1a258d58b8785d163bf1b496a051019e1e63d63766cda0294",
+      "dinov3": "470063590f525478cbdd8744157c1e99df89cf7c7b94eaad9804c8f4f90f0b52"
+    }
+  },
+  "settings": {
+    "version": 1,
+    "seed": 42,
+    "sizes": [
+      128,
+      160,
+      192
+    ],
+    "filters": [
+      "BILINEAR",
+      "BICUBIC",
+      "BOX"
+    ],
+    "sides": [
+      160,
+      216
+    ],
+    "max_difference": 24
+  },
+  "images": {
+    "resolution": "f5ac83eae70ef1f5a6f6016ad81374076ead018032b9c8faebf774048c918cf5",
+    "geometry": "2d62039e0151a1c5fe1c601f3e1bfeda56b4b078ce10989b338dcd35c7978c05",
+    "interpolation": "e93d19b88ba858bd1738324aae9e766e337e03e69040c0c5d1ad8f5e04b153c4"
+  },
+  "features": {
+    "convnextv2": {
+      "resolution": "0ae6c5403ec37c7ff190c4e7c3ff1be9c03e490e02c21b2e2db05dd0d04f63f6",
+      "geometry": "e8b793791355ddbbde5a3f41a749f6e66ccd5f8fc9d94ece45f07660829a3196",
+      "interpolation": "4ee9368cc32a4d0fd36afae175c826edd64e32568cf756cfc2ccae98d32e5405"
+    },
+    "dinov3": {
+      "resolution": "9cba5c72c0b81bf3e03b632560eb484b9033e44cde150ee00c992391243f07ed",
+      "geometry": "d074b2c90f22b0038c11bf531b7ba85e1b0866386b4db1e992cf5b85a27a95e1",
+      "interpolation": "0d1d286a529cdb851726e84e2741820165924c1799d54d0c1560ebd10bf80fb2"
+    }
+  }
+}
