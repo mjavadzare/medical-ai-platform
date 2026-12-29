@@ -17,6 +17,12 @@ A research platform for grading diabetic retinopathy (DR) from retinal photograp
 
 We compared **86 configurations across five matched seeds** on the same 560 Grouped v2 validation images. The 430 fitted classifiers include the previous 250 ResNet50 heads and 180 new runs across four frozen encoders, including scale controls. The **697 test images remain reserved**. Repeated comparisons on one validation set limit what we can conclude about new data.
 
+### Domain shift failure analysis
+
+**How much of the EyePACS failure came from having one image per eye?** On DeepDRiD, patient-only grade-zero recall fell from 98.7% with two fields to 94.0% with one. It was 10.9% on EyePACS. Both frozen graders misclassified the same 78.0% of grade-zero patients there. A separate resizing experiment showed sensitivity to resampling, but the cause of the full gap remains open.
+
+[Field and image experiments](docs/domain-failure.md) · [Shared errors](reports/domain_failure/comparison.png) · [All field comparisons](reports/domain_failure/runs.csv)
+
 ### External evaluation of patient-only referral
 
 **Patient-only referral lowered weighted cost slightly on EyePACS, but exact grade error reached 81.11%.** With 458 of 2,288 patients referred, cost fell from 0.8928 to 0.8845 against direct severity referral. The paired 95% interval for the difference was −0.0150 to −0.0016. The stricter overlap screen gave an inconclusive difference. Only 10.9% of grade-zero patients were graded correctly. The next priority is to investigate this transfer failure.
@@ -293,6 +299,7 @@ Mixed augmentation with consistency regularization reduced drift by **40.3%** re
 | Can eye and patient grades agree without increasing missed cases? | [Hierarchical consistency](docs/hierarchy.md) | [Consistency protocol](docs/hierarchy-protocol.md) |
 | Can disagreement identify patients who benefit from referral? | [Disagreement-aware referral](docs/disagreement.md) | [Referral protocol](docs/disagreement-protocol.md) |
 | Does the patient-only router transfer to a new source? | [External patient evaluation](docs/patient-external.md) | [External protocol](docs/patient-external-protocol.md) |
+| Why did grade-zero recall fall on EyePACS? | [Domain shift analysis](docs/domain-failure.md) | [Field protocol](docs/domain-failure-protocol.md) and [image stress test](docs/domain-stress-plan.md) |
 
 ## Dataset audit
 
@@ -315,7 +322,7 @@ Conflicting grades retain their source labels and stay in review. No retained gr
 Use Python 3.11 or later. Run commands from the repository root after cloning.
 
 ```bash
-git clone --branch codex/dr-patient-external https://github.com/mjavadzare/medical-ai-platform.git
+git clone --branch codex/dr-domain-failure https://github.com/mjavadzare/medical-ai-platform.git
 cd medical-ai-platform
 python -m venv venv
 ```
@@ -381,6 +388,8 @@ Use the original multi-view checkpoints and training caches to [test hierarchica
 Use the same checkpoints and caches to [learn and compare patient referral policies](docs/disagreement.md#reproduce).
 
 Replay the frozen policies and [evaluate transfer to EyePACS and the MFIDDR examples](docs/patient-external.md#reproduce).
+
+Use the same caches to [compare fields and test sensitivity to image changes](docs/domain-failure.md#reproduce).
 
 ### 3. Training
 
