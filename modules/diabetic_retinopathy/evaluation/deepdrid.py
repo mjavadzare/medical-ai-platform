@@ -68,12 +68,13 @@ def references():
     return refs
 
 
-def screen(keys, patients, refs):
+def screen(keys, patients, refs, *, include_internal=True):
     if len(keys) != len(patients) or not keys:
         raise ValueError("Mismatched fingerprints")
     exact, near = set(), set()
     audit = {}
-    for name, bank in {**refs, "within": keys}.items():
+    banks = {**refs, "within": keys} if include_internal else refs
+    for name, bank in banks.items():
         same = candidates = 0
         for i, (h, p) in enumerate(keys):
             for j, (g, q) in enumerate(bank):
