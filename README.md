@@ -17,6 +17,12 @@ A research platform for grading diabetic retinopathy (DR) from retinal photograp
 
 We compared **86 configurations across five matched seeds** on the same 560 Grouped v2 validation images. The 430 fitted classifiers include the previous 250 ResNet50 heads and 180 new runs across four frozen encoders, including scale controls. The **697 test images remain reserved**. Repeated comparisons on one validation set limit what we can conclude about new data.
 
+### Robust grading across image transformations
+
+**Can training on altered images reduce the EyePACS failure?** With the same 458 referrals, mixed augmentation with consistency increased grade-zero recall from 10.86% to 14.70%. Severe misses declined from 42.0 to 33.4, while overcalls increased from 256.6 to 327.4. Frame geometry alone reached 18.18% recall under patient-only referral. EyePACS informed the design and most grade-zero cases still received the wrong grade.
+
+[Results and tradeoffs](docs/robust-grading.md) · [Comparison chart](reports/robust_grading/comparison.png) · [Per-seed runs](reports/robust_grading/comparison.csv)
+
 ### Domain shift failure analysis
 
 **How much of the EyePACS failure came from having one image per eye?** On DeepDRiD, patient-only grade-zero recall fell from 98.7% with two fields to 94.0% with one. It was 10.9% on EyePACS. Both frozen graders misclassified the same 78.0% of grade-zero patients there. A separate resizing experiment showed sensitivity to resampling, but the cause of the full gap remains open.
@@ -300,6 +306,7 @@ Mixed augmentation with consistency regularization reduced drift by **40.3%** re
 | Can disagreement identify patients who benefit from referral? | [Disagreement-aware referral](docs/disagreement.md) | [Referral protocol](docs/disagreement-protocol.md) |
 | Does the patient-only router transfer to a new source? | [External patient evaluation](docs/patient-external.md) | [External protocol](docs/patient-external-protocol.md) |
 | Why did grade-zero recall fall on EyePACS? | [Domain shift analysis](docs/domain-failure.md) | [Field protocol](docs/domain-failure-protocol.md) and [image stress test](docs/domain-stress-plan.md) |
+| Does paired training improve transfer and robustness to resizing? | [Robust grading](docs/robust-grading.md) | [Training protocol](docs/robust-grading-protocol.md) |
 
 ## Dataset audit
 
@@ -322,7 +329,7 @@ Conflicting grades retain their source labels and stay in review. No retained gr
 Use Python 3.11 or later. Run commands from the repository root after cloning.
 
 ```bash
-git clone --branch codex/dr-domain-failure https://github.com/mjavadzare/medical-ai-platform.git
+git clone --branch codex/dr-robust-grading https://github.com/mjavadzare/medical-ai-platform.git
 cd medical-ai-platform
 python -m venv venv
 ```
@@ -390,6 +397,8 @@ Use the same checkpoints and caches to [learn and compare patient referral polic
 Replay the frozen policies and [evaluate transfer to EyePACS and the MFIDDR examples](docs/patient-external.md#reproduce).
 
 Use the same caches to [compare fields and test sensitivity to image changes](docs/domain-failure.md#reproduce).
+
+Then [train the robust graders and compare the frozen referral policies](docs/robust-grading.md#reproduce).
 
 ### 3. Training
 
