@@ -1,0 +1,679 @@
+{
+  "validation": {
+    "patients": 100,
+    "patient_grades": [
+      30,
+      20,
+      20,
+      20,
+      10
+    ],
+    "eye_grades": [
+      87,
+      23,
+      46,
+      34,
+      10
+    ],
+    "discordant": 45
+  },
+  "replayed": 20,
+  "means": {
+    "atto": {
+      "inconsistent": 24.8,
+      "boundary_disagreement": 8.0,
+      "eye_mae": 0.575,
+      "eye_error": 0.4,
+      "eye_macro_f1": 0.47013812927002513,
+      "eye_qwk": 0.6986090562572183,
+      "eye_misses": 16.2,
+      "eye_overcalls": 7.2,
+      "eye_cost": 0.724,
+      "patient_mae": 0.386,
+      "patient_error": 0.314,
+      "patient_macro_f1": 0.6226378012313157,
+      "patient_qwk": 0.8394646050951028,
+      "patient_misses": 9.2,
+      "patient_overcalls": 4.2,
+      "patient_cost": 0.682,
+      "boundary_patient_correct": 3.8,
+      "both_wrong_boundary": 9.2,
+      "discordant_mae": 0.5688888888888888,
+      "discordant_misses": 8.0,
+      "discordant_conflicts": 4.6,
+      "dino_patients": 0.0,
+      "sent_conflicts": 0.0,
+      "repaired_misses": 0.0,
+      "introduced_misses": 0.0,
+      "lower_cost": 0.0,
+      "higher_cost": 0.0,
+      "new_vs_direct": 0.0,
+      "gain_added": 0.0,
+      "gain_removed": 15.2
+    },
+    "dino": {
+      "inconsistent": 30.8,
+      "boundary_disagreement": 9.0,
+      "eye_mae": 0.5079999999999999,
+      "eye_error": 0.396,
+      "eye_macro_f1": 0.48444417172252485,
+      "eye_qwk": 0.7726612588722789,
+      "eye_misses": 19.8,
+      "eye_overcalls": 10.0,
+      "eye_cost": 0.792,
+      "patient_mae": 0.434,
+      "patient_error": 0.366,
+      "patient_macro_f1": 0.5959710892020815,
+      "patient_qwk": 0.8380289522021138,
+      "patient_misses": 7.6,
+      "patient_overcalls": 5.2,
+      "patient_cost": 0.67,
+      "boundary_patient_correct": 5.2,
+      "both_wrong_boundary": 9.0,
+      "discordant_mae": 0.5866666666666667,
+      "discordant_misses": 7.4,
+      "discordant_conflicts": 6.2,
+      "dino_patients": 100.0,
+      "sent_conflicts": 8.0,
+      "repaired_misses": 5.4,
+      "introduced_misses": 3.8,
+      "lower_cost": 11.2,
+      "higher_cost": 17.2,
+      "new_vs_direct": 80.0,
+      "gain_added": -14.0,
+      "gain_removed": 0.0
+    },
+    "confidence": {
+      "inconsistent": 23.2,
+      "boundary_disagreement": 7.4,
+      "eye_mae": 0.503,
+      "eye_error": 0.38,
+      "eye_macro_f1": 0.5046875353904279,
+      "eye_qwk": 0.7680389542090595,
+      "eye_misses": 14.6,
+      "eye_overcalls": 7.8,
+      "eye_cost": 0.672,
+      "patient_mae": 0.37600000000000006,
+      "patient_error": 0.306,
+      "patient_macro_f1": 0.6410634168118479,
+      "patient_qwk": 0.8509641687009794,
+      "patient_misses": 8.2,
+      "patient_overcalls": 5.0,
+      "patient_cost": 0.634,
+      "boundary_patient_correct": 2.8,
+      "both_wrong_boundary": 8.6,
+      "discordant_mae": 0.5377777777777778,
+      "discordant_misses": 7.4,
+      "discordant_conflicts": 5.4,
+      "dino_patients": 20.0,
+      "sent_conflicts": 4.6,
+      "repaired_misses": 2.6,
+      "introduced_misses": 1.6,
+      "lower_cost": 5.0,
+      "higher_cost": 5.0,
+      "new_vs_direct": 5.0,
+      "gain_added": -4.2,
+      "gain_removed": 6.2
+    },
+    "direct": {
+      "inconsistent": 23.0,
+      "boundary_disagreement": 7.0,
+      "eye_mae": 0.506,
+      "eye_error": 0.381,
+      "eye_macro_f1": 0.5136006182451014,
+      "eye_qwk": 0.7666731639117628,
+      "eye_misses": 14.2,
+      "eye_overcalls": 8.8,
+      "eye_cost": 0.665,
+      "patient_mae": 0.35200000000000004,
+      "patient_error": 0.29000000000000004,
+      "patient_macro_f1": 0.6593002367812226,
+      "patient_qwk": 0.8632364140524146,
+      "patient_misses": 6.0,
+      "patient_overcalls": 5.8,
+      "patient_cost": 0.53,
+      "boundary_patient_correct": 3.4,
+      "both_wrong_boundary": 8.2,
+      "discordant_mae": 0.48888888888888893,
+      "discordant_misses": 5.6,
+      "discordant_conflicts": 4.8,
+      "dino_patients": 20.0,
+      "sent_conflicts": 5.0,
+      "repaired_misses": 3.8,
+      "introduced_misses": 0.6,
+      "lower_cost": 5.8,
+      "higher_cost": 3.6,
+      "new_vs_direct": 0.0,
+      "gain_added": 0.0,
+      "gain_removed": 0.0
+    },
+    "boundary_first": {
+      "inconsistent": 21.2,
+      "boundary_disagreement": 4.0,
+      "eye_mae": 0.518,
+      "eye_error": 0.39399999999999996,
+      "eye_macro_f1": 0.49853471475842437,
+      "eye_qwk": 0.7618691241127367,
+      "eye_misses": 14.4,
+      "eye_overcalls": 9.4,
+      "eye_cost": 0.682,
+      "patient_mae": 0.358,
+      "patient_error": 0.29600000000000004,
+      "patient_macro_f1": 0.6515345849954889,
+      "patient_qwk": 0.8577136113317788,
+      "patient_misses": 7.0,
+      "patient_overcalls": 4.8,
+      "patient_cost": 0.576,
+      "boundary_patient_correct": 1.6,
+      "both_wrong_boundary": 9.4,
+      "discordant_mae": 0.5155555555555555,
+      "discordant_misses": 6.4,
+      "discordant_conflicts": 3.0,
+      "dino_patients": 20.0,
+      "sent_conflicts": 8.0,
+      "repaired_misses": 3.4,
+      "introduced_misses": 1.2,
+      "lower_cost": 5.6,
+      "higher_cost": 3.6,
+      "new_vs_direct": 3.0,
+      "gain_added": -4.8,
+      "gain_removed": -0.2
+    },
+    "eye_warning": {
+      "inconsistent": 23.0,
+      "boundary_disagreement": 6.6,
+      "eye_mae": 0.513,
+      "eye_error": 0.383,
+      "eye_macro_f1": 0.508786523398638,
+      "eye_qwk": 0.7585292785504499,
+      "eye_misses": 14.6,
+      "eye_overcalls": 8.6,
+      "eye_cost": 0.675,
+      "patient_mae": 0.36000000000000004,
+      "patient_error": 0.29200000000000004,
+      "patient_macro_f1": 0.6543252052897419,
+      "patient_qwk": 0.855036407290114,
+      "patient_misses": 6.2,
+      "patient_overcalls": 5.8,
+      "patient_cost": 0.5399999999999999,
+      "boundary_patient_correct": 3.2,
+      "both_wrong_boundary": 8.6,
+      "discordant_mae": 0.5066666666666667,
+      "discordant_misses": 5.8,
+      "discordant_conflicts": 4.4,
+      "dino_patients": 20.0,
+      "sent_conflicts": 5.4,
+      "repaired_misses": 3.6,
+      "introduced_misses": 0.6,
+      "lower_cost": 5.6,
+      "higher_cost": 3.6,
+      "new_vs_direct": 0.4,
+      "gain_added": 0.0,
+      "gain_removed": 1.0
+    },
+    "patient": {
+      "inconsistent": 24.8,
+      "boundary_disagreement": 8.4,
+      "eye_mae": 0.518,
+      "eye_error": 0.379,
+      "eye_macro_f1": 0.4885242595303286,
+      "eye_qwk": 0.7439679923615742,
+      "eye_misses": 15.8,
+      "eye_overcalls": 8.4,
+      "eye_cost": 0.6950000000000001,
+      "patient_mae": 0.37,
+      "patient_error": 0.29800000000000004,
+      "patient_macro_f1": 0.6301344227732006,
+      "patient_qwk": 0.8462141793549611,
+      "patient_misses": 5.4,
+      "patient_overcalls": 6.2,
+      "patient_cost": 0.514,
+      "boundary_patient_correct": 4.4,
+      "both_wrong_boundary": 7.6,
+      "discordant_mae": 0.5199999999999999,
+      "discordant_misses": 5.2,
+      "discordant_conflicts": 5.2,
+      "dino_patients": 20.0,
+      "sent_conflicts": 4.0,
+      "repaired_misses": 3.8,
+      "introduced_misses": 0.0,
+      "lower_cost": 5.0,
+      "higher_cost": 2.8,
+      "new_vs_direct": 6.2,
+      "gain_added": 3.2,
+      "gain_removed": 1.6
+    },
+    "eyes": {
+      "inconsistent": 25.8,
+      "boundary_disagreement": 8.8,
+      "eye_mae": 0.521,
+      "eye_error": 0.381,
+      "eye_macro_f1": 0.4861607576203557,
+      "eye_qwk": 0.7408214958013589,
+      "eye_misses": 16.4,
+      "eye_overcalls": 8.4,
+      "eye_cost": 0.709,
+      "patient_mae": 0.372,
+      "patient_error": 0.29800000000000004,
+      "patient_macro_f1": 0.6295772115471197,
+      "patient_qwk": 0.8442067815837546,
+      "patient_misses": 5.6,
+      "patient_overcalls": 6.0,
+      "patient_cost": 0.522,
+      "boundary_patient_correct": 5.0,
+      "both_wrong_boundary": 7.8,
+      "discordant_mae": 0.5377777777777777,
+      "discordant_misses": 5.6,
+      "discordant_conflicts": 5.6,
+      "dino_patients": 20.0,
+      "sent_conflicts": 4.0,
+      "repaired_misses": 3.8,
+      "introduced_misses": 0.2,
+      "lower_cost": 5.0,
+      "higher_cost": 3.2,
+      "new_vs_direct": 6.6,
+      "gain_added": 2.6,
+      "gain_removed": 1.8
+    },
+    "full": {
+      "inconsistent": 24.0,
+      "boundary_disagreement": 6.2,
+      "eye_mae": 0.5269999999999999,
+      "eye_error": 0.391,
+      "eye_macro_f1": 0.4821171381178274,
+      "eye_qwk": 0.7443186642611554,
+      "eye_misses": 15.4,
+      "eye_overcalls": 9.4,
+      "eye_cost": 0.6990000000000001,
+      "patient_mae": 0.382,
+      "patient_error": 0.30999999999999994,
+      "patient_macro_f1": 0.6263421069151258,
+      "patient_qwk": 0.8423786642856117,
+      "patient_misses": 7.2,
+      "patient_overcalls": 5.4,
+      "patient_cost": 0.5980000000000001,
+      "boundary_patient_correct": 2.8,
+      "both_wrong_boundary": 9.2,
+      "discordant_mae": 0.5511111111111111,
+      "discordant_misses": 6.6,
+      "discordant_conflicts": 3.8,
+      "dino_patients": 20.0,
+      "sent_conflicts": 5.8,
+      "repaired_misses": 2.8,
+      "introduced_misses": 0.8,
+      "lower_cost": 4.4,
+      "higher_cost": 4.0,
+      "new_vs_direct": 6.6,
+      "gain_added": -2.4,
+      "gain_removed": 4.4
+    }
+  },
+  "paired_full_minus_reference": {
+    "direct": {
+      "boundary_disagreement": {
+        "delta": -0.007999999999999998,
+        "per_seed": [
+          -0.019999999999999997,
+          0.0,
+          -0.01999999999999999,
+          -0.030000000000000006,
+          0.03
+        ],
+        "ci95": [
+          -0.028000000000000004,
+          0.008000000000000002
+        ],
+        "draws": 2000
+      },
+      "inconsistent": {
+        "delta": 0.009999999999999986,
+        "per_seed": [
+          0.0,
+          0.0,
+          -0.010000000000000009,
+          -0.020000000000000018,
+          0.07999999999999996
+        ],
+        "ci95": [
+          -0.024,
+          0.030000000000000006
+        ],
+        "draws": 2000
+      },
+      "patient_mae": {
+        "delta": 0.030000000000000006,
+        "per_seed": [
+          0.040000000000000036,
+          -0.02999999999999997,
+          -0.010000000000000009,
+          0.04999999999999999,
+          0.09999999999999998
+        ],
+        "ci95": [
+          -0.020000000000000007,
+          0.06800000000000002
+        ],
+        "draws": 2000
+      },
+      "eye_mae": {
+        "delta": 0.020999999999999998,
+        "per_seed": [
+          0.0050000000000000044,
+          0.030000000000000027,
+          -0.010000000000000009,
+          0.039999999999999925,
+          0.040000000000000036
+        ],
+        "ci95": [
+          -0.010999999999999987,
+          0.055999999999999994
+        ],
+        "draws": 2000
+      },
+      "patient_misses": {
+        "delta": 0.011999999999999997,
+        "per_seed": [
+          0.019999999999999997,
+          -0.010000000000000009,
+          -0.010000000000000009,
+          0.03,
+          0.030000000000000006
+        ],
+        "ci95": [
+          -0.01,
+          0.026000000000000002
+        ],
+        "draws": 2000
+      },
+      "patient_overcalls": {
+        "delta": -0.003999999999999998,
+        "per_seed": [
+          0.0,
+          0.0,
+          -0.009999999999999995,
+          -0.020000000000000004,
+          0.010000000000000009
+        ],
+        "ci95": [
+          -0.018,
+          0.004000000000000001
+        ],
+        "draws": 2000
+      },
+      "patient_cost": {
+        "delta": 0.06800000000000003,
+        "per_seed": [
+          0.12000000000000005,
+          -0.06999999999999995,
+          -0.039999999999999925,
+          0.14,
+          0.19
+        ],
+        "ci95": [
+          -0.038,
+          0.13204999999999975
+        ],
+        "draws": 2000
+      },
+      "patient_error": {
+        "delta": 0.019999999999999973,
+        "per_seed": [
+          0.03999999999999998,
+          -0.030000000000000027,
+          0.0,
+          0.019999999999999962,
+          0.06999999999999995
+        ],
+        "ci95": [
+          -0.009999999999999998,
+          0.03800000000000001
+        ],
+        "draws": 2000
+      }
+    },
+    "eyes": {
+      "boundary_disagreement": {
+        "delta": -0.026000000000000002,
+        "per_seed": [
+          -0.04,
+          -0.019999999999999997,
+          -0.04999999999999999,
+          -0.07,
+          0.04999999999999999
+        ],
+        "ci95": [
+          -0.044,
+          -2.740863092043545e-18
+        ],
+        "draws": 2000
+      },
+      "inconsistent": {
+        "delta": -0.018000000000000006,
+        "per_seed": [
+          -0.03,
+          -0.020000000000000018,
+          -0.05000000000000002,
+          -0.04999999999999999,
+          0.06
+        ],
+        "ci95": [
+          -0.042,
+          0.006000000000000005
+        ],
+        "draws": 2000
+      },
+      "patient_mae": {
+        "delta": 0.010000000000000009,
+        "per_seed": [
+          0.010000000000000009,
+          0.0,
+          0.0,
+          0.020000000000000018,
+          0.020000000000000018
+        ],
+        "ci95": [
+          -0.014000000000000012,
+          0.02799999999999998
+        ],
+        "draws": 2000
+      },
+      "eye_mae": {
+        "delta": 0.006000000000000005,
+        "per_seed": [
+          0.025000000000000022,
+          -0.0050000000000000044,
+          0.0050000000000000044,
+          -0.0050000000000000044,
+          0.010000000000000009
+        ],
+        "ci95": [
+          -0.014000000000000002,
+          0.02999999999999998
+        ],
+        "draws": 2000
+      },
+      "patient_misses": {
+        "delta": 0.015999999999999997,
+        "per_seed": [
+          0.009999999999999995,
+          0.009999999999999995,
+          0.009999999999999995,
+          0.03,
+          0.020000000000000004
+        ],
+        "ci95": [
+          0.0,
+          0.027999999999999997
+        ],
+        "draws": 2000
+      },
+      "patient_overcalls": {
+        "delta": -0.005999999999999997,
+        "per_seed": [
+          0.0,
+          0.0,
+          -0.01999999999999999,
+          -0.020000000000000004,
+          0.010000000000000009
+        ],
+        "ci95": [
+          -0.022,
+          0.0020000000000000005
+        ],
+        "draws": 2000
+      },
+      "patient_cost": {
+        "delta": 0.07600000000000003,
+        "per_seed": [
+          0.07000000000000006,
+          0.040000000000000036,
+          0.040000000000000036,
+          0.14,
+          0.08999999999999997
+        ],
+        "ci95": [
+          -0.004050000000000043,
+          0.13399999999999995
+        ],
+        "draws": 2000
+      },
+      "patient_error": {
+        "delta": 0.011999999999999978,
+        "per_seed": [
+          0.02999999999999997,
+          0.0,
+          0.0,
+          0.019999999999999962,
+          0.009999999999999953
+        ],
+        "ci95": [
+          -0.01200000000000001,
+          0.026000000000000002
+        ],
+        "draws": 2000
+      }
+    }
+  },
+  "posthoc_patient_minus_direct": {
+    "boundary_disagreement": {
+      "delta": 0.014000000000000004,
+      "per_seed": [
+        0.010000000000000009,
+        0.04,
+        0.03,
+        0.009999999999999995,
+        -0.01999999999999999
+      ],
+      "ci95": [
+        -0.006,
+        0.030000000000000006
+      ],
+      "draws": 2000
+    },
+    "inconsistent": {
+      "delta": 0.017999999999999995,
+      "per_seed": [
+        0.010000000000000009,
+        0.03,
+        0.04000000000000001,
+        0.009999999999999953,
+        0.0
+      ],
+      "ci95": [
+        -0.0060000000000000105,
+        0.041999999999999996
+      ],
+      "draws": 2000
+    },
+    "patient_mae": {
+      "delta": 0.018000000000000006,
+      "per_seed": [
+        0.010000000000000009,
+        -0.009999999999999953,
+        -0.010000000000000009,
+        0.04999999999999999,
+        0.04999999999999999
+      ],
+      "ci95": [
+        -0.029999999999999992,
+        0.05600000000000001
+      ],
+      "draws": 2000
+    },
+    "eye_mae": {
+      "delta": 0.01200000000000001,
+      "per_seed": [
+        -0.0050000000000000044,
+        0.03500000000000003,
+        0.0,
+        0.020000000000000018,
+        0.010000000000000009
+      ],
+      "ci95": [
+        -0.019999999999999983,
+        0.041999999999999996
+      ],
+      "draws": 2000
+    },
+    "patient_misses": {
+      "delta": -0.006,
+      "per_seed": [
+        0.0,
+        -0.03,
+        -0.020000000000000004,
+        0.020000000000000004,
+        0.0
+      ],
+      "ci95": [
+        -0.024,
+        0.011999999999999999
+      ],
+      "draws": 2000
+    },
+    "patient_overcalls": {
+      "delta": 0.004000000000000001,
+      "per_seed": [
+        0.0,
+        0.010000000000000009,
+        0.009999999999999995,
+        0.0,
+        0.0
+      ],
+      "ci95": [
+        -0.0020000000000000018,
+        0.014000000000000002
+      ],
+      "draws": 2000
+    },
+    "patient_cost": {
+      "delta": -0.016000000000000004,
+      "per_seed": [
+        0.0,
+        -0.14,
+        -0.07999999999999996,
+        0.09999999999999998,
+        0.03999999999999998
+      ],
+      "ci95": [
+        -0.10200000000000001,
+        0.064
+      ],
+      "draws": 2000
+    },
+    "patient_error": {
+      "delta": 0.007999999999999985,
+      "per_seed": [
+        0.0,
+        -0.020000000000000018,
+        0.0,
+        0.019999999999999962,
+        0.03999999999999998
+      ],
+      "ci95": [
+        -0.018,
+        0.026000000000000002
+      ],
+      "draws": 2000
+    }
+  }
+}
