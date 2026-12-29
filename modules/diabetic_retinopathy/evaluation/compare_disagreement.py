@@ -39,7 +39,7 @@ def transitions(a, b, sent):
     }
 
 
-def evaluate_seed(y, atto, dino, models, seed, samples):
+def evaluate_seed(y, atto, dino, models, seed, samples, *, matrices=None):
     scores = dr.scores(*atto, models)
     direct = accept(scores["direct"])
     a, b = [hm.losses(y, *hm.decisions(*pair)) for pair in (atto, dino)]
@@ -52,6 +52,10 @@ def evaluate_seed(y, atto, dino, models, seed, samples):
             keep = accept(score)
             samples[name].append((score, a, b))
         eye, p = history.route(atto, dino, keep, "raw")
+        if matrices is not None:
+            matrices[name].append(
+                np.bincount(5 * y.max(1) + p, minlength=25).reshape(5, 5)
+            )
         row = hm.measure(y, eye, p)
         row.update(method=name, seed=seed, **transitions(a, b, ~keep))
         row["new_vs_direct"] = int((direct & ~keep).sum())

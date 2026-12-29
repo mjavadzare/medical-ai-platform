@@ -34,7 +34,7 @@ def expand(x, fields):
 
 
 @torch.no_grad()
-def evaluate(raw, grades, fields):
+def evaluate(raw, grades, fields, *, matrices=None):
     record = json.loads(checked("multiview/training.json"))
     trained = json.loads(checked("disagreement/routers.json"))
     if (
@@ -52,7 +52,11 @@ def evaluate(raw, grades, fields):
             for name in data.ENCODERS
         ]
         models = trained["runs"][str(seed)]["models"]
-        rows.extend(prior.evaluate_seed(grades.numpy(), a, b, models, seed, samples))
+        rows.extend(
+            prior.evaluate_seed(
+                grades.numpy(), a, b, models, seed, samples, matrices=matrices
+            )
+        )
     return rows, samples
 
 

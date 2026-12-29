@@ -7,6 +7,29 @@ import pytest
 from modules.diabetic_retinopathy.evaluation import compare_patient_external as trial
 
 
+def test_posthoc_confusion_matrices_recover_both_reports():
+    root = trial.cohort.OUTPUT
+    read = trial.oof.study.read
+    matrices = read(root / "confusion.json")
+    previous = read(trial.prior.study.OUTPUT / "comparison.json")
+    cohorts = read(root / "comparison.json")["cohorts"]
+    assert set(matrices) == {"deepdrid", "eyepacs", "eyepacs_strict"}
+    for site, methods in matrices.items():
+        reference = previous if site == "deepdrid" else cohorts[site]
+        sample = reference["validation" if site == "deepdrid" else "sample"]
+        assert methods.keys() == reference["means"].keys()
+        for method, counts in methods.items():
+            matrix = np.asarray(counts)
+            assert matrix.shape == (5, 5) and (matrix >= 0).all()
+            np.testing.assert_allclose(matrix.sum(1), sample["patient_grades"])
+            row = reference["means"][method]
+            assert row["patient_error"] == pytest.approx(
+                1 - np.trace(matrix) / sample["patients"]
+            )
+            assert row["patient_misses"] == pytest.approx(matrix[3:, :3].sum())
+            assert row["patient_overcalls"] == pytest.approx(matrix[:3, 3:].sum())
+
+
 def test_external_report_consistency():
     root = trial.cohort.OUTPUT
     read = trial.oof.study.read
