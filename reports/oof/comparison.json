@@ -1,0 +1,977 @@
+{
+  "audit": {
+    "split": "c6b7689df7e7ef2acf5b734458c0a646201d3242af16b75bcea51967fe79e8aa",
+    "images": {
+      "xray": "1a080272ca8b5b77ecbac7cf2858825136e5dab7086d2f5850430b19ea9afb2b",
+      "blur": "6a157068b5fedc537fb5f6311fb9949968eb4e92af8fa84210b78e3df349a8b0",
+      "ungradable": "901abb5bf33c7e9eb98dacab0ab793209c0e8017b2b7222b5191254462fe7047",
+      "messidor2": "49bfb22e847c99fd304165e137b30bb23c5fb3efa221b553cdb11c21565d3ca6",
+      "ddr": "7a8a2770c05a8ee987a696ab1941e7aaf59daccef73905a154e2c2472ce897ef"
+    },
+    "n": {
+      "train": 2634,
+      "aptos": 280,
+      "cal": 280,
+      "xray": 128,
+      "blur": 280,
+      "ungradable": 60,
+      "messidor2": 216,
+      "ddr": 215
+    }
+  },
+  "targets": "a80af25676e01c83facfca8747a857ff884e71f98941156771c802b1e8d22689",
+  "means": {
+    "hard": {
+      "aptos": {
+        "macro_f1": 0.5461705285734666,
+        "qwk": 0.8504578141506013,
+        "brier": 0.3689838673594205,
+        "aurc": 0.07427000552780841,
+        "uncertainty_mae": 0.2772628877076351,
+        "agreement": 0.7142857142857143,
+        "retention": 0.7685714285714285,
+        "risk": 0.13749069906197037,
+        "severe_misses": 11.0,
+        "severe": 34.0,
+        "matched_retained": 224.0,
+        "matched_errors": 33.2,
+        "matched_severe_misses": 11.4,
+        "matched_agreement": 0.7371428571428572,
+        "matched_error": 0.14821428571428572
+      },
+      "messidor2": {
+        "macro_f1": 0.28080032127779264,
+        "qwk": 0.3846260639678988,
+        "brier": 0.7457332092237079,
+        "aurc": 0.3224506904845994,
+        "uncertainty_mae": 0.34469700721195423,
+        "agreement": 0.6148148148148149,
+        "retention": 0.7722222222222221,
+        "risk": 0.3742735957185672,
+        "severe_misses": 2.2,
+        "severe": 13.0,
+        "matched_retained": 172.0,
+        "matched_errors": 65.0,
+        "matched_severe_misses": 2.6,
+        "matched_agreement": 0.6981481481481481,
+        "matched_error": 0.37790697674418605
+      },
+      "ddr": {
+        "macro_f1": 0.263866039318733,
+        "qwk": 0.4260433126117641,
+        "brier": 1.2386470699813616,
+        "aurc": 0.6558869666177323,
+        "uncertainty_mae": 0.25908016161157443,
+        "agreement": 0.7283720930232558,
+        "retention": 0.7376744186046511,
+        "risk": 0.666082841222489,
+        "severe_misses": 30.2,
+        "severe": 92.0,
+        "matched_retained": 172.0,
+        "matched_errors": 114.8,
+        "matched_severe_misses": 35.0,
+        "matched_agreement": 0.7451162790697674,
+        "matched_error": 0.6674418604651162
+      }
+    },
+    "soft": {
+      "aptos": {
+        "macro_f1": 0.5958672408673815,
+        "qwk": 0.8577962353979804,
+        "brier": 0.33564769813204476,
+        "aurc": 0.09268212107714621,
+        "uncertainty_mae": 0.13087241500422545,
+        "agreement": 0.772142857142857,
+        "retention": 0.8078571428571429,
+        "risk": 0.16517116900935488,
+        "severe_misses": 11.2,
+        "severe": 34.0,
+        "matched_retained": 224.0,
+        "matched_errors": 36.2,
+        "matched_severe_misses": 10.8,
+        "matched_agreement": 0.7828571428571427,
+        "matched_error": 0.16160714285714284
+      },
+      "messidor2": {
+        "macro_f1": 0.32609521651087614,
+        "qwk": 0.4799373420781894,
+        "brier": 0.5393919912077207,
+        "aurc": 0.2560889504715026,
+        "uncertainty_mae": 0.1426936428351586,
+        "agreement": 0.6916666666666667,
+        "retention": 0.700925925925926,
+        "risk": 0.3343276589402782,
+        "severe_misses": 1.2,
+        "severe": 13.0,
+        "matched_retained": 172.0,
+        "matched_errors": 61.0,
+        "matched_severe_misses": 1.2,
+        "matched_agreement": 0.7351851851851852,
+        "matched_error": 0.35465116279069764
+      },
+      "ddr": {
+        "macro_f1": 0.2995608587800784,
+        "qwk": 0.497631347112487,
+        "brier": 0.8919609889830447,
+        "aurc": 0.6051965753465265,
+        "uncertainty_mae": 0.15489677060515977,
+        "agreement": 0.7237209302325581,
+        "retention": 0.7162790697674419,
+        "risk": 0.6227334709588425,
+        "severe_misses": 24.4,
+        "severe": 92.0,
+        "matched_retained": 172.0,
+        "matched_errors": 110.2,
+        "matched_severe_misses": 31.6,
+        "matched_agreement": 0.7655813953488371,
+        "matched_error": 0.6406976744186046
+      }
+    },
+    "structure": {
+      "aptos": {
+        "macro_f1": 0.6109491977055521,
+        "qwk": 0.8590376524013612,
+        "brier": 0.33636750319473724,
+        "aurc": 0.09286942974456197,
+        "uncertainty_mae": 0.12663147382281167,
+        "agreement": 0.7771428571428571,
+        "retention": 0.8157142857142858,
+        "risk": 0.1637912378651414,
+        "severe_misses": 11.0,
+        "severe": 34.0,
+        "matched_retained": 224.0,
+        "matched_errors": 35.8,
+        "matched_severe_misses": 10.8,
+        "matched_agreement": 0.7899999999999999,
+        "matched_error": 0.15982142857142856
+      },
+      "messidor2": {
+        "macro_f1": 0.3324153852261617,
+        "qwk": 0.4891089218668957,
+        "brier": 0.5433480494561552,
+        "aurc": 0.2629024094442316,
+        "uncertainty_mae": 0.1414455122620059,
+        "agreement": 0.7046296296296296,
+        "retention": 0.7212962962962963,
+        "risk": 0.3423880984620289,
+        "severe_misses": 1.0,
+        "severe": 13.0,
+        "matched_retained": 172.0,
+        "matched_errors": 61.4,
+        "matched_severe_misses": 1.6,
+        "matched_agreement": 0.7351851851851852,
+        "matched_error": 0.35697674418604647
+      },
+      "ddr": {
+        "macro_f1": 0.30619876825626824,
+        "qwk": 0.5094361600108676,
+        "brier": 0.8857802633880993,
+        "aurc": 0.5920621470982473,
+        "uncertainty_mae": 0.1488797995052301,
+        "agreement": 0.7525581395348837,
+        "retention": 0.733953488372093,
+        "risk": 0.6274782220436228,
+        "severe_misses": 23.8,
+        "severe": 92.0,
+        "matched_retained": 172.0,
+        "matched_errors": 109.2,
+        "matched_severe_misses": 29.2,
+        "matched_agreement": 0.7693023255813952,
+        "matched_error": 0.6348837209302326
+      }
+    },
+    "uncertainty_confidence": {
+      "aptos": {
+        "macro_f1": 0.6004166520689065,
+        "qwk": 0.8483455280059852,
+        "brier": 0.33858200423795426,
+        "aurc": 0.09277589100699166,
+        "uncertainty_mae": 0.12578514402301938,
+        "agreement": 0.7835714285714286,
+        "retention": 0.8207142857142857,
+        "risk": 0.16444032877336057,
+        "severe_misses": 10.6,
+        "severe": 34.0,
+        "matched_retained": 224.0,
+        "matched_errors": 35.6,
+        "matched_severe_misses": 10.4,
+        "matched_agreement": 0.79,
+        "matched_error": 0.15892857142857145
+      },
+      "messidor2": {
+        "macro_f1": 0.3060705527777604,
+        "qwk": 0.4806226030633033,
+        "brier": 0.5409939705489506,
+        "aurc": 0.2631840803178149,
+        "uncertainty_mae": 0.14053214170063452,
+        "agreement": 0.712962962962963,
+        "retention": 0.7203703703703703,
+        "risk": 0.3264676494187563,
+        "severe_misses": 1.0,
+        "severe": 13.0,
+        "matched_retained": 172.0,
+        "matched_errors": 59.4,
+        "matched_severe_misses": 1.4,
+        "matched_agreement": 0.7481481481481482,
+        "matched_error": 0.3453488372093024
+      },
+      "ddr": {
+        "macro_f1": 0.3000411714780148,
+        "qwk": 0.4904710055716118,
+        "brier": 0.8882767953478066,
+        "aurc": 0.5982650549192832,
+        "uncertainty_mae": 0.1510873437646413,
+        "agreement": 0.7283720930232558,
+        "retention": 0.707906976744186,
+        "risk": 0.6208462161232103,
+        "severe_misses": 23.0,
+        "severe": 92.0,
+        "matched_retained": 172.0,
+        "matched_errors": 109.8,
+        "matched_severe_misses": 31.0,
+        "matched_agreement": 0.76,
+        "matched_error": 0.6383720930232558
+      }
+    },
+    "uncertainty": {
+      "aptos": {
+        "macro_f1": 0.6004166520689065,
+        "qwk": 0.8483455280059852,
+        "brier": 0.33858200423795426,
+        "aurc": 0.09134864841663111,
+        "uncertainty_mae": 0.1072420023354838,
+        "agreement": 0.7742857142857142,
+        "retention": 0.822857142857143,
+        "risk": 0.1640689719637088,
+        "severe_misses": 7.8,
+        "severe": 34.0,
+        "matched_retained": 224.0,
+        "matched_errors": 35.6,
+        "matched_severe_misses": 6.8,
+        "matched_agreement": 0.7828571428571428,
+        "matched_error": 0.15892857142857145
+      },
+      "messidor2": {
+        "macro_f1": 0.3060705527777604,
+        "qwk": 0.4806226030633033,
+        "brier": 0.5409939705489506,
+        "aurc": 0.29219864683733504,
+        "uncertainty_mae": 0.14112988998920245,
+        "agreement": 0.6722222222222223,
+        "retention": 0.798148148148148,
+        "risk": 0.35894258141584817,
+        "severe_misses": 1.8,
+        "severe": 13.0,
+        "matched_retained": 172.0,
+        "matched_errors": 61.4,
+        "matched_severe_misses": 2.0,
+        "matched_agreement": 0.7333333333333333,
+        "matched_error": 0.35697674418604647
+      },
+      "ddr": {
+        "macro_f1": 0.3000411714780148,
+        "qwk": 0.4904710055716118,
+        "brier": 0.8882767953478066,
+        "aurc": 0.5857002104239439,
+        "uncertainty_mae": 0.1432248494418344,
+        "agreement": 0.7869767441860465,
+        "retention": 0.8409302325581395,
+        "risk": 0.648329977174558,
+        "severe_misses": 37.6,
+        "severe": 92.0,
+        "matched_retained": 172.0,
+        "matched_errors": 111.6,
+        "matched_severe_misses": 33.6,
+        "matched_agreement": 0.758139534883721,
+        "matched_error": 0.6488372093023255
+      }
+    },
+    "oof_review_confidence": {
+      "aptos": {
+        "macro_f1": 0.5970905189439313,
+        "qwk": 0.8450364228968734,
+        "brier": 0.3399560364875295,
+        "aurc": 0.09429126063662571,
+        "uncertainty_mae": 0.12475594565938634,
+        "agreement": 0.7821428571428571,
+        "retention": 0.8092857142857142,
+        "risk": 0.16332736277982132,
+        "severe_misses": 11.0,
+        "severe": 34.0,
+        "matched_retained": 224.0,
+        "matched_errors": 35.8,
+        "matched_severe_misses": 11.0,
+        "matched_agreement": 0.7928571428571429,
+        "matched_error": 0.15982142857142856
+      },
+      "messidor2": {
+        "macro_f1": 0.3107596858840123,
+        "qwk": 0.46926687000249584,
+        "brier": 0.5391873386702946,
+        "aurc": 0.26141795960083875,
+        "uncertainty_mae": 0.14173325128199193,
+        "agreement": 0.700925925925926,
+        "retention": 0.7231481481481481,
+        "risk": 0.32648386331235446,
+        "severe_misses": 0.8,
+        "severe": 13.0,
+        "matched_retained": 172.0,
+        "matched_errors": 58.2,
+        "matched_severe_misses": 1.0,
+        "matched_agreement": 0.7444444444444445,
+        "matched_error": 0.3383720930232558
+      },
+      "ddr": {
+        "macro_f1": 0.29915606735477224,
+        "qwk": 0.48670134311981583,
+        "brier": 0.8974531539769861,
+        "aurc": 0.6071745947077842,
+        "uncertainty_mae": 0.15246895230322027,
+        "agreement": 0.7423255813953489,
+        "retention": 0.7293023255813953,
+        "risk": 0.6271800519948061,
+        "severe_misses": 25.6,
+        "severe": 92.0,
+        "matched_retained": 172.0,
+        "matched_errors": 109.8,
+        "matched_severe_misses": 31.6,
+        "matched_agreement": 0.7544186046511628,
+        "matched_error": 0.6383720930232558
+      }
+    },
+    "oof_review": {
+      "aptos": {
+        "macro_f1": 0.5970905189439313,
+        "qwk": 0.8450364228968734,
+        "brier": 0.3399560364875295,
+        "aurc": 0.09023410050336392,
+        "uncertainty_mae": 0.10847910952704713,
+        "agreement": 0.775,
+        "retention": 0.8335714285714285,
+        "risk": 0.1677627770887002,
+        "severe_misses": 7.4,
+        "severe": 34.0,
+        "matched_retained": 224.0,
+        "matched_errors": 36.0,
+        "matched_severe_misses": 6.4,
+        "matched_agreement": 0.7742857142857142,
+        "matched_error": 0.16071428571428573
+      },
+      "messidor2": {
+        "macro_f1": 0.3107596858840123,
+        "qwk": 0.46926687000249584,
+        "brier": 0.5391873386702946,
+        "aurc": 0.2869300716075339,
+        "uncertainty_mae": 0.1358370742092227,
+        "agreement": 0.674074074074074,
+        "retention": 0.7222222222222222,
+        "risk": 0.3378932575413747,
+        "severe_misses": 2.2,
+        "severe": 13.0,
+        "matched_retained": 172.0,
+        "matched_errors": 60.8,
+        "matched_severe_misses": 2.6,
+        "matched_agreement": 0.7388888888888887,
+        "matched_error": 0.3534883720930232
+      },
+      "ddr": {
+        "macro_f1": 0.29915606735477224,
+        "qwk": 0.48670134311981583,
+        "brier": 0.8974531539769861,
+        "aurc": 0.5620326004739027,
+        "uncertainty_mae": 0.15077255850037835,
+        "agreement": 0.7758139534883721,
+        "retention": 0.8037209302325582,
+        "risk": 0.6445899304557516,
+        "severe_misses": 36.4,
+        "severe": 92.0,
+        "matched_retained": 172.0,
+        "matched_errors": 110.6,
+        "matched_severe_misses": 36.4,
+        "matched_agreement": 0.7581395348837209,
+        "matched_error": 0.6430232558139535
+      }
+    },
+    "oof_grade_confidence": {
+      "aptos": {
+        "macro_f1": 0.6127757418082402,
+        "qwk": 0.8479053907421801,
+        "brier": 0.3369482594010414,
+        "aurc": 0.09018325800628624,
+        "uncertainty_mae": 0.12249439981916292,
+        "agreement": 0.7771428571428571,
+        "retention": 0.8171428571428571,
+        "risk": 0.16508957197925306,
+        "severe_misses": 11.4,
+        "severe": 34.0,
+        "matched_retained": 224.0,
+        "matched_errors": 35.6,
+        "matched_severe_misses": 11.0,
+        "matched_agreement": 0.7885714285714286,
+        "matched_error": 0.15892857142857145
+      },
+      "messidor2": {
+        "macro_f1": 0.333453537109162,
+        "qwk": 0.4850265754036121,
+        "brier": 0.5329900158140822,
+        "aurc": 0.25417551846229736,
+        "uncertainty_mae": 0.13326304788037402,
+        "agreement": 0.7101851851851853,
+        "retention": 0.687962962962963,
+        "risk": 0.31502296287154385,
+        "severe_misses": 1.2,
+        "severe": 13.0,
+        "matched_retained": 172.0,
+        "matched_errors": 57.6,
+        "matched_severe_misses": 1.2,
+        "matched_agreement": 0.7574074074074074,
+        "matched_error": 0.3348837209302326
+      },
+      "ddr": {
+        "macro_f1": 0.30529657124723036,
+        "qwk": 0.4989549700475022,
+        "brier": 0.873749522167045,
+        "aurc": 0.5879024444958311,
+        "uncertainty_mae": 0.1520359167055537,
+        "agreement": 0.721860465116279,
+        "retention": 0.7013953488372093,
+        "risk": 0.6222727006986777,
+        "severe_misses": 23.0,
+        "severe": 92.0,
+        "matched_retained": 172.0,
+        "matched_errors": 110.8,
+        "matched_severe_misses": 32.2,
+        "matched_agreement": 0.7544186046511627,
+        "matched_error": 0.644186046511628
+      }
+    },
+    "oof_grade": {
+      "aptos": {
+        "macro_f1": 0.6127757418082402,
+        "qwk": 0.8479053907421801,
+        "brier": 0.3369482594010414,
+        "aurc": 0.0892892418021997,
+        "uncertainty_mae": 0.10694907536418045,
+        "agreement": 0.7742857142857142,
+        "retention": 0.8271428571428572,
+        "risk": 0.162198295668771,
+        "severe_misses": 7.8,
+        "severe": 34.0,
+        "matched_retained": 224.0,
+        "matched_errors": 35.4,
+        "matched_severe_misses": 7.4,
+        "matched_agreement": 0.7799999999999999,
+        "matched_error": 0.15803571428571428
+      },
+      "messidor2": {
+        "macro_f1": 0.333453537109162,
+        "qwk": 0.4850265754036121,
+        "brier": 0.5329900158140822,
+        "aurc": 0.2872378894786461,
+        "uncertainty_mae": 0.1396862008088775,
+        "agreement": 0.6787037037037036,
+        "retention": 0.8064814814814815,
+        "risk": 0.3509668482303322,
+        "severe_misses": 1.2,
+        "severe": 13.0,
+        "matched_retained": 172.0,
+        "matched_errors": 60.6,
+        "matched_severe_misses": 1.4,
+        "matched_agreement": 0.7462962962962963,
+        "matched_error": 0.3523255813953488
+      },
+      "ddr": {
+        "macro_f1": 0.30529657124723036,
+        "qwk": 0.4989549700475022,
+        "brier": 0.873749522167045,
+        "aurc": 0.5793365742241744,
+        "uncertainty_mae": 0.14452627221032402,
+        "agreement": 0.7841860465116279,
+        "retention": 0.8455813953488371,
+        "risk": 0.6401946824167916,
+        "severe_misses": 36.8,
+        "severe": 92.0,
+        "matched_retained": 172.0,
+        "matched_errors": 110.6,
+        "matched_severe_misses": 33.0,
+        "matched_agreement": 0.76,
+        "matched_error": 0.6430232558139535
+      }
+    },
+    "oof_both_confidence": {
+      "aptos": {
+        "macro_f1": 0.6010244856770717,
+        "qwk": 0.8447945184048218,
+        "brier": 0.3380258431063959,
+        "aurc": 0.09070029096206982,
+        "uncertainty_mae": 0.12115744032058003,
+        "agreement": 0.7885714285714286,
+        "retention": 0.8214285714285714,
+        "risk": 0.16689452640221036,
+        "severe_misses": 12.2,
+        "severe": 34.0,
+        "matched_retained": 224.0,
+        "matched_errors": 36.0,
+        "matched_severe_misses": 11.4,
+        "matched_agreement": 0.7914285714285715,
+        "matched_error": 0.16071428571428573
+      },
+      "messidor2": {
+        "macro_f1": 0.32133828943400583,
+        "qwk": 0.5027615158321261,
+        "brier": 0.5342207848613507,
+        "aurc": 0.25671334308307586,
+        "uncertainty_mae": 0.13642552308644418,
+        "agreement": 0.7083333333333333,
+        "retention": 0.7194444444444444,
+        "risk": 0.3232540159435965,
+        "severe_misses": 1.2,
+        "severe": 13.0,
+        "matched_retained": 172.0,
+        "matched_errors": 58.8,
+        "matched_severe_misses": 1.6,
+        "matched_agreement": 0.7518518518518518,
+        "matched_error": 0.34186046511627904
+      },
+      "ddr": {
+        "macro_f1": 0.29793489890430835,
+        "qwk": 0.4967669058415492,
+        "brier": 0.8814785203952387,
+        "aurc": 0.5917928537790454,
+        "uncertainty_mae": 0.15022465856626135,
+        "agreement": 0.7469767441860464,
+        "retention": 0.7265116279069768,
+        "risk": 0.6284293596146255,
+        "severe_misses": 25.8,
+        "severe": 92.0,
+        "matched_retained": 172.0,
+        "matched_errors": 109.4,
+        "matched_severe_misses": 32.2,
+        "matched_agreement": 0.7655813953488372,
+        "matched_error": 0.6360465116279069
+      }
+    },
+    "oof_both": {
+      "aptos": {
+        "macro_f1": 0.6010244856770717,
+        "qwk": 0.8447945184048218,
+        "brier": 0.3380258431063959,
+        "aurc": 0.09025934518196092,
+        "uncertainty_mae": 0.10849056101321439,
+        "agreement": 0.7792857142857141,
+        "retention": 0.8450000000000001,
+        "risk": 0.17071397025246426,
+        "severe_misses": 7.8,
+        "severe": 34.0,
+        "matched_retained": 224.0,
+        "matched_errors": 35.2,
+        "matched_severe_misses": 6.2,
+        "matched_agreement": 0.7871428571428571,
+        "matched_error": 0.1571428571428571
+      },
+      "messidor2": {
+        "macro_f1": 0.32133828943400583,
+        "qwk": 0.5027615158321261,
+        "brier": 0.5342207848613507,
+        "aurc": 0.2911493569799473,
+        "uncertainty_mae": 0.13665470823390244,
+        "agreement": 0.6703703703703703,
+        "retention": 0.737037037037037,
+        "risk": 0.350205718621869,
+        "severe_misses": 2.0,
+        "severe": 13.0,
+        "matched_retained": 172.0,
+        "matched_errors": 63.0,
+        "matched_severe_misses": 2.2,
+        "matched_agreement": 0.7407407407407407,
+        "matched_error": 0.36627906976744184
+      },
+      "ddr": {
+        "macro_f1": 0.29793489890430835,
+        "qwk": 0.4967669058415492,
+        "brier": 0.8814785203952387,
+        "aurc": 0.5583830905544392,
+        "uncertainty_mae": 0.1528527222221991,
+        "agreement": 0.773953488372093,
+        "retention": 0.8074418604651162,
+        "risk": 0.6403014798639144,
+        "severe_misses": 35.8,
+        "severe": 92.0,
+        "matched_retained": 172.0,
+        "matched_errors": 110.0,
+        "matched_severe_misses": 34.8,
+        "matched_agreement": 0.7544186046511627,
+        "matched_error": 0.6395348837209303
+      }
+    },
+    "oof_soft": {
+      "aptos": {
+        "macro_f1": 0.6109517104984159,
+        "qwk": 0.8583514534834743,
+        "brier": 0.335114570785767,
+        "aurc": 0.0922652175150779,
+        "uncertainty_mae": 0.1283059825530682,
+        "agreement": 0.7692857142857142,
+        "retention": 0.8192857142857142,
+        "risk": 0.1653762155825989,
+        "severe_misses": 11.0,
+        "severe": 34.0,
+        "matched_retained": 224.0,
+        "matched_errors": 35.6,
+        "matched_severe_misses": 11.0,
+        "matched_agreement": 0.7814285714285714,
+        "matched_error": 0.15892857142857145
+      },
+      "messidor2": {
+        "macro_f1": 0.32028060802240194,
+        "qwk": 0.463223444031627,
+        "brier": 0.5383090432035453,
+        "aurc": 0.2544600653907302,
+        "uncertainty_mae": 0.13910336443449609,
+        "agreement": 0.6861111111111111,
+        "retention": 0.6972222222222222,
+        "risk": 0.32011061547485387,
+        "severe_misses": 0.8,
+        "severe": 13.0,
+        "matched_retained": 172.0,
+        "matched_errors": 59.4,
+        "matched_severe_misses": 1.4,
+        "matched_agreement": 0.7407407407407408,
+        "matched_error": 0.34534883720930226
+      },
+      "ddr": {
+        "macro_f1": 0.29426012283505665,
+        "qwk": 0.4950902849975953,
+        "brier": 0.885431061682327,
+        "aurc": 0.5947144009229947,
+        "uncertainty_mae": 0.15478867298139745,
+        "agreement": 0.7330232558139536,
+        "retention": 0.718139534883721,
+        "risk": 0.6216990460170346,
+        "severe_misses": 23.6,
+        "severe": 92.0,
+        "matched_retained": 172.0,
+        "matched_errors": 109.4,
+        "matched_severe_misses": 32.4,
+        "matched_agreement": 0.7469767441860464,
+        "matched_error": 0.6360465116279069
+      }
+    },
+    "teacher": {
+      "aptos": {
+        "macro_f1": 0.5794799672860533,
+        "qwk": 0.8522221652091687,
+        "brier": 0.3393283120949361,
+        "aurc": 0.08142620936760943,
+        "uncertainty_mae": 0.0,
+        "agreement": 1.0,
+        "retention": 0.7857142857142857,
+        "risk": 0.1409090909090909,
+        "severe_misses": 3,
+        "severe": 34,
+        "matched_retained": 224,
+        "matched_errors": 31,
+        "matched_severe_misses": 3,
+        "matched_agreement": 1.0,
+        "matched_error": 0.13839285714285715
+      },
+      "messidor2": {
+        "macro_f1": 0.4553147744164945,
+        "qwk": 0.5808857099376046,
+        "brier": 0.5175920532588614,
+        "aurc": 0.2543137054294681,
+        "uncertainty_mae": 0.0,
+        "agreement": 1.0,
+        "retention": 0.6574074074074074,
+        "risk": 0.29577464788732394,
+        "severe_misses": 0,
+        "severe": 13,
+        "matched_retained": 172,
+        "matched_errors": 55,
+        "matched_severe_misses": 0,
+        "matched_agreement": 1.0,
+        "matched_error": 0.31976744186046513
+      },
+      "ddr": {
+        "macro_f1": 0.3037436990221124,
+        "qwk": 0.5419555104316637,
+        "brier": 0.8591920342111338,
+        "aurc": 0.5421807607226989,
+        "uncertainty_mae": 0.0,
+        "agreement": 1.0,
+        "retention": 0.8232558139534883,
+        "risk": 0.6045197740112994,
+        "severe_misses": 31,
+        "severe": 92,
+        "matched_retained": 172,
+        "matched_errors": 103,
+        "matched_severe_misses": 29,
+        "matched_agreement": 1.0,
+        "matched_error": 0.5988372093023255
+      }
+    }
+  },
+  "matched_error_changes": {
+    "aptos": {
+      "oof_review_minus_uncertainty": {
+        "delta": 0.0017857142857142794,
+        "per_seed": [
+          0.01339285714285715,
+          0.004464285714285698,
+          0.008928571428571425,
+          -0.004464285714285726,
+          -0.01339285714285715
+        ],
+        "ci95": [
+          -0.0125,
+          0.01517857142857143
+        ],
+        "draws": 2000,
+        "improved": 2,
+        "tied": 0
+      },
+      "oof_review_minus_soft": {
+        "delta": -0.0008928571428571507,
+        "per_seed": [
+          0.008928571428571425,
+          -0.004464285714285726,
+          0.01339285714285715,
+          -0.017857142857142877,
+          -0.004464285714285726
+        ],
+        "ci95": [
+          -0.02410714285714286,
+          0.02232142857142857
+        ],
+        "draws": 2000,
+        "improved": 3,
+        "tied": 0
+      },
+      "oof_both_minus_uncertainty": {
+        "delta": -0.001785714285714285,
+        "per_seed": [
+          -0.004464285714285698,
+          0.008928571428571425,
+          -0.008928571428571425,
+          0.01785714285714285,
+          -0.022321428571428575
+        ],
+        "ci95": [
+          -0.015200892857142866,
+          0.0125
+        ],
+        "draws": 2000,
+        "improved": 3,
+        "tied": 0
+      },
+      "oof_grade_minus_uncertainty": {
+        "delta": -0.0008928571428571452,
+        "per_seed": [
+          0.008928571428571425,
+          -0.008928571428571452,
+          -0.008928571428571425,
+          0.008928571428571425,
+          -0.004464285714285698
+        ],
+        "ci95": [
+          -0.013392857142857146,
+          0.008035714285714285
+        ],
+        "draws": 2000,
+        "improved": 3,
+        "tied": 0
+      },
+      "oof_soft_minus_soft": {
+        "delta": -0.0026785714285714355,
+        "per_seed": [
+          0.004464285714285698,
+          -0.004464285714285726,
+          -0.01339285714285715,
+          0.0,
+          0.0
+        ],
+        "ci95": [
+          -0.010714285714285721,
+          0.00803571428571428
+        ],
+        "draws": 2000,
+        "improved": 2,
+        "tied": 2
+      }
+    },
+    "messidor2": {
+      "oof_review_minus_uncertainty": {
+        "delta": -0.003488372093023262,
+        "per_seed": [
+          -0.011627906976744207,
+          -0.005813953488372048,
+          0.0,
+          -0.005813953488372103,
+          0.005813953488372048
+        ],
+        "ci95": [
+          -0.016279069767441867,
+          0.017441860465116265
+        ],
+        "draws": 2000,
+        "improved": 3,
+        "tied": 1
+      },
+      "oof_review_minus_soft": {
+        "delta": -0.0011627906976744208,
+        "per_seed": [
+          -0.02906976744186046,
+          0.0,
+          -0.005813953488372103,
+          0.034883720930232565,
+          -0.005813953488372103
+        ],
+        "ci95": [
+          -0.024418604651162766,
+          0.02674418604651162
+        ],
+        "draws": 2000,
+        "improved": 3,
+        "tied": 1
+      },
+      "oof_both_minus_uncertainty": {
+        "delta": 0.009302325581395366,
+        "per_seed": [
+          0.0,
+          0.023255813953488413,
+          0.023255813953488413,
+          0.005813953488372103,
+          -0.005813953488372103
+        ],
+        "ci95": [
+          -0.006976744186046524,
+          0.02441860465116279
+        ],
+        "draws": 2000,
+        "improved": 1,
+        "tied": 1
+      },
+      "oof_grade_minus_uncertainty": {
+        "delta": -0.004651162790697672,
+        "per_seed": [
+          -0.011627906976744207,
+          0.005813953488372103,
+          0.011627906976744207,
+          -0.02906976744186046,
+          0.0
+        ],
+        "ci95": [
+          -0.016279069767441857,
+          0.011627906976744184
+        ],
+        "draws": 2000,
+        "improved": 2,
+        "tied": 1
+      },
+      "oof_soft_minus_soft": {
+        "delta": -0.009302325581395344,
+        "per_seed": [
+          -0.023255813953488358,
+          0.0,
+          0.0,
+          0.0,
+          -0.023255813953488358
+        ],
+        "ci95": [
+          -0.022093023255813936,
+          0.003488372093023262
+        ],
+        "draws": 2000,
+        "improved": 2,
+        "tied": 3
+      }
+    },
+    "ddr": {
+      "oof_review_minus_uncertainty": {
+        "delta": -0.005813953488372059,
+        "per_seed": [
+          0.011627906976744207,
+          0.0,
+          -0.03488372093023251,
+          -0.005813953488371992,
+          0.0
+        ],
+        "ci95": [
+          -0.02209302325581395,
+          0.012790697674418627
+        ],
+        "draws": 2000,
+        "improved": 2,
+        "tied": 2
+      },
+      "oof_review_minus_soft": {
+        "delta": 0.0023255813953488857,
+        "per_seed": [
+          0.011627906976744207,
+          0.005813953488372103,
+          -0.023255813953488302,
+          -0.005813953488371992,
+          0.023255813953488413
+        ],
+        "ci95": [
+          -0.020930232558139528,
+          0.026744186046511652
+        ],
+        "draws": 2000,
+        "improved": 2,
+        "tied": 0
+      },
+      "oof_both_minus_uncertainty": {
+        "delta": -0.009302325581395321,
+        "per_seed": [
+          0.005813953488372103,
+          -0.01744186046511631,
+          -0.0174418604651162,
+          -0.011627906976744096,
+          -0.005813953488372103
+        ],
+        "ci95": [
+          -0.03023255813953487,
+          0.011627906976744184
+        ],
+        "draws": 2000,
+        "improved": 4,
+        "tied": 0
+      },
+      "oof_grade_minus_uncertainty": {
+        "delta": -0.005813953488372103,
+        "per_seed": [
+          0.0174418604651162,
+          -0.011627906976744207,
+          0.005813953488372103,
+          -0.04069767441860461,
+          0.0
+        ],
+        "ci95": [
+          -0.020930232558139507,
+          0.007005813953488246
+        ],
+        "draws": 2000,
+        "improved": 2,
+        "tied": 1
+      },
+      "oof_soft_minus_soft": {
+        "delta": -0.0046511627906976605,
+        "per_seed": [
+          -0.005813953488372103,
+          -0.005813953488372103,
+          0.005813953488372103,
+          -0.023255813953488302,
+          0.005813953488372103
+        ],
+        "ci95": [
+          -0.015145348837209346,
+          0.008139534883720944
+        ],
+        "draws": 2000,
+        "improved": 3,
+        "tied": 0
+      }
+    }
+  }
+}
