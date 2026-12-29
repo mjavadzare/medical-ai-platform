@@ -71,7 +71,7 @@ def normalize(x):
     return flat.mean(0), flat.std(0, correction=0).clamp_min(1e-6)
 
 
-def fit(x, y, arm, seed, epochs=CONFIG["epochs"]):
+def fit(x, y, arm, seed, epochs=CONFIG["epochs"], *, criterion=objective):
     if y.shape != (len(x), 2) or not torch.isfinite(x).all():
         raise ValueError("Invalid patient data")
     torch.manual_seed(seed)
@@ -83,7 +83,7 @@ def fit(x, y, arm, seed, epochs=CONFIG["epochs"]):
     order = torch.Generator().manual_seed(seed)
     for _ in range(epochs):
         for i in torch.randperm(len(x), generator=order).split(CONFIG["batch"]):
-            loss = objective(model(x[i]), y[i])
+            loss = criterion(model(x[i]), y[i])
             opt.zero_grad(set_to_none=True)
             loss.backward()
             opt.step()

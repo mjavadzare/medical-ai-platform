@@ -1,0 +1,385 @@
+{
+  "config": {
+    "epochs": 30,
+    "batch": 32,
+    "lr": 0.003,
+    "weight_decay": 0.01,
+    "hidden": 128,
+    "version": 1
+  },
+  "arms": {
+    "mass_01": [
+      "mass",
+      0.1
+    ],
+    "mass_05": [
+      "mass",
+      0.5
+    ],
+    "mass_10": [
+      "mass",
+      1.0
+    ],
+    "cdf": [
+      "cdf",
+      1.0
+    ],
+    "bounds": [
+      "bounds",
+      1.0
+    ]
+  },
+  "audit": {
+    "key": {
+      "reference": {
+        "revision": "56d8af71319803150d0e7b90533e0918c7bf85ee",
+        "manifest": "54c2f11bf0647fe3cc64496cd83646ea4a4fdf0aab82b1cd4891ad998f220332",
+        "inventory": "33ac859c70c6eb894f8fdc7b041f6345c95edd5aa8a7df18a8fe43a0629d361f",
+        "resize": "full-frame-lanczos-224-v1",
+        "preprocessing": {
+          "version": 1,
+          "image_size": 224,
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ]
+        },
+        "timm": "1.0.32",
+        "encoders": {
+          "dinov3": {
+            "model": "vit_small_patch16_dinov3.lvd1689m",
+            "revision": "3bf4720a82ec2066db88137180ff1f83a675cef0",
+            "weights": "2a1ec16ae28ffa07bc0ead0241ee7df9fc26451fe6f9f839b7b3afa0a906b040",
+            "width": 384,
+            "prefix": 5
+          },
+          "convnextv2": {
+            "model": "convnextv2_atto.fcmae_ft_in1k",
+            "revision": "2de59190576d00653aabde4bcd4af7525a93ad1b",
+            "weights": "6389c2f5a427b01a922e66e6d352c707424cccb62390c6936bc612e3d10b7ebb",
+            "width": 320,
+            "prefix": 0
+          }
+        }
+      },
+      "validation_sha256": {
+        "grades": "2a35b8f8c6554a00203fe831bf29a95ba9a99849b90523c3bd10da8ce5e90f50",
+        "patients": "b0c6ad834b5053f4cff96c379ce3a41364662d3cb8f674319f3f6922f7b3ba2e",
+        "strict": "cfc6a22946bb2e38251d519e4d3e5222b4cc198dd3d2180ae552b669231dc0d2",
+        "dinov3": "9e53f8df4d3159d0619f0883639e49ae9d8aca649a5092012afbd54433a2018d",
+        "convnextv2": "447dc333d25d6b08b0c643692c7f3a5fabd22c028d7b2107a5067575fe086ded"
+      },
+      "csv": "0f26db5cd2cf14939f6a96732a7e9e5aef243ae70a29e099e678d412cb4c47b6",
+      "inventory": "6e2390310f1b7b6a07219236db44f78e5e7784e02b12b645874c034d007b790a",
+      "nonstandard": 4,
+      "screen": {
+        "exact_rows_internal": 0,
+        "exact_rows_cross": 0,
+        "candidate_rows_cross": 112,
+        "candidate_pairs_internal": 251
+      },
+      "screened_out": 96,
+      "train": {
+        "patients": 200,
+        "patient_grades": [
+          51,
+          41,
+          44,
+          42,
+          22
+        ],
+        "eye_grades": [
+          165,
+          49,
+          85,
+          74,
+          27
+        ],
+        "discordant": 93
+      },
+      "validation": {
+        "patients": 100,
+        "patient_grades": [
+          30,
+          20,
+          20,
+          20,
+          10
+        ],
+        "eye_grades": [
+          87,
+          23,
+          46,
+          34,
+          10
+        ],
+        "discordant": 45
+      },
+      "images": "f0b241ff4fe1c0cc0165995d0f21aa4a9b34e8ac1f8e06547a7897eaafd43534",
+      "labels": "a2457852f1f2c1e2882efe4a9c5d82d64414662d2c33efbbc4df8685798b9cb2"
+    },
+    "features": {
+      "convnextv2": "d8943657ad038bc1a258d58b8785d163bf1b496a051019e1e63d63766cda0294",
+      "dinov3": "470063590f525478cbdd8744157c1e99df89cf7c7b94eaad9804c8f4f90f0b52"
+    }
+  },
+  "replayed": 10,
+  "runs": {
+    "convnextv2_mass_01_10": {
+      "weights": "f9b9c13db14523555fa74c7fd18052c8efee1664b017ccab485699f952dcbed9",
+      "supervised": 0.03992843255400658,
+      "penalty": 0.06507397443056107
+    },
+    "convnextv2_mass_01_20": {
+      "weights": "9f78f8e48844724a608ce98ac46e153cdc070d0ff9b31bd45b5c4bf3512cc5fb",
+      "supervised": 0.03559489548206329,
+      "penalty": 0.06100374087691307
+    },
+    "convnextv2_mass_01_30": {
+      "weights": "cb785744f5c5b42274f22e48e06d82f893492f48ac2d7ecd708a5c5744aaa7ae",
+      "supervised": 0.044424258172512054,
+      "penalty": 0.07321455329656601
+    },
+    "convnextv2_mass_01_40": {
+      "weights": "8f7f185b63f4b2e3cb1e444e100a676052d2ebbeaaaac690820a99a4d3927188",
+      "supervised": 0.03682610020041466,
+      "penalty": 0.06255393475294113
+    },
+    "convnextv2_mass_01_50": {
+      "weights": "7ed475a757b71c2e049129000ef1425caf937440bbc7c761e8d2a272e6ab4900",
+      "supervised": 0.0338604636490345,
+      "penalty": 0.05756732076406479
+    },
+    "convnextv2_mass_05_10": {
+      "weights": "f11018f5eda6ff35780e49b7b4da3d71aab242bc4bb8efd843e23c84a8fb821a",
+      "supervised": 0.0436965711414814,
+      "penalty": 0.046142980456352234
+    },
+    "convnextv2_mass_05_20": {
+      "weights": "be8b4cd4edd9f0db76f75f4de22abcac293e8e0da751294d341c31aa9911fdd0",
+      "supervised": 0.039127785712480545,
+      "penalty": 0.04482370987534523
+    },
+    "convnextv2_mass_05_30": {
+      "weights": "7174c8f29a74d1817213bfbf12c702fe3d06cf7d55fd5a337be0c68345ad7530",
+      "supervised": 0.043443381786346436,
+      "penalty": 0.046162888407707214
+    },
+    "convnextv2_mass_05_40": {
+      "weights": "783b17ab5797e231ec6d76d3912801d09500097bff691ad1c01b6c8bd9f43383",
+      "supervised": 0.039965108036994934,
+      "penalty": 0.04486779123544693
+    },
+    "convnextv2_mass_05_50": {
+      "weights": "30606cbdf121d4915799af2db384cf325c3eaa223bee1ba7b1e8662e4d2d1b6e",
+      "supervised": 0.03785814717411995,
+      "penalty": 0.042085763067007065
+    },
+    "convnextv2_mass_10_10": {
+      "weights": "70a19684ff09f015d5eb7128a2f7fb5929c274dd748c380e8ffa158bc0335cf4",
+      "supervised": 0.05891861021518707,
+      "penalty": 0.04694380611181259
+    },
+    "convnextv2_mass_10_20": {
+      "weights": "e819bc16c35e4c5333a92883a1b4da2e3088cb557d67b761d592d81254f3b08c",
+      "supervised": 0.06325150281190872,
+      "penalty": 0.05126357078552246
+    },
+    "convnextv2_mass_10_30": {
+      "weights": "b28602afe2c5bea4a8651521ee22fbf76f5c01af722d8cf7993aaf37ad43f15e",
+      "supervised": 0.0569724515080452,
+      "penalty": 0.04598229378461838
+    },
+    "convnextv2_mass_10_40": {
+      "weights": "b49c981314644d33e0a89ad9d87629f4eff1594a844d48c2fa7f98bd0fc29c15",
+      "supervised": 0.05784373730421066,
+      "penalty": 0.0483650267124176
+    },
+    "convnextv2_mass_10_50": {
+      "weights": "c483a6f7989646d13c5812a16a327df8882dac516537f659cc064cf56b9608ea",
+      "supervised": 0.05858874320983887,
+      "penalty": 0.05470986291766167
+    },
+    "convnextv2_cdf_10": {
+      "weights": "80ad2021e1f619f27970d2e83613dcaf12f58002f093b678d161a05e6ed2533d",
+      "supervised": 0.048498693853616714,
+      "penalty": 0.002302710199728608
+    },
+    "convnextv2_cdf_20": {
+      "weights": "45ef380cd524382f054a8401b90c7ce0229eb163ad9de47f5fbc70e12c83b7c8",
+      "supervised": 0.041927676647901535,
+      "penalty": 0.0019829035736620426
+    },
+    "convnextv2_cdf_30": {
+      "weights": "669204a5dd52fc2601e1b6401473a7a515170280a71f67b388cb6357bd04d4e6",
+      "supervised": 0.05406976491212845,
+      "penalty": 0.002831017132848501
+    },
+    "convnextv2_cdf_40": {
+      "weights": "732b4c11f89e6d617ce64eb372606a2b6b632d4eb926af314655b9b0fa61fa92",
+      "supervised": 0.041211649775505066,
+      "penalty": 0.002097012009471655
+    },
+    "convnextv2_cdf_50": {
+      "weights": "0905df348269282b883aae682361f61034e79653e15d1938e6fd7404dee16160",
+      "supervised": 0.04545919969677925,
+      "penalty": 0.0020476928912103176
+    },
+    "convnextv2_bounds_10": {
+      "weights": "939492acae621b5add44de9aac64c984e94e03211783760154602b3fd2cfb305",
+      "supervised": 0.04501532390713692,
+      "penalty": 0.0007959639187902212
+    },
+    "convnextv2_bounds_20": {
+      "weights": "cdcde2a1c9c1e6e9bb46398e6283401089e3063d06b7a60765f6e5f63a2e0b60",
+      "supervised": 0.04254034906625748,
+      "penalty": 0.0008613773970864713
+    },
+    "convnextv2_bounds_30": {
+      "weights": "3b07ac0e0fafe78455ff36fd5ea9811b553f995da65f075b0853d14afc5abb9e",
+      "supervised": 0.051413774490356445,
+      "penalty": 0.0009166741510853171
+    },
+    "convnextv2_bounds_40": {
+      "weights": "6460bc6aee5ac565a52a426c4e2b0fea211ad079ca8e6a87eaddbc03ea4e5f3b",
+      "supervised": 0.04289733245968819,
+      "penalty": 0.0006936261197552085
+    },
+    "convnextv2_bounds_50": {
+      "weights": "9d2cc2f188c4c82b1aa00ca963028fe3763c4cf290cc0c4d376d4461c83b26b0",
+      "supervised": 0.042103465646505356,
+      "penalty": 0.0006711523747071624
+    },
+    "dinov3_mass_01_10": {
+      "weights": "1ba2531d83a340364584c08d4dcbb8678d456827aac62a0ea748c6795d8cb9e2",
+      "supervised": 0.0141938216984272,
+      "penalty": 0.02617868036031723
+    },
+    "dinov3_mass_01_20": {
+      "weights": "deae0875e4c3631730cc3dc95acadee65f12a35b1dca34535da126df8d4df8c7",
+      "supervised": 0.01417603250592947,
+      "penalty": 0.025661474093794823
+    },
+    "dinov3_mass_01_30": {
+      "weights": "e4a4b40b0bad8b67e291e712c12ca5a5e31d7892db4854ca91bb6104c12415d9",
+      "supervised": 0.012460553087294102,
+      "penalty": 0.021702883765101433
+    },
+    "dinov3_mass_01_40": {
+      "weights": "5066193e29410a536a59d9d6913cbc1d89966188cd60288bed8e5ab17deda458",
+      "supervised": 0.011039763689041138,
+      "penalty": 0.019791381433606148
+    },
+    "dinov3_mass_01_50": {
+      "weights": "96a06dbd4cd984a674f1a149c9c05fe51cfe347ebd1ce008366adc9cb9eb06a1",
+      "supervised": 0.012822352349758148,
+      "penalty": 0.022737111896276474
+    },
+    "dinov3_mass_05_10": {
+      "weights": "8b9718acbf6998ff842561745182c3333fb766cfa630f879627dfc0809858614",
+      "supervised": 0.015389212407171726,
+      "penalty": 0.019359659403562546
+    },
+    "dinov3_mass_05_20": {
+      "weights": "4096b7a1cbe5cef9c0d3ad78516eaabf20aeb8cae4fd7067549b58c87885bdb0",
+      "supervised": 0.014620233327150345,
+      "penalty": 0.017242342233657837
+    },
+    "dinov3_mass_05_30": {
+      "weights": "839358c49a962b2c56e057de7bf07276e3043b67c14bf064853bd894b56bbcc8",
+      "supervised": 0.012546739540994167,
+      "penalty": 0.014718296937644482
+    },
+    "dinov3_mass_05_40": {
+      "weights": "b2655f3664a8d90462739153e945cf974a5965290ceff3e7a9dddbb13971a6e5",
+      "supervised": 0.011400071904063225,
+      "penalty": 0.014172789640724659
+    },
+    "dinov3_mass_05_50": {
+      "weights": "21e08c11d85b9b3cd3cd69689e37ddc3d812b982f6df8d53f2a11295b6406b1e",
+      "supervised": 0.012965867295861244,
+      "penalty": 0.0157460980117321
+    },
+    "dinov3_mass_10_10": {
+      "weights": "19b21e0117a0c485f5701492754d0c14f945f3f980b99c8f774a0e60b0e04b66",
+      "supervised": 0.023341991007328033,
+      "penalty": 0.023450611159205437
+    },
+    "dinov3_mass_10_20": {
+      "weights": "e3fce792487c902d540fd9cc93a8357bd8178ec1b03ead8441095ba4de6af80f",
+      "supervised": 0.017996719107031822,
+      "penalty": 0.015542715787887573
+    },
+    "dinov3_mass_10_30": {
+      "weights": "bebd0bc99dceaea13ec92bb2045c5d388ef3f9743162fd26d231571b7e368b27",
+      "supervised": 0.01798144169151783,
+      "penalty": 0.014715255238115788
+    },
+    "dinov3_mass_10_40": {
+      "weights": "b514cd8f4ff30a622a0267a3ca7814408aeb22f957fe9f5956d316fd0875c91f",
+      "supervised": 0.0161440372467041,
+      "penalty": 0.015849916264414787
+    },
+    "dinov3_mass_10_50": {
+      "weights": "1307848f72c35fdcdaf1e58ba71a237ff56cffd28620374684769af653bb257a",
+      "supervised": 0.014661863446235657,
+      "penalty": 0.014469556510448456
+    },
+    "dinov3_cdf_10": {
+      "weights": "67511cdf7fdef559d8d579ac3a8d792f7ac56ccb0015640fe6d259b53215f3ee",
+      "supervised": 0.018044782802462578,
+      "penalty": 0.0005903819692321122
+    },
+    "dinov3_cdf_20": {
+      "weights": "e44659ea2e36e0e0cace626b8b2a39470ceff078d308affec639f7bfa38efb30",
+      "supervised": 0.01882047951221466,
+      "penalty": 0.0005193661781959236
+    },
+    "dinov3_cdf_30": {
+      "weights": "2a6a430377fe32d363b8a5488a6fe39f4e855408f4c1773c902be2d5a7c3b099",
+      "supervised": 0.0157143734395504,
+      "penalty": 0.0004762512689922005
+    },
+    "dinov3_cdf_40": {
+      "weights": "1edd1977deb05c21e259301e1876f9ad323fe2f0f535b50d08970128ed1f0aa2",
+      "supervised": 0.01412251777946949,
+      "penalty": 0.00041486177360638976
+    },
+    "dinov3_cdf_50": {
+      "weights": "3ccfac385a6dd09e68740c982c0619194599edab05c9bc7ff6ddc33c448d3c6f",
+      "supervised": 0.016259541735053062,
+      "penalty": 0.0003886079357471317
+    },
+    "dinov3_bounds_10": {
+      "weights": "c9eac20c760e4e98a0bc14c31245973c8c45b691bce19875a0639e2ad857be5c",
+      "supervised": 0.017341360449790955,
+      "penalty": 0.00023885162954684347
+    },
+    "dinov3_bounds_20": {
+      "weights": "ed24560719a13583c599f22abbe0cfe3de507dedc1f988bedf63e0347c44fb2a",
+      "supervised": 0.01944119483232498,
+      "penalty": 0.0002152203378500417
+    },
+    "dinov3_bounds_30": {
+      "weights": "7d173c1aebdefb76150b45533bfc3aca780c28395ad6a7bc6e414117a29dd105",
+      "supervised": 0.01576513797044754,
+      "penalty": 0.00018005279707722366
+    },
+    "dinov3_bounds_40": {
+      "weights": "3f157d98e774c09f69769551704050d15dd04ab176c326b42b078dfb0e8cbf05",
+      "supervised": 0.01434302143752575,
+      "penalty": 0.00019281718414276838
+    },
+    "dinov3_bounds_50": {
+      "weights": "da69e30cbabe740135e7b2934328c38e8549ac7fabddc0875c7e6188907dd8b6",
+      "supervised": 0.01636989787220955,
+      "penalty": 0.00018474207899998873
+    }
+  }
+}
