@@ -17,6 +17,12 @@ A research platform for grading diabetic retinopathy (DR) from retinal photograp
 
 We compared **86 configurations across five matched seeds** on the same 560 Grouped v2 validation images. The 430 fitted classifiers include the previous 250 ResNet50 heads and 180 new runs across four frozen encoders, including scale controls. The **697 test images remain reserved**. Repeated comparisons on one validation set limit what we can conclude about new data.
 
+### External evaluation of patient-only referral
+
+**Patient-only referral lowered weighted cost slightly on EyePACS, but exact grade error reached 81.11%.** With 458 of 2,288 patients referred, cost fell from 0.8928 to 0.8845 against direct severity referral. The paired 95% interval for the difference was −0.0150 to −0.0016. The stricter overlap screen gave an inconclusive difference. Only 10.9% of grade-zero patients were graded correctly. The next priority is to investigate this transfer failure.
+
+[Study and limitations](docs/patient-external.md) · [Paired intervals](reports/patient_external/comparison.png) · [Confusion matrices](reports/patient_external/confusion.json)
+
 ### Disagreement-aware learning to defer
 
 **Should a patient move up the referral queue when the eye and patient grades disagree?** On the same 100 DeepDRiD patients, the learned disagreement score changed 6.6 of 20 referrals on average. Severe undercalls rose from 6.0 to 7.2 among 30 severe patients. Weighted cost rose from 0.530 to 0.598 per patient, with a paired 95% interval of −0.038 to +0.132 for the change. Direct severity referral remains the reference.
@@ -286,6 +292,7 @@ Mixed augmentation with consistency regularization reduced drift by **40.3%** re
 | Can two views per eye and a joint patient head improve grading? | [Multi-view grading](docs/multiview.md) | [Patient protocol](docs/multiview-protocol.md) |
 | Can eye and patient grades agree without increasing missed cases? | [Hierarchical consistency](docs/hierarchy.md) | [Consistency protocol](docs/hierarchy-protocol.md) |
 | Can disagreement identify patients who benefit from referral? | [Disagreement-aware referral](docs/disagreement.md) | [Referral protocol](docs/disagreement-protocol.md) |
+| Does the patient-only router transfer to a new source? | [External patient evaluation](docs/patient-external.md) | [External protocol](docs/patient-external-protocol.md) |
 
 ## Dataset audit
 
@@ -308,7 +315,7 @@ Conflicting grades retain their source labels and stay in review. No retained gr
 Use Python 3.11 or later. Run commands from the repository root after cloning.
 
 ```bash
-git clone --branch codex/dr-disagreement-defer https://github.com/mjavadzare/medical-ai-platform.git
+git clone --branch codex/dr-patient-external https://github.com/mjavadzare/medical-ai-platform.git
 cd medical-ai-platform
 python -m venv venv
 ```
@@ -372,6 +379,8 @@ Use the frozen policies for [DeepDRiD evaluation](docs/independent-validation.md
 Use the original multi-view checkpoints and training caches to [test hierarchical consistency](docs/hierarchy.md#reproduce).
 
 Use the same checkpoints and caches to [learn and compare patient referral policies](docs/disagreement.md#reproduce).
+
+Replay the frozen policies and [evaluate transfer to EyePACS and the MFIDDR examples](docs/patient-external.md#reproduce).
 
 ### 3. Training
 
