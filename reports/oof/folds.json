@@ -1,0 +1,125 @@
+{
+  "audit": {
+    "aptos_groups": 2229,
+    "idrid_groups": 310,
+    "idrid_edges": 188,
+    "largest_group": 46,
+    "split": "c6b7689df7e7ef2acf5b734458c0a646201d3242af16b75bcea51967fe79e8aa",
+    "idrid": "de675a9b7d681951dfa7a8de8c61b98e859f752a5bc7212e662d22ab4ef8fc50",
+    "sklearn": "1.9.1",
+    "settings": {
+      "epochs": 30,
+      "batch": 64,
+      "lr": 0.003,
+      "weight_decay": 0.01,
+      "eta": 0.05,
+      "mix_max": 0.5
+    },
+    "seeds": [
+      10,
+      20,
+      30,
+      40,
+      50
+    ],
+    "fold_seed": 42,
+    "fingerprints": {
+      "y": "266cac00e3bd7a43d22d8fb4e569cf6ed5e7e113873f8a4f5d05afc02464ee3a",
+      "teacher_features": "fc5f56077025888ba79790a2914c15f818a3c3f7bf580250d0b65ac84135407c",
+      "student_features": "00903445b66795f686ee38f2edb6ab6aa3d6c939993532350ed11cdca41701a0",
+      "full_logits": "06c42a30c3104d0a22497cd1c03bca70dc251a29da1ba78c0f52e18ea2fd4e94",
+      "folds": "7ab793695555a0e0174a4e1154ce864abe9a6ab19b3ecee0f656e48f3de4e807"
+    },
+    "held_counts": [
+      [
+        [
+          229,
+          43,
+          118,
+          21,
+          34
+        ],
+        [
+          27,
+          4,
+          26,
+          15,
+          10
+        ]
+      ],
+      [
+        [
+          230,
+          43,
+          118,
+          21,
+          34
+        ],
+        [
+          26,
+          4,
+          27,
+          14,
+          10
+        ]
+      ],
+      [
+        [
+          230,
+          43,
+          118,
+          22,
+          34
+        ],
+        [
+          27,
+          3,
+          26,
+          15,
+          9
+        ]
+      ],
+      [
+        [
+          230,
+          42,
+          117,
+          22,
+          34
+        ],
+        [
+          26,
+          4,
+          27,
+          14,
+          10
+        ]
+      ],
+      [
+        [
+          230,
+          43,
+          118,
+          21,
+          34
+        ],
+        [
+          27,
+          3,
+          27,
+          15,
+          9
+        ]
+      ]
+    ]
+  },
+  "held_logits": "a80af25676e01c83facfca8747a857ff884e71f98941156771c802b1e8d22689",
+  "full": {
+    "mean_uncertainty": 0.3553045392036438,
+    "grade_error": 0.2331055429005315
+  },
+  "oof": {
+    "mean_uncertainty": 0.3689659535884857,
+    "grade_error": 0.2771450265755505
+  }
+}

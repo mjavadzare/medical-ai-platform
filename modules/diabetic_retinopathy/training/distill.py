@@ -35,10 +35,16 @@ def targets(logits):
     return p, (logits.detach() / 2).softmax(-1).mean(0), 1 - p.max(1).values
 
 
-def fit(arm, seed, x, y, features, logits, epochs=CONFIG["epochs"]):
+def fit(
+    arm, seed, x, y, features, logits, epochs=CONFIG["epochs"], *, review_logits=None
+):
     if arm not in ARMS or not (len(x) == len(y) == len(features) == logits.size(1)):
         raise ValueError("Unexpected trial inputs")
     p, soft, score = targets(logits)
+    if review_logits is not None:
+        if arm != "uncertainty" or review_logits.shape != logits.shape:
+            raise ValueError("Expected matched auxiliary logits")
+        score = targets(review_logits)[2]
     weights = sample_weights(y, None, False)
     torch.manual_seed(seed)
     student = Student(x.size(1))
