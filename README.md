@@ -17,6 +17,12 @@ A research platform for grading diabetic retinopathy (DR) from retinal photograp
 
 We compared **86 configurations across five matched seeds** on the same 560 Grouped v2 validation images. The 430 fitted classifiers include the previous 250 ResNet50 heads and 180 new runs across four frozen encoders, including scale controls. The **697 test images remain reserved**. Repeated comparisons on one validation set limit what we can conclude about new data.
 
+### Label-efficient domain adaptation
+
+With 50 labeled patients per fit, anchoring a DINOv3 classifier to its DeepDRiD weights improved grade-zero AUROC by 0.064 on Tianjin and 0.071 on ODIR. The EyePACS difference was 0.008 with a paired interval spanning zero. Strict Tianjin showed the opposite direction. On EyePACS, joint training with 200 labels reached 0.712 AUROC but assigned zero to 30.33% of severe cases at the fixed threshold. The five-grade referral policy remains unchanged.
+
+[Learning curves and decision errors](docs/label-efficient.md) · [Six-panel comparison](reports/label_efficient/curves.png) · [Aggregate results](reports/label_efficient/comparison.json)
+
 ### Frozen representation diagnostics
 
 With frozen DINOv3 features, a local five-fold linear probe ranked grade zero versus grades 1–4 at AUROC 0.764 on EyePACS and 0.770 on ODIR. The corresponding DeepDRiD-trained probes scored 0.673 and 0.616. Equalizing training counts reduced the EyePACS gap to about 0.008. The local advantage reversed on the strict Tianjin subset. Both encoders retained similar effective rank across the main samples while allowing nearly perfect dataset identification among grade-zero patients. Local probes use target labels and are exploratory.
@@ -363,6 +369,7 @@ Mixed augmentation with consistency regularization reduced drift by **40.3%** re
 | How much error could perfect referral remove? | [Oracle and complementarity](docs/oracle-defer.md) | [Matched workload protocol](docs/oracle-defer-protocol.md) |
 | Why are patients with grade zero assigned higher grades? | [Grade-zero analysis](docs/grade-zero.md) | [Decision and transfer protocol](docs/grade-zero-protocol.md) |
 | How much grade information transfers across sites? | [Frozen feature analysis](docs/representation.md) | [Probe and geometry protocol](docs/representation-protocol.md) |
+| How many local labels help grade-zero ranking? | [Adaptation and learning curves](docs/label-efficient.md) | [Patient budgets and paired comparison](docs/label-efficient-protocol.md) |
 
 ## Dataset audit
 
@@ -385,7 +392,7 @@ Conflicting grades retain their source labels and stay in review. No retained gr
 Use Python 3.11 or later. Run commands from the repository root after cloning.
 
 ```bash
-git clone --branch codex/dr-representation https://github.com/mjavadzare/medical-ai-platform.git
+git clone --branch codex/dr-label-efficient https://github.com/mjavadzare/medical-ai-platform.git
 cd medical-ai-platform
 python -m venv venv
 ```
@@ -463,6 +470,7 @@ Continue with [worst-group training and the ODIR evaluation](docs/dro-defer.md#r
 Then [measure oracle bounds and shared errors](docs/oracle-defer.md#reproduce).
 Continue with [grade-zero errors, threshold transfer and feature probes](docs/grade-zero.md#scope-and-reproduction).
 Then [compare local and source probes, measure feature geometry and render UMAP](docs/representation.md#reproduce).
+Use the same patient features to [reproduce the adaptation curves and audit decision errors](docs/label-efficient.md#reproduce).
 
 ### 3. Training
 
