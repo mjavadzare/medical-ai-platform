@@ -72,8 +72,18 @@ def normalize(x):
 
 
 def fit(
-    x, y, arm, seed, epochs=CONFIG["epochs"], *, criterion=objective, paired_batch=None
+    x,
+    y,
+    arm,
+    seed,
+    epochs=CONFIG["epochs"],
+    *,
+    criterion=objective,
+    paired_batch=None,
+    paired_auxiliary=None,
 ):
+    if paired_auxiliary is not None and paired_batch is None:
+        raise ValueError("Auxiliary supervision requires paired views")
     if y.shape != (len(x), 2) or not torch.isfinite(x).all():
         raise ValueError("Invalid patient data")
     torch.manual_seed(seed)
@@ -85,10 +95,14 @@ def fit(
     order = torch.Generator().manual_seed(seed)
     for epoch in range(epochs):
         for i in torch.randperm(len(x), generator=order).split(CONFIG["batch"]):
-            outputs = model(x[i])
+            clean = x[i]
+            outputs = model(clean)
             if paired_batch is not None:
-                outputs = (outputs, model(paired_batch(epoch, i)))
+                changed = paired_batch(epoch, i)
+                outputs = (outputs, model(changed))
             loss = criterion(outputs, y[i])
+            if paired_auxiliary is not None:
+                loss = loss + paired_auxiliary(model, i, (clean, changed), outputs)
             opt.zero_grad(set_to_none=True)
             loss.backward()
             opt.step()
