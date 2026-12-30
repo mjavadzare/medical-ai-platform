@@ -47,7 +47,7 @@ def split_fields(y, features):
     ]
 
 
-def load():
+def load_source():
     audit, validation, vy = data.validation()
     training = {}
     labels = []
@@ -61,6 +61,11 @@ def load():
     val = {name: bilateral(validation[name], len(vy), 2) for name in ENCODERS}
     source = split_fields(labels[0], training)
     held = split_fields(vy.amax(1).numpy(), val)
+    return source, held
+
+
+def load():
+    source, held = load_source()
     prior = oof.study.read(grade_zero_source.OUTPUT / "comparison.json")["sites"]
     targets = {}
     for site, loader in prev.SOURCES.items():

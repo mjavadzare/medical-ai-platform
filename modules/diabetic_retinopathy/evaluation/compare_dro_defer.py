@@ -149,6 +149,12 @@ def replay(records):
 
 def frozen_forecasts():
     """Stream the same screened and matched grader outputs to paired studies."""
+    for _, record in frozen_batches():
+        yield record
+
+
+def frozen_batches(arms=prior.HISTORY):
+    """Keep the screened features in the exact order of their grader outputs."""
     trained = oof.study.read(prior.OUTPUT / "routers.json")
     frozen = oof.study.read(study.OUTPUT / "policies.json")
     if (
@@ -176,12 +182,12 @@ def frozen_forecasts():
             )
             raw, grades = prior.external.subset(entry, 1, mask)
             inputs = {k: patient_frozen.expand(v, 1) for k, v in raw.items()}
-            for arm in prior.HISTORY:
+            for arm in arms:
                 forecasts = [
                     grading.predict(inputs, models, original, arm, seed)
                     for seed in mv.SEEDS
                 ]
-                yield (
+                yield raw, (
                     site,
                     grades,
                     arm,
