@@ -84,7 +84,18 @@ def auxiliary(model, i, images, outputs, *, arm, soft, probs, features):
     return value
 
 
-def fit(x, aug, y, logits, features, arm, seed, epochs=mv.CONFIG["epochs"]):
+def fit(
+    x,
+    aug,
+    y,
+    logits,
+    features,
+    arm,
+    seed,
+    epochs=mv.CONFIG["epochs"],
+    *,
+    constraint=None,
+):
     if (
         logits.shape != (len(y), len(teacher.VIEWS), 3, 5)
         or features.ndim != 2
@@ -94,6 +105,22 @@ def fit(x, aug, y, logits, features, arm, seed, epochs=mv.CONFIG["epochs"]):
     ):
         raise ValueError("Mismatched or invalid training tensors")
     soft, probs = targets(logits, arm, y)
+
+    def extra(model, i, images, outputs):
+        base = auxiliary(
+            model,
+            i,
+            images,
+            outputs,
+            arm=arm,
+            soft=soft,
+            probs=probs,
+            features=features.detach(),
+        )
+        if constraint is None:
+            return base
+        return base + constraint.penalty(i, outputs)
+
     return mv.fit(
         x,
         y,
@@ -102,9 +129,8 @@ def fit(x, aug, y, logits, features, arm, seed, epochs=mv.CONFIG["epochs"]):
         epochs,
         criterion=partial(train_robust.objective, weight=0),
         paired_batch=partial(prior.select, aug, "frame"),
-        paired_auxiliary=partial(
-            auxiliary, arm=arm, soft=soft, probs=probs, features=features.detach()
-        ),
+        paired_auxiliary=extra,
+        epoch_end=constraint.epoch_end if constraint is not None else None,
     )
 
 

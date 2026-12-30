@@ -81,6 +81,7 @@ def fit(
     criterion=objective,
     paired_batch=None,
     paired_auxiliary=None,
+    epoch_end=None,
 ):
     if paired_auxiliary is not None and paired_batch is None:
         raise ValueError("Auxiliary supervision requires paired views")
@@ -107,6 +108,8 @@ def fit(
             loss.backward()
             opt.step()
         schedule.step()
+        if epoch_end is not None:
+            epoch_end(model, epoch + 1)
     return model.eval()
 
 
