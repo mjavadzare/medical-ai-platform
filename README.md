@@ -17,6 +17,12 @@ A research platform for grading diabetic retinopathy (DR) from retinal photograp
 
 We compared **86 configurations across five matched seeds** on the same 560 Grouped v2 validation images. The 430 fitted classifiers include the previous 250 ResNet50 heads and 180 new runs across four frozen encoders, including scale controls. The **697 test images remain reserved**. Repeated comparisons on one validation set limit what we can conclude about new data.
 
+### Risk-constrained learning to defer
+
+At 20% referral to DINOv3, the new router lowered combined KD cost from 0.7891 to 0.7811 on EyePACS and from 0.7760 to 0.7504 on Tianjin. It reduced severe overcalls only on EyePACS, so the primary comparison failed the two-site criterion. The joint risk KD student met both numerical criteria in a secondary comparison. Tianjin had only seven severe patients.
+
+[Paired results and source constraints](docs/risk-defer.md) · [Risk and coverage](reports/risk_defer/coverage.png) · [Per-seed comparisons](reports/risk_defer/runs.csv)
+
 ### Risk-constrained knowledge distillation
 
 The joint training penalty reduced severe overcalls on EyePACS and Tianjin. On EyePACS, standalone Atto averaged 32 fewer overcalls and 2.2 more severe misses than combined distillation. The upper 95% endpoint for the increase in miss rate reached 3.14 percentage points, above the prespecified two-point limit. Decisions on Tianjin’s seven severe patients were unchanged within each seed.
@@ -328,6 +334,7 @@ Mixed augmentation with consistency regularization reduced drift by **40.3%** re
 | Do separate schedules help Atto and DINOv3 transfer? | [EyePACS and Tianjin](docs/encoder-specific.md) | [Training and evaluation plan](docs/encoder-specific-protocol.md) |
 | Can Atto preserve DINOv3 decisions under imaging changes? | [Domain-robust distillation](docs/domain-kd.md) | [Distillation protocol](docs/domain-kd-protocol.md) |
 | Can we reduce severe overcalls without increasing misses beyond tolerance? | [Risk-constrained distillation](docs/risk-kd.md) | [Risk limits and evaluation](docs/risk-kd-protocol.md) |
+| Can referral control severe errors at a fixed workload? | [Risk-constrained referral](docs/risk-defer.md) | [Training and test criteria](docs/risk-defer-protocol.md) |
 
 ## Dataset audit
 
@@ -350,7 +357,7 @@ Conflicting grades retain their source labels and stay in review. No retained gr
 Use Python 3.11 or later. Run commands from the repository root after cloning.
 
 ```bash
-git clone --branch codex/dr-risk-kd https://github.com/mjavadzare/medical-ai-platform.git
+git clone --branch codex/dr-risk-defer https://github.com/mjavadzare/medical-ai-platform.git
 cd medical-ai-platform
 python -m venv venv
 ```
@@ -423,6 +430,7 @@ Then [train the robust graders and compare the frozen referral policies](docs/ro
 Continue with [encoder-specific training and the Tianjin evaluation](docs/encoder-specific.md#reproduce).
 Then [cross-fit the teachers and train the distilled students](docs/domain-kd.md#reproduce).
 Continue with [risk-constrained training and paired evaluation](docs/risk-kd.md#reproduce).
+Then [fit and evaluate referral policies at four capacities](docs/risk-defer.md#reproduce).
 
 ### 3. Training
 
