@@ -1,0 +1,2169 @@
+{
+  "source_counts": [
+    30,
+    20,
+    20,
+    20,
+    10
+  ],
+  "validation": {
+    "original": {
+      "1": {
+        "axis": {
+          "convnextv2": {
+            "axis_auc": 0.9319047619047619,
+            "zero_shift": 0.2934317518868821,
+            "toward_nonzero": 0.052760224866460266
+          },
+          "dinov3": {
+            "axis_auc": 0.9490476190476191,
+            "zero_shift": 0.3125931691987813,
+            "toward_nonzero": 0.05408184203338682
+          }
+        },
+        "methods": {
+          "atto": {
+            "confusion": [
+              [
+                27.6,
+                1.4,
+                0.0,
+                0.6,
+                0.4
+              ],
+              [
+                4.0,
+                10.0,
+                4.6,
+                0.4,
+                1.0
+              ],
+              [
+                1.0,
+                6.8,
+                8.2,
+                4.0,
+                0.0
+              ],
+              [
+                0.8,
+                2.0,
+                6.2,
+                10.2,
+                0.8
+              ],
+              [
+                0.2,
+                1.4,
+                2.6,
+                3.0,
+                2.8
+              ]
+            ],
+            "zero_recall": 0.9199999999999999,
+            "zero_to_severe": 0.03333333333333333,
+            "false_zero": 0.08571428571428572,
+            "severe_to_zero": 0.03333333333333334,
+            "severe_miss_rate": 0.43999999999999995,
+            "patient_cost": 0.9400000000000001,
+            "patient_error": 0.41200000000000003,
+            "macro_recall": 0.5239999999999999,
+            "zero_error_share": 0.057076616838016625,
+            "balanced_zero_share": 0.03291326477256511,
+            "zero_rescued": 0.0,
+            "zero_lost": 0.0,
+            "zero_referred": 0.0,
+            "auc": 0.9677142857142857,
+            "auc_12": 0.9503333333333334,
+            "auc_34": 0.9908888888888889,
+            "zero_median_margin": 3.139434689283371,
+            "zero_second": 0.04666666666666667,
+            "zero_last": 0.0,
+            "both_eyes_zero": 0.9133333333333333,
+            "patient_wrong_eyes_zero": 0.02,
+            "patient_wrong_eye_warning": 0.06
+          },
+          "dino": {
+            "confusion": [
+              [
+                27.0,
+                1.6,
+                1.2,
+                0.0,
+                0.2
+              ],
+              [
+                2.6,
+                12.0,
+                5.4,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                3.6,
+                13.2,
+                2.6,
+                0.6
+              ],
+              [
+                0.0,
+                1.4,
+                4.8,
+                10.6,
+                3.2
+              ],
+              [
+                0.0,
+                0.0,
+                2.2,
+                3.4,
+                4.4
+              ]
+            ],
+            "zero_recall": 0.9,
+            "zero_to_severe": 0.006666666666666666,
+            "false_zero": 0.037142857142857144,
+            "severe_to_zero": 0.0,
+            "severe_miss_rate": 0.27999999999999997,
+            "patient_cost": 0.664,
+            "patient_error": 0.328,
+            "macro_recall": 0.626,
+            "zero_error_share": 0.09046561439825197,
+            "balanced_zero_share": 0.05358055572475885,
+            "zero_rescued": 2.2,
+            "zero_lost": 2.8,
+            "zero_referred": 30.0,
+            "auc": 0.985047619047619,
+            "auc_12": 0.974,
+            "auc_34": 0.9997777777777778,
+            "zero_median_margin": 4.877513803914189,
+            "zero_second": 0.1,
+            "zero_last": 0.0,
+            "both_eyes_zero": 0.7666666666666666,
+            "patient_wrong_eyes_zero": 0.05333333333333333,
+            "patient_wrong_eye_warning": 0.04666666666666667
+          },
+          "constrained": {
+            "confusion": [
+              [
+                28.0,
+                1.2,
+                0.0,
+                0.6,
+                0.2
+              ],
+              [
+                3.8,
+                10.8,
+                4.8,
+                0.4,
+                0.2
+              ],
+              [
+                1.0,
+                6.6,
+                8.2,
+                4.2,
+                0.0
+              ],
+              [
+                0.2,
+                1.8,
+                3.8,
+                13.0,
+                1.2
+              ],
+              [
+                0.2,
+                0.8,
+                1.4,
+                3.2,
+                4.4
+              ]
+            ],
+            "zero_recall": 0.9333333333333332,
+            "zero_to_severe": 0.026666666666666665,
+            "false_zero": 0.07428571428571429,
+            "severe_to_zero": 0.013333333333333332,
+            "severe_miss_rate": 0.2733333333333333,
+            "patient_cost": 0.6839999999999999,
+            "patient_error": 0.35600000000000004,
+            "macro_recall": 0.5946666666666667,
+            "zero_error_share": 0.05485625485625485,
+            "balanced_zero_share": 0.03198638145677145,
+            "zero_rescued": 0.4,
+            "zero_lost": 0.0,
+            "zero_referred": 1.0,
+            "auc": 0.9676190476190477,
+            "auc_12": 0.9458333333333334,
+            "auc_34": 0.9966666666666667,
+            "zero_median_margin": 3.2177698791027067,
+            "zero_second": 0.04,
+            "zero_last": 0.0,
+            "both_eyes_zero": 0.9199999999999999,
+            "patient_wrong_eyes_zero": 0.013333333333333332,
+            "patient_wrong_eye_warning": 0.05333333333333333
+          }
+        }
+      },
+      "2": {
+        "axis": {
+          "convnextv2": {
+            "axis_auc": 0.9004761904761905,
+            "zero_shift": 0.3352711303273789,
+            "toward_nonzero": 0.0667194462716068
+          },
+          "dinov3": {
+            "axis_auc": 0.9138095238095238,
+            "zero_shift": 0.3925604590650184,
+            "toward_nonzero": 0.08832200251599785
+          }
+        },
+        "methods": {
+          "atto": {
+            "confusion": [
+              [
+                27.4,
+                1.6,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                4.6,
+                12.2,
+                3.2,
+                0.0,
+                0.0
+              ],
+              [
+                1.2,
+                5.2,
+                11.4,
+                1.6,
+                0.6
+              ],
+              [
+                0.4,
+                0.2,
+                6.6,
+                11.2,
+                1.6
+              ],
+              [
+                0.4,
+                0.2,
+                1.8,
+                2.4,
+                5.2
+              ]
+            ],
+            "zero_recall": 0.9133333333333334,
+            "zero_to_severe": 0.0,
+            "false_zero": 0.09428571428571428,
+            "severe_to_zero": 0.026666666666666665,
+            "severe_miss_rate": 0.31999999999999995,
+            "patient_cost": 0.71,
+            "patient_error": 0.326,
+            "macro_recall": 0.6346666666666667,
+            "zero_error_share": 0.07960331493301134,
+            "balanced_zero_share": 0.04731773730700191,
+            "zero_rescued": 0.0,
+            "zero_lost": 0.0,
+            "zero_referred": 0.0,
+            "auc": 0.9676190476190477,
+            "auc_12": 0.9461666666666668,
+            "auc_34": 0.9962222222222223,
+            "zero_median_margin": 4.063798397779465,
+            "zero_second": 0.08666666666666667,
+            "zero_last": 0.0,
+            "both_eyes_zero": 0.9666666666666666,
+            "patient_wrong_eyes_zero": 0.05333333333333333,
+            "patient_wrong_eye_warning": 0.03333333333333333
+          },
+          "dino": {
+            "confusion": [
+              [
+                27.0,
+                3.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                6.4,
+                9.2,
+                4.4,
+                0.0,
+                0.0
+              ],
+              [
+                2.0,
+                6.4,
+                7.4,
+                0.6,
+                3.6
+              ],
+              [
+                0.2,
+                0.6,
+                6.6,
+                7.8,
+                4.8
+              ],
+              [
+                0.2,
+                0.0,
+                0.8,
+                2.8,
+                6.2
+              ]
+            ],
+            "zero_recall": 0.9,
+            "zero_to_severe": 0.0,
+            "false_zero": 0.12571428571428572,
+            "severe_to_zero": 0.013333333333333332,
+            "severe_miss_rate": 0.27999999999999997,
+            "patient_cost": 0.76,
+            "patient_error": 0.42400000000000004,
+            "macro_recall": 0.548,
+            "zero_error_share": 0.07160006919218129,
+            "balanced_zero_share": 0.044696807455266316,
+            "zero_rescued": 1.6,
+            "zero_lost": 2.0,
+            "zero_referred": 30.0,
+            "auc": 0.9511428571428571,
+            "auc_12": 0.9161666666666666,
+            "auc_34": 0.9977777777777778,
+            "zero_median_margin": 6.238240313529968,
+            "zero_second": 0.09333333333333334,
+            "zero_last": 0.0,
+            "both_eyes_zero": 0.8866666666666667,
+            "patient_wrong_eyes_zero": 0.05333333333333333,
+            "patient_wrong_eye_warning": 0.04666666666666667
+          },
+          "constrained": {
+            "confusion": [
+              [
+                28.0,
+                1.8,
+                0.2,
+                0.0,
+                0.0
+              ],
+              [
+                5.4,
+                11.6,
+                3.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.4,
+                5.8,
+                9.6,
+                1.4,
+                1.8
+              ],
+              [
+                0.2,
+                0.6,
+                4.6,
+                12.4,
+                2.2
+              ],
+              [
+                0.4,
+                0.0,
+                0.2,
+                2.6,
+                6.8
+              ]
+            ],
+            "zero_recall": 0.9333333333333332,
+            "zero_to_severe": 0.0,
+            "false_zero": 0.10571428571428572,
+            "severe_to_zero": 0.02,
+            "severe_miss_rate": 0.2,
+            "patient_cost": 0.5559999999999999,
+            "patient_error": 0.316,
+            "macro_recall": 0.6586666666666666,
+            "zero_error_share": 0.06264187574671445,
+            "balanced_zero_share": 0.03830941416144156,
+            "zero_rescued": 0.8,
+            "zero_lost": 0.2,
+            "zero_referred": 2.0,
+            "auc": 0.9659047619047619,
+            "auc_12": 0.9426666666666665,
+            "auc_34": 0.9968888888888889,
+            "zero_median_margin": 4.139999860525132,
+            "zero_second": 0.06666666666666668,
+            "zero_last": 0.0,
+            "both_eyes_zero": 0.9666666666666666,
+            "patient_wrong_eyes_zero": 0.04666666666666667,
+            "patient_wrong_eye_warning": 0.02
+          }
+        }
+      }
+    },
+    "shrink": {
+      "1": {
+        "axis": {
+          "convnextv2": {
+            "axis_auc": 0.9452380952380953,
+            "zero_shift": 0.8945181199564453,
+            "toward_nonzero": -0.03252396095925898
+          },
+          "dinov3": {
+            "axis_auc": 0.950952380952381,
+            "zero_shift": 0.8534854746346378,
+            "toward_nonzero": -0.05740818659437858
+          }
+        },
+        "methods": {
+          "atto": {
+            "confusion": [
+              [
+                28.8,
+                0.2,
+                0.0,
+                0.0,
+                1.0
+              ],
+              [
+                3.8,
+                10.8,
+                4.8,
+                0.0,
+                0.6
+              ],
+              [
+                1.6,
+                7.4,
+                6.8,
+                4.0,
+                0.2
+              ],
+              [
+                1.0,
+                3.4,
+                5.8,
+                8.6,
+                1.2
+              ],
+              [
+                0.6,
+                2.2,
+                1.8,
+                3.0,
+                2.4
+              ]
+            ],
+            "zero_recall": 0.96,
+            "zero_to_severe": 0.03333333333333334,
+            "false_zero": 0.1,
+            "severe_to_zero": 0.05333333333333333,
+            "severe_miss_rate": 0.49333333333333335,
+            "patient_cost": 1.018,
+            "patient_error": 0.426,
+            "macro_recall": 0.502,
+            "zero_error_share": 0.027334594593959805,
+            "balanced_zero_share": 0.015715677583289234,
+            "zero_rescued": 0.0,
+            "zero_lost": 0.0,
+            "zero_referred": 0.0,
+            "auc": 0.9717142857142858,
+            "auc_12": 0.9644999999999999,
+            "auc_34": 0.9813333333333333,
+            "zero_median_margin": 3.215874695777893,
+            "zero_second": 0.03333333333333334,
+            "zero_last": 0.0,
+            "both_eyes_zero": 0.9400000000000001,
+            "patient_wrong_eyes_zero": 0.02,
+            "patient_wrong_eye_warning": 0.02
+          },
+          "dino": {
+            "confusion": [
+              [
+                27.8,
+                1.0,
+                1.0,
+                0.2,
+                0.0
+              ],
+              [
+                3.4,
+                12.0,
+                4.6,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                5.6,
+                11.2,
+                2.6,
+                0.6
+              ],
+              [
+                0.4,
+                1.2,
+                6.2,
+                10.2,
+                2.0
+              ],
+              [
+                0.0,
+                0.4,
+                2.2,
+                3.2,
+                4.2
+              ]
+            ],
+            "zero_recall": 0.9266666666666667,
+            "zero_to_severe": 0.006666666666666666,
+            "false_zero": 0.054285714285714284,
+            "severe_to_zero": 0.013333333333333332,
+            "severe_miss_rate": 0.3466666666666667,
+            "patient_cost": 0.7620000000000001,
+            "patient_error": 0.346,
+            "macro_recall": 0.6033333333333333,
+            "zero_error_share": 0.061634615384615385,
+            "balanced_zero_share": 0.03584202682563338,
+            "zero_rescued": 1.2,
+            "zero_lost": 2.2,
+            "zero_referred": 30.0,
+            "auc": 0.9810476190476191,
+            "auc_12": 0.9681666666666666,
+            "auc_34": 0.9982222222222223,
+            "zero_median_margin": 5.068138630688191,
+            "zero_second": 0.05333333333333333,
+            "zero_last": 0.0,
+            "both_eyes_zero": 0.8133333333333332,
+            "patient_wrong_eyes_zero": 0.026666666666666665,
+            "patient_wrong_eye_warning": 0.04666666666666667
+          },
+          "constrained": {
+            "confusion": [
+              [
+                29.8,
+                0.0,
+                0.0,
+                0.0,
+                0.2
+              ],
+              [
+                4.0,
+                11.4,
+                4.2,
+                0.0,
+                0.4
+              ],
+              [
+                1.4,
+                7.0,
+                7.0,
+                4.6,
+                0.0
+              ],
+              [
+                0.6,
+                3.2,
+                5.0,
+                10.6,
+                0.6
+              ],
+              [
+                0.4,
+                1.4,
+                2.0,
+                3.2,
+                3.0
+              ]
+            ],
+            "zero_recall": 0.9933333333333334,
+            "zero_to_severe": 0.006666666666666666,
+            "false_zero": 0.09142857142857144,
+            "severe_to_zero": 0.03333333333333333,
+            "severe_miss_rate": 0.42000000000000004,
+            "patient_cost": 0.8859999999999999,
+            "patient_error": 0.38199999999999995,
+            "macro_recall": 0.5486666666666666,
+            "zero_error_share": 0.0047619047619047615,
+            "balanced_zero_share": 0.0027397260273972603,
+            "zero_rescued": 1.0,
+            "zero_lost": 0.0,
+            "zero_referred": 2.2,
+            "auc": 0.9748571428571428,
+            "auc_12": 0.9629999999999999,
+            "auc_34": 0.9906666666666666,
+            "zero_median_margin": 3.4235896177589895,
+            "zero_second": 0.006666666666666666,
+            "zero_last": 0.0,
+            "both_eyes_zero": 0.96,
+            "patient_wrong_eyes_zero": 0.0,
+            "patient_wrong_eye_warning": 0.006666666666666666
+          }
+        }
+      },
+      "2": {
+        "axis": {
+          "convnextv2": {
+            "axis_auc": 0.9076190476190475,
+            "zero_shift": 0.9366722859015133,
+            "toward_nonzero": -0.04195236845420291
+          },
+          "dinov3": {
+            "axis_auc": 0.9152380952380952,
+            "zero_shift": 0.9316647448800226,
+            "toward_nonzero": 0.036435300250866574
+          }
+        },
+        "methods": {
+          "atto": {
+            "confusion": [
+              [
+                29.6,
+                0.4,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                5.6,
+                9.2,
+                5.0,
+                0.2,
+                0.0
+              ],
+              [
+                1.2,
+                4.0,
+                9.8,
+                4.6,
+                0.4
+              ],
+              [
+                1.0,
+                0.0,
+                5.2,
+                11.8,
+                2.0
+              ],
+              [
+                1.0,
+                0.4,
+                0.8,
+                2.6,
+                5.2
+              ]
+            ],
+            "zero_recall": 0.9866666666666667,
+            "zero_to_severe": 0.0,
+            "false_zero": 0.12571428571428572,
+            "severe_to_zero": 0.06666666666666667,
+            "severe_miss_rate": 0.27999999999999997,
+            "patient_cost": 0.6799999999999999,
+            "patient_error": 0.34400000000000003,
+            "macro_recall": 0.6093333333333334,
+            "zero_error_share": 0.012903225806451613,
+            "balanced_zero_share": 0.007766990291262136,
+            "zero_rescued": 0.0,
+            "zero_lost": 0.0,
+            "zero_referred": 0.0,
+            "auc": 0.9713333333333333,
+            "auc_12": 0.9595,
+            "auc_34": 0.9871111111111113,
+            "zero_median_margin": 3.9924956768751145,
+            "zero_second": 0.013333333333333332,
+            "zero_last": 0.0,
+            "both_eyes_zero": 0.9800000000000001,
+            "patient_wrong_eyes_zero": 0.013333333333333332,
+            "patient_wrong_eye_warning": 0.0
+          },
+          "dino": {
+            "confusion": [
+              [
+                28.2,
+                1.4,
+                0.4,
+                0.0,
+                0.0
+              ],
+              [
+                8.0,
+                8.8,
+                3.2,
+                0.0,
+                0.0
+              ],
+              [
+                3.0,
+                6.8,
+                6.2,
+                1.8,
+                2.2
+              ],
+              [
+                0.0,
+                0.6,
+                6.2,
+                10.8,
+                2.4
+              ],
+              [
+                0.6,
+                0.0,
+                1.4,
+                2.6,
+                5.4
+              ]
+            ],
+            "zero_recall": 0.9400000000000001,
+            "zero_to_severe": 0.0,
+            "false_zero": 0.1657142857142857,
+            "severe_to_zero": 0.02,
+            "severe_miss_rate": 0.29333333333333333,
+            "patient_cost": 0.758,
+            "patient_error": 0.40599999999999997,
+            "macro_recall": 0.554,
+            "zero_error_share": 0.045967366037690305,
+            "balanced_zero_share": 0.028058186789287266,
+            "zero_rescued": 0.4,
+            "zero_lost": 1.8,
+            "zero_referred": 30.0,
+            "auc": 0.9359047619047619,
+            "auc_12": 0.8911666666666667,
+            "auc_34": 0.9955555555555555,
+            "zero_median_margin": 6.4518376111984255,
+            "zero_second": 0.05333333333333333,
+            "zero_last": 0.0,
+            "both_eyes_zero": 0.8600000000000001,
+            "patient_wrong_eyes_zero": 0.02,
+            "patient_wrong_eye_warning": 0.04
+          },
+          "constrained": {
+            "confusion": [
+              [
+                30.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                7.0,
+                9.0,
+                4.0,
+                0.0,
+                0.0
+              ],
+              [
+                2.0,
+                5.0,
+                7.8,
+                4.0,
+                1.2
+              ],
+              [
+                0.6,
+                0.0,
+                4.0,
+                13.6,
+                1.8
+              ],
+              [
+                1.2,
+                0.2,
+                0.6,
+                2.4,
+                5.6
+              ]
+            ],
+            "zero_recall": 1.0,
+            "zero_to_severe": 0.0,
+            "false_zero": 0.15428571428571428,
+            "severe_to_zero": 0.06000000000000001,
+            "severe_miss_rate": 0.21999999999999997,
+            "patient_cost": 0.604,
+            "patient_error": 0.33999999999999997,
+            "macro_recall": 0.616,
+            "zero_error_share": 0.0,
+            "balanced_zero_share": 0.0,
+            "zero_rescued": 0.4,
+            "zero_lost": 0.0,
+            "zero_referred": 0.8,
+            "auc": 0.9653333333333334,
+            "auc_12": 0.9505000000000001,
+            "auc_34": 0.985111111111111,
+            "zero_median_margin": 4.040013054013253,
+            "zero_second": 0.0,
+            "zero_last": 0.0,
+            "both_eyes_zero": 0.9800000000000001,
+            "patient_wrong_eyes_zero": 0.0,
+            "patient_wrong_eye_warning": 0.0
+          }
+        }
+      }
+    },
+    "resample": {
+      "1": {
+        "axis": {
+          "convnextv2": {
+            "axis_auc": 0.9495238095238095,
+            "zero_shift": 1.117170241423212,
+            "toward_nonzero": -0.015517636734727181
+          },
+          "dinov3": {
+            "axis_auc": 0.9457142857142857,
+            "zero_shift": 0.5674637103106291,
+            "toward_nonzero": 0.033840704089771946
+          }
+        },
+        "methods": {
+          "atto": {
+            "confusion": [
+              [
+                28.4,
+                1.0,
+                0.0,
+                0.0,
+                0.6
+              ],
+              [
+                4.0,
+                10.8,
+                4.4,
+                0.0,
+                0.8
+              ],
+              [
+                1.0,
+                8.8,
+                7.4,
+                2.8,
+                0.0
+              ],
+              [
+                1.0,
+                4.4,
+                5.2,
+                8.4,
+                1.0
+              ],
+              [
+                0.2,
+                2.4,
+                2.2,
+                2.8,
+                2.4
+              ]
+            ],
+            "zero_recall": 0.9466666666666667,
+            "zero_to_severe": 0.02,
+            "false_zero": 0.08857142857142859,
+            "severe_to_zero": 0.039999999999999994,
+            "severe_miss_rate": 0.5133333333333334,
+            "patient_cost": 1.042,
+            "patient_error": 0.426,
+            "macro_recall": 0.5033333333333333,
+            "zero_error_share": 0.036229527512666435,
+            "balanced_zero_share": 0.0209563834620627,
+            "zero_rescued": 0.0,
+            "zero_lost": 0.0,
+            "zero_referred": 0.0,
+            "auc": 0.9758095238095239,
+            "auc_12": 0.9638333333333333,
+            "auc_34": 0.9917777777777779,
+            "zero_median_margin": 3.0040567398071287,
+            "zero_second": 0.026666666666666665,
+            "zero_last": 0.006666666666666666,
+            "both_eyes_zero": 0.9200000000000002,
+            "patient_wrong_eyes_zero": 0.013333333333333332,
+            "patient_wrong_eye_warning": 0.04
+          },
+          "dino": {
+            "confusion": [
+              [
+                26.2,
+                1.6,
+                1.2,
+                1.0,
+                0.0
+              ],
+              [
+                1.4,
+                11.8,
+                6.8,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                3.0,
+                14.2,
+                2.2,
+                0.6
+              ],
+              [
+                0.0,
+                1.4,
+                7.0,
+                8.2,
+                3.4
+              ],
+              [
+                0.0,
+                0.0,
+                3.4,
+                2.8,
+                3.8
+              ]
+            ],
+            "zero_recall": 0.8733333333333334,
+            "zero_to_severe": 0.03333333333333333,
+            "false_zero": 0.02,
+            "severe_to_zero": 0.0,
+            "severe_miss_rate": 0.3933333333333333,
+            "patient_cost": 0.8299999999999998,
+            "patient_error": 0.358,
+            "macro_recall": 0.5926666666666666,
+            "zero_error_share": 0.10667485667485668,
+            "balanced_zero_share": 0.06292894608333109,
+            "zero_rescued": 0.6,
+            "zero_lost": 2.8,
+            "zero_referred": 30.0,
+            "auc": 0.9851428571428572,
+            "auc_12": 0.976,
+            "auc_34": 0.9973333333333333,
+            "zero_median_margin": 3.835149574279785,
+            "zero_second": 0.08666666666666667,
+            "zero_last": 0.0,
+            "both_eyes_zero": 0.7133333333333333,
+            "patient_wrong_eyes_zero": 0.02,
+            "patient_wrong_eye_warning": 0.10666666666666666
+          },
+          "constrained": {
+            "confusion": [
+              [
+                28.0,
+                0.8,
+                0.2,
+                0.8,
+                0.2
+              ],
+              [
+                4.0,
+                10.8,
+                4.6,
+                0.0,
+                0.6
+              ],
+              [
+                0.6,
+                7.0,
+                9.2,
+                3.0,
+                0.2
+              ],
+              [
+                0.0,
+                3.4,
+                4.6,
+                10.6,
+                1.4
+              ],
+              [
+                0.0,
+                1.8,
+                1.6,
+                3.0,
+                3.6
+              ]
+            ],
+            "zero_recall": 0.9333333333333333,
+            "zero_to_severe": 0.03333333333333333,
+            "false_zero": 0.06571428571428571,
+            "severe_to_zero": 0.0,
+            "severe_miss_rate": 0.38,
+            "patient_cost": 0.834,
+            "patient_error": 0.378,
+            "macro_recall": 0.5646666666666667,
+            "zero_error_share": 0.05239146028619712,
+            "balanced_zero_share": 0.030529022727984727,
+            "zero_rescued": 0.6,
+            "zero_lost": 1.0,
+            "zero_referred": 3.0,
+            "auc": 0.9777142857142855,
+            "auc_12": 0.9643333333333333,
+            "auc_34": 0.9955555555555555,
+            "zero_median_margin": 3.139277520775795,
+            "zero_second": 0.04,
+            "zero_last": 0.0,
+            "both_eyes_zero": 0.8866666666666667,
+            "patient_wrong_eyes_zero": 0.006666666666666666,
+            "patient_wrong_eye_warning": 0.06
+          }
+        }
+      },
+      "2": {
+        "axis": {
+          "convnextv2": {
+            "axis_auc": 0.8980952380952382,
+            "zero_shift": 1.188538648531137,
+            "toward_nonzero": 0.25064992758559
+          },
+          "dinov3": {
+            "axis_auc": 0.9090476190476191,
+            "zero_shift": 0.6628520866824781,
+            "toward_nonzero": 0.07405858660782187
+          }
+        },
+        "methods": {
+          "atto": {
+            "confusion": [
+              [
+                28.0,
+                1.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                5.2,
+                11.2,
+                3.6,
+                0.0,
+                0.0
+              ],
+              [
+                1.4,
+                2.8,
+                12.4,
+                2.6,
+                0.8
+              ],
+              [
+                0.8,
+                0.0,
+                6.6,
+                11.2,
+                1.4
+              ],
+              [
+                0.8,
+                0.8,
+                2.6,
+                2.4,
+                3.4
+              ]
+            ],
+            "zero_recall": 0.9333333333333333,
+            "zero_to_severe": 0.0,
+            "false_zero": 0.11714285714285715,
+            "severe_to_zero": 0.05333333333333333,
+            "severe_miss_rate": 0.3866666666666666,
+            "patient_cost": 0.8019999999999999,
+            "patient_error": 0.33799999999999997,
+            "macro_recall": 0.6026666666666667,
+            "zero_error_share": 0.05830260063018684,
+            "balanced_zero_share": 0.03312943186630839,
+            "zero_rescued": 0.0,
+            "zero_lost": 0.0,
+            "zero_referred": 0.0,
+            "auc": 0.970190476190476,
+            "auc_12": 0.9553333333333333,
+            "auc_34": 0.99,
+            "zero_median_margin": 4.2001728951931,
+            "zero_second": 0.04666666666666667,
+            "zero_last": 0.0,
+            "both_eyes_zero": 0.9666666666666666,
+            "patient_wrong_eyes_zero": 0.03333333333333333,
+            "patient_wrong_eye_warning": 0.03333333333333333
+          },
+          "dino": {
+            "confusion": [
+              [
+                26.8,
+                2.6,
+                0.6,
+                0.0,
+                0.0
+              ],
+              [
+                6.2,
+                8.6,
+                5.2,
+                0.0,
+                0.0
+              ],
+              [
+                1.4,
+                6.4,
+                8.2,
+                0.6,
+                3.4
+              ],
+              [
+                0.0,
+                0.0,
+                7.0,
+                8.6,
+                4.4
+              ],
+              [
+                0.2,
+                0.0,
+                0.8,
+                2.8,
+                6.2
+              ]
+            ],
+            "zero_recall": 0.8933333333333333,
+            "zero_to_severe": 0.0,
+            "false_zero": 0.11142857142857143,
+            "severe_to_zero": 0.006666666666666666,
+            "severe_miss_rate": 0.26666666666666666,
+            "patient_cost": 0.736,
+            "patient_error": 0.41600000000000004,
+            "macro_recall": 0.5566666666666666,
+            "zero_error_share": 0.07748884190744657,
+            "balanced_zero_share": 0.04835959893834142,
+            "zero_rescued": 1.0,
+            "zero_lost": 2.2,
+            "zero_referred": 30.0,
+            "auc": 0.9476190476190478,
+            "auc_12": 0.9095000000000001,
+            "auc_34": 0.9984444444444446,
+            "zero_median_margin": 5.073139579594136,
+            "zero_second": 0.06666666666666667,
+            "zero_last": 0.0,
+            "both_eyes_zero": 0.8333333333333334,
+            "patient_wrong_eyes_zero": 0.06,
+            "patient_wrong_eye_warning": 0.04666666666666667
+          },
+          "constrained": {
+            "confusion": [
+              [
+                28.2,
+                1.0,
+                0.8,
+                0.0,
+                0.0
+              ],
+              [
+                5.8,
+                10.6,
+                3.6,
+                0.0,
+                0.0
+              ],
+              [
+                1.6,
+                4.6,
+                9.8,
+                2.4,
+                1.6
+              ],
+              [
+                0.4,
+                0.0,
+                4.6,
+                12.8,
+                2.2
+              ],
+              [
+                0.8,
+                0.2,
+                0.8,
+                2.8,
+                5.4
+              ]
+            ],
+            "zero_recall": 0.9400000000000001,
+            "zero_to_severe": 0.0,
+            "false_zero": 0.12285714285714286,
+            "severe_to_zero": 0.04,
+            "severe_miss_rate": 0.2266666666666667,
+            "patient_cost": 0.6039999999999999,
+            "patient_error": 0.332,
+            "macro_recall": 0.628,
+            "zero_error_share": 0.05426432124724345,
+            "balanced_zero_share": 0.03214251110590595,
+            "zero_rescued": 0.4,
+            "zero_lost": 0.2,
+            "zero_referred": 1.2,
+            "auc": 0.9707619047619047,
+            "auc_12": 0.9550000000000001,
+            "auc_34": 0.9917777777777778,
+            "zero_median_margin": 4.2001728951931,
+            "zero_second": 0.05333333333333333,
+            "zero_last": 0.0,
+            "both_eyes_zero": 0.9666666666666666,
+            "patient_wrong_eyes_zero": 0.03333333333333333,
+            "patient_wrong_eye_warning": 0.026666666666666665
+          }
+        }
+      }
+    },
+    "contrast": {
+      "1": {
+        "axis": {
+          "convnextv2": {
+            "axis_auc": 0.9347619047619047,
+            "zero_shift": 0.4054497786714087,
+            "toward_nonzero": -0.02788639019734496
+          },
+          "dinov3": {
+            "axis_auc": 0.9457142857142857,
+            "zero_shift": 0.6723848402618353,
+            "toward_nonzero": -0.07396522321267653
+          }
+        },
+        "methods": {
+          "atto": {
+            "confusion": [
+              [
+                29.6,
+                0.4,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                4.2,
+                11.4,
+                3.2,
+                0.2,
+                1.0
+              ],
+              [
+                1.0,
+                7.6,
+                9.8,
+                1.6,
+                0.0
+              ],
+              [
+                1.0,
+                1.0,
+                8.8,
+                8.0,
+                1.2
+              ],
+              [
+                0.2,
+                1.4,
+                2.6,
+                3.0,
+                2.8
+              ]
+            ],
+            "zero_recall": 0.9866666666666667,
+            "zero_to_severe": 0.0,
+            "false_zero": 0.09142857142857144,
+            "severe_to_zero": 0.04,
+            "severe_miss_rate": 0.5,
+            "patient_cost": 0.984,
+            "patient_error": 0.38399999999999995,
+            "macro_recall": 0.5453333333333333,
+            "zero_error_share": 0.009779367918902802,
+            "balanced_zero_share": 0.005488721804511278,
+            "zero_rescued": 0.0,
+            "zero_lost": 0.0,
+            "zero_referred": 0.0,
+            "auc": 0.9664761904761905,
+            "auc_12": 0.9495000000000001,
+            "auc_34": 0.9891111111111112,
+            "zero_median_margin": 4.045273357629776,
+            "zero_second": 0.006666666666666666,
+            "zero_last": 0.0,
+            "both_eyes_zero": 0.9533333333333334,
+            "patient_wrong_eyes_zero": 0.013333333333333332,
+            "patient_wrong_eye_warning": 0.0
+          },
+          "dino": {
+            "confusion": [
+              [
+                29.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                5.0,
+                10.0,
+                5.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                3.8,
+                12.8,
+                1.8,
+                1.6
+              ],
+              [
+                0.0,
+                0.8,
+                5.4,
+                7.4,
+                6.4
+              ],
+              [
+                0.4,
+                0.0,
+                2.6,
+                1.8,
+                5.2
+              ]
+            ],
+            "zero_recall": 0.9666666666666666,
+            "zero_to_severe": 0.0,
+            "false_zero": 0.07714285714285715,
+            "severe_to_zero": 0.013333333333333332,
+            "severe_miss_rate": 0.30666666666666664,
+            "patient_cost": 0.724,
+            "patient_error": 0.356,
+            "macro_recall": 0.5993333333333333,
+            "zero_error_share": 0.02823071734836441,
+            "balanced_zero_share": 0.01670974718770356,
+            "zero_rescued": 0.4,
+            "zero_lost": 1.0,
+            "zero_referred": 30.0,
+            "auc": 0.9794285714285715,
+            "auc_12": 0.9663333333333334,
+            "auc_34": 0.9968888888888889,
+            "zero_median_margin": 6.5882139801979065,
+            "zero_second": 0.03333333333333333,
+            "zero_last": 0.0,
+            "both_eyes_zero": 0.9199999999999999,
+            "patient_wrong_eyes_zero": 0.02,
+            "patient_wrong_eye_warning": 0.013333333333333332
+          },
+          "constrained": {
+            "confusion": [
+              [
+                29.8,
+                0.2,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                4.0,
+                12.4,
+                3.0,
+                0.0,
+                0.6
+              ],
+              [
+                1.0,
+                8.2,
+                8.0,
+                2.2,
+                0.6
+              ],
+              [
+                0.4,
+                1.2,
+                6.2,
+                10.0,
+                2.2
+              ],
+              [
+                0.4,
+                0.4,
+                2.4,
+                3.0,
+                3.8
+              ]
+            ],
+            "zero_recall": 0.9933333333333334,
+            "zero_to_severe": 0.0,
+            "false_zero": 0.08285714285714285,
+            "severe_to_zero": 0.026666666666666665,
+            "severe_miss_rate": 0.36666666666666664,
+            "patient_cost": 0.8,
+            "patient_error": 0.36,
+            "macro_recall": 0.5786666666666667,
+            "zero_error_share": 0.004878048780487805,
+            "balanced_zero_share": 0.0027397260273972603,
+            "zero_rescued": 0.2,
+            "zero_lost": 0.0,
+            "zero_referred": 1.0,
+            "auc": 0.969904761904762,
+            "auc_12": 0.952,
+            "auc_34": 0.9937777777777776,
+            "zero_median_margin": 4.133244460821151,
+            "zero_second": 0.006666666666666666,
+            "zero_last": 0.0,
+            "both_eyes_zero": 0.9733333333333334,
+            "patient_wrong_eyes_zero": 0.006666666666666666,
+            "patient_wrong_eye_warning": 0.0
+          }
+        }
+      },
+      "2": {
+        "axis": {
+          "convnextv2": {
+            "axis_auc": 0.9080952380952381,
+            "zero_shift": 0.3528097308769031,
+            "toward_nonzero": -0.041562812674896206
+          },
+          "dinov3": {
+            "axis_auc": 0.9161904761904762,
+            "zero_shift": 0.6892203144126626,
+            "toward_nonzero": -0.05166146054430126
+          }
+        },
+        "methods": {
+          "atto": {
+            "confusion": [
+              [
+                29.2,
+                0.4,
+                0.4,
+                0.0,
+                0.0
+              ],
+              [
+                6.4,
+                10.8,
+                2.2,
+                0.6,
+                0.0
+              ],
+              [
+                1.6,
+                5.8,
+                10.8,
+                1.2,
+                0.6
+              ],
+              [
+                0.8,
+                0.4,
+                7.6,
+                8.2,
+                3.0
+              ],
+              [
+                0.8,
+                0.6,
+                1.8,
+                1.6,
+                5.2
+              ]
+            ],
+            "zero_recall": 0.9733333333333334,
+            "zero_to_severe": 0.0,
+            "false_zero": 0.13714285714285715,
+            "severe_to_zero": 0.05333333333333333,
+            "severe_miss_rate": 0.4,
+            "patient_cost": 0.8380000000000001,
+            "patient_error": 0.358,
+            "macro_recall": 0.5966666666666667,
+            "zero_error_share": 0.021771771771771774,
+            "balanced_zero_share": 0.013011570247933885,
+            "zero_rescued": 0.0,
+            "zero_lost": 0.0,
+            "zero_referred": 0.0,
+            "auc": 0.9693333333333334,
+            "auc_12": 0.9490000000000001,
+            "auc_34": 0.9964444444444445,
+            "zero_median_margin": 5.153926503658295,
+            "zero_second": 0.026666666666666665,
+            "zero_last": 0.0,
+            "both_eyes_zero": 0.9666666666666666,
+            "patient_wrong_eyes_zero": 0.013333333333333332,
+            "patient_wrong_eye_warning": 0.013333333333333332
+          },
+          "dino": {
+            "confusion": [
+              [
+                29.2,
+                0.8,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                9.2,
+                7.0,
+                3.8,
+                0.0,
+                0.0
+              ],
+              [
+                3.0,
+                7.6,
+                5.6,
+                0.4,
+                3.4
+              ],
+              [
+                0.6,
+                0.8,
+                6.0,
+                7.2,
+                5.4
+              ],
+              [
+                0.4,
+                0.0,
+                0.6,
+                2.6,
+                6.4
+              ]
+            ],
+            "zero_recall": 0.9733333333333334,
+            "zero_to_severe": 0.0,
+            "false_zero": 0.18857142857142858,
+            "severe_to_zero": 0.03333333333333333,
+            "severe_miss_rate": 0.28,
+            "patient_cost": 0.782,
+            "patient_error": 0.446,
+            "macro_recall": 0.5206666666666667,
+            "zero_error_share": 0.018603145235892692,
+            "balanced_zero_share": 0.01161535530418288,
+            "zero_rescued": 0.8,
+            "zero_lost": 0.8,
+            "zero_referred": 30.0,
+            "auc": 0.9457142857142857,
+            "auc_12": 0.9075,
+            "auc_34": 0.9966666666666667,
+            "zero_median_margin": 7.9057174026966095,
+            "zero_second": 0.026666666666666665,
+            "zero_last": 0.0,
+            "both_eyes_zero": 0.9133333333333334,
+            "patient_wrong_eyes_zero": 0.02,
+            "patient_wrong_eye_warning": 0.006666666666666666
+          },
+          "constrained": {
+            "confusion": [
+              [
+                29.2,
+                0.4,
+                0.4,
+                0.0,
+                0.0
+              ],
+              [
+                7.8,
+                9.8,
+                1.8,
+                0.6,
+                0.0
+              ],
+              [
+                2.2,
+                6.4,
+                8.8,
+                1.4,
+                1.2
+              ],
+              [
+                0.4,
+                1.0,
+                5.8,
+                10.4,
+                2.4
+              ],
+              [
+                0.8,
+                0.2,
+                0.6,
+                2.4,
+                6.0
+              ]
+            ],
+            "zero_recall": 0.9733333333333334,
+            "zero_to_severe": 0.0,
+            "false_zero": 0.16,
+            "severe_to_zero": 0.04,
+            "severe_miss_rate": 0.29333333333333333,
+            "patient_cost": 0.71,
+            "patient_error": 0.358,
+            "macro_recall": 0.6046666666666666,
+            "zero_error_share": 0.021525096525096526,
+            "balanced_zero_share": 0.013302940903811233,
+            "zero_rescued": 0.0,
+            "zero_lost": 0.0,
+            "zero_referred": 0.4,
+            "auc": 0.9618095238095238,
+            "auc_12": 0.9353333333333333,
+            "auc_34": 0.9971111111111111,
+            "zero_median_margin": 5.17367604970932,
+            "zero_second": 0.026666666666666665,
+            "zero_last": 0.0,
+            "both_eyes_zero": 0.9666666666666666,
+            "patient_wrong_eyes_zero": 0.013333333333333332,
+            "patient_wrong_eye_warning": 0.013333333333333332
+          }
+        }
+      }
+    },
+    "combined": {
+      "1": {
+        "axis": {
+          "convnextv2": {
+            "axis_auc": 0.95,
+            "zero_shift": 0.9535588243104884,
+            "toward_nonzero": -0.07718660935744441
+          },
+          "dinov3": {
+            "axis_auc": 0.9485714285714285,
+            "zero_shift": 1.3056680021087719,
+            "toward_nonzero": -0.18012568859117753
+          }
+        },
+        "methods": {
+          "atto": {
+            "confusion": [
+              [
+                29.6,
+                0.4,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                5.2,
+                12.8,
+                2.0,
+                0.0,
+                0.0
+              ],
+              [
+                2.4,
+                9.8,
+                5.6,
+                2.0,
+                0.2
+              ],
+              [
+                1.0,
+                3.4,
+                6.8,
+                7.6,
+                1.2
+              ],
+              [
+                0.6,
+                2.6,
+                1.4,
+                3.0,
+                2.4
+              ]
+            ],
+            "zero_recall": 0.9866666666666667,
+            "zero_to_severe": 0.0,
+            "false_zero": 0.13142857142857142,
+            "severe_to_zero": 0.05333333333333333,
+            "severe_miss_rate": 0.5266666666666666,
+            "patient_cost": 1.052,
+            "patient_error": 0.42000000000000004,
+            "macro_recall": 0.5053333333333333,
+            "zero_error_share": 0.009307359307359308,
+            "balanced_zero_share": 0.005265208919679585,
+            "zero_rescued": 0.0,
+            "zero_lost": 0.0,
+            "zero_referred": 0.0,
+            "auc": 0.9656190476190476,
+            "auc_12": 0.9536666666666666,
+            "auc_34": 0.9815555555555555,
+            "zero_median_margin": 3.834615850634873,
+            "zero_second": 0.013333333333333332,
+            "zero_last": 0.0,
+            "both_eyes_zero": 0.9666666666666666,
+            "patient_wrong_eyes_zero": 0.013333333333333332,
+            "patient_wrong_eye_warning": 0.0
+          },
+          "dino": {
+            "confusion": [
+              [
+                29.2,
+                0.0,
+                0.8,
+                0.0,
+                0.0
+              ],
+              [
+                5.6,
+                10.2,
+                4.2,
+                0.0,
+                0.0
+              ],
+              [
+                1.4,
+                4.4,
+                10.0,
+                1.6,
+                2.6
+              ],
+              [
+                0.4,
+                1.4,
+                4.8,
+                6.8,
+                6.6
+              ],
+              [
+                0.4,
+                0.4,
+                1.8,
+                2.4,
+                5.0
+              ]
+            ],
+            "zero_recall": 0.9733333333333334,
+            "zero_to_severe": 0.0,
+            "false_zero": 0.1114285714285714,
+            "severe_to_zero": 0.026666666666666665,
+            "severe_miss_rate": 0.3066666666666667,
+            "patient_cost": 0.756,
+            "patient_error": 0.388,
+            "macro_recall": 0.5646666666666668,
+            "zero_error_share": 0.021128271128271127,
+            "balanced_zero_share": 0.01243504398015822,
+            "zero_rescued": 0.4,
+            "zero_lost": 0.8,
+            "zero_referred": 30.0,
+            "auc": 0.9709523809523809,
+            "auc_12": 0.9523333333333334,
+            "auc_34": 0.9957777777777779,
+            "zero_median_margin": 7.275597448274493,
+            "zero_second": 0.026666666666666665,
+            "zero_last": 0.0,
+            "both_eyes_zero": 0.9466666666666669,
+            "patient_wrong_eyes_zero": 0.013333333333333332,
+            "patient_wrong_eye_warning": 0.013333333333333332
+          },
+          "constrained": {
+            "confusion": [
+              [
+                30.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                5.0,
+                13.0,
+                2.0,
+                0.0,
+                0.0
+              ],
+              [
+                2.4,
+                8.2,
+                5.8,
+                2.6,
+                1.0
+              ],
+              [
+                1.0,
+                1.8,
+                4.6,
+                9.0,
+                3.6
+              ],
+              [
+                0.8,
+                2.0,
+                1.2,
+                3.0,
+                3.0
+              ]
+            ],
+            "zero_recall": 1.0,
+            "zero_to_severe": 0.0,
+            "false_zero": 0.13142857142857142,
+            "severe_to_zero": 0.06,
+            "severe_miss_rate": 0.38,
+            "patient_cost": 0.8480000000000001,
+            "patient_error": 0.39200000000000007,
+            "macro_recall": 0.538,
+            "zero_error_share": 0.0,
+            "balanced_zero_share": 0.0,
+            "zero_rescued": 0.4,
+            "zero_lost": 0.0,
+            "zero_referred": 1.8,
+            "auc": 0.971904761904762,
+            "auc_12": 0.9630000000000001,
+            "auc_34": 0.9837777777777778,
+            "zero_median_margin": 4.063896772637963,
+            "zero_second": 0.0,
+            "zero_last": 0.0,
+            "both_eyes_zero": 0.9933333333333334,
+            "patient_wrong_eyes_zero": 0.0,
+            "patient_wrong_eye_warning": 0.0
+          }
+        }
+      },
+      "2": {
+        "axis": {
+          "convnextv2": {
+            "axis_auc": 0.9080952380952381,
+            "zero_shift": 0.9605483777050049,
+            "toward_nonzero": -0.11326571542269007
+          },
+          "dinov3": {
+            "axis_auc": 0.9209523809523809,
+            "zero_shift": 1.3765555642449767,
+            "toward_nonzero": -0.11343197901164571
+          }
+        },
+        "methods": {
+          "atto": {
+            "confusion": [
+              [
+                29.8,
+                0.2,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                7.2,
+                9.0,
+                2.8,
+                1.0,
+                0.0
+              ],
+              [
+                1.4,
+                4.8,
+                9.6,
+                3.6,
+                0.6
+              ],
+              [
+                1.2,
+                0.0,
+                6.6,
+                9.2,
+                3.0
+              ],
+              [
+                1.6,
+                0.6,
+                1.2,
+                2.8,
+                3.8
+              ]
+            ],
+            "zero_recall": 0.9933333333333334,
+            "zero_to_severe": 0.0,
+            "false_zero": 0.16285714285714284,
+            "severe_to_zero": 0.09333333333333334,
+            "severe_miss_rate": 0.37333333333333335,
+            "patient_cost": 0.834,
+            "patient_error": 0.386,
+            "macro_recall": 0.5526666666666668,
+            "zero_error_share": 0.005405405405405406,
+            "balanced_zero_share": 0.003125,
+            "zero_rescued": 0.0,
+            "zero_lost": 0.0,
+            "zero_referred": 0.0,
+            "auc": 0.9665714285714287,
+            "auc_12": 0.9528333333333332,
+            "auc_34": 0.9848888888888888,
+            "zero_median_margin": 4.613769306242466,
+            "zero_second": 0.006666666666666666,
+            "zero_last": 0.0,
+            "both_eyes_zero": 0.9733333333333334,
+            "patient_wrong_eyes_zero": 0.006666666666666666,
+            "patient_wrong_eye_warning": 0.0
+          },
+          "dino": {
+            "confusion": [
+              [
+                30.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                12.2,
+                5.8,
+                2.0,
+                0.0,
+                0.0
+              ],
+              [
+                6.4,
+                7.6,
+                3.0,
+                0.4,
+                2.6
+              ],
+              [
+                0.4,
+                0.8,
+                5.2,
+                9.6,
+                4.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.8,
+                1.8,
+                6.4
+              ]
+            ],
+            "zero_recall": 1.0,
+            "zero_to_severe": 0.0,
+            "false_zero": 0.2857142857142857,
+            "severe_to_zero": 0.04666666666666666,
+            "severe_miss_rate": 0.2733333333333333,
+            "patient_cost": 0.78,
+            "patient_error": 0.45199999999999996,
+            "macro_recall": 0.5120000000000001,
+            "zero_error_share": 0.0,
+            "balanced_zero_share": 0.0,
+            "zero_rescued": 0.2,
+            "zero_lost": 0.0,
+            "zero_referred": 30.0,
+            "auc": 0.9317142857142857,
+            "auc_12": 0.8859999999999999,
+            "auc_34": 0.9926666666666668,
+            "zero_median_margin": 8.25535574555397,
+            "zero_second": 0.0,
+            "zero_last": 0.0,
+            "both_eyes_zero": 0.9400000000000001,
+            "patient_wrong_eyes_zero": 0.0,
+            "patient_wrong_eye_warning": 0.0
+          },
+          "constrained": {
+            "confusion": [
+              [
+                30.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                8.8,
+                8.0,
+                2.2,
+                1.0,
+                0.0
+              ],
+              [
+                4.2,
+                6.0,
+                5.6,
+                3.0,
+                1.2
+              ],
+              [
+                1.4,
+                0.4,
+                4.6,
+                11.0,
+                2.6
+              ],
+              [
+                1.6,
+                0.6,
+                0.2,
+                2.8,
+                4.8
+              ]
+            ],
+            "zero_recall": 1.0,
+            "zero_to_severe": 0.0,
+            "false_zero": 0.22857142857142856,
+            "severe_to_zero": 0.1,
+            "severe_miss_rate": 0.29333333333333333,
+            "patient_cost": 0.758,
+            "patient_error": 0.40599999999999997,
+            "macro_recall": 0.542,
+            "zero_error_share": 0.0,
+            "balanced_zero_share": 0.0,
+            "zero_rescued": 0.2,
+            "zero_lost": 0.0,
+            "zero_referred": 0.4,
+            "auc": 0.9512380952380951,
+            "auc_12": 0.9308333333333332,
+            "auc_34": 0.9784444444444444,
+            "zero_median_margin": 4.651797212660313,
+            "zero_second": 0.0,
+            "zero_last": 0.0,
+            "both_eyes_zero": 0.9733333333333334,
+            "patient_wrong_eyes_zero": 0.0,
+            "patient_wrong_eye_warning": 0.0
+          }
+        }
+      }
+    }
+  },
+  "external": {
+    "eyepacs": {
+      "1": {
+        "convnextv2": {
+          "axis_auc": 0.5965185229483989,
+          "zero_shift": 1.5123492301533672,
+          "toward_nonzero": 0.2823504563821248
+        },
+        "dinov3": {
+          "axis_auc": 0.6284443299490752,
+          "zero_shift": 1.5912357812345246,
+          "toward_nonzero": 0.3661826429972116
+        }
+      },
+      "2": {
+        "convnextv2": {
+          "axis_auc": 0.5751337525703955,
+          "zero_shift": 1.480336392898275,
+          "toward_nonzero": 0.7956477585429826
+        },
+        "dinov3": {
+          "axis_auc": 0.6466935628556576,
+          "zero_shift": 1.6304223341932509,
+          "toward_nonzero": 0.7965018283655495
+        }
+      }
+    },
+    "eyepacs_strict": {
+      "1": {
+        "convnextv2": {
+          "axis_auc": 0.5975706750528296,
+          "zero_shift": 1.6264139529802073,
+          "toward_nonzero": 0.24688110766125143
+        },
+        "dinov3": {
+          "axis_auc": 0.6299039917469509,
+          "zero_shift": 1.662636186264192,
+          "toward_nonzero": 0.30716274576696234
+        }
+      },
+      "2": {
+        "convnextv2": {
+          "axis_auc": 0.5734737682823342,
+          "zero_shift": 1.5103582950923589,
+          "toward_nonzero": 0.9122881487376813
+        },
+        "dinov3": {
+          "axis_auc": 0.6503802059934443,
+          "zero_shift": 1.692231585523574,
+          "toward_nonzero": 0.8290193610448131
+        }
+      }
+    },
+    "tianjin": {
+      "1": {
+        "convnextv2": {
+          "axis_auc": 0.5563792824822236,
+          "zero_shift": 2.0101436967574235,
+          "toward_nonzero": -0.01599724262088872
+        },
+        "dinov3": {
+          "axis_auc": 0.5574499030381384,
+          "zero_shift": 1.9781648490943318,
+          "toward_nonzero": -0.0022269081861048864
+        }
+      },
+      "2": {
+        "convnextv2": {
+          "axis_auc": 0.5436328377504849,
+          "zero_shift": 1.6365529660807245,
+          "toward_nonzero": 0.8362287914568534
+        },
+        "dinov3": {
+          "axis_auc": 0.5243616677440206,
+          "zero_shift": 1.9786921635264378,
+          "toward_nonzero": 0.5184587632024421
+        }
+      }
+    },
+    "tianjin_strict": {
+      "1": {
+        "convnextv2": {
+          "axis_auc": 0.5801860974274768,
+          "zero_shift": 1.7104788178551635,
+          "toward_nonzero": 0.038306104749648726
+        },
+        "dinov3": {
+          "axis_auc": 0.4767378215654078,
+          "zero_shift": 1.957470791775048,
+          "toward_nonzero": 0.025419109590004027
+        }
+      },
+      "2": {
+        "convnextv2": {
+          "axis_auc": 0.6075533661740558,
+          "zero_shift": 1.4011815581215954,
+          "toward_nonzero": 0.741662542193899
+        },
+        "dinov3": {
+          "axis_auc": 0.4482758620689655,
+          "zero_shift": 2.034263471393564,
+          "toward_nonzero": 0.576496081717697
+        }
+      }
+    },
+    "odir": {
+      "1": {
+        "convnextv2": {
+          "axis_auc": 0.6396648149679398,
+          "zero_shift": 1.1639493959801783,
+          "toward_nonzero": 0.4593987513709121
+        },
+        "dinov3": {
+          "axis_auc": 0.6093429351053514,
+          "zero_shift": 1.3033908517371828,
+          "toward_nonzero": 0.3951770601243689
+        }
+      },
+      "2": {
+        "convnextv2": {
+          "axis_auc": 0.6497771196187354,
+          "zero_shift": 1.1784787357393915,
+          "toward_nonzero": 0.7997720568547304
+        },
+        "dinov3": {
+          "axis_auc": 0.6002905337853583,
+          "zero_shift": 1.2316216059835507,
+          "toward_nonzero": 0.6769067338133119
+        }
+      }
+    },
+    "odir_strict": {
+      "1": {
+        "convnextv2": {
+          "axis_auc": 0.6322304995617879,
+          "zero_shift": 1.1624883936093993,
+          "toward_nonzero": 0.4315759064479076
+        },
+        "dinov3": {
+          "axis_auc": 0.6011669164004411,
+          "zero_shift": 1.2950568972031953,
+          "toward_nonzero": 0.38626811396779814
+        }
+      },
+      "2": {
+        "convnextv2": {
+          "axis_auc": 0.6493455090328234,
+          "zero_shift": 1.1568589085195808,
+          "toward_nonzero": 0.8031232782574328
+        },
+        "dinov3": {
+          "axis_auc": 0.6030964632043199,
+          "zero_shift": 1.2224477290092453,
+          "toward_nonzero": 0.6784905305691624
+        }
+      }
+    }
+  }
+}
