@@ -17,6 +17,12 @@ A research platform for grading diabetic retinopathy (DR) from retinal photograp
 
 We compared **86 configurations across five matched seeds** on the same 560 Grouped v2 validation images. The 430 fitted classifiers include the previous 250 ResNet50 heads and 180 new runs across four frozen encoders, including scale controls. The **697 test images remain reserved**. Repeated comparisons on one validation set limit what we can conclude about new data.
 
+### Encoder-specific training on two cohorts
+
+Atto received more frame changes and DINOv3 received more interpolation changes. Under patient-only referral, weighted cost on 500 new Tianjin patients fell from 0.8364 with shared geometry to 0.8176. The paired 95% interval for the difference included zero (−0.0392 to +0.0016). Only seven patients had grades 3–4. On EyePACS, both schedules cost 0.8330 with different error patterns.
+
+[Results and referral limits](docs/encoder-specific.md) · [Paired comparisons](reports/encoder_specific/comparison.png) · [Screening audit](reports/encoder_specific/audit.json)
+
 ### Robust grading across image transformations
 
 **Can training on altered images reduce the EyePACS failure?** With the same 458 referrals, mixed augmentation with consistency increased grade-zero recall from 10.86% to 14.70%. Severe misses declined from 42.0 to 33.4, while overcalls increased from 256.6 to 327.4. Frame geometry alone reached 18.18% recall under patient-only referral. EyePACS informed the design and most grade-zero cases still received the wrong grade.
@@ -307,6 +313,7 @@ Mixed augmentation with consistency regularization reduced drift by **40.3%** re
 | Does the patient-only router transfer to a new source? | [External patient evaluation](docs/patient-external.md) | [External protocol](docs/patient-external-protocol.md) |
 | Why did grade-zero recall fall on EyePACS? | [Domain shift analysis](docs/domain-failure.md) | [Field protocol](docs/domain-failure-protocol.md) and [image stress test](docs/domain-stress-plan.md) |
 | Does paired training improve transfer and robustness to resizing? | [Robust grading](docs/robust-grading.md) | [Training protocol](docs/robust-grading-protocol.md) |
+| Do separate schedules help Atto and DINOv3 transfer? | [EyePACS and Tianjin](docs/encoder-specific.md) | [Training and evaluation plan](docs/encoder-specific-protocol.md) |
 
 ## Dataset audit
 
@@ -329,7 +336,7 @@ Conflicting grades retain their source labels and stay in review. No retained gr
 Use Python 3.11 or later. Run commands from the repository root after cloning.
 
 ```bash
-git clone --branch codex/dr-robust-grading https://github.com/mjavadzare/medical-ai-platform.git
+git clone --branch codex/dr-encoder-specific https://github.com/mjavadzare/medical-ai-platform.git
 cd medical-ai-platform
 python -m venv venv
 ```
@@ -399,6 +406,7 @@ Replay the frozen policies and [evaluate transfer to EyePACS and the MFIDDR exam
 Use the same caches to [compare fields and test sensitivity to image changes](docs/domain-failure.md#reproduce).
 
 Then [train the robust graders and compare the frozen referral policies](docs/robust-grading.md#reproduce).
+Continue with [encoder-specific training and the Tianjin evaluation](docs/encoder-specific.md#reproduce).
 
 ### 3. Training
 
