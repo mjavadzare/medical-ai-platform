@@ -3,7 +3,7 @@
 from functools import cache
 
 import numpy as np
-from scipy.optimize import minimize
+from scipy.optimize import nnls
 from scipy.stats import binom
 
 from modules.diabetic_retinopathy.evaluation import label_adaptation as heads
@@ -14,22 +14,13 @@ def projection(design, logits):
     if len(design) == 0 or logits.max() <= -1:
         return np.zeros(design.shape[1])
     violation = logits + 1
-    gram = design @ design.T
-
-    def dual(weights):
-        value = gram @ weights
-        return weights @ (0.5 * value - violation), value - violation
-
-    result = minimize(
-        dual,
-        np.zeros(len(design)),
-        method="L-BFGS-B",
-        jac=True,
-        bounds=[(0, None)] * len(design),
-        options={"ftol": 1e-15, "gtol": 1e-10},
-    )
-    delta = -design.T @ result.x
-    if not result.success or np.max(design @ delta + violation) > 1e-6:
+    # The intercept makes violation a linear image of the shifted head.
+    # Dual objective is ||design.T @ weights - shifted||² up to constants.
+    shifted = np.linalg.lstsq(design, violation, rcond=None)[0]
+    weights, _ = nnls(design.T, shifted)
+    delta = -design.T @ weights
+    slack = design @ delta + violation
+    if np.max(slack) > 1e-6 or abs(weights @ slack) > 1e-6:
         raise RuntimeError("Severe margin projection failed")
     return delta
 

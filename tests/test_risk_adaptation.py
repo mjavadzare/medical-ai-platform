@@ -16,6 +16,12 @@ def test_projection_geometry():
     )
 
 
+def test_projection_with_redundant_correlated_constraints():
+    design = np.array([[100.0, 1.0], [100.0, 1.0], [99.0, 1.0], [-100.0, 1.0]])
+    delta = risk.projection(design, np.full(4, 2.0))
+    np.testing.assert_allclose(delta, [0.0, -3.0], atol=1e-8)
+
+
 def test_fit_matches_prior_and_constrains_severe_examples():
     rng = np.random.default_rng(8)
     x = rng.normal(size=(40, 14))
