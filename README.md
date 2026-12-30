@@ -17,6 +17,12 @@ A research platform for grading diabetic retinopathy (DR) from retinal photograp
 
 We compared **86 configurations across five matched seeds** on the same 560 Grouped v2 validation images. The 430 fitted classifiers include the previous 250 ResNet50 heads and 180 new runs across four frozen encoders, including scale controls. The **697 test images remain reserved**. Repeated comparisons on one validation set limit what we can conclude about new data.
 
+### Domain-robust knowledge distillation
+
+Against encoder-specific training, standalone Atto cost fell from 0.8470 to 0.7872 on EyePACS and from 0.8768 to 0.8440 on Tianjin. All five seeds improved on both cohorts. On EyePACS the student missed 21.8 fewer severe patients on average and incorrectly graded 209.4 more patients as severe. The uncertainty gap from DINOv3 widened on both cohorts. Both datasets informed the design.
+
+[Training and results](docs/domain-kd.md) · [Paired changes](reports/domain_kd/comparison.png) · [Per-seed runs](reports/domain_kd/runs.csv)
+
 ### Encoder-specific training on two cohorts
 
 Atto received more frame changes and DINOv3 received more interpolation changes. Under patient-only referral, weighted cost on 500 new Tianjin patients fell from 0.8364 with shared geometry to 0.8176. The paired 95% interval for the difference included zero (−0.0392 to +0.0016). Only seven patients had grades 3–4. On EyePACS, both schedules cost 0.8330 with different error patterns.
@@ -314,6 +320,7 @@ Mixed augmentation with consistency regularization reduced drift by **40.3%** re
 | Why did grade-zero recall fall on EyePACS? | [Domain shift analysis](docs/domain-failure.md) | [Field protocol](docs/domain-failure-protocol.md) and [image stress test](docs/domain-stress-plan.md) |
 | Does paired training improve transfer and robustness to resizing? | [Robust grading](docs/robust-grading.md) | [Training protocol](docs/robust-grading-protocol.md) |
 | Do separate schedules help Atto and DINOv3 transfer? | [EyePACS and Tianjin](docs/encoder-specific.md) | [Training and evaluation plan](docs/encoder-specific-protocol.md) |
+| Can Atto preserve DINOv3 decisions under imaging changes? | [Domain-robust distillation](docs/domain-kd.md) | [Distillation protocol](docs/domain-kd-protocol.md) |
 
 ## Dataset audit
 
@@ -336,7 +343,7 @@ Conflicting grades retain their source labels and stay in review. No retained gr
 Use Python 3.11 or later. Run commands from the repository root after cloning.
 
 ```bash
-git clone --branch codex/dr-encoder-specific https://github.com/mjavadzare/medical-ai-platform.git
+git clone --branch codex/dr-domain-kd https://github.com/mjavadzare/medical-ai-platform.git
 cd medical-ai-platform
 python -m venv venv
 ```
@@ -407,6 +414,7 @@ Use the same caches to [compare fields and test sensitivity to image changes](do
 
 Then [train the robust graders and compare the frozen referral policies](docs/robust-grading.md#reproduce).
 Continue with [encoder-specific training and the Tianjin evaluation](docs/encoder-specific.md#reproduce).
+Then [cross-fit the teachers and train the distilled students](docs/domain-kd.md#reproduce).
 
 ### 3. Training
 
