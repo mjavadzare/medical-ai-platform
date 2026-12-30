@@ -1,0 +1,4158 @@
+{
+  "config": {
+    "limits": {
+      "fixed": [
+        null,
+        null
+      ],
+      "overcall": [
+        0.8,
+        null
+      ],
+      "joint": [
+        0.8,
+        1.0
+      ],
+      "tight": [
+        0.6,
+        1.0
+      ],
+      "brier": [
+        0.8,
+        1.0
+      ]
+    },
+    "weights": {
+      "clean": 0.5,
+      "geometry": 0.3333333333333333,
+      "resolution": 0.16666666666666666
+    },
+    "warmup": 10,
+    "step": 5.0,
+    "maximum": 10.0,
+    "baseline": {
+      "temperature": 2.0,
+      "thresholds": [
+        2,
+        1,
+        2,
+        1
+      ],
+      "ordinal": 2.0,
+      "feature": 1.0,
+      "uncertainty": 1.0,
+      "arms": [
+        "hard_ordinal",
+        "clean_soft",
+        "consensus",
+        "feature",
+        "ordinal",
+        "uncertainty",
+        "combined"
+      ],
+      "baseline": {
+        "cycles": {
+          "frame": [
+            "geometry",
+            "geometry",
+            "resolution"
+          ],
+          "filter": [
+            "interpolation",
+            "interpolation",
+            "resolution"
+          ]
+        },
+        "weight": 0.0,
+        "optimizer": {
+          "epochs": 30,
+          "batch": 32,
+          "lr": 0.003,
+          "weight_decay": 0.01,
+          "hidden": 128,
+          "version": 1
+        },
+        "seeds": [
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      }
+    },
+    "primary": "joint"
+  },
+  "miss_margin": 0.02,
+  "passes": false,
+  "sites": {
+    "eyepacs": {
+      "sample": {
+        "patients": 2288,
+        "patient_grades": [
+          1615,
+          186,
+          366,
+          63,
+          58
+        ],
+        "eye_grades": [
+          3410,
+          319,
+          640,
+          113,
+          94
+        ],
+        "discordant": 279
+      },
+      "budget": 458,
+      "outcomes": {
+        "original": {
+          "atto": {
+            "patient_error": 0.811013986013986,
+            "zero_recall": 0.11021671826625386,
+            "patient_mae": 1.273513986013986,
+            "patient_cost": 0.8935314685314685,
+            "patient_misses": 47.2,
+            "patient_overcalls": 250.2,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7749125874125874,
+            "zero_recall": 0.12755417956656348,
+            "patient_mae": 1.166346153846154,
+            "patient_cost": 0.8878496503496504,
+            "patient_misses": 64.6,
+            "patient_overcalls": 78.6,
+            "dino_patients": 2288.0
+          },
+          "direct": {
+            "patient_error": 0.8162587412587413,
+            "zero_recall": 0.09337461300309596,
+            "patient_mae": 1.2613636363636362,
+            "patient_cost": 0.8928321678321678,
+            "patient_misses": 43.8,
+            "patient_overcalls": 229.2,
+            "dino_patients": 458.0
+          },
+          "patient": {
+            "patient_error": 0.8111013986013986,
+            "zero_recall": 0.10860681114551082,
+            "patient_mae": 1.252097902097902,
+            "patient_cost": 0.884527972027972,
+            "patient_misses": 42.0,
+            "patient_overcalls": 256.6,
+            "dino_patients": 458.0
+          },
+          "transfer": {
+            "agreement": 0.4926573426573427,
+            "uncertainty_gap": 0.1767754963992088,
+            "brier": 1.3817218367400486,
+            "teacher_zero_correct": 206.0,
+            "both_zero_correct": 28.6,
+            "severe_ece": 0.11319098344705344,
+            "severe_brier": 0.10095667667298311,
+            "zero_retention": 0.1388349514563107
+          },
+          "uniform_cost": 0.8923941115702478
+        },
+        "geometry": {
+          "atto": {
+            "patient_error": 0.7491258741258742,
+            "zero_recall": 0.19356037151702785,
+            "patient_mae": 1.2534965034965035,
+            "patient_cost": 0.8298951048951049,
+            "patient_misses": 46.2,
+            "patient_overcalls": 286.4,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.8207167832167833,
+            "zero_recall": 0.05411764705882353,
+            "patient_mae": 1.2085664335664337,
+            "patient_cost": 0.9319055944055943,
+            "patient_misses": 63.6,
+            "patient_overcalls": 71.6,
+            "dino_patients": 2288.0
+          },
+          "direct": {
+            "patient_error": 0.7689685314685315,
+            "zero_recall": 0.1623529411764706,
+            "patient_mae": 1.2511363636363637,
+            "patient_cost": 0.8409965034965035,
+            "patient_misses": 41.2,
+            "patient_overcalls": 284.2,
+            "dino_patients": 458.0
+          },
+          "patient": {
+            "patient_error": 0.7613636363636364,
+            "zero_recall": 0.18179566563467492,
+            "patient_mae": 1.2320804195804196,
+            "patient_cost": 0.833041958041958,
+            "patient_misses": 41.0,
+            "patient_overcalls": 291.4,
+            "dino_patients": 458.0
+          },
+          "transfer": {
+            "agreement": 0.47937062937062935,
+            "uncertainty_gap": 0.1801859059843223,
+            "brier": 1.2361739913521839,
+            "teacher_zero_correct": 87.4,
+            "both_zero_correct": 27.4,
+            "severe_ece": 0.12530800059059058,
+            "severe_brier": 0.11068262596520947,
+            "zero_retention": 0.3135011441647597
+          },
+          "uniform_cost": 0.8503150367988654
+        },
+        "interpolation": {
+          "atto": {
+            "patient_error": 0.808479020979021,
+            "zero_recall": 0.11628482972136223,
+            "patient_mae": 1.28006993006993,
+            "patient_cost": 0.8941433566433566,
+            "patient_misses": 49.0,
+            "patient_overcalls": 259.8,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7743006993006994,
+            "zero_recall": 0.13052631578947368,
+            "patient_mae": 1.1430944055944054,
+            "patient_cost": 0.8917832167832168,
+            "patient_misses": 67.2,
+            "patient_overcalls": 67.8,
+            "dino_patients": 2288.0
+          },
+          "direct": {
+            "patient_error": 0.813548951048951,
+            "zero_recall": 0.10080495356037152,
+            "patient_mae": 1.2603146853146854,
+            "patient_cost": 0.8929195804195803,
+            "patient_misses": 45.4,
+            "patient_overcalls": 231.6,
+            "dino_patients": 458.0
+          },
+          "patient": {
+            "patient_error": 0.8083041958041957,
+            "zero_recall": 0.11554179566563468,
+            "patient_mae": 1.251048951048951,
+            "patient_cost": 0.8831293706293707,
+            "patient_misses": 42.8,
+            "patient_overcalls": 261.6,
+            "dino_patients": 458.0
+          },
+          "transfer": {
+            "agreement": 0.49711538461538457,
+            "uncertainty_gap": 0.1749979926006974,
+            "brier": 1.3678674092042737,
+            "teacher_zero_correct": 210.8,
+            "both_zero_correct": 34.2,
+            "severe_ece": 0.11632998987382955,
+            "severe_brier": 0.10420513136678518,
+            "zero_retention": 0.16223908918406071
+          },
+          "uniform_cost": 0.893670916059465
+        },
+        "consistent": {
+          "atto": {
+            "patient_error": 0.7781468531468532,
+            "zero_recall": 0.1469969040247678,
+            "patient_mae": 1.302097902097902,
+            "patient_cost": 0.8624125874125873,
+            "patient_misses": 48.2,
+            "patient_overcalls": 307.2,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7908216783216784,
+            "zero_recall": 0.11083591331269349,
+            "patient_mae": 1.1173951048951047,
+            "patient_cost": 0.8768356643356643,
+            "patient_misses": 49.2,
+            "patient_overcalls": 116.6,
+            "dino_patients": 2288.0
+          },
+          "direct": {
+            "patient_error": 0.7886363636363636,
+            "zero_recall": 0.1348606811145511,
+            "patient_mae": 1.274562937062937,
+            "patient_cost": 0.8498251748251748,
+            "patient_misses": 35.0,
+            "patient_overcalls": 317.4,
+            "dino_patients": 458.0
+          },
+          "patient": {
+            "patient_error": 0.7822552447552448,
+            "zero_recall": 0.14699690402476778,
+            "patient_mae": 1.2624125874125873,
+            "patient_cost": 0.8406468531468532,
+            "patient_misses": 33.4,
+            "patient_overcalls": 327.4,
+            "dino_patients": 458.0
+          },
+          "transfer": {
+            "agreement": 0.46678321678321677,
+            "uncertainty_gap": 0.1878477062172857,
+            "brier": 1.2593224893679948,
+            "teacher_zero_correct": 179.0,
+            "both_zero_correct": 44.0,
+            "severe_ece": 0.13546391346682599,
+            "severe_brier": 0.11719185397782891,
+            "zero_retention": 0.24581005586592178
+          },
+          "uniform_cost": 0.8652997243141474
+        },
+        "specific": {
+          "atto": {
+            "patient_error": 0.7673076923076924,
+            "zero_recall": 0.16458204334365326,
+            "patient_mae": 1.2929195804195803,
+            "patient_cost": 0.847027972027972,
+            "patient_misses": 45.6,
+            "patient_overcalls": 325.2,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7611888111888111,
+            "zero_recall": 0.1654489164086687,
+            "patient_mae": 1.0921328671328672,
+            "patient_cost": 0.8489510489510488,
+            "patient_misses": 50.2,
+            "patient_overcalls": 130.8,
+            "dino_patients": 2288.0
+          },
+          "direct": {
+            "patient_error": 0.7778846153846154,
+            "zero_recall": 0.15578947368421053,
+            "patient_mae": 1.277972027972028,
+            "patient_cost": 0.8362762237762237,
+            "patient_misses": 33.4,
+            "patient_overcalls": 348.0,
+            "dino_patients": 458.0
+          },
+          "patient": {
+            "patient_error": 0.7746503496503496,
+            "zero_recall": 0.16643962848297214,
+            "patient_mae": 1.265472027972028,
+            "patient_cost": 0.833041958041958,
+            "patient_misses": 33.4,
+            "patient_overcalls": 355.8,
+            "dino_patients": 458.0
+          },
+          "transfer": {
+            "agreement": 0.438986013986014,
+            "uncertainty_gap": 0.1873375955045685,
+            "brier": 1.2509771897609563,
+            "teacher_zero_correct": 267.2,
+            "both_zero_correct": 66.4,
+            "severe_ece": 0.14227316770872336,
+            "severe_brier": 0.12381178548137997,
+            "zero_retention": 0.2485029940119761
+          },
+          "uniform_cost": 0.8474129236148465
+        },
+        "hard_ordinal": {
+          "atto": {
+            "patient_error": 0.7728146853146853,
+            "zero_recall": 0.15851393188854487,
+            "patient_mae": 1.307167832167832,
+            "patient_cost": 0.8486888111888111,
+            "patient_misses": 43.4,
+            "patient_overcalls": 335.2,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7611888111888111,
+            "zero_recall": 0.1654489164086687,
+            "patient_mae": 1.0921328671328672,
+            "patient_cost": 0.8489510489510488,
+            "patient_misses": 50.2,
+            "patient_overcalls": 130.8,
+            "dino_patients": 2288.0
+          },
+          "direct": {
+            "patient_error": 0.7848776223776224,
+            "zero_recall": 0.1503405572755418,
+            "patient_mae": 1.292395104895105,
+            "patient_cost": 0.8422202797202797,
+            "patient_misses": 32.8,
+            "patient_overcalls": 358.0,
+            "dino_patients": 458.0
+          },
+          "patient": {
+            "patient_error": 0.7795454545454545,
+            "zero_recall": 0.16037151702786376,
+            "patient_mae": 1.2791083916083916,
+            "patient_cost": 0.83513986013986,
+            "patient_misses": 31.8,
+            "patient_overcalls": 363.6,
+            "dino_patients": 458.0
+          },
+          "transfer": {
+            "agreement": 0.43863636363636366,
+            "uncertainty_gap": 0.18988806048293716,
+            "brier": 1.2530982063792724,
+            "teacher_zero_correct": 267.2,
+            "both_zero_correct": 64.6,
+            "severe_ece": 0.1483701567383007,
+            "severe_brier": 0.12754548761159296,
+            "zero_retention": 0.24176646706586824
+          },
+          "uniform_cost": 0.8487413045870212
+        },
+        "clean_soft": {
+          "atto": {
+            "patient_error": 0.7707167832167833,
+            "zero_recall": 0.18179566563467492,
+            "patient_mae": 1.318444055944056,
+            "patient_cost": 0.8130244755244755,
+            "patient_misses": 24.2,
+            "patient_overcalls": 519.6,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7611888111888111,
+            "zero_recall": 0.1654489164086687,
+            "patient_mae": 1.0921328671328672,
+            "patient_cost": 0.8489510489510488,
+            "patient_misses": 50.2,
+            "patient_overcalls": 130.8,
+            "dino_patients": 2288.0
+          },
+          "direct": {
+            "patient_error": 0.7760489510489511,
+            "zero_recall": 0.17708978328173375,
+            "patient_mae": 1.3070804195804198,
+            "patient_cost": 0.8148601398601398,
+            "patient_misses": 22.2,
+            "patient_overcalls": 520.6,
+            "dino_patients": 458.0
+          },
+          "patient": {
+            "patient_error": 0.7719405594405593,
+            "zero_recall": 0.18897832817337462,
+            "patient_mae": 1.2877622377622377,
+            "patient_cost": 0.8107517482517483,
+            "patient_misses": 22.2,
+            "patient_overcalls": 532.8,
+            "dino_patients": 458.0
+          },
+          "transfer": {
+            "agreement": 0.4529720279720279,
+            "uncertainty_gap": 0.20149227813138867,
+            "brier": 1.1964947128203949,
+            "teacher_zero_correct": 267.2,
+            "both_zero_correct": 92.8,
+            "severe_ece": 0.21198944087662613,
+            "severe_brier": 0.17359223814895378,
+            "zero_retention": 0.3473053892215569
+          },
+          "uniform_cost": 0.8202160710792703
+        },
+        "consensus": {
+          "atto": {
+            "patient_error": 0.7466783216783217,
+            "zero_recall": 0.21845201238390094,
+            "patient_mae": 1.2899475524475525,
+            "patient_cost": 0.790034965034965,
+            "patient_misses": 24.8,
+            "patient_overcalls": 528.0,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7611888111888111,
+            "zero_recall": 0.1654489164086687,
+            "patient_mae": 1.0921328671328672,
+            "patient_cost": 0.8489510489510488,
+            "patient_misses": 50.2,
+            "patient_overcalls": 130.8,
+            "dino_patients": 2288.0
+          },
+          "direct": {
+            "patient_error": 0.7548076923076923,
+            "zero_recall": 0.20842105263157898,
+            "patient_mae": 1.2827797202797204,
+            "patient_cost": 0.7936188811188811,
+            "patient_misses": 22.2,
+            "patient_overcalls": 529.2,
+            "dino_patients": 458.0
+          },
+          "patient": {
+            "patient_error": 0.7476398601398602,
+            "zero_recall": 0.2235294117647059,
+            "patient_mae": 1.2598776223776225,
+            "patient_cost": 0.7868006993006993,
+            "patient_misses": 22.4,
+            "patient_overcalls": 540.4,
+            "dino_patients": 458.0
+          },
+          "transfer": {
+            "agreement": 0.45166083916083916,
+            "uncertainty_gap": 0.2057446173992521,
+            "brier": 1.1449327664041404,
+            "teacher_zero_correct": 267.2,
+            "both_zero_correct": 110.2,
+            "severe_ece": 0.21450695927938726,
+            "severe_brier": 0.17454898698656462,
+            "zero_retention": 0.41242514970059885
+          },
+          "uniform_cost": 0.8018284818328524
+        },
+        "feature": {
+          "atto": {
+            "patient_error": 0.743444055944056,
+            "zero_recall": 0.22179566563467495,
+            "patient_mae": 1.2799825174825172,
+            "patient_cost": 0.7875,
+            "patient_misses": 25.2,
+            "patient_overcalls": 522.6,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7611888111888111,
+            "zero_recall": 0.1654489164086687,
+            "patient_mae": 1.0921328671328672,
+            "patient_cost": 0.8489510489510488,
+            "patient_misses": 50.2,
+            "patient_overcalls": 130.8,
+            "dino_patients": 2288.0
+          },
+          "direct": {
+            "patient_error": 0.7551573426573427,
+            "zero_recall": 0.20891640866873065,
+            "patient_mae": 1.28006993006993,
+            "patient_cost": 0.7936188811188811,
+            "patient_misses": 22.0,
+            "patient_overcalls": 526.2,
+            "dino_patients": 458.0
+          },
+          "patient": {
+            "patient_error": 0.7486013986013986,
+            "zero_recall": 0.22303405572755416,
+            "patient_mae": 1.2590034965034964,
+            "patient_cost": 0.7874125874125875,
+            "patient_misses": 22.2,
+            "patient_overcalls": 536.0,
+            "dino_patients": 458.0
+          },
+          "transfer": {
+            "agreement": 0.4510489510489511,
+            "uncertainty_gap": 0.20715562682458968,
+            "brier": 1.1371792181387408,
+            "teacher_zero_correct": 267.2,
+            "both_zero_correct": 112.2,
+            "severe_ece": 0.21182274168840273,
+            "severe_brier": 0.17093794696099968,
+            "zero_retention": 0.4199101796407186
+          },
+          "uniform_cost": 0.7998009529805857
+        },
+        "ordinal": {
+          "atto": {
+            "patient_error": 0.7480769230769231,
+            "zero_recall": 0.21857585139318886,
+            "patient_mae": 1.2909965034965034,
+            "patient_cost": 0.791083916083916,
+            "patient_misses": 24.6,
+            "patient_overcalls": 535.4,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7611888111888111,
+            "zero_recall": 0.1654489164086687,
+            "patient_mae": 1.0921328671328672,
+            "patient_cost": 0.8489510489510488,
+            "patient_misses": 50.2,
+            "patient_overcalls": 130.8,
+            "dino_patients": 2288.0
+          },
+          "direct": {
+            "patient_error": 0.7566433566433566,
+            "zero_recall": 0.20904024767801857,
+            "patient_mae": 1.2863636363636364,
+            "patient_cost": 0.7954545454545453,
+            "patient_misses": 22.2,
+            "patient_overcalls": 538.0,
+            "dino_patients": 458.0
+          },
+          "patient": {
+            "patient_error": 0.7497377622377621,
+            "zero_recall": 0.2236532507739938,
+            "patient_mae": 1.2643356643356645,
+            "patient_cost": 0.7888986013986014,
+            "patient_misses": 22.4,
+            "patient_overcalls": 548.6,
+            "dino_patients": 458.0
+          },
+          "transfer": {
+            "agreement": 0.4512237762237762,
+            "uncertainty_gap": 0.20670117717111253,
+            "brier": 1.1427244351899,
+            "teacher_zero_correct": 267.2,
+            "both_zero_correct": 111.2,
+            "severe_ece": 0.2178796779957759,
+            "severe_brier": 0.17739589842668596,
+            "zero_retention": 0.4161676646706587
+          },
+          "uniform_cost": 0.8026674592889627
+        },
+        "uncertainty": {
+          "atto": {
+            "patient_error": 0.744055944055944,
+            "zero_recall": 0.2211764705882353,
+            "patient_mae": 1.2888986013986015,
+            "patient_cost": 0.7874125874125875,
+            "patient_misses": 24.8,
+            "patient_overcalls": 530.2,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7611888111888111,
+            "zero_recall": 0.1654489164086687,
+            "patient_mae": 1.0921328671328672,
+            "patient_cost": 0.8489510489510488,
+            "patient_misses": 50.2,
+            "patient_overcalls": 130.8,
+            "dino_patients": 2288.0
+          },
+          "direct": {
+            "patient_error": 0.754020979020979,
+            "zero_recall": 0.2107739938080495,
+            "patient_mae": 1.283041958041958,
+            "patient_cost": 0.7921328671328671,
+            "patient_misses": 21.8,
+            "patient_overcalls": 532.4,
+            "dino_patients": 458.0
+          },
+          "patient": {
+            "patient_error": 0.7471153846153846,
+            "zero_recall": 0.2251393188854489,
+            "patient_mae": 1.2618006993006994,
+            "patient_cost": 0.7855769230769232,
+            "patient_misses": 22.0,
+            "patient_overcalls": 544.4,
+            "dino_patients": 458.0
+          },
+          "transfer": {
+            "agreement": 0.45061188811188807,
+            "uncertainty_gap": 0.20728213061331893,
+            "brier": 1.1424810575824396,
+            "teacher_zero_correct": 267.2,
+            "both_zero_correct": 111.2,
+            "severe_ece": 0.2171564541879401,
+            "severe_brier": 0.1767804491760831,
+            "zero_retention": 0.4161676646706587
+          },
+          "uniform_cost": 0.7997310381925766
+        },
+        "combined": {
+          "atto": {
+            "patient_error": 0.745541958041958,
+            "zero_recall": 0.21907120743034056,
+            "patient_mae": 1.2878496503496504,
+            "patient_cost": 0.7871503496503497,
+            "patient_misses": 23.8,
+            "patient_overcalls": 534.6,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7611888111888111,
+            "zero_recall": 0.1654489164086687,
+            "patient_mae": 1.0921328671328672,
+            "patient_cost": 0.8489510489510488,
+            "patient_misses": 50.2,
+            "patient_overcalls": 130.8,
+            "dino_patients": 2288.0
+          },
+          "direct": {
+            "patient_error": 0.7555944055944056,
+            "zero_recall": 0.2096594427244582,
+            "patient_mae": 1.2841783216783216,
+            "patient_cost": 0.7926573426573427,
+            "patient_misses": 21.2,
+            "patient_overcalls": 535.6,
+            "dino_patients": 458.0
+          },
+          "patient": {
+            "patient_error": 0.7509615384615385,
+            "zero_recall": 0.22130030959752323,
+            "patient_mae": 1.2659090909090909,
+            "patient_cost": 0.7890734265734266,
+            "patient_misses": 21.8,
+            "patient_overcalls": 547.4,
+            "dino_patients": 458.0
+          },
+          "transfer": {
+            "agreement": 0.4520104895104895,
+            "uncertainty_gap": 0.20946907635074682,
+            "brier": 1.1373127879406986,
+            "teacher_zero_correct": 267.2,
+            "both_zero_correct": 112.8,
+            "severe_ece": 0.21694233973980154,
+            "severe_brier": 0.17456064384887954,
+            "zero_retention": 0.4221556886227545
+          },
+          "uniform_cost": 0.7995212938285491
+        },
+        "fixed": {
+          "atto": {
+            "patient_error": 0.7412587412587412,
+            "zero_recall": 0.2179566563467492,
+            "patient_mae": 1.2541083916083917,
+            "patient_cost": 0.7909090909090909,
+            "patient_misses": 28.4,
+            "patient_overcalls": 452.8,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7611888111888111,
+            "zero_recall": 0.1654489164086687,
+            "patient_mae": 1.0921328671328672,
+            "patient_cost": 0.8489510489510488,
+            "patient_misses": 50.2,
+            "patient_overcalls": 130.8,
+            "dino_patients": 2288.0
+          },
+          "direct": {
+            "patient_error": 0.7469405594405594,
+            "zero_recall": 0.21176470588235294,
+            "patient_mae": 1.244493006993007,
+            "patient_cost": 0.7878496503496504,
+            "patient_misses": 23.4,
+            "patient_overcalls": 460.6,
+            "dino_patients": 458.0
+          },
+          "patient": {
+            "patient_error": 0.7441433566433566,
+            "zero_recall": 0.2220433436532508,
+            "patient_mae": 1.2305944055944056,
+            "patient_cost": 0.7868006993006993,
+            "patient_misses": 24.4,
+            "patient_overcalls": 471.4,
+            "dino_patients": 458.0
+          },
+          "transfer": {
+            "agreement": 0.4669580419580419,
+            "uncertainty_gap": 0.209188728166733,
+            "brier": 1.1272084817925336,
+            "teacher_zero_correct": 267.2,
+            "both_zero_correct": 112.0,
+            "severe_ece": 0.18579156072085773,
+            "severe_brier": 0.15049582264123856,
+            "zero_retention": 0.4191616766467066
+          },
+          "uniform_cost": 0.8025276297129443
+        },
+        "overcall": {
+          "atto": {
+            "patient_error": 0.7435314685314685,
+            "zero_recall": 0.21882352941176472,
+            "patient_mae": 1.2718531468531469,
+            "patient_cost": 0.7882867132867133,
+            "patient_misses": 25.6,
+            "patient_overcalls": 500.0,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7611888111888111,
+            "zero_recall": 0.1654489164086687,
+            "patient_mae": 1.0921328671328672,
+            "patient_cost": 0.8489510489510488,
+            "patient_misses": 50.2,
+            "patient_overcalls": 130.8,
+            "dino_patients": 2288.0
+          },
+          "direct": {
+            "patient_error": 0.7528846153846154,
+            "zero_recall": 0.21040247678018575,
+            "patient_mae": 1.2679195804195804,
+            "patient_cost": 0.7916958041958042,
+            "patient_misses": 22.2,
+            "patient_overcalls": 505.2,
+            "dino_patients": 458.0
+          },
+          "patient": {
+            "patient_error": 0.7478146853146853,
+            "zero_recall": 0.2217956656346749,
+            "patient_mae": 1.2494755244755245,
+            "patient_cost": 0.7876748251748251,
+            "patient_misses": 22.8,
+            "patient_overcalls": 514.2,
+            "dino_patients": 458.0
+          },
+          "transfer": {
+            "agreement": 0.4589160839160839,
+            "uncertainty_gap": 0.20965351253958228,
+            "brier": 1.1322571410258746,
+            "teacher_zero_correct": 267.2,
+            "both_zero_correct": 111.6,
+            "severe_ece": 0.20313427551867055,
+            "severe_brier": 0.1636979323822656,
+            "zero_retention": 0.4176646706586826
+          },
+          "uniform_cost": 0.8004301860726686
+        },
+        "joint": {
+          "atto": {
+            "patient_error": 0.7437062937062937,
+            "zero_recall": 0.2188235294117647,
+            "patient_mae": 1.273951048951049,
+            "patient_cost": 0.7891608391608391,
+            "patient_misses": 26.0,
+            "patient_overcalls": 502.6,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7611888111888111,
+            "zero_recall": 0.1654489164086687,
+            "patient_mae": 1.0921328671328672,
+            "patient_cost": 0.8489510489510488,
+            "patient_misses": 50.2,
+            "patient_overcalls": 130.8,
+            "dino_patients": 2288.0
+          },
+          "direct": {
+            "patient_error": 0.752534965034965,
+            "zero_recall": 0.21077399380804956,
+            "patient_mae": 1.2687062937062936,
+            "patient_cost": 0.7913461538461539,
+            "patient_misses": 22.2,
+            "patient_overcalls": 507.4,
+            "dino_patients": 458.0
+          },
+          "patient": {
+            "patient_error": 0.7476398601398602,
+            "zero_recall": 0.22130030959752323,
+            "patient_mae": 1.2510489510489509,
+            "patient_cost": 0.7878496503496504,
+            "patient_misses": 23.0,
+            "patient_overcalls": 516.4,
+            "dino_patients": 458.0
+          },
+          "transfer": {
+            "agreement": 0.4575174825174825,
+            "uncertainty_gap": 0.20948884658088957,
+            "brier": 1.1329044882613581,
+            "teacher_zero_correct": 267.2,
+            "both_zero_correct": 112.0,
+            "severe_ece": 0.20372543079246594,
+            "severe_brier": 0.16444975071115514,
+            "zero_retention": 0.4191616766467066
+          },
+          "uniform_cost": 0.8011293339527604
+        },
+        "tight": {
+          "atto": {
+            "patient_error": 0.7430944055944055,
+            "zero_recall": 0.21671826625386997,
+            "patient_mae": 1.2634615384615384,
+            "patient_cost": 0.7916958041958042,
+            "patient_misses": 27.8,
+            "patient_overcalls": 471.4,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7611888111888111,
+            "zero_recall": 0.1654489164086687,
+            "patient_mae": 1.0921328671328672,
+            "patient_cost": 0.8489510489510488,
+            "patient_misses": 50.2,
+            "patient_overcalls": 130.8,
+            "dino_patients": 2288.0
+          },
+          "direct": {
+            "patient_error": 0.7496503496503497,
+            "zero_recall": 0.20965944272445816,
+            "patient_mae": 1.2531468531468533,
+            "patient_cost": 0.7902097902097902,
+            "patient_misses": 23.2,
+            "patient_overcalls": 476.2,
+            "dino_patients": 458.0
+          },
+          "patient": {
+            "patient_error": 0.7450174825174825,
+            "zero_recall": 0.2220433436532508,
+            "patient_mae": 1.237674825174825,
+            "patient_cost": 0.7873251748251747,
+            "patient_misses": 24.2,
+            "patient_overcalls": 488.8,
+            "dino_patients": 458.0
+          },
+          "transfer": {
+            "agreement": 0.4628496503496503,
+            "uncertainty_gap": 0.2093199915187883,
+            "brier": 1.1299684918768444,
+            "teacher_zero_correct": 267.2,
+            "both_zero_correct": 111.8,
+            "severe_ece": 0.19138922426596705,
+            "severe_brier": 0.15518365913776977,
+            "zero_retention": 0.4184131736526946
+          },
+          "uniform_cost": 0.8031568628050271
+        },
+        "brier": {
+          "atto": {
+            "patient_error": 0.7443181818181818,
+            "zero_recall": 0.21832817337461302,
+            "patient_mae": 1.2823426573426573,
+            "patient_cost": 0.7887237762237762,
+            "patient_misses": 25.4,
+            "patient_overcalls": 516.6,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7611888111888111,
+            "zero_recall": 0.1654489164086687,
+            "patient_mae": 1.0921328671328672,
+            "patient_cost": 0.8489510489510488,
+            "patient_misses": 50.2,
+            "patient_overcalls": 130.8,
+            "dino_patients": 2288.0
+          },
+          "direct": {
+            "patient_error": 0.7530594405594406,
+            "zero_recall": 0.21027863777089784,
+            "patient_mae": 1.278409090909091,
+            "patient_cost": 0.790472027972028,
+            "patient_misses": 21.4,
+            "patient_overcalls": 524.4,
+            "dino_patients": 458.0
+          },
+          "patient": {
+            "patient_error": 0.7482517482517481,
+            "zero_recall": 0.22142414860681114,
+            "patient_mae": 1.257867132867133,
+            "patient_cost": 0.7863636363636364,
+            "patient_misses": 21.8,
+            "patient_overcalls": 530.2,
+            "dino_patients": 458.0
+          },
+          "transfer": {
+            "agreement": 0.4520979020979022,
+            "uncertainty_gap": 0.21015311454365762,
+            "brier": 1.1322694278239656,
+            "teacher_zero_correct": 267.2,
+            "both_zero_correct": 112.0,
+            "severe_ece": 0.20976570033263112,
+            "severe_brier": 0.16812438221624795,
+            "zero_retention": 0.4191616766467066
+          },
+          "uniform_cost": 0.8007797600127144
+        }
+      },
+      "joint_minus_combined": {
+        "atto": {
+          "zero_recall": {
+            "delta": -0.00024767801857585134,
+            "per_seed": [
+              0.0030959752321981426,
+              0.0006191950464396285,
+              -0.0018575851393188853,
+              0.0,
+              -0.0030959752321981426
+            ],
+            "ci95": [
+              -0.00173374613003096,
+              0.0012383900928792568
+            ],
+            "draws": 2000
+          },
+          "patient_error": {
+            "delta": -0.0018356643356643356,
+            "per_seed": [
+              -0.0021853146853146855,
+              -0.0030594405594405595,
+              0.00043706293706293706,
+              -0.0013111888111888112,
+              -0.0030594405594405595
+            ],
+            "ci95": [
+              -0.0034965034965034982,
+              -0.00017263986013987172
+            ],
+            "draws": 2000
+          },
+          "patient_cost": {
+            "delta": 0.0020104895104895108,
+            "per_seed": [
+              0.004807692307692308,
+              -0.0013111888111888112,
+              0.003933566433566434,
+              0.0021853146853146855,
+              0.00043706293706293706
+            ],
+            "ci95": [
+              -0.0010489510489510498,
+              0.00550699300699301
+            ],
+            "draws": 2000
+          },
+          "severe_miss_rate": {
+            "delta": 0.01818181818181818,
+            "per_seed": [
+              0.03305785123966942,
+              0.008264462809917356,
+              0.01652892561983471,
+              0.01652892561983471,
+              0.01652892561983471
+            ],
+            "ci95": [
+              0.008264462809917356,
+              0.03140495867768596
+            ],
+            "draws": 2000
+          },
+          "overcall_rate": {
+            "delta": -0.01476695892939548,
+            "per_seed": [
+              -0.010613751730503,
+              -0.015228426395939087,
+              -0.009690816797415782,
+              -0.01707429626211352,
+              -0.021227503461006
+            ],
+            "ci95": [
+              -0.01735117674203969,
+              -0.012275034610059965
+            ],
+            "draws": 2000
+          }
+        },
+        "patient": {
+          "zero_recall": {
+            "delta": -1.1102230246251566e-17,
+            "per_seed": [
+              0.0024767801857585037,
+              -0.0024767801857585314,
+              -0.0006191950464396467,
+              0.0030959752321981504,
+              -0.0024767801857585314
+            ],
+            "ci95": [
+              -0.001857585139318857,
+              0.0021052631578946934
+            ],
+            "draws": 2000
+          },
+          "patient_error": {
+            "delta": -0.003321678321678312,
+            "per_seed": [
+              -0.003933566433566349,
+              -0.0017482517482516613,
+              -0.0008741258741259417,
+              -0.004370629370629375,
+              -0.005681818181818232
+            ],
+            "ci95": [
+              -0.005069930069930173,
+              -0.0010489510489509746
+            ],
+            "draws": 2000
+          },
+          "patient_cost": {
+            "delta": -0.0012237762237762295,
+            "per_seed": [
+              0.001311188811188746,
+              -0.0017482517482516613,
+              0.0008741258741258306,
+              -0.002622377622377603,
+              -0.00393356643356646
+            ],
+            "ci95": [
+              -0.0038461538461538325,
+              0.0016608391608391448
+            ],
+            "draws": 2000
+          },
+          "severe_miss_rate": {
+            "delta": 0.009917355371900827,
+            "per_seed": [
+              0.024793388429752067,
+              0.0,
+              0.008264462809917356,
+              0.008264462809917356,
+              0.008264462809917356
+            ],
+            "ci95": [
+              0.0016528925619835044,
+              0.016528925619834767
+            ],
+            "draws": 2000
+          },
+          "overcall_rate": {
+            "delta": -0.014305491462851866,
+            "per_seed": [
+              -0.011536686663590229,
+              -0.014305491462851871,
+              -0.00922934933087216,
+              -0.01661282879556991,
+              -0.019843101061375157
+            ],
+            "ci95": [
+              -0.016705122288878604,
+              -0.011721273650207642
+            ],
+            "draws": 2000
+          }
+        }
+      },
+      "checks": {
+        "fewer_overcalls": true,
+        "miss_limit": false,
+        "passes": false
+      }
+    },
+    "eyepacs_strict": {
+      "sample": {
+        "patients": 1216,
+        "patient_grades": [
+          871,
+          92,
+          190,
+          29,
+          34
+        ],
+        "eye_grades": [
+          1837,
+          155,
+          336,
+          49,
+          55
+        ],
+        "discordant": 146
+      },
+      "budget": 244,
+      "outcomes": {
+        "original": {
+          "atto": {
+            "patient_error": 0.8003289473684211,
+            "zero_recall": 0.12123995407577497,
+            "patient_mae": 1.3674342105263158,
+            "patient_cost": 0.8713815789473683,
+            "patient_misses": 21.6,
+            "patient_overcalls": 168.8,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7921052631578946,
+            "zero_recall": 0.11733639494833525,
+            "patient_mae": 1.2463815789473682,
+            "patient_cost": 0.9039473684210527,
+            "patient_misses": 34.0,
+            "patient_overcalls": 58.4,
+            "dino_patients": 1216.0
+          },
+          "direct": {
+            "patient_error": 0.8092105263157894,
+            "zero_recall": 0.10838117106773823,
+            "patient_mae": 1.3580592105263158,
+            "patient_cost": 0.8743421052631579,
+            "patient_misses": 19.8,
+            "patient_overcalls": 163.4,
+            "dino_patients": 244.0
+          },
+          "patient": {
+            "patient_error": 0.8054276315789475,
+            "zero_recall": 0.12009184845005741,
+            "patient_mae": 1.3496710526315787,
+            "patient_cost": 0.8692434210526316,
+            "patient_misses": 19.4,
+            "patient_overcalls": 175.6,
+            "dino_patients": 244.0
+          },
+          "transfer": {
+            "agreement": 0.4677631578947368,
+            "uncertainty_gap": 0.179139100349534,
+            "brier": 1.3547403344121478,
+            "teacher_zero_correct": 102.2,
+            "both_zero_correct": 15.4,
+            "severe_ece": 0.1435555964806176,
+            "severe_brier": 0.12310657221919849,
+            "zero_retention": 0.1506849315068493
+          },
+          "uniform_cost": 0.877916161703601
+        },
+        "geometry": {
+          "atto": {
+            "patient_error": 0.7684210526315789,
+            "zero_recall": 0.17129735935706086,
+            "patient_mae": 1.3641447368421051,
+            "patient_cost": 0.8486842105263157,
+            "patient_misses": 24.4,
+            "patient_overcalls": 184.6,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.8315789473684211,
+            "zero_recall": 0.0505166475315729,
+            "patient_mae": 1.2758223684210528,
+            "patient_cost": 0.9467105263157896,
+            "patient_misses": 35.0,
+            "patient_overcalls": 49.4,
+            "dino_patients": 1216.0
+          },
+          "direct": {
+            "patient_error": 0.790625,
+            "zero_recall": 0.14029850746268657,
+            "patient_mae": 1.3662828947368422,
+            "patient_cost": 0.8610197368421053,
+            "patient_misses": 21.4,
+            "patient_overcalls": 187.8,
+            "dino_patients": 244.0
+          },
+          "patient": {
+            "patient_error": 0.7832236842105263,
+            "zero_recall": 0.15935706084959816,
+            "patient_mae": 1.3483552631578948,
+            "patient_cost": 0.8542763157894736,
+            "patient_misses": 21.6,
+            "patient_overcalls": 190.6,
+            "dino_patients": 244.0
+          },
+          "transfer": {
+            "agreement": 0.4600328947368421,
+            "uncertainty_gap": 0.17962083223180392,
+            "brier": 1.2799504372356059,
+            "teacher_zero_correct": 44.0,
+            "both_zero_correct": 10.0,
+            "severe_ece": 0.15398646038004823,
+            "severe_brier": 0.13310470524166235,
+            "zero_retention": 0.22727272727272727
+          },
+          "uniform_cost": 0.8683539646814404
+        },
+        "interpolation": {
+          "atto": {
+            "patient_error": 0.7929276315789473,
+            "zero_recall": 0.1322617680826636,
+            "patient_mae": 1.3638157894736842,
+            "patient_cost": 0.865953947368421,
+            "patient_misses": 22.2,
+            "patient_overcalls": 169.0,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.790296052631579,
+            "zero_recall": 0.12123995407577497,
+            "patient_mae": 1.2213815789473683,
+            "patient_cost": 0.9080592105263158,
+            "patient_misses": 35.8,
+            "patient_overcalls": 52.4,
+            "dino_patients": 1216.0
+          },
+          "direct": {
+            "patient_error": 0.7991776315789474,
+            "zero_recall": 0.12101033295063146,
+            "patient_mae": 1.3434210526315788,
+            "patient_cost": 0.8669407894736842,
+            "patient_misses": 20.6,
+            "patient_overcalls": 159.2,
+            "dino_patients": 244.0
+          },
+          "patient": {
+            "patient_error": 0.7962171052631578,
+            "zero_recall": 0.13318025258323768,
+            "patient_mae": 1.3398026315789475,
+            "patient_cost": 0.8606907894736843,
+            "patient_misses": 19.6,
+            "patient_overcalls": 173.6,
+            "dino_patients": 244.0
+          },
+          "transfer": {
+            "agreement": 0.471875,
+            "uncertainty_gap": 0.17714748814383155,
+            "brier": 1.3365957552762466,
+            "teacher_zero_correct": 105.6,
+            "both_zero_correct": 18.6,
+            "severe_ece": 0.14409159586439507,
+            "severe_brier": 0.12450970137017392,
+            "zero_retention": 0.17613636363636365
+          },
+          "uniform_cost": 0.8744027008310249
+        },
+        "consistent": {
+          "atto": {
+            "patient_error": 0.7840460526315789,
+            "zero_recall": 0.1442020665901263,
+            "patient_mae": 1.3866776315789475,
+            "patient_cost": 0.8695723684210528,
+            "patient_misses": 26.0,
+            "patient_overcalls": 182.0,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.8064144736842105,
+            "zero_recall": 0.10241102181400688,
+            "patient_mae": 1.1853618421052634,
+            "patient_cost": 0.889967105263158,
+            "patient_misses": 25.4,
+            "patient_overcalls": 82.6,
+            "dino_patients": 1216.0
+          },
+          "direct": {
+            "patient_error": 0.7958881578947369,
+            "zero_recall": 0.1324913892078071,
+            "patient_mae": 1.362828947368421,
+            "patient_cost": 0.8557565789473683,
+            "patient_misses": 18.2,
+            "patient_overcalls": 194.4,
+            "dino_patients": 244.0
+          },
+          "patient": {
+            "patient_error": 0.7899671052631579,
+            "zero_recall": 0.1439724454649828,
+            "patient_mae": 1.3481907894736842,
+            "patient_cost": 0.8478618421052632,
+            "patient_misses": 17.6,
+            "patient_overcalls": 198.4,
+            "dino_patients": 244.0
+          },
+          "transfer": {
+            "agreement": 0.43355263157894736,
+            "uncertainty_gap": 0.189700668556142,
+            "brier": 1.2827948710520467,
+            "teacher_zero_correct": 89.2,
+            "both_zero_correct": 20.0,
+            "severe_ece": 0.15543676080416108,
+            "severe_brier": 0.13097703559670798,
+            "zero_retention": 0.22421524663677128
+          },
+          "uniform_cost": 0.8736647333795015
+        },
+        "specific": {
+          "atto": {
+            "patient_error": 0.7743421052631578,
+            "zero_recall": 0.15729047072330654,
+            "patient_mae": 1.3731907894736843,
+            "patient_cost": 0.8559210526315789,
+            "patient_misses": 24.8,
+            "patient_overcalls": 189.4,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7777960526315789,
+            "zero_recall": 0.15246842709529276,
+            "patient_mae": 1.1730263157894736,
+            "patient_cost": 0.8639802631578947,
+            "patient_misses": 26.2,
+            "patient_overcalls": 96.2,
+            "dino_patients": 1216.0
+          },
+          "direct": {
+            "patient_error": 0.786842105263158,
+            "zero_recall": 0.14879448909299658,
+            "patient_mae": 1.3643092105263155,
+            "patient_cost": 0.8407894736842106,
+            "patient_misses": 16.4,
+            "patient_overcalls": 211.2,
+            "dino_patients": 244.0
+          },
+          "patient": {
+            "patient_error": 0.7804276315789473,
+            "zero_recall": 0.16027554535017222,
+            "patient_mae": 1.3483552631578948,
+            "patient_cost": 0.8356907894736842,
+            "patient_misses": 16.8,
+            "patient_overcalls": 213.4,
+            "dino_patients": 244.0
+          },
+          "transfer": {
+            "agreement": 0.41480263157894737,
+            "uncertainty_gap": 0.18824428998221038,
+            "brier": 1.2760420139397977,
+            "teacher_zero_correct": 132.8,
+            "both_zero_correct": 29.2,
+            "severe_ece": 0.15991927911107623,
+            "severe_brier": 0.13612486933334952,
+            "zero_retention": 0.21987951807228914
+          },
+          "uniform_cost": 0.8575381968490304
+        },
+        "hard_ordinal": {
+          "atto": {
+            "patient_error": 0.7802631578947369,
+            "zero_recall": 0.14971297359357058,
+            "patient_mae": 1.3870065789473685,
+            "patient_cost": 0.8572368421052632,
+            "patient_misses": 23.4,
+            "patient_overcalls": 195.0,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7777960526315789,
+            "zero_recall": 0.15246842709529276,
+            "patient_mae": 1.1730263157894736,
+            "patient_cost": 0.8639802631578947,
+            "patient_misses": 26.2,
+            "patient_overcalls": 96.2,
+            "dino_patients": 1216.0
+          },
+          "direct": {
+            "patient_error": 0.7916118421052631,
+            "zero_recall": 0.14328358208955222,
+            "patient_mae": 1.3758223684210527,
+            "patient_cost": 0.846875,
+            "patient_misses": 16.8,
+            "patient_overcalls": 214.6,
+            "dino_patients": 244.0
+          },
+          "patient": {
+            "patient_error": 0.7855263157894739,
+            "zero_recall": 0.15361653272101033,
+            "patient_mae": 1.3605263157894736,
+            "patient_cost": 0.8407894736842104,
+            "patient_misses": 16.8,
+            "patient_overcalls": 217.6,
+            "dino_patients": 244.0
+          },
+          "transfer": {
+            "agreement": 0.4199013157894737,
+            "uncertainty_gap": 0.19000978783668337,
+            "brier": 1.2802399187103481,
+            "teacher_zero_correct": 132.8,
+            "both_zero_correct": 29.0,
+            "severe_ece": 0.16787239120497913,
+            "severe_brier": 0.13982182839829355,
+            "zero_retention": 0.21837349397590358
+          },
+          "uniform_cost": 0.8585899627770083
+        },
+        "clean_soft": {
+          "atto": {
+            "patient_error": 0.790296052631579,
+            "zero_recall": 0.165097588978186,
+            "patient_mae": 1.4333881578947367,
+            "patient_cost": 0.8363486842105263,
+            "patient_misses": 14.0,
+            "patient_overcalls": 310.8,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7777960526315789,
+            "zero_recall": 0.15246842709529276,
+            "patient_mae": 1.1730263157894736,
+            "patient_cost": 0.8639802631578947,
+            "patient_misses": 26.2,
+            "patient_overcalls": 96.2,
+            "dino_patients": 1216.0
+          },
+          "direct": {
+            "patient_error": 0.794407894736842,
+            "zero_recall": 0.16234213547646384,
+            "patient_mae": 1.4207236842105264,
+            "patient_cost": 0.83125,
+            "patient_misses": 11.2,
+            "patient_overcalls": 317.6,
+            "dino_patients": 244.0
+          },
+          "patient": {
+            "patient_error": 0.787828947368421,
+            "zero_recall": 0.17497129735935707,
+            "patient_mae": 1.397203947368421,
+            "patient_cost": 0.8259868421052632,
+            "patient_misses": 11.6,
+            "patient_overcalls": 320.4,
+            "dino_patients": 244.0
+          },
+          "transfer": {
+            "agreement": 0.4238486842105263,
+            "uncertainty_gap": 0.2017357460482779,
+            "brier": 1.2425862855194834,
+            "teacher_zero_correct": 132.8,
+            "both_zero_correct": 35.6,
+            "severe_ece": 0.24172579291409518,
+            "severe_brier": 0.19785333898891286,
+            "zero_retention": 0.2680722891566265
+          },
+          "uniform_cost": 0.8418931786703601
+        },
+        "consensus": {
+          "atto": {
+            "patient_error": 0.7674342105263158,
+            "zero_recall": 0.20068886337543054,
+            "patient_mae": 1.4,
+            "patient_cost": 0.812828947368421,
+            "patient_misses": 13.8,
+            "patient_overcalls": 316.6,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7777960526315789,
+            "zero_recall": 0.15246842709529276,
+            "patient_mae": 1.1730263157894736,
+            "patient_cost": 0.8639802631578947,
+            "patient_misses": 26.2,
+            "patient_overcalls": 96.2,
+            "dino_patients": 1216.0
+          },
+          "direct": {
+            "patient_error": 0.7743421052631578,
+            "zero_recall": 0.19058553386911595,
+            "patient_mae": 1.39375,
+            "patient_cost": 0.8111842105263157,
+            "patient_misses": 11.2,
+            "patient_overcalls": 322.8,
+            "dino_patients": 244.0
+          },
+          "patient": {
+            "patient_error": 0.7671052631578947,
+            "zero_recall": 0.2059701492537313,
+            "patient_mae": 1.3694078947368422,
+            "patient_cost": 0.805263157894737,
+            "patient_misses": 11.6,
+            "patient_overcalls": 326.6,
+            "dino_patients": 244.0
+          },
+          "transfer": {
+            "agreement": 0.42072368421052636,
+            "uncertainty_gap": 0.20511288384652118,
+            "brier": 1.193626335777483,
+            "teacher_zero_correct": 132.8,
+            "both_zero_correct": 43.4,
+            "severe_ece": 0.2449204641623602,
+            "severe_brier": 0.19910176423759557,
+            "zero_retention": 0.3268072289156626
+          },
+          "uniform_cost": 0.8230928627077562
+        },
+        "feature": {
+          "atto": {
+            "patient_error": 0.7626644736842105,
+            "zero_recall": 0.2048220436280138,
+            "patient_mae": 1.3863486842105264,
+            "patient_cost": 0.8100328947368421,
+            "patient_misses": 14.4,
+            "patient_overcalls": 311.8,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7777960526315789,
+            "zero_recall": 0.15246842709529276,
+            "patient_mae": 1.1730263157894736,
+            "patient_cost": 0.8639802631578947,
+            "patient_misses": 26.2,
+            "patient_overcalls": 96.2,
+            "dino_patients": 1216.0
+          },
+          "direct": {
+            "patient_error": 0.7699013157894736,
+            "zero_recall": 0.19540757749712973,
+            "patient_mae": 1.3768092105263157,
+            "patient_cost": 0.8060855263157896,
+            "patient_misses": 11.0,
+            "patient_overcalls": 317.4,
+            "dino_patients": 244.0
+          },
+          "patient": {
+            "patient_error": 0.7643092105263157,
+            "zero_recall": 0.20780711825487946,
+            "patient_mae": 1.3626644736842106,
+            "patient_cost": 0.8004934210526317,
+            "patient_misses": 11.0,
+            "patient_overcalls": 323.2,
+            "dino_patients": 244.0
+          },
+          "transfer": {
+            "agreement": 0.41891447368421053,
+            "uncertainty_gap": 0.20688973288554768,
+            "brier": 1.1797207909549665,
+            "teacher_zero_correct": 132.8,
+            "both_zero_correct": 44.2,
+            "severe_ece": 0.24049230664638296,
+            "severe_brier": 0.19432737289491867,
+            "zero_retention": 0.3328313253012048
+          },
+          "uniform_cost": 0.8208578601108033
+        },
+        "ordinal": {
+          "atto": {
+            "patient_error": 0.7703947368421052,
+            "zero_recall": 0.19954075774971297,
+            "patient_mae": 1.403125,
+            "patient_cost": 0.8157894736842106,
+            "patient_misses": 13.8,
+            "patient_overcalls": 320.2,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7777960526315789,
+            "zero_recall": 0.15246842709529276,
+            "patient_mae": 1.1730263157894736,
+            "patient_cost": 0.8639802631578947,
+            "patient_misses": 26.2,
+            "patient_overcalls": 96.2,
+            "dino_patients": 1216.0
+          },
+          "direct": {
+            "patient_error": 0.7759868421052631,
+            "zero_recall": 0.1926521239954076,
+            "patient_mae": 1.3952302631578948,
+            "patient_cost": 0.812828947368421,
+            "patient_misses": 11.2,
+            "patient_overcalls": 326.4,
+            "dino_patients": 244.0
+          },
+          "patient": {
+            "patient_error": 0.7694078947368421,
+            "zero_recall": 0.2059701492537313,
+            "patient_mae": 1.3745065789473685,
+            "patient_cost": 0.8069078947368421,
+            "patient_misses": 11.4,
+            "patient_overcalls": 330.4,
+            "dino_patients": 244.0
+          },
+          "transfer": {
+            "agreement": 0.4213815789473685,
+            "uncertainty_gap": 0.20538460198219263,
+            "brier": 1.191792249124085,
+            "teacher_zero_correct": 132.8,
+            "both_zero_correct": 43.6,
+            "severe_ece": 0.2490324178949989,
+            "severe_brier": 0.20279835309048005,
+            "zero_retention": 0.32831325301204817
+          },
+          "uniform_cost": 0.8254593360457064
+        },
+        "uncertainty": {
+          "atto": {
+            "patient_error": 0.7651315789473684,
+            "zero_recall": 0.20275545350172214,
+            "patient_mae": 1.3981907894736842,
+            "patient_cost": 0.8105263157894737,
+            "patient_misses": 13.8,
+            "patient_overcalls": 317.2,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7777960526315789,
+            "zero_recall": 0.15246842709529276,
+            "patient_mae": 1.1730263157894736,
+            "patient_cost": 0.8639802631578947,
+            "patient_misses": 26.2,
+            "patient_overcalls": 96.2,
+            "dino_patients": 1216.0
+          },
+          "direct": {
+            "patient_error": 0.7733552631578947,
+            "zero_recall": 0.1933409873708381,
+            "patient_mae": 1.3924342105263157,
+            "patient_cost": 0.8088815789473683,
+            "patient_misses": 10.8,
+            "patient_overcalls": 324.0,
+            "dino_patients": 244.0
+          },
+          "patient": {
+            "patient_error": 0.7672697368421053,
+            "zero_recall": 0.20665901262916186,
+            "patient_mae": 1.3731907894736841,
+            "patient_cost": 0.8041118421052632,
+            "patient_misses": 11.2,
+            "patient_overcalls": 328.4,
+            "dino_patients": 244.0
+          },
+          "transfer": {
+            "agreement": 0.4197368421052632,
+            "uncertainty_gap": 0.2066044675463897,
+            "brier": 1.189997012816887,
+            "teacher_zero_correct": 132.8,
+            "both_zero_correct": 43.2,
+            "severe_ece": 0.24831177334531135,
+            "severe_brier": 0.2018538063637712,
+            "zero_retention": 0.3253012048192771
+          },
+          "uniform_cost": 0.8212522723337949
+        },
+        "combined": {
+          "atto": {
+            "patient_error": 0.7644736842105264,
+            "zero_recall": 0.20298507462686563,
+            "patient_mae": 1.3983552631578946,
+            "patient_cost": 0.8078947368421053,
+            "patient_misses": 13.2,
+            "patient_overcalls": 320.4,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7777960526315789,
+            "zero_recall": 0.15246842709529276,
+            "patient_mae": 1.1730263157894736,
+            "patient_cost": 0.8639802631578947,
+            "patient_misses": 26.2,
+            "patient_overcalls": 96.2,
+            "dino_patients": 1216.0
+          },
+          "direct": {
+            "patient_error": 0.7689144736842106,
+            "zero_recall": 0.19632606199770378,
+            "patient_mae": 1.3861842105263158,
+            "patient_cost": 0.803125,
+            "patient_misses": 10.4,
+            "patient_overcalls": 326.0,
+            "dino_patients": 244.0
+          },
+          "patient": {
+            "patient_error": 0.7654605263157894,
+            "zero_recall": 0.20780711825487944,
+            "patient_mae": 1.3679276315789477,
+            "patient_cost": 0.8016447368421054,
+            "patient_misses": 11.0,
+            "patient_overcalls": 329.4,
+            "dino_patients": 244.0
+          },
+          "transfer": {
+            "agreement": 0.41907894736842105,
+            "uncertainty_gap": 0.2087656694152386,
+            "brier": 1.1796516587927186,
+            "teacher_zero_correct": 132.8,
+            "both_zero_correct": 44.4,
+            "severe_ece": 0.24741772128789993,
+            "severe_brier": 0.19954723321247922,
+            "zero_retention": 0.3343373493975903
+          },
+          "uniform_cost": 0.8191487404778394
+        },
+        "fixed": {
+          "atto": {
+            "patient_error": 0.7601973684210527,
+            "zero_recall": 0.2016073478760046,
+            "patient_mae": 1.361842105263158,
+            "patient_cost": 0.812171052631579,
+            "patient_misses": 15.8,
+            "patient_overcalls": 273.2,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7777960526315789,
+            "zero_recall": 0.15246842709529276,
+            "patient_mae": 1.1730263157894736,
+            "patient_cost": 0.8639802631578947,
+            "patient_misses": 26.2,
+            "patient_overcalls": 96.2,
+            "dino_patients": 1216.0
+          },
+          "direct": {
+            "patient_error": 0.761513157894737,
+            "zero_recall": 0.19908151549942593,
+            "patient_mae": 1.3435855263157896,
+            "patient_cost": 0.7990131578947367,
+            "patient_misses": 11.4,
+            "patient_overcalls": 283.4,
+            "dino_patients": 244.0
+          },
+          "patient": {
+            "patient_error": 0.759375,
+            "zero_recall": 0.20895522388059704,
+            "patient_mae": 1.3319078947368421,
+            "patient_cost": 0.7988486842105262,
+            "patient_misses": 12.0,
+            "patient_overcalls": 287.4,
+            "dino_patients": 244.0
+          },
+          "transfer": {
+            "agreement": 0.43157894736842106,
+            "uncertainty_gap": 0.20818550366807692,
+            "brier": 1.1683416997093066,
+            "teacher_zero_correct": 132.8,
+            "both_zero_correct": 44.2,
+            "severe_ece": 0.21252980090732504,
+            "severe_brier": 0.17257995140792481,
+            "zero_retention": 0.3328313253012048
+          },
+          "uniform_cost": 0.8225669797437674
+        },
+        "overcall": {
+          "atto": {
+            "patient_error": 0.7626644736842105,
+            "zero_recall": 0.20229621125143513,
+            "patient_mae": 1.3810855263157893,
+            "patient_cost": 0.8087171052631579,
+            "patient_misses": 14.0,
+            "patient_overcalls": 300.8,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7777960526315789,
+            "zero_recall": 0.15246842709529276,
+            "patient_mae": 1.1730263157894736,
+            "patient_cost": 0.8639802631578947,
+            "patient_misses": 26.2,
+            "patient_overcalls": 96.2,
+            "dino_patients": 1216.0
+          },
+          "direct": {
+            "patient_error": 0.7677631578947368,
+            "zero_recall": 0.1970149253731343,
+            "patient_mae": 1.3703947368421052,
+            "patient_cost": 0.8039473684210525,
+            "patient_misses": 11.0,
+            "patient_overcalls": 308.8,
+            "dino_patients": 244.0
+          },
+          "patient": {
+            "patient_error": 0.7636513157894738,
+            "zero_recall": 0.20780711825487944,
+            "patient_mae": 1.352467105263158,
+            "patient_cost": 0.8004934210526317,
+            "patient_misses": 11.2,
+            "patient_overcalls": 311.2,
+            "dino_patients": 244.0
+          },
+          "transfer": {
+            "agreement": 0.4254934210526316,
+            "uncertainty_gap": 0.2087572207374136,
+            "brier": 1.1742631080493515,
+            "teacher_zero_correct": 132.8,
+            "both_zero_correct": 43.6,
+            "severe_ece": 0.23221620015326128,
+            "severe_brier": 0.1875630127025827,
+            "zero_retention": 0.32831325301204817
+          },
+          "uniform_cost": 0.8198060941828255
+        },
+        "joint": {
+          "atto": {
+            "patient_error": 0.7631578947368421,
+            "zero_recall": 0.2020665901262916,
+            "patient_mae": 1.384046052631579,
+            "patient_cost": 0.8105263157894737,
+            "patient_misses": 14.4,
+            "patient_overcalls": 302.6,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7777960526315789,
+            "zero_recall": 0.15246842709529276,
+            "patient_mae": 1.1730263157894736,
+            "patient_cost": 0.8639802631578947,
+            "patient_misses": 26.2,
+            "patient_overcalls": 96.2,
+            "dino_patients": 1216.0
+          },
+          "direct": {
+            "patient_error": 0.7672697368421053,
+            "zero_recall": 0.19678530424799082,
+            "patient_mae": 1.3715460526315788,
+            "patient_cost": 0.803453947368421,
+            "patient_misses": 11.0,
+            "patient_overcalls": 309.6,
+            "dino_patients": 244.0
+          },
+          "patient": {
+            "patient_error": 0.7634868421052632,
+            "zero_recall": 0.20734787600459242,
+            "patient_mae": 1.3541118421052631,
+            "patient_cost": 0.8003289473684211,
+            "patient_misses": 11.2,
+            "patient_overcalls": 312.8,
+            "dino_patients": 244.0
+          },
+          "transfer": {
+            "agreement": 0.4235197368421052,
+            "uncertainty_gap": 0.20872162116400356,
+            "brier": 1.1747420735107368,
+            "teacher_zero_correct": 132.8,
+            "both_zero_correct": 43.8,
+            "severe_ece": 0.23258990821660613,
+            "severe_brier": 0.18815037560032935,
+            "zero_retention": 0.3298192771084337
+          },
+          "uniform_cost": 0.8212522723337949
+        },
+        "tight": {
+          "atto": {
+            "patient_error": 0.7618421052631579,
+            "zero_recall": 0.20045924225028702,
+            "patient_mae": 1.3705592105263158,
+            "patient_cost": 0.8125,
+            "patient_misses": 15.4,
+            "patient_overcalls": 283.2,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7777960526315789,
+            "zero_recall": 0.15246842709529276,
+            "patient_mae": 1.1730263157894736,
+            "patient_cost": 0.8639802631578947,
+            "patient_misses": 26.2,
+            "patient_overcalls": 96.2,
+            "dino_patients": 1216.0
+          },
+          "direct": {
+            "patient_error": 0.7638157894736842,
+            "zero_recall": 0.19770378874856484,
+            "patient_mae": 1.352138157894737,
+            "patient_cost": 0.8006578947368421,
+            "patient_misses": 11.2,
+            "patient_overcalls": 292.4,
+            "dino_patients": 244.0
+          },
+          "patient": {
+            "patient_error": 0.761842105263158,
+            "zero_recall": 0.20711825487944893,
+            "patient_mae": 1.3411184210526315,
+            "patient_cost": 0.8006578947368421,
+            "patient_misses": 11.8,
+            "patient_overcalls": 296.0,
+            "dino_patients": 244.0
+          },
+          "transfer": {
+            "agreement": 0.4271381578947368,
+            "uncertainty_gap": 0.2085522347202599,
+            "brier": 1.1712244581623412,
+            "teacher_zero_correct": 132.8,
+            "both_zero_correct": 43.6,
+            "severe_ece": 0.21871472009252463,
+            "severe_brier": 0.17759470213915768,
+            "zero_retention": 0.32831325301204817
+          },
+          "uniform_cost": 0.8228299212257617
+        },
+        "brier": {
+          "atto": {
+            "patient_error": 0.7620065789473685,
+            "zero_recall": 0.2034443168771527,
+            "patient_mae": 1.3894736842105264,
+            "patient_cost": 0.8113486842105264,
+            "patient_misses": 15.0,
+            "patient_overcalls": 308.4,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.7777960526315789,
+            "zero_recall": 0.15246842709529276,
+            "patient_mae": 1.1730263157894736,
+            "patient_cost": 0.8639802631578947,
+            "patient_misses": 26.2,
+            "patient_overcalls": 96.2,
+            "dino_patients": 1216.0
+          },
+          "direct": {
+            "patient_error": 0.7662828947368422,
+            "zero_recall": 0.19839265212399543,
+            "patient_mae": 1.3769736842105265,
+            "patient_cost": 0.803125,
+            "patient_misses": 11.2,
+            "patient_overcalls": 317.0,
+            "dino_patients": 244.0
+          },
+          "patient": {
+            "patient_error": 0.7618421052631579,
+            "zero_recall": 0.20849598163030997,
+            "patient_mae": 1.3575657894736841,
+            "patient_cost": 0.8,
+            "patient_misses": 11.6,
+            "patient_overcalls": 319.2,
+            "dino_patients": 244.0
+          },
+          "transfer": {
+            "agreement": 0.41776315789473684,
+            "uncertainty_gap": 0.20995517311520487,
+            "brier": 1.1720862535169059,
+            "teacher_zero_correct": 132.8,
+            "both_zero_correct": 44.4,
+            "severe_ece": 0.23783274215049124,
+            "severe_brier": 0.1909857243007594,
+            "zero_retention": 0.3343373493975903
+          },
+          "uniform_cost": 0.8219096260387813
+        }
+      },
+      "joint_minus_combined": {
+        "atto": {
+          "zero_recall": {
+            "delta": -0.0009184845005740527,
+            "per_seed": [
+              0.003444316877152698,
+              0.001148105625717566,
+              -0.002296211251435132,
+              0.0,
+              -0.006888633754305396
+            ],
+            "ci95": [
+              -0.0027554535017221583,
+              0.0009184845005740528
+            ],
+            "draws": 2000
+          },
+          "patient_error": {
+            "delta": -0.0013157894736842105,
+            "per_seed": [
+              -0.001644736842105263,
+              -0.0024671052631578946,
+              -0.0008223684210526315,
+              -0.001644736842105263,
+              0.0
+            ],
+            "ci95": [
+              -0.0034539473684210534,
+              0.0008223684210526315
+            ],
+            "draws": 2000
+          },
+          "patient_cost": {
+            "delta": 0.002631578947368421,
+            "per_seed": [
+              0.004934210526315789,
+              -0.0024671052631578946,
+              0.0024671052631578946,
+              0.004934210526315789,
+              0.003289473684210526
+            ],
+            "ci95": [
+              -0.0018092105263157892,
+              0.008059210526315787
+            ],
+            "draws": 2000
+          },
+          "severe_miss_rate": {
+            "delta": 0.019047619047619046,
+            "per_seed": [
+              0.031746031746031744,
+              0.0,
+              0.015873015873015872,
+              0.031746031746031744,
+              0.015873015873015872
+            ],
+            "ci95": [
+              0.0031746031746031746,
+              0.0380952380952381
+            ],
+            "draws": 2000
+          },
+          "overcall_rate": {
+            "delta": -0.015437987857762358,
+            "per_seed": [
+              -0.012142237640936688,
+              -0.015611448395490026,
+              -0.008673026886383347,
+              -0.01821335646140503,
+              -0.022549869904596703
+            ],
+            "ci95": [
+              -0.018907198612315664,
+              -0.012142237640936675
+            ],
+            "draws": 2000
+          }
+        },
+        "patient": {
+          "zero_recall": {
+            "delta": -0.00045924225028701746,
+            "per_seed": [
+              0.0011481056257175715,
+              -0.0022962112514350874,
+              0.0,
+              0.00574052812858783,
+              -0.006888633754305401
+            ],
+            "ci95": [
+              -0.002755453501722127,
+              0.0029850746268656756
+            ],
+            "draws": 2000
+          },
+          "patient_error": {
+            "delta": -0.0019736842105263497,
+            "per_seed": [
+              -0.002467105263157965,
+              0.0,
+              -0.002467105263157854,
+              -0.006578947368421129,
+              0.0016447368421051989
+            ],
+            "ci95": [
+              -0.005921052631578938,
+              -0.00016447368421046438
+            ],
+            "draws": 2000
+          },
+          "patient_cost": {
+            "delta": -0.0013157894736842257,
+            "per_seed": [
+              -0.002467105263157965,
+              0.0,
+              -0.002467105263157965,
+              -0.003289473684210509,
+              0.00164473684210531
+            ],
+            "ci95": [
+              -0.005756578947368252,
+              0.0009868421052631193
+            ],
+            "draws": 2000
+          },
+          "severe_miss_rate": {
+            "delta": 0.0031746031746031746,
+            "per_seed": [
+              0.0,
+              0.0,
+              0.0,
+              0.015873015873015872,
+              0.0
+            ],
+            "ci95": [
+              0.0,
+              0.009523809523809545
+            ],
+            "draws": 2000
+          },
+          "overcall_rate": {
+            "delta": -0.014397224631396338,
+            "per_seed": [
+              -0.01040763226366001,
+              -0.013876843018213347,
+              -0.008673026886383328,
+              -0.017346053772766656,
+              -0.021682567215958348
+            ],
+            "ci95": [
+              -0.018044232437120576,
+              -0.011274934952298366
+            ],
+            "draws": 2000
+          }
+        }
+      },
+      "checks": {
+        "fewer_overcalls": true,
+        "miss_limit": false,
+        "passes": false
+      }
+    },
+    "tianjin": {
+      "sample": {
+        "patients": 500,
+        "patient_grades": [
+          364,
+          43,
+          86,
+          6,
+          1
+        ],
+        "eye_grades": [
+          789,
+          71,
+          127,
+          12,
+          1
+        ],
+        "discordant": 79
+      },
+      "budget": 100,
+      "outcomes": {
+        "original": {
+          "atto": {
+            "patient_error": 0.8320000000000001,
+            "zero_recall": 0.03241758241758242,
+            "patient_mae": 1.314,
+            "patient_cost": 0.8736,
+            "patient_misses": 5.2,
+            "patient_overcalls": 28.2,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.41480000000000006,
+            "zero_recall": 0.7373626373626374,
+            "patient_mae": 0.6844000000000001,
+            "patient_cost": 0.45,
+            "patient_misses": 4.4,
+            "patient_overcalls": 2.4,
+            "dino_patients": 500.0
+          },
+          "direct": {
+            "patient_error": 0.7624000000000001,
+            "zero_recall": 0.13901098901098902,
+            "patient_mae": 1.206,
+            "patient_cost": 0.7976000000000001,
+            "patient_misses": 4.4,
+            "patient_overcalls": 19.6,
+            "dino_patients": 100.0
+          },
+          "patient": {
+            "patient_error": 0.7692000000000001,
+            "zero_recall": 0.1401098901098901,
+            "patient_mae": 1.2048,
+            "patient_cost": 0.8043999999999999,
+            "patient_misses": 4.4,
+            "patient_overcalls": 24.2,
+            "dino_patients": 100.0
+          },
+          "transfer": {
+            "agreement": 0.186,
+            "uncertainty_gap": 0.18251785324020647,
+            "brier": 1.4021761831168669,
+            "teacher_zero_correct": 268.4,
+            "both_zero_correct": 7.8,
+            "severe_ece": 0.06567760878887513,
+            "severe_brier": 0.055405964199424076,
+            "zero_retention": 0.029061102831594635
+          },
+          "uniform_cost": 0.78888
+        },
+        "geometry": {
+          "atto": {
+            "patient_error": 0.8364,
+            "zero_recall": 0.024175824175824177,
+            "patient_mae": 1.4024,
+            "patient_cost": 0.8636000000000001,
+            "patient_misses": 3.4,
+            "patient_overcalls": 49.0,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.5556,
+            "zero_recall": 0.4807692307692307,
+            "patient_mae": 0.8939999999999999,
+            "patient_cost": 0.5972000000000001,
+            "patient_misses": 5.2,
+            "patient_overcalls": 2.2,
+            "dino_patients": 500.0
+          },
+          "direct": {
+            "patient_error": 0.8047999999999998,
+            "zero_recall": 0.08186813186813188,
+            "patient_mae": 1.3548000000000002,
+            "patient_cost": 0.8351999999999998,
+            "patient_misses": 3.8,
+            "patient_overcalls": 44.2,
+            "dino_patients": 100.0
+          },
+          "patient": {
+            "patient_error": 0.806,
+            "zero_recall": 0.07747252747252747,
+            "patient_mae": 1.3496,
+            "patient_cost": 0.8364,
+            "patient_misses": 3.8,
+            "patient_overcalls": 46.2,
+            "dino_patients": 100.0
+          },
+          "transfer": {
+            "agreement": 0.332,
+            "uncertainty_gap": 0.18794729616240763,
+            "brier": 1.4254551908575954,
+            "teacher_zero_correct": 175.0,
+            "both_zero_correct": 4.6,
+            "severe_ece": 0.11642778844777182,
+            "severe_brier": 0.0838274106933179,
+            "zero_retention": 0.026285714285714284
+          },
+          "uniform_cost": 0.8103200000000002
+        },
+        "interpolation": {
+          "atto": {
+            "patient_error": 0.82,
+            "zero_recall": 0.056593406593406594,
+            "patient_mae": 1.2648,
+            "patient_cost": 0.8632,
+            "patient_misses": 5.4,
+            "patient_overcalls": 27.2,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.4072,
+            "zero_recall": 0.7516483516483516,
+            "patient_mae": 0.6651999999999999,
+            "patient_cost": 0.4424,
+            "patient_misses": 4.4,
+            "patient_overcalls": 2.2,
+            "dino_patients": 500.0
+          },
+          "direct": {
+            "patient_error": 0.7468,
+            "zero_recall": 0.1664835164835165,
+            "patient_mae": 1.1556,
+            "patient_cost": 0.782,
+            "patient_misses": 4.4,
+            "patient_overcalls": 20.0,
+            "dino_patients": 100.0
+          },
+          "patient": {
+            "patient_error": 0.7539999999999999,
+            "zero_recall": 0.16923076923076924,
+            "patient_mae": 1.1488,
+            "patient_cost": 0.7876,
+            "patient_misses": 4.2,
+            "patient_overcalls": 24.2,
+            "dino_patients": 100.0
+          },
+          "transfer": {
+            "agreement": 0.19119999999999998,
+            "uncertainty_gap": 0.18645477446369269,
+            "brier": 1.363093883082976,
+            "teacher_zero_correct": 273.6,
+            "both_zero_correct": 16.8,
+            "severe_ece": 0.060675295906999716,
+            "severe_brier": 0.05329402798981281,
+            "zero_retention": 0.06140350877192982
+          },
+          "uniform_cost": 0.7790400000000001
+        },
+        "consistent": {
+          "atto": {
+            "patient_error": 0.8412,
+            "zero_recall": 0.02857142857142857,
+            "patient_mae": 1.2572,
+            "patient_cost": 0.8764,
+            "patient_misses": 4.4,
+            "patient_overcalls": 33.6,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.4608,
+            "zero_recall": 0.6620879120879121,
+            "patient_mae": 0.7284,
+            "patient_cost": 0.4944,
+            "patient_misses": 4.2,
+            "patient_overcalls": 3.0,
+            "dino_patients": 500.0
+          },
+          "direct": {
+            "patient_error": 0.7884,
+            "zero_recall": 0.11593406593406592,
+            "patient_mae": 1.1688,
+            "patient_cost": 0.8219999999999998,
+            "patient_misses": 4.2,
+            "patient_overcalls": 24.8,
+            "dino_patients": 100.0
+          },
+          "patient": {
+            "patient_error": 0.8004000000000001,
+            "zero_recall": 0.1054945054945055,
+            "patient_mae": 1.1824000000000001,
+            "patient_cost": 0.834,
+            "patient_misses": 4.2,
+            "patient_overcalls": 30.0,
+            "dino_patients": 100.0
+          },
+          "transfer": {
+            "agreement": 0.23400000000000004,
+            "uncertainty_gap": 0.18410303936050348,
+            "brier": 1.3947832440148227,
+            "teacher_zero_correct": 241.0,
+            "both_zero_correct": 7.8,
+            "severe_ece": 0.0750172764074514,
+            "severe_brier": 0.057996069090667214,
+            "zero_retention": 0.032365145228215764
+          },
+          "uniform_cost": 0.7999999999999999
+        },
+        "specific": {
+          "atto": {
+            "patient_error": 0.8400000000000001,
+            "zero_recall": 0.025824175824175826,
+            "patient_mae": 1.2628,
+            "patient_cost": 0.8768,
+            "patient_misses": 4.6,
+            "patient_overcalls": 33.4,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.3936,
+            "zero_recall": 0.7983516483516484,
+            "patient_mae": 0.6316,
+            "patient_cost": 0.42879999999999996,
+            "patient_misses": 4.4,
+            "patient_overcalls": 3.0,
+            "dino_patients": 500.0
+          },
+          "direct": {
+            "patient_error": 0.7731999999999999,
+            "zero_recall": 0.14945054945054945,
+            "patient_mae": 1.1683999999999999,
+            "patient_cost": 0.8068,
+            "patient_misses": 4.2,
+            "patient_overcalls": 27.0,
+            "dino_patients": 100.0
+          },
+          "patient": {
+            "patient_error": 0.784,
+            "zero_recall": 0.14175824175824175,
+            "patient_mae": 1.1684,
+            "patient_cost": 0.8176,
+            "patient_misses": 4.2,
+            "patient_overcalls": 30.4,
+            "dino_patients": 100.0
+          },
+          "transfer": {
+            "agreement": 0.1452,
+            "uncertainty_gap": 0.1817518369853796,
+            "brier": 1.4131774540842366,
+            "teacher_zero_correct": 290.6,
+            "both_zero_correct": 8.0,
+            "severe_ece": 0.0806329940851149,
+            "severe_brier": 0.06124322658050024,
+            "zero_retention": 0.027529249827942186
+          },
+          "uniform_cost": 0.7872000000000001
+        },
+        "hard_ordinal": {
+          "atto": {
+            "patient_error": 0.8371999999999999,
+            "zero_recall": 0.021978021978021976,
+            "patient_mae": 1.2788,
+            "patient_cost": 0.8756,
+            "patient_misses": 4.8,
+            "patient_overcalls": 30.6,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.3936,
+            "zero_recall": 0.7983516483516484,
+            "patient_mae": 0.6316,
+            "patient_cost": 0.42879999999999996,
+            "patient_misses": 4.4,
+            "patient_overcalls": 3.0,
+            "dino_patients": 500.0
+          },
+          "direct": {
+            "patient_error": 0.7700000000000001,
+            "zero_recall": 0.14505494505494507,
+            "patient_mae": 1.1744,
+            "patient_cost": 0.8036000000000001,
+            "patient_misses": 4.2,
+            "patient_overcalls": 25.2,
+            "dino_patients": 100.0
+          },
+          "patient": {
+            "patient_error": 0.7788,
+            "zero_recall": 0.1401098901098901,
+            "patient_mae": 1.172,
+            "patient_cost": 0.8124,
+            "patient_misses": 4.2,
+            "patient_overcalls": 27.8,
+            "dino_patients": 100.0
+          },
+          "transfer": {
+            "agreement": 0.13840000000000002,
+            "uncertainty_gap": 0.18727110914126022,
+            "brier": 1.3995594856992595,
+            "teacher_zero_correct": 290.6,
+            "both_zero_correct": 7.0,
+            "severe_ece": 0.07205165852833348,
+            "severe_brier": 0.05568340055354583,
+            "zero_retention": 0.02408809359944941
+          },
+          "uniform_cost": 0.78624
+        },
+        "clean_soft": {
+          "atto": {
+            "patient_error": 0.8239999999999998,
+            "zero_recall": 0.053296703296703295,
+            "patient_mae": 1.2899999999999998,
+            "patient_cost": 0.8559999999999999,
+            "patient_misses": 4.0,
+            "patient_overcalls": 36.8,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.3936,
+            "zero_recall": 0.7983516483516484,
+            "patient_mae": 0.6316,
+            "patient_cost": 0.42879999999999996,
+            "patient_misses": 4.4,
+            "patient_overcalls": 3.0,
+            "dino_patients": 500.0
+          },
+          "direct": {
+            "patient_error": 0.7527999999999999,
+            "zero_recall": 0.18186813186813183,
+            "patient_mae": 1.1751999999999998,
+            "patient_cost": 0.7847999999999999,
+            "patient_misses": 4.0,
+            "patient_overcalls": 31.2,
+            "dino_patients": 100.0
+          },
+          "patient": {
+            "patient_error": 0.7656,
+            "zero_recall": 0.17527472527472526,
+            "patient_mae": 1.1784000000000001,
+            "patient_cost": 0.7976,
+            "patient_misses": 4.0,
+            "patient_overcalls": 33.4,
+            "dino_patients": 100.0
+          },
+          "transfer": {
+            "agreement": 0.15360000000000001,
+            "uncertainty_gap": 0.20928485162809043,
+            "brier": 1.2951792146769436,
+            "teacher_zero_correct": 290.6,
+            "both_zero_correct": 18.0,
+            "severe_ece": 0.0875466551245022,
+            "severe_brier": 0.06551549187698458,
+            "zero_retention": 0.06194081211286992
+          },
+          "uniform_cost": 0.7705599999999999
+        },
+        "consensus": {
+          "atto": {
+            "patient_error": 0.8103999999999999,
+            "zero_recall": 0.07142857142857142,
+            "patient_mae": 1.2676,
+            "patient_cost": 0.8423999999999999,
+            "patient_misses": 4.0,
+            "patient_overcalls": 39.8,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.3936,
+            "zero_recall": 0.7983516483516484,
+            "patient_mae": 0.6316,
+            "patient_cost": 0.42879999999999996,
+            "patient_misses": 4.4,
+            "patient_overcalls": 3.0,
+            "dino_patients": 500.0
+          },
+          "direct": {
+            "patient_error": 0.7452,
+            "zero_recall": 0.19285714285714287,
+            "patient_mae": 1.1587999999999998,
+            "patient_cost": 0.7772,
+            "patient_misses": 4.0,
+            "patient_overcalls": 34.6,
+            "dino_patients": 100.0
+          },
+          "patient": {
+            "patient_error": 0.7524,
+            "zero_recall": 0.19395604395604393,
+            "patient_mae": 1.16,
+            "patient_cost": 0.7844,
+            "patient_misses": 4.0,
+            "patient_overcalls": 37.2,
+            "dino_patients": 100.0
+          },
+          "transfer": {
+            "agreement": 0.17240000000000003,
+            "uncertainty_gap": 0.21930968993690597,
+            "brier": 1.2460474574384093,
+            "teacher_zero_correct": 290.6,
+            "both_zero_correct": 23.8,
+            "severe_ece": 0.09275876780490352,
+            "severe_brier": 0.069545875574943,
+            "zero_retention": 0.08189951823812801
+          },
+          "uniform_cost": 0.7596799999999999
+        },
+        "feature": {
+          "atto": {
+            "patient_error": 0.812,
+            "zero_recall": 0.06868131868131869,
+            "patient_mae": 1.2832,
+            "patient_cost": 0.844,
+            "patient_misses": 4.0,
+            "patient_overcalls": 43.8,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.3936,
+            "zero_recall": 0.7983516483516484,
+            "patient_mae": 0.6316,
+            "patient_cost": 0.42879999999999996,
+            "patient_misses": 4.4,
+            "patient_overcalls": 3.0,
+            "dino_patients": 500.0
+          },
+          "direct": {
+            "patient_error": 0.7384000000000001,
+            "zero_recall": 0.19945054945054946,
+            "patient_mae": 1.1632,
+            "patient_cost": 0.7704000000000001,
+            "patient_misses": 4.0,
+            "patient_overcalls": 38.6,
+            "dino_patients": 100.0
+          },
+          "patient": {
+            "patient_error": 0.7460000000000001,
+            "zero_recall": 0.19945054945054946,
+            "patient_mae": 1.1543999999999999,
+            "patient_cost": 0.7780000000000001,
+            "patient_misses": 4.0,
+            "patient_overcalls": 40.2,
+            "dino_patients": 100.0
+          },
+          "transfer": {
+            "agreement": 0.16920000000000002,
+            "uncertainty_gap": 0.22084438009235124,
+            "brier": 1.2413201422967606,
+            "teacher_zero_correct": 290.6,
+            "both_zero_correct": 23.8,
+            "severe_ece": 0.09801296069601376,
+            "severe_brier": 0.07265471423075893,
+            "zero_retention": 0.08189951823812801
+          },
+          "uniform_cost": 0.7609600000000001
+        },
+        "ordinal": {
+          "atto": {
+            "patient_error": 0.8096,
+            "zero_recall": 0.07527472527472527,
+            "patient_mae": 1.2708,
+            "patient_cost": 0.8416,
+            "patient_misses": 4.0,
+            "patient_overcalls": 41.2,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.3936,
+            "zero_recall": 0.7983516483516484,
+            "patient_mae": 0.6316,
+            "patient_cost": 0.42879999999999996,
+            "patient_misses": 4.4,
+            "patient_overcalls": 3.0,
+            "dino_patients": 500.0
+          },
+          "direct": {
+            "patient_error": 0.744,
+            "zero_recall": 0.19835164835164837,
+            "patient_mae": 1.1612,
+            "patient_cost": 0.776,
+            "patient_misses": 4.0,
+            "patient_overcalls": 36.8,
+            "dino_patients": 100.0
+          },
+          "patient": {
+            "patient_error": 0.7516,
+            "zero_recall": 0.19890109890109892,
+            "patient_mae": 1.1608,
+            "patient_cost": 0.7836000000000001,
+            "patient_misses": 4.0,
+            "patient_overcalls": 37.8,
+            "dino_patients": 100.0
+          },
+          "transfer": {
+            "agreement": 0.17440000000000003,
+            "uncertainty_gap": 0.22369390377422907,
+            "brier": 1.2321576049833418,
+            "teacher_zero_correct": 290.6,
+            "both_zero_correct": 25.2,
+            "severe_ece": 0.09619313160319429,
+            "severe_brier": 0.07153613953409313,
+            "zero_retention": 0.08671713695801789
+          },
+          "uniform_cost": 0.7590400000000002
+        },
+        "uncertainty": {
+          "atto": {
+            "patient_error": 0.8099999999999999,
+            "zero_recall": 0.07252747252747253,
+            "patient_mae": 1.2676,
+            "patient_cost": 0.842,
+            "patient_misses": 4.0,
+            "patient_overcalls": 40.8,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.3936,
+            "zero_recall": 0.7983516483516484,
+            "patient_mae": 0.6316,
+            "patient_cost": 0.42879999999999996,
+            "patient_misses": 4.4,
+            "patient_overcalls": 3.0,
+            "dino_patients": 500.0
+          },
+          "direct": {
+            "patient_error": 0.7412000000000001,
+            "zero_recall": 0.19945054945054946,
+            "patient_mae": 1.15,
+            "patient_cost": 0.7732000000000001,
+            "patient_misses": 4.0,
+            "patient_overcalls": 35.2,
+            "dino_patients": 100.0
+          },
+          "patient": {
+            "patient_error": 0.7475999999999999,
+            "zero_recall": 0.19945054945054946,
+            "patient_mae": 1.1524,
+            "patient_cost": 0.7796,
+            "patient_misses": 4.0,
+            "patient_overcalls": 38.0,
+            "dino_patients": 100.0
+          },
+          "transfer": {
+            "agreement": 0.17360000000000003,
+            "uncertainty_gap": 0.22191485255356605,
+            "brier": 1.2335312102269358,
+            "teacher_zero_correct": 290.6,
+            "both_zero_correct": 24.0,
+            "severe_ece": 0.09402756808538815,
+            "severe_brier": 0.06973310072914018,
+            "zero_retention": 0.08258774948382656
+          },
+          "uniform_cost": 0.75936
+        },
+        "combined": {
+          "atto": {
+            "patient_error": 0.812,
+            "zero_recall": 0.07582417582417582,
+            "patient_mae": 1.2832000000000001,
+            "patient_cost": 0.844,
+            "patient_misses": 4.0,
+            "patient_overcalls": 45.8,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.3936,
+            "zero_recall": 0.7983516483516484,
+            "patient_mae": 0.6316,
+            "patient_cost": 0.42879999999999996,
+            "patient_misses": 4.4,
+            "patient_overcalls": 3.0,
+            "dino_patients": 500.0
+          },
+          "direct": {
+            "patient_error": 0.7352000000000001,
+            "zero_recall": 0.20714285714285713,
+            "patient_mae": 1.1580000000000001,
+            "patient_cost": 0.7672000000000001,
+            "patient_misses": 4.0,
+            "patient_overcalls": 41.8,
+            "dino_patients": 100.0
+          },
+          "patient": {
+            "patient_error": 0.744,
+            "zero_recall": 0.20494505494505494,
+            "patient_mae": 1.1556,
+            "patient_cost": 0.776,
+            "patient_misses": 4.0,
+            "patient_overcalls": 43.2,
+            "dino_patients": 100.0
+          },
+          "transfer": {
+            "agreement": 0.17519999999999997,
+            "uncertainty_gap": 0.22926786074770383,
+            "brier": 1.2138459187737138,
+            "teacher_zero_correct": 290.6,
+            "both_zero_correct": 25.8,
+            "severe_ece": 0.10462439487516866,
+            "severe_brier": 0.07642703302897733,
+            "zero_retention": 0.08878183069511356
+          },
+          "uniform_cost": 0.7609600000000001
+        },
+        "fixed": {
+          "atto": {
+            "patient_error": 0.8108000000000001,
+            "zero_recall": 0.07582417582417582,
+            "patient_mae": 1.2736,
+            "patient_cost": 0.8427999999999999,
+            "patient_misses": 4.0,
+            "patient_overcalls": 39.4,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.3936,
+            "zero_recall": 0.7983516483516484,
+            "patient_mae": 0.6316,
+            "patient_cost": 0.42879999999999996,
+            "patient_misses": 4.4,
+            "patient_overcalls": 3.0,
+            "dino_patients": 500.0
+          },
+          "direct": {
+            "patient_error": 0.736,
+            "zero_recall": 0.20384615384615387,
+            "patient_mae": 1.15,
+            "patient_cost": 0.768,
+            "patient_misses": 4.0,
+            "patient_overcalls": 33.4,
+            "dino_patients": 100.0
+          },
+          "patient": {
+            "patient_error": 0.744,
+            "zero_recall": 0.2010989010989011,
+            "patient_mae": 1.1428,
+            "patient_cost": 0.776,
+            "patient_misses": 4.0,
+            "patient_overcalls": 35.0,
+            "dino_patients": 100.0
+          },
+          "transfer": {
+            "agreement": 0.18119999999999997,
+            "uncertainty_gap": 0.22754391688700962,
+            "brier": 1.21617007162563,
+            "teacher_zero_correct": 290.6,
+            "both_zero_correct": 26.0,
+            "severe_ece": 0.08945938522497746,
+            "severe_brier": 0.06592041974834462,
+            "zero_retention": 0.08947006194081211
+          },
+          "uniform_cost": 0.76
+        },
+        "overcall": {
+          "atto": {
+            "patient_error": 0.812,
+            "zero_recall": 0.07582417582417582,
+            "patient_mae": 1.2784,
+            "patient_cost": 0.844,
+            "patient_misses": 4.0,
+            "patient_overcalls": 42.4,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.3936,
+            "zero_recall": 0.7983516483516484,
+            "patient_mae": 0.6316,
+            "patient_cost": 0.42879999999999996,
+            "patient_misses": 4.4,
+            "patient_overcalls": 3.0,
+            "dino_patients": 500.0
+          },
+          "direct": {
+            "patient_error": 0.7372,
+            "zero_recall": 0.20549450549450549,
+            "patient_mae": 1.1556,
+            "patient_cost": 0.7692,
+            "patient_misses": 4.0,
+            "patient_overcalls": 38.2,
+            "dino_patients": 100.0
+          },
+          "patient": {
+            "patient_error": 0.7436,
+            "zero_recall": 0.2043956043956044,
+            "patient_mae": 1.1484,
+            "patient_cost": 0.7756000000000001,
+            "patient_misses": 4.0,
+            "patient_overcalls": 39.4,
+            "dino_patients": 100.0
+          },
+          "transfer": {
+            "agreement": 0.1788,
+            "uncertainty_gap": 0.22811695240266,
+            "brier": 1.2157902676685846,
+            "teacher_zero_correct": 290.6,
+            "both_zero_correct": 26.0,
+            "severe_ece": 0.09696721008438469,
+            "severe_brier": 0.07133416731241624,
+            "zero_retention": 0.08947006194081211
+          },
+          "uniform_cost": 0.7609600000000001
+        },
+        "joint": {
+          "atto": {
+            "patient_error": 0.8124,
+            "zero_recall": 0.07527472527472527,
+            "patient_mae": 1.2788,
+            "patient_cost": 0.8444,
+            "patient_misses": 4.0,
+            "patient_overcalls": 42.0,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.3936,
+            "zero_recall": 0.7983516483516484,
+            "patient_mae": 0.6316,
+            "patient_cost": 0.42879999999999996,
+            "patient_misses": 4.4,
+            "patient_overcalls": 3.0,
+            "dino_patients": 500.0
+          },
+          "direct": {
+            "patient_error": 0.7376000000000001,
+            "zero_recall": 0.20494505494505494,
+            "patient_mae": 1.158,
+            "patient_cost": 0.7696000000000002,
+            "patient_misses": 4.0,
+            "patient_overcalls": 37.8,
+            "dino_patients": 100.0
+          },
+          "patient": {
+            "patient_error": 0.7455999999999999,
+            "zero_recall": 0.2021978021978022,
+            "patient_mae": 1.1523999999999999,
+            "patient_cost": 0.7776,
+            "patient_misses": 4.0,
+            "patient_overcalls": 39.2,
+            "dino_patients": 100.0
+          },
+          "transfer": {
+            "agreement": 0.17759999999999998,
+            "uncertainty_gap": 0.22826591030265164,
+            "brier": 1.2157851115152387,
+            "teacher_zero_correct": 290.6,
+            "both_zero_correct": 25.8,
+            "severe_ece": 0.09622485675440781,
+            "severe_brier": 0.07086264768670264,
+            "zero_retention": 0.08878183069511356
+          },
+          "uniform_cost": 0.7612800000000002
+        },
+        "tight": {
+          "atto": {
+            "patient_error": 0.812,
+            "zero_recall": 0.07472527472527472,
+            "patient_mae": 1.2788,
+            "patient_cost": 0.844,
+            "patient_misses": 4.0,
+            "patient_overcalls": 39.2,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.3936,
+            "zero_recall": 0.7983516483516484,
+            "patient_mae": 0.6316,
+            "patient_cost": 0.42879999999999996,
+            "patient_misses": 4.4,
+            "patient_overcalls": 3.0,
+            "dino_patients": 500.0
+          },
+          "direct": {
+            "patient_error": 0.74,
+            "zero_recall": 0.19945054945054944,
+            "patient_mae": 1.1591999999999998,
+            "patient_cost": 0.772,
+            "patient_misses": 4.0,
+            "patient_overcalls": 33.4,
+            "dino_patients": 100.0
+          },
+          "patient": {
+            "patient_error": 0.7491999999999999,
+            "zero_recall": 0.19615384615384615,
+            "patient_mae": 1.1528,
+            "patient_cost": 0.7811999999999999,
+            "patient_misses": 4.0,
+            "patient_overcalls": 35.0,
+            "dino_patients": 100.0
+          },
+          "transfer": {
+            "agreement": 0.17959999999999998,
+            "uncertainty_gap": 0.22755668676992694,
+            "brier": 1.2176283261653034,
+            "teacher_zero_correct": 290.6,
+            "both_zero_correct": 25.6,
+            "severe_ece": 0.08963275677966118,
+            "severe_brier": 0.06616399657885312,
+            "zero_retention": 0.088093599449415
+          },
+          "uniform_cost": 0.7609600000000001
+        },
+        "brier": {
+          "atto": {
+            "patient_error": 0.8104000000000001,
+            "zero_recall": 0.07802197802197802,
+            "patient_mae": 1.2812000000000001,
+            "patient_cost": 0.8423999999999999,
+            "patient_misses": 4.0,
+            "patient_overcalls": 44.2,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.3936,
+            "zero_recall": 0.7983516483516484,
+            "patient_mae": 0.6316,
+            "patient_cost": 0.42879999999999996,
+            "patient_misses": 4.4,
+            "patient_overcalls": 3.0,
+            "dino_patients": 500.0
+          },
+          "direct": {
+            "patient_error": 0.738,
+            "zero_recall": 0.20549450549450549,
+            "patient_mae": 1.1632,
+            "patient_cost": 0.77,
+            "patient_misses": 4.0,
+            "patient_overcalls": 40.8,
+            "dino_patients": 100.0
+          },
+          "patient": {
+            "patient_error": 0.7468,
+            "zero_recall": 0.20274725274725275,
+            "patient_mae": 1.1583999999999999,
+            "patient_cost": 0.7788,
+            "patient_misses": 4.0,
+            "patient_overcalls": 41.6,
+            "dino_patients": 100.0
+          },
+          "transfer": {
+            "agreement": 0.17919999999999997,
+            "uncertainty_gap": 0.23146611368210085,
+            "brier": 1.2105653165375057,
+            "teacher_zero_correct": 290.6,
+            "both_zero_correct": 26.6,
+            "severe_ece": 0.10276770170793026,
+            "severe_brier": 0.07383441410132505,
+            "zero_retention": 0.09153475567790778
+          },
+          "uniform_cost": 0.7596799999999999
+        }
+      },
+      "joint_minus_combined": {
+        "atto": {
+          "zero_recall": {
+            "delta": -0.0005494505494505495,
+            "per_seed": [
+              0.0,
+              -0.0027472527472527475,
+              -0.0027472527472527475,
+              0.0,
+              0.0027472527472527475
+            ],
+            "ci95": [
+              -0.002197802197802198,
+              0.001098901098901099
+            ],
+            "draws": 2000
+          },
+          "patient_error": {
+            "delta": 0.0004,
+            "per_seed": [
+              0.002,
+              0.0,
+              0.006,
+              -0.004,
+              -0.002
+            ],
+            "ci95": [
+              -0.002,
+              0.0028
+            ],
+            "draws": 2000
+          },
+          "patient_cost": {
+            "delta": 0.0004,
+            "per_seed": [
+              0.002,
+              0.0,
+              0.006,
+              -0.004,
+              -0.002
+            ],
+            "ci95": [
+              -0.002,
+              0.0028
+            ],
+            "draws": 2000
+          },
+          "severe_miss_rate": {
+            "delta": 0.0,
+            "per_seed": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "draws": 2000
+          },
+          "overcall_rate": {
+            "delta": -0.007707910750507099,
+            "per_seed": [
+              -0.004056795131845842,
+              -0.004056795131845842,
+              -0.002028397565922921,
+              -0.008113590263691683,
+              -0.02028397565922921
+            ],
+            "ci95": [
+              -0.011359026369168362,
+              -0.004462474645030425
+            ],
+            "draws": 2000
+          }
+        },
+        "patient": {
+          "zero_recall": {
+            "delta": -0.002747252747252743,
+            "per_seed": [
+              0.0,
+              -0.00824175824175824,
+              -0.0027472527472527375,
+              -0.0027472527472527375,
+              0.0
+            ],
+            "ci95": [
+              -0.008791208791208788,
+              0.00219780219780219
+            ],
+            "draws": 2000
+          },
+          "patient_error": {
+            "delta": 0.0016000000000000014,
+            "per_seed": [
+              0.0,
+              0.006000000000000005,
+              0.006000000000000005,
+              0.0020000000000000018,
+              -0.006000000000000005
+            ],
+            "ci95": [
+              -0.0044000000000000705,
+              0.0068100000000001866
+            ],
+            "draws": 2000
+          },
+          "patient_cost": {
+            "delta": 0.0016000000000000014,
+            "per_seed": [
+              0.0,
+              0.006000000000000005,
+              0.006000000000000005,
+              0.0020000000000000018,
+              -0.006000000000000005
+            ],
+            "ci95": [
+              -0.0043999999999999595,
+              0.007199999999999984
+            ],
+            "draws": 2000
+          },
+          "severe_miss_rate": {
+            "delta": 0.0,
+            "per_seed": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "draws": 2000
+          },
+          "overcall_rate": {
+            "delta": -0.008113590263691683,
+            "per_seed": [
+              -0.006085192697768763,
+              -0.004056795131845842,
+              -0.002028397565922921,
+              -0.008113590263691683,
+              -0.02028397565922921
+            ],
+            "ci95": [
+              -0.01257606490872211,
+              -0.005273833671399594
+            ],
+            "draws": 2000
+          }
+        }
+      },
+      "checks": {
+        "fewer_overcalls": true,
+        "miss_limit": true,
+        "passes": true
+      }
+    },
+    "tianjin_strict": {
+      "sample": {
+        "patients": 108,
+        "patient_grades": [
+          87,
+          6,
+          14,
+          1,
+          0
+        ],
+        "eye_grades": [
+          184,
+          7,
+          23,
+          2,
+          0
+        ],
+        "discordant": 11
+      },
+      "budget": 22,
+      "outcomes": {
+        "original": {
+          "atto": {
+            "patient_error": 0.8592592592592594,
+            "zero_recall": 0.05057471264367817,
+            "patient_mae": 1.4703703703703703,
+            "patient_cost": 0.8592592592592594,
+            "patient_misses": 0.0,
+            "patient_overcalls": 9.6,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.4925925925925926,
+            "zero_recall": 0.5954022988505747,
+            "patient_mae": 0.8574074074074074,
+            "patient_cost": 0.5,
+            "patient_misses": 0.2,
+            "patient_overcalls": 0.8,
+            "dino_patients": 108.0
+          },
+          "direct": {
+            "patient_error": 0.8314814814814815,
+            "zero_recall": 0.09655172413793103,
+            "patient_mae": 1.4351851851851851,
+            "patient_cost": 0.8314814814814815,
+            "patient_misses": 0.0,
+            "patient_overcalls": 9.0,
+            "dino_patients": 22.0
+          },
+          "patient": {
+            "patient_error": 0.8222222222222222,
+            "zero_recall": 0.10574712643678161,
+            "patient_mae": 1.4074074074074074,
+            "patient_cost": 0.8222222222222222,
+            "patient_misses": 0.0,
+            "patient_overcalls": 9.4,
+            "dino_patients": 22.0
+          },
+          "transfer": {
+            "agreement": 0.2907407407407407,
+            "uncertainty_gap": 0.18850843232760758,
+            "brier": 1.455419810023469,
+            "teacher_zero_correct": 51.8,
+            "both_zero_correct": 2.6,
+            "severe_ece": 0.11660694693832312,
+            "severe_brier": 0.0746387508470858,
+            "zero_retention": 0.0501930501930502
+          },
+          "uniform_cost": 0.7860768175582992
+        },
+        "geometry": {
+          "atto": {
+            "patient_error": 0.8870370370370371,
+            "zero_recall": 0.016091954022988506,
+            "patient_mae": 1.6185185185185187,
+            "patient_cost": 0.8870370370370371,
+            "patient_misses": 0.0,
+            "patient_overcalls": 14.6,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.6444444444444444,
+            "zero_recall": 0.3701149425287356,
+            "patient_mae": 1.1074074074074074,
+            "patient_cost": 0.6592592592592592,
+            "patient_misses": 0.4,
+            "patient_overcalls": 0.6,
+            "dino_patients": 108.0
+          },
+          "direct": {
+            "patient_error": 0.8648148148148149,
+            "zero_recall": 0.05747126436781609,
+            "patient_mae": 1.5777777777777777,
+            "patient_cost": 0.8648148148148149,
+            "patient_misses": 0.0,
+            "patient_overcalls": 14.2,
+            "dino_patients": 22.0
+          },
+          "patient": {
+            "patient_error": 0.8666666666666668,
+            "zero_recall": 0.045977011494252866,
+            "patient_mae": 1.587037037037037,
+            "patient_cost": 0.8666666666666668,
+            "patient_misses": 0.0,
+            "patient_overcalls": 14.4,
+            "dino_patients": 22.0
+          },
+          "transfer": {
+            "agreement": 0.40370370370370373,
+            "uncertainty_gap": 0.18933585014193194,
+            "brier": 1.5227515111773986,
+            "teacher_zero_correct": 32.2,
+            "both_zero_correct": 1.0,
+            "severe_ece": 0.16736284142870317,
+            "severe_brier": 0.10745593802565825,
+            "zero_retention": 0.03105590062111801
+          },
+          "uniform_cost": 0.8406378600823046
+        },
+        "interpolation": {
+          "atto": {
+            "patient_error": 0.8462962962962963,
+            "zero_recall": 0.06896551724137931,
+            "patient_mae": 1.4074074074074072,
+            "patient_cost": 0.8462962962962963,
+            "patient_misses": 0.0,
+            "patient_overcalls": 9.0,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.48703703703703705,
+            "zero_recall": 0.6091954022988506,
+            "patient_mae": 0.8388888888888889,
+            "patient_cost": 0.49444444444444446,
+            "patient_misses": 0.2,
+            "patient_overcalls": 0.4,
+            "dino_patients": 108.0
+          },
+          "direct": {
+            "patient_error": 0.8166666666666668,
+            "zero_recall": 0.12413793103448276,
+            "patient_mae": 1.3796296296296295,
+            "patient_cost": 0.8166666666666668,
+            "patient_misses": 0.0,
+            "patient_overcalls": 8.2,
+            "dino_patients": 22.0
+          },
+          "patient": {
+            "patient_error": 0.812962962962963,
+            "zero_recall": 0.12873563218390807,
+            "patient_mae": 1.3611111111111112,
+            "patient_cost": 0.812962962962963,
+            "patient_misses": 0.0,
+            "patient_overcalls": 8.6,
+            "dino_patients": 22.0
+          },
+          "transfer": {
+            "agreement": 0.2925925925925926,
+            "uncertainty_gap": 0.1832860133056519,
+            "brier": 1.4354752866792722,
+            "teacher_zero_correct": 53.0,
+            "both_zero_correct": 4.4,
+            "severe_ece": 0.10548478700650646,
+            "severe_brier": 0.06595858550243747,
+            "zero_retention": 0.08301886792452831
+          },
+          "uniform_cost": 0.7746227709190673
+        },
+        "consistent": {
+          "atto": {
+            "patient_error": 0.8814814814814813,
+            "zero_recall": 0.025287356321839084,
+            "patient_mae": 1.4759259259259259,
+            "patient_cost": 0.8814814814814813,
+            "patient_misses": 0.0,
+            "patient_overcalls": 11.0,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.5351851851851852,
+            "zero_recall": 0.5402298850574713,
+            "patient_mae": 0.9185185185185185,
+            "patient_cost": 0.5351851851851852,
+            "patient_misses": 0.0,
+            "patient_overcalls": 1.0,
+            "dino_patients": 108.0
+          },
+          "direct": {
+            "patient_error": 0.85,
+            "zero_recall": 0.08045977011494253,
+            "patient_mae": 1.4148148148148147,
+            "patient_cost": 0.85,
+            "patient_misses": 0.0,
+            "patient_overcalls": 9.4,
+            "dino_patients": 22.0
+          },
+          "patient": {
+            "patient_error": 0.8537037037037039,
+            "zero_recall": 0.07816091954022988,
+            "patient_mae": 1.4296296296296296,
+            "patient_cost": 0.8537037037037039,
+            "patient_misses": 0.0,
+            "patient_overcalls": 11.0,
+            "dino_patients": 22.0
+          },
+          "transfer": {
+            "agreement": 0.3074074074074074,
+            "uncertainty_gap": 0.1965012539977191,
+            "brier": 1.474909980624711,
+            "teacher_zero_correct": 47.0,
+            "both_zero_correct": 1.8,
+            "severe_ece": 0.12613723301163768,
+            "severe_brier": 0.07214732658952801,
+            "zero_retention": 0.03829787234042553
+          },
+          "uniform_cost": 0.8109396433470506
+        },
+        "specific": {
+          "atto": {
+            "patient_error": 0.8814814814814815,
+            "zero_recall": 0.022988505747126436,
+            "patient_mae": 1.4722222222222223,
+            "patient_cost": 0.8814814814814815,
+            "patient_misses": 0.0,
+            "patient_overcalls": 10.2,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.44444444444444436,
+            "zero_recall": 0.6735632183908046,
+            "patient_mae": 0.75,
+            "patient_cost": 0.45185185185185184,
+            "patient_misses": 0.2,
+            "patient_overcalls": 1.4,
+            "dino_patients": 108.0
+          },
+          "direct": {
+            "patient_error": 0.8148148148148149,
+            "zero_recall": 0.11724137931034481,
+            "patient_mae": 1.3574074074074074,
+            "patient_cost": 0.8148148148148149,
+            "patient_misses": 0.0,
+            "patient_overcalls": 9.2,
+            "dino_patients": 22.0
+          },
+          "patient": {
+            "patient_error": 0.8296296296296296,
+            "zero_recall": 0.10344827586206895,
+            "patient_mae": 1.3907407407407408,
+            "patient_cost": 0.8296296296296296,
+            "patient_misses": 0.0,
+            "patient_overcalls": 10.8,
+            "dino_patients": 22.0
+          },
+          "transfer": {
+            "agreement": 0.22592592592592592,
+            "uncertainty_gap": 0.1855722912903636,
+            "brier": 1.4890226659801893,
+            "teacher_zero_correct": 58.6,
+            "both_zero_correct": 1.8,
+            "severe_ece": 0.12478321660852336,
+            "severe_brier": 0.06852289198537281,
+            "zero_retention": 0.030716723549488054
+          },
+          "uniform_cost": 0.7939643347050754
+        },
+        "hard_ordinal": {
+          "atto": {
+            "patient_error": 0.8814814814814815,
+            "zero_recall": 0.01839080459770115,
+            "patient_mae": 1.487037037037037,
+            "patient_cost": 0.8814814814814815,
+            "patient_misses": 0.0,
+            "patient_overcalls": 9.0,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.44444444444444436,
+            "zero_recall": 0.6735632183908046,
+            "patient_mae": 0.75,
+            "patient_cost": 0.45185185185185184,
+            "patient_misses": 0.2,
+            "patient_overcalls": 1.4,
+            "dino_patients": 108.0
+          },
+          "direct": {
+            "patient_error": 0.8166666666666668,
+            "zero_recall": 0.11264367816091954,
+            "patient_mae": 1.374074074074074,
+            "patient_cost": 0.8166666666666668,
+            "patient_misses": 0.0,
+            "patient_overcalls": 9.2,
+            "dino_patients": 22.0
+          },
+          "patient": {
+            "patient_error": 0.825925925925926,
+            "zero_recall": 0.10344827586206895,
+            "patient_mae": 1.3907407407407406,
+            "patient_cost": 0.825925925925926,
+            "patient_misses": 0.0,
+            "patient_overcalls": 9.4,
+            "dino_patients": 22.0
+          },
+          "transfer": {
+            "agreement": 0.21666666666666665,
+            "uncertainty_gap": 0.1914964429801455,
+            "brier": 1.4781912353510325,
+            "teacher_zero_correct": 58.6,
+            "both_zero_correct": 1.4,
+            "severe_ece": 0.11608372956180309,
+            "severe_brier": 0.061370405478913995,
+            "zero_retention": 0.02389078498293515
+          },
+          "uniform_cost": 0.7939643347050754
+        },
+        "clean_soft": {
+          "atto": {
+            "patient_error": 0.8481481481481481,
+            "zero_recall": 0.06666666666666667,
+            "patient_mae": 1.5148148148148148,
+            "patient_cost": 0.8481481481481481,
+            "patient_misses": 0.0,
+            "patient_overcalls": 15.6,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.44444444444444436,
+            "zero_recall": 0.6735632183908046,
+            "patient_mae": 0.75,
+            "patient_cost": 0.45185185185185184,
+            "patient_misses": 0.2,
+            "patient_overcalls": 1.4,
+            "dino_patients": 108.0
+          },
+          "direct": {
+            "patient_error": 0.7907407407407407,
+            "zero_recall": 0.1632183908045977,
+            "patient_mae": 1.4166666666666665,
+            "patient_cost": 0.7907407407407407,
+            "patient_misses": 0.0,
+            "patient_overcalls": 15.2,
+            "dino_patients": 22.0
+          },
+          "patient": {
+            "patient_error": 0.812962962962963,
+            "zero_recall": 0.1471264367816092,
+            "patient_mae": 1.4500000000000002,
+            "patient_cost": 0.812962962962963,
+            "patient_misses": 0.0,
+            "patient_overcalls": 15.8,
+            "dino_patients": 22.0
+          },
+          "transfer": {
+            "agreement": 0.22777777777777777,
+            "uncertainty_gap": 0.22662771881249122,
+            "brier": 1.3280362115029398,
+            "teacher_zero_correct": 58.6,
+            "both_zero_correct": 5.4,
+            "severe_ece": 0.17111973935477148,
+            "severe_brier": 0.10603191266767446,
+            "zero_retention": 0.09215017064846416
+          },
+          "uniform_cost": 0.7674211248285322
+        },
+        "consensus": {
+          "atto": {
+            "patient_error": 0.8314814814814815,
+            "zero_recall": 0.0896551724137931,
+            "patient_mae": 1.498148148148148,
+            "patient_cost": 0.8314814814814815,
+            "patient_misses": 0.0,
+            "patient_overcalls": 16.4,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.44444444444444436,
+            "zero_recall": 0.6735632183908046,
+            "patient_mae": 0.75,
+            "patient_cost": 0.45185185185185184,
+            "patient_misses": 0.2,
+            "patient_overcalls": 1.4,
+            "dino_patients": 108.0
+          },
+          "direct": {
+            "patient_error": 0.7814814814814814,
+            "zero_recall": 0.1793103448275862,
+            "patient_mae": 1.4055555555555554,
+            "patient_cost": 0.7814814814814814,
+            "patient_misses": 0.0,
+            "patient_overcalls": 16.2,
+            "dino_patients": 22.0
+          },
+          "patient": {
+            "patient_error": 0.7962962962962963,
+            "zero_recall": 0.17701149425287357,
+            "patient_mae": 1.4333333333333333,
+            "patient_cost": 0.7962962962962963,
+            "patient_misses": 0.0,
+            "patient_overcalls": 17.0,
+            "dino_patients": 22.0
+          },
+          "transfer": {
+            "agreement": 0.23703703703703702,
+            "uncertainty_gap": 0.22896881294863217,
+            "brier": 1.293299322994299,
+            "teacher_zero_correct": 58.6,
+            "both_zero_correct": 7.2,
+            "severe_ece": 0.1805214045193922,
+            "severe_brier": 0.1156116496004822,
+            "zero_retention": 0.12286689419795221
+          },
+          "uniform_cost": 0.7541495198902606
+        },
+        "feature": {
+          "atto": {
+            "patient_error": 0.8333333333333334,
+            "zero_recall": 0.0896551724137931,
+            "patient_mae": 1.5037037037037038,
+            "patient_cost": 0.8333333333333334,
+            "patient_misses": 0.0,
+            "patient_overcalls": 17.6,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.44444444444444436,
+            "zero_recall": 0.6735632183908046,
+            "patient_mae": 0.75,
+            "patient_cost": 0.45185185185185184,
+            "patient_misses": 0.2,
+            "patient_overcalls": 1.4,
+            "dino_patients": 108.0
+          },
+          "direct": {
+            "patient_error": 0.7759259259259259,
+            "zero_recall": 0.18390804597701152,
+            "patient_mae": 1.3981481481481481,
+            "patient_cost": 0.7759259259259259,
+            "patient_misses": 0.0,
+            "patient_overcalls": 17.2,
+            "dino_patients": 22.0
+          },
+          "patient": {
+            "patient_error": 0.788888888888889,
+            "zero_recall": 0.17701149425287357,
+            "patient_mae": 1.4148148148148147,
+            "patient_cost": 0.788888888888889,
+            "patient_misses": 0.0,
+            "patient_overcalls": 17.8,
+            "dino_patients": 22.0
+          },
+          "transfer": {
+            "agreement": 0.23333333333333334,
+            "uncertainty_gap": 0.2295651193618669,
+            "brier": 1.2929767708064839,
+            "teacher_zero_correct": 58.6,
+            "both_zero_correct": 7.0,
+            "severe_ece": 0.18584351197385757,
+            "severe_brier": 0.11890437440310278,
+            "zero_retention": 0.11945392491467577
+          },
+          "uniform_cost": 0.7556241426611797
+        },
+        "ordinal": {
+          "atto": {
+            "patient_error": 0.8314814814814815,
+            "zero_recall": 0.09425287356321839,
+            "patient_mae": 1.5055555555555558,
+            "patient_cost": 0.8314814814814815,
+            "patient_misses": 0.0,
+            "patient_overcalls": 16.8,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.44444444444444436,
+            "zero_recall": 0.6735632183908046,
+            "patient_mae": 0.75,
+            "patient_cost": 0.45185185185185184,
+            "patient_misses": 0.2,
+            "patient_overcalls": 1.4,
+            "dino_patients": 108.0
+          },
+          "direct": {
+            "patient_error": 0.7777777777777779,
+            "zero_recall": 0.18850574712643678,
+            "patient_mae": 1.4055555555555554,
+            "patient_cost": 0.7777777777777779,
+            "patient_misses": 0.0,
+            "patient_overcalls": 16.2,
+            "dino_patients": 22.0
+          },
+          "patient": {
+            "patient_error": 0.7907407407407409,
+            "zero_recall": 0.18390804597701152,
+            "patient_mae": 1.4296296296296296,
+            "patient_cost": 0.7907407407407409,
+            "patient_misses": 0.0,
+            "patient_overcalls": 17.2,
+            "dino_patients": 22.0
+          },
+          "transfer": {
+            "agreement": 0.24074074074074076,
+            "uncertainty_gap": 0.23346629426026672,
+            "brier": 1.2809614840111172,
+            "teacher_zero_correct": 58.6,
+            "both_zero_correct": 7.6,
+            "severe_ece": 0.18646779646426156,
+            "severe_brier": 0.11975724703854038,
+            "zero_retention": 0.1296928327645051
+          },
+          "uniform_cost": 0.7541495198902606
+        },
+        "uncertainty": {
+          "atto": {
+            "patient_error": 0.8351851851851851,
+            "zero_recall": 0.08505747126436783,
+            "patient_mae": 1.4944444444444442,
+            "patient_cost": 0.8351851851851851,
+            "patient_misses": 0.0,
+            "patient_overcalls": 16.0,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.44444444444444436,
+            "zero_recall": 0.6735632183908046,
+            "patient_mae": 0.75,
+            "patient_cost": 0.45185185185185184,
+            "patient_misses": 0.2,
+            "patient_overcalls": 1.4,
+            "dino_patients": 108.0
+          },
+          "direct": {
+            "patient_error": 0.7759259259259259,
+            "zero_recall": 0.18620689655172415,
+            "patient_mae": 1.3907407407407406,
+            "patient_cost": 0.7759259259259259,
+            "patient_misses": 0.0,
+            "patient_overcalls": 16.0,
+            "dino_patients": 22.0
+          },
+          "patient": {
+            "patient_error": 0.787037037037037,
+            "zero_recall": 0.1839080459770115,
+            "patient_mae": 1.4092592592592592,
+            "patient_cost": 0.787037037037037,
+            "patient_misses": 0.0,
+            "patient_overcalls": 16.6,
+            "dino_patients": 22.0
+          },
+          "transfer": {
+            "agreement": 0.23703703703703702,
+            "uncertainty_gap": 0.22989439056547853,
+            "brier": 1.2818973293955787,
+            "teacher_zero_correct": 58.6,
+            "both_zero_correct": 6.6,
+            "severe_ece": 0.1814053303728192,
+            "severe_brier": 0.11544199645669435,
+            "zero_retention": 0.11262798634812286
+          },
+          "uniform_cost": 0.7570987654320986
+        },
+        "combined": {
+          "atto": {
+            "patient_error": 0.8296296296296297,
+            "zero_recall": 0.0896551724137931,
+            "patient_mae": 1.5148148148148148,
+            "patient_cost": 0.8296296296296297,
+            "patient_misses": 0.0,
+            "patient_overcalls": 18.2,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.44444444444444436,
+            "zero_recall": 0.6735632183908046,
+            "patient_mae": 0.75,
+            "patient_cost": 0.45185185185185184,
+            "patient_misses": 0.2,
+            "patient_overcalls": 1.4,
+            "dino_patients": 108.0
+          },
+          "direct": {
+            "patient_error": 0.774074074074074,
+            "zero_recall": 0.1885057471264368,
+            "patient_mae": 1.4111111111111112,
+            "patient_cost": 0.774074074074074,
+            "patient_misses": 0.0,
+            "patient_overcalls": 17.8,
+            "dino_patients": 22.0
+          },
+          "patient": {
+            "patient_error": 0.788888888888889,
+            "zero_recall": 0.17471264367816092,
+            "patient_mae": 1.4314814814814814,
+            "patient_cost": 0.788888888888889,
+            "patient_misses": 0.0,
+            "patient_overcalls": 18.4,
+            "dino_patients": 22.0
+          },
+          "transfer": {
+            "agreement": 0.22962962962962963,
+            "uncertainty_gap": 0.23528654966912596,
+            "brier": 1.2697827300884388,
+            "teacher_zero_correct": 58.6,
+            "both_zero_correct": 7.0,
+            "severe_ece": 0.19608856714526363,
+            "severe_brier": 0.12636634594926088,
+            "zero_retention": 0.11945392491467577
+          },
+          "uniform_cost": 0.7526748971193415
+        },
+        "fixed": {
+          "atto": {
+            "patient_error": 0.8333333333333334,
+            "zero_recall": 0.08505747126436783,
+            "patient_mae": 1.5,
+            "patient_cost": 0.8333333333333334,
+            "patient_misses": 0.0,
+            "patient_overcalls": 15.4,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.44444444444444436,
+            "zero_recall": 0.6735632183908046,
+            "patient_mae": 0.75,
+            "patient_cost": 0.45185185185185184,
+            "patient_misses": 0.2,
+            "patient_overcalls": 1.4,
+            "dino_patients": 108.0
+          },
+          "direct": {
+            "patient_error": 0.7796296296296296,
+            "zero_recall": 0.1793103448275862,
+            "patient_mae": 1.4,
+            "patient_cost": 0.7796296296296296,
+            "patient_misses": 0.0,
+            "patient_overcalls": 15.2,
+            "dino_patients": 22.0
+          },
+          "patient": {
+            "patient_error": 0.7962962962962964,
+            "zero_recall": 0.17011494252873566,
+            "patient_mae": 1.4314814814814816,
+            "patient_cost": 0.7962962962962964,
+            "patient_misses": 0.0,
+            "patient_overcalls": 15.8,
+            "dino_patients": 22.0
+          },
+          "transfer": {
+            "agreement": 0.24074074074074076,
+            "uncertainty_gap": 0.23184672202476744,
+            "brier": 1.2761639311737454,
+            "teacher_zero_correct": 58.6,
+            "both_zero_correct": 6.6,
+            "severe_ece": 0.16420391776532123,
+            "severe_brier": 0.10072583656186573,
+            "zero_retention": 0.11262798634812286
+          },
+          "uniform_cost": 0.7556241426611797
+        },
+        "overcall": {
+          "atto": {
+            "patient_error": 0.8314814814814815,
+            "zero_recall": 0.08735632183908046,
+            "patient_mae": 1.5055555555555558,
+            "patient_cost": 0.8314814814814815,
+            "patient_misses": 0.0,
+            "patient_overcalls": 16.8,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.44444444444444436,
+            "zero_recall": 0.6735632183908046,
+            "patient_mae": 0.75,
+            "patient_cost": 0.45185185185185184,
+            "patient_misses": 0.2,
+            "patient_overcalls": 1.4,
+            "dino_patients": 108.0
+          },
+          "direct": {
+            "patient_error": 0.7777777777777778,
+            "zero_recall": 0.1839080459770115,
+            "patient_mae": 1.4055555555555557,
+            "patient_cost": 0.7777777777777778,
+            "patient_misses": 0.0,
+            "patient_overcalls": 16.6,
+            "dino_patients": 22.0
+          },
+          "patient": {
+            "patient_error": 0.788888888888889,
+            "zero_recall": 0.17701149425287355,
+            "patient_mae": 1.422222222222222,
+            "patient_cost": 0.788888888888889,
+            "patient_misses": 0.0,
+            "patient_overcalls": 17.0,
+            "dino_patients": 22.0
+          },
+          "transfer": {
+            "agreement": 0.23518518518518516,
+            "uncertainty_gap": 0.23306100949535385,
+            "brier": 1.2727600495374929,
+            "teacher_zero_correct": 58.6,
+            "both_zero_correct": 6.8,
+            "severe_ece": 0.18163320591547766,
+            "severe_brier": 0.114931079351502,
+            "zero_retention": 0.11604095563139931
+          },
+          "uniform_cost": 0.7541495198902606
+        },
+        "joint": {
+          "atto": {
+            "patient_error": 0.8296296296296296,
+            "zero_recall": 0.0896551724137931,
+            "patient_mae": 1.501851851851852,
+            "patient_cost": 0.8296296296296296,
+            "patient_misses": 0.0,
+            "patient_overcalls": 16.6,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.44444444444444436,
+            "zero_recall": 0.6735632183908046,
+            "patient_mae": 0.75,
+            "patient_cost": 0.45185185185185184,
+            "patient_misses": 0.2,
+            "patient_overcalls": 1.4,
+            "dino_patients": 108.0
+          },
+          "direct": {
+            "patient_error": 0.7777777777777778,
+            "zero_recall": 0.18160919540229886,
+            "patient_mae": 1.4074074074074074,
+            "patient_cost": 0.7777777777777778,
+            "patient_misses": 0.0,
+            "patient_overcalls": 16.4,
+            "dino_patients": 22.0
+          },
+          "patient": {
+            "patient_error": 0.788888888888889,
+            "zero_recall": 0.17701149425287355,
+            "patient_mae": 1.424074074074074,
+            "patient_cost": 0.788888888888889,
+            "patient_misses": 0.0,
+            "patient_overcalls": 17.0,
+            "dino_patients": 22.0
+          },
+          "transfer": {
+            "agreement": 0.23703703703703702,
+            "uncertainty_gap": 0.23326229904697052,
+            "brier": 1.2730658581771723,
+            "teacher_zero_correct": 58.6,
+            "both_zero_correct": 7.0,
+            "severe_ece": 0.18015696718168872,
+            "severe_brier": 0.11383216591842733,
+            "zero_retention": 0.11945392491467577
+          },
+          "uniform_cost": 0.7526748971193415
+        },
+        "tight": {
+          "atto": {
+            "patient_error": 0.8314814814814815,
+            "zero_recall": 0.08505747126436783,
+            "patient_mae": 1.498148148148148,
+            "patient_cost": 0.8314814814814815,
+            "patient_misses": 0.0,
+            "patient_overcalls": 15.4,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.44444444444444436,
+            "zero_recall": 0.6735632183908046,
+            "patient_mae": 0.75,
+            "patient_cost": 0.45185185185185184,
+            "patient_misses": 0.2,
+            "patient_overcalls": 1.4,
+            "dino_patients": 108.0
+          },
+          "direct": {
+            "patient_error": 0.7814814814814816,
+            "zero_recall": 0.17701149425287357,
+            "patient_mae": 1.4092592592592592,
+            "patient_cost": 0.7814814814814816,
+            "patient_misses": 0.0,
+            "patient_overcalls": 15.4,
+            "dino_patients": 22.0
+          },
+          "patient": {
+            "patient_error": 0.7981481481481482,
+            "zero_recall": 0.16781609195402297,
+            "patient_mae": 1.4351851851851853,
+            "patient_cost": 0.7981481481481482,
+            "patient_misses": 0.0,
+            "patient_overcalls": 15.8,
+            "dino_patients": 22.0
+          },
+          "transfer": {
+            "agreement": 0.24074074074074076,
+            "uncertainty_gap": 0.23225448559554832,
+            "brier": 1.2766118437884386,
+            "teacher_zero_correct": 58.6,
+            "both_zero_correct": 6.6,
+            "severe_ece": 0.16608239652008638,
+            "severe_brier": 0.10238726983109606,
+            "zero_retention": 0.11262798634812286
+          },
+          "uniform_cost": 0.7541495198902606
+        },
+        "brier": {
+          "atto": {
+            "patient_error": 0.8296296296296296,
+            "zero_recall": 0.0896551724137931,
+            "patient_mae": 1.501851851851852,
+            "patient_cost": 0.8296296296296296,
+            "patient_misses": 0.0,
+            "patient_overcalls": 16.4,
+            "dino_patients": 0.0
+          },
+          "dino": {
+            "patient_error": 0.44444444444444436,
+            "zero_recall": 0.6735632183908046,
+            "patient_mae": 0.75,
+            "patient_cost": 0.45185185185185184,
+            "patient_misses": 0.2,
+            "patient_overcalls": 1.4,
+            "dino_patients": 108.0
+          },
+          "direct": {
+            "patient_error": 0.7796296296296297,
+            "zero_recall": 0.1793103448275862,
+            "patient_mae": 1.412962962962963,
+            "patient_cost": 0.7796296296296297,
+            "patient_misses": 0.0,
+            "patient_overcalls": 16.6,
+            "dino_patients": 22.0
+          },
+          "patient": {
+            "patient_error": 0.7962962962962963,
+            "zero_recall": 0.17011494252873566,
+            "patient_mae": 1.4425925925925926,
+            "patient_cost": 0.7962962962962963,
+            "patient_misses": 0.0,
+            "patient_overcalls": 16.8,
+            "dino_patients": 22.0
+          },
+          "transfer": {
+            "agreement": 0.24074074074074076,
+            "uncertainty_gap": 0.23627943582009586,
+            "brier": 1.2677081953617626,
+            "teacher_zero_correct": 58.6,
+            "both_zero_correct": 7.0,
+            "severe_ece": 0.18509030236875312,
+            "severe_brier": 0.11514031692694764,
+            "zero_retention": 0.11945392491467577
+          },
+          "uniform_cost": 0.7526748971193415
+        }
+      },
+      "joint_minus_combined": {
+        "atto": {
+          "zero_recall": {
+            "delta": 0.0,
+            "per_seed": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "draws": 2000
+          },
+          "patient_error": {
+            "delta": 0.0,
+            "per_seed": [
+              0.009259259259259259,
+              0.0,
+              0.0,
+              -0.009259259259259259,
+              0.0
+            ],
+            "ci95": [
+              -0.003703703703703704,
+              0.001851851851851852
+            ],
+            "draws": 2000
+          },
+          "patient_cost": {
+            "delta": 0.0,
+            "per_seed": [
+              0.009259259259259259,
+              0.0,
+              0.0,
+              -0.009259259259259259,
+              0.0
+            ],
+            "ci95": [
+              -0.003703703703703704,
+              0.001851851851851852
+            ],
+            "draws": 2000
+          },
+          "severe_miss_rate": {
+            "delta": 0.0,
+            "per_seed": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "draws": 2000
+          },
+          "overcall_rate": {
+            "delta": -0.014953271028037382,
+            "per_seed": [
+              -0.009345794392523364,
+              -0.009345794392523364,
+              -0.009345794392523364,
+              -0.018691588785046728,
+              -0.028037383177570093
+            ],
+            "ci95": [
+              -0.026168224299065422,
+              -0.005607476635514019
+            ],
+            "draws": 2000
+          }
+        },
+        "patient": {
+          "zero_recall": {
+            "delta": 0.0022988505747126354,
+            "per_seed": [
+              0.011494252873563204,
+              0.0,
+              -0.022988505747126436,
+              0.011494252873563204,
+              0.011494252873563204
+            ],
+            "ci95": [
+              -0.01379310344827589,
+              0.009195402298850575
+            ],
+            "draws": 2000
+          },
+          "patient_error": {
+            "delta": 2.2204460492503132e-17,
+            "per_seed": [
+              0.0,
+              0.0,
+              0.01851851851851849,
+              -0.00925925925925919,
+              -0.00925925925925919
+            ],
+            "ci95": [
+              -0.011111111111110964,
+              0.014814814814814836
+            ],
+            "draws": 2000
+          },
+          "patient_cost": {
+            "delta": 2.2204460492503132e-17,
+            "per_seed": [
+              0.0,
+              0.0,
+              0.01851851851851849,
+              -0.00925925925925919,
+              -0.00925925925925919
+            ],
+            "ci95": [
+              -0.009305555555555697,
+              0.014814814814814836
+            ],
+            "draws": 2000
+          },
+          "severe_miss_rate": {
+            "delta": 0.0,
+            "per_seed": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95": [
+              0.0,
+              0.2
+            ],
+            "draws": 2000
+          },
+          "overcall_rate": {
+            "delta": -0.01308411214953271,
+            "per_seed": [
+              0.0,
+              -0.009345794392523352,
+              -0.009345794392523366,
+              -0.01869158878504673,
+              -0.028037383177570097
+            ],
+            "ci95": [
+              -0.0261682242990654,
+              -0.005607476635514003
+            ],
+            "draws": 2000
+          }
+        }
+      },
+      "checks": {
+        "fewer_overcalls": true,
+        "miss_limit": true,
+        "passes": true
+      }
+    }
+  }
+}

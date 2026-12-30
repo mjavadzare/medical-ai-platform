@@ -1,0 +1,494 @@
+{
+  "post_hoc": true,
+  "reference": "combined",
+  "sites": {
+    "eyepacs": {
+      "fixed": {
+        "overcall_rate": {
+          "n": 2167,
+          "fixed": 82.0,
+          "introduced": 0.2,
+          "unchanged_errors": 452.6,
+          "delta": -0.0377480387632672,
+          "ci95": [
+            -0.04208583294877711,
+            -0.03377711121365945
+          ]
+        },
+        "severe_miss_rate": {
+          "n": 121,
+          "fixed": 0.0,
+          "introduced": 4.6,
+          "unchanged_errors": 23.8,
+          "delta": 0.03801652892561983,
+          "ci95": [
+            0.021487603305785124,
+            0.05619834710743802
+          ]
+        }
+      },
+      "overcall": {
+        "overcall_rate": {
+          "n": 2167,
+          "fixed": 34.6,
+          "introduced": 0.0,
+          "unchanged_errors": 500.0,
+          "delta": -0.01596677434240886,
+          "ci95": [
+            -0.01855099215505307,
+            -0.013472542685740668
+          ]
+        },
+        "severe_miss_rate": {
+          "n": 121,
+          "fixed": 0.0,
+          "introduced": 1.8,
+          "unchanged_errors": 23.8,
+          "delta": 0.01487603305785124,
+          "ci95": [
+            0.006611570247933885,
+            0.024793388429752067
+          ]
+        }
+      },
+      "joint": {
+        "overcall_rate": {
+          "n": 2167,
+          "fixed": 32.2,
+          "introduced": 0.2,
+          "unchanged_errors": 502.4,
+          "delta": -0.014766958929395477,
+          "ci95": [
+            -0.01735117674203969,
+            -0.012275034610059991
+          ]
+        },
+        "severe_miss_rate": {
+          "n": 121,
+          "fixed": 0.0,
+          "introduced": 2.2,
+          "unchanged_errors": 23.8,
+          "delta": 0.018181818181818184,
+          "ci95": [
+            0.008264462809917356,
+            0.031404958677685946
+          ]
+        }
+      },
+      "tight": {
+        "overcall_rate": {
+          "n": 2167,
+          "fixed": 63.2,
+          "introduced": 0.0,
+          "unchanged_errors": 471.4,
+          "delta": -0.02916474388555607,
+          "ci95": [
+            -0.03267420396862022,
+            -0.025565297646515925
+          ]
+        },
+        "severe_miss_rate": {
+          "n": 121,
+          "fixed": 0.0,
+          "introduced": 4.0,
+          "unchanged_errors": 23.8,
+          "delta": 0.03305785123966942,
+          "ci95": [
+            0.018181818181818184,
+            0.049586776859504134
+          ]
+        }
+      },
+      "brier": {
+        "overcall_rate": {
+          "n": 2167,
+          "fixed": 24.2,
+          "introduced": 6.2,
+          "unchanged_errors": 510.4,
+          "delta": -0.008306414397784958,
+          "ci95": [
+            -0.010706045223811722,
+            -0.005999077065066913
+          ]
+        },
+        "severe_miss_rate": {
+          "n": 121,
+          "fixed": 0.4,
+          "introduced": 2.0,
+          "unchanged_errors": 23.4,
+          "delta": 0.01322314049586777,
+          "ci95": [
+            0.0,
+            0.028099173553719006
+          ]
+        }
+      }
+    },
+    "eyepacs_strict": {
+      "fixed": {
+        "overcall_rate": {
+          "n": 1153,
+          "fixed": 47.4,
+          "introduced": 0.2,
+          "unchanged_errors": 273.0,
+          "delta": -0.040936686903729404,
+          "ci95": [
+            -0.04718126626192541,
+            -0.03503902862098873
+          ]
+        },
+        "severe_miss_rate": {
+          "n": 63,
+          "fixed": 0.0,
+          "introduced": 2.6,
+          "unchanged_errors": 13.2,
+          "delta": 0.04126984126984127,
+          "ci95": [
+            0.019047619047619046,
+            0.06984126984126984
+          ]
+        }
+      },
+      "overcall": {
+        "overcall_rate": {
+          "n": 1153,
+          "fixed": 19.6,
+          "introduced": 0.0,
+          "unchanged_errors": 300.8,
+          "delta": -0.01699913269731136,
+          "ci95": [
+            -0.020468343451864702,
+            -0.013529921942758023
+          ]
+        },
+        "severe_miss_rate": {
+          "n": 63,
+          "fixed": 0.0,
+          "introduced": 0.8,
+          "unchanged_errors": 13.2,
+          "delta": 0.012698412698412698,
+          "ci95": [
+            0.0031746031746031746,
+            0.025396825396825397
+          ]
+        }
+      },
+      "joint": {
+        "overcall_rate": {
+          "n": 1153,
+          "fixed": 18.0,
+          "introduced": 0.2,
+          "unchanged_errors": 302.4,
+          "delta": -0.01543798785776236,
+          "ci95": [
+            -0.018907198612315698,
+            -0.012142237640936688
+          ]
+        },
+        "severe_miss_rate": {
+          "n": 63,
+          "fixed": 0.0,
+          "introduced": 1.2,
+          "unchanged_errors": 13.2,
+          "delta": 0.01904761904761905,
+          "ci95": [
+            0.0031746031746031746,
+            0.0380952380952381
+          ]
+        }
+      },
+      "tight": {
+        "overcall_rate": {
+          "n": 1153,
+          "fixed": 37.2,
+          "introduced": 0.0,
+          "unchanged_errors": 283.2,
+          "delta": -0.032263660017346055,
+          "ci95": [
+            -0.03746747614917607,
+            -0.02740242844752821
+          ]
+        },
+        "severe_miss_rate": {
+          "n": 63,
+          "fixed": 0.0,
+          "introduced": 2.2,
+          "unchanged_errors": 13.2,
+          "delta": 0.03492063492063492,
+          "ci95": [
+            0.015873015873015872,
+            0.06031746031746031
+          ]
+        }
+      },
+      "brier": {
+        "overcall_rate": {
+          "n": 1153,
+          "fixed": 15.2,
+          "introduced": 3.2,
+          "unchanged_errors": 305.2,
+          "delta": -0.01040763226366002,
+          "ci95": [
+            -0.01370338248048569,
+            -0.0071118820468343445
+          ]
+        },
+        "severe_miss_rate": {
+          "n": 63,
+          "fixed": 0.0,
+          "introduced": 1.8,
+          "unchanged_errors": 13.2,
+          "delta": 0.02857142857142857,
+          "ci95": [
+            0.009523809523809525,
+            0.05396825396825397
+          ]
+        }
+      }
+    },
+    "tianjin": {
+      "fixed": {
+        "overcall_rate": {
+          "n": 493,
+          "fixed": 6.4,
+          "introduced": 0.0,
+          "unchanged_errors": 39.4,
+          "delta": -0.012981744421906695,
+          "ci95": [
+            -0.018661257606490872,
+            -0.0077079107505071
+          ]
+        },
+        "severe_miss_rate": {
+          "n": 7,
+          "fixed": 0.0,
+          "introduced": 0.0,
+          "unchanged_errors": 4.0,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "overcall": {
+        "overcall_rate": {
+          "n": 493,
+          "fixed": 3.4,
+          "introduced": 0.0,
+          "unchanged_errors": 42.4,
+          "delta": -0.006896551724137932,
+          "ci95": [
+            -0.010141987829614604,
+            -0.003651115618661258
+          ]
+        },
+        "severe_miss_rate": {
+          "n": 7,
+          "fixed": 0.0,
+          "introduced": 0.0,
+          "unchanged_errors": 4.0,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "joint": {
+        "overcall_rate": {
+          "n": 493,
+          "fixed": 3.8,
+          "introduced": 0.0,
+          "unchanged_errors": 42.0,
+          "delta": -0.0077079107505071,
+          "ci95": [
+            -0.011359026369168359,
+            -0.004462474645030426
+          ]
+        },
+        "severe_miss_rate": {
+          "n": 7,
+          "fixed": 0.0,
+          "introduced": 0.0,
+          "unchanged_errors": 4.0,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "tight": {
+        "overcall_rate": {
+          "n": 493,
+          "fixed": 6.6,
+          "introduced": 0.0,
+          "unchanged_errors": 39.2,
+          "delta": -0.013387423935091278,
+          "ci95": [
+            -0.018661257606490875,
+            -0.008519269776876268
+          ]
+        },
+        "severe_miss_rate": {
+          "n": 7,
+          "fixed": 0.0,
+          "introduced": 0.0,
+          "unchanged_errors": 4.0,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "brier": {
+        "overcall_rate": {
+          "n": 493,
+          "fixed": 3.0,
+          "introduced": 1.4,
+          "unchanged_errors": 42.8,
+          "delta": -0.003245436105476674,
+          "ci95": [
+            -0.007302231237322516,
+            0.0008113590263691686
+          ]
+        },
+        "severe_miss_rate": {
+          "n": 7,
+          "fixed": 0.0,
+          "introduced": 0.0,
+          "unchanged_errors": 4.0,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "tianjin_strict": {
+      "fixed": {
+        "overcall_rate": {
+          "n": 107,
+          "fixed": 2.8,
+          "introduced": 0.0,
+          "unchanged_errors": 15.4,
+          "delta": -0.02616822429906542,
+          "ci95": [
+            -0.04485981308411215,
+            -0.009345794392523364
+          ]
+        },
+        "severe_miss_rate": {
+          "n": 1,
+          "fixed": 0.0,
+          "introduced": 0.0,
+          "unchanged_errors": 0.0,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "overcall": {
+        "overcall_rate": {
+          "n": 107,
+          "fixed": 1.4,
+          "introduced": 0.0,
+          "unchanged_errors": 16.8,
+          "delta": -0.013084112149532711,
+          "ci95": [
+            -0.02247663551401869,
+            -0.005560747663551658
+          ]
+        },
+        "severe_miss_rate": {
+          "n": 1,
+          "fixed": 0.0,
+          "introduced": 0.0,
+          "unchanged_errors": 0.0,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "joint": {
+        "overcall_rate": {
+          "n": 107,
+          "fixed": 1.6,
+          "introduced": 0.0,
+          "unchanged_errors": 16.6,
+          "delta": -0.014953271028037384,
+          "ci95": [
+            -0.026168224299065422,
+            -0.005607476635514019
+          ]
+        },
+        "severe_miss_rate": {
+          "n": 1,
+          "fixed": 0.0,
+          "introduced": 0.0,
+          "unchanged_errors": 0.0,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "tight": {
+        "overcall_rate": {
+          "n": 107,
+          "fixed": 2.8,
+          "introduced": 0.0,
+          "unchanged_errors": 15.4,
+          "delta": -0.02616822429906542,
+          "ci95": [
+            -0.044859813084112146,
+            -0.011214953271028037
+          ]
+        },
+        "severe_miss_rate": {
+          "n": 1,
+          "fixed": 0.0,
+          "introduced": 0.0,
+          "unchanged_errors": 0.0,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "brier": {
+        "overcall_rate": {
+          "n": 107,
+          "fixed": 2.0,
+          "introduced": 0.2,
+          "unchanged_errors": 16.2,
+          "delta": -0.016822429906542057,
+          "ci95": [
+            -0.031775700934579446,
+            -0.005560747663551656
+          ]
+        },
+        "severe_miss_rate": {
+          "n": 1,
+          "fixed": 0.0,
+          "introduced": 0.0,
+          "unchanged_errors": 0.0,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  }
+}
