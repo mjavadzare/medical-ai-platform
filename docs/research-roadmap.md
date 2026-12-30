@@ -20,6 +20,8 @@ The numbers below refer to the original twelve-week plan. They indicate the inte
 
 ## Next decision
 
-The [oracle analysis](oracle-defer.md), [grade-zero study](grade-zero.md) and [frozen representation diagnostics](representation.md) motivated [matched patient learning curves](label-efficient.md). Anchored adaptation improved grade-zero ranking on the main Tianjin and ODIR samples. Strict Tianjin reversed direction and fixed thresholds produced frequent false zeros on EyePACS. Keep joint risk KD with constrained referral as the reference. Split a fixed target budget between head fitting and threshold calibration, then compare grade-zero recall at matched false-zero rates and track severe misses on held-out patients. Investigate the sensitivity to Tianjin sample selection before changing the encoders.
+The [oracle analysis](oracle-defer.md), [grade-zero study](grade-zero.md) and [frozen representation diagnostics](representation.md) motivated [matched patient learning curves](label-efficient.md). The [risk-controlled follow-up](risk-adaptation.md) split a fixed target budget between fitting and calibration. Calibrating the decision threshold substantially reduced false zeros at the cost of grade-zero recall. The severe margin added little and the 5% severe conformal rule never enabled.
+
+Keep joint risk KD with constrained referral as the reference. Evaluate a complete policy for unresolved patients at fixed referral capacity. Seek independent calibration data with enough adjudicated severe cases to evaluate group risk, retain a representative sample for overall calibration and investigate sensitivity to Tianjin sample selection.
 
 DeepDRiD, EyePACS, Tianjin and the keyword-derived ODIR subset have informed the research. Use fresh bilateral data with adjudicated grades for confirmation and keep the 697 APTOS Grouped v2 test images out of method selection.

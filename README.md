@@ -17,6 +17,12 @@ A research platform for grading diabetic retinopathy (DR) from retinal photograp
 
 We compared **86 configurations across five matched seeds** on the same 560 Grouped v2 validation images. The 430 fitted classifiers include the previous 250 ResNet50 heads and 180 new runs across four frozen encoders, including scale controls. The **697 test images remain reserved**. Repeated comparisons on one validation set limit what we can conclude about new data.
 
+### Risk-controlled adaptation with limited labels
+
+With 200 labels per fit, a DINOv3 head trained on 100 patients and calibrated on 100 recognized 19.55% of grade-zero patients on EyePACS, 13.65% on Tianjin and 26.25% on ODIR. Spending all 200 labels on calibrating the source achieved 18.25%, 18.60% and 16.54%. Average false-zero rates for both rules were below 10% on these main samples. Some repeats exceeded the target. A separate 5% severe conformal rule never enabled because each calibration set contained fewer than 19 severe patients. The experiment leaves cases without a zero call unresolved.
+
+[Decision errors and limitations](docs/risk-adaptation.md) · [Recall and risk chart](reports/risk_adaptation/tradeoffs.png) · [Aggregate results](reports/risk_adaptation/comparison.json)
+
 ### Label-efficient domain adaptation
 
 With 50 labeled patients per fit, anchoring a DINOv3 classifier to its DeepDRiD weights improved grade-zero AUROC by 0.064 on Tianjin and 0.071 on ODIR. The EyePACS difference was 0.008 with a paired interval spanning zero. Strict Tianjin showed the opposite direction. On EyePACS, joint training with 200 labels reached 0.712 AUROC but assigned zero to 30.33% of severe cases at the fixed threshold. The five-grade referral policy remains unchanged.
@@ -370,6 +376,7 @@ Mixed augmentation with consistency regularization reduced drift by **40.3%** re
 | Why are patients with grade zero assigned higher grades? | [Grade-zero analysis](docs/grade-zero.md) | [Decision and transfer protocol](docs/grade-zero-protocol.md) |
 | How much grade information transfers across sites? | [Frozen feature analysis](docs/representation.md) | [Probe and geometry protocol](docs/representation-protocol.md) |
 | How many local labels help grade-zero ranking? | [Adaptation and learning curves](docs/label-efficient.md) | [Patient budgets and paired comparison](docs/label-efficient-protocol.md) |
+| How should labels be split between adaptation and calibration? | [Risk-controlled decisions](docs/risk-adaptation.md) | [Allocation and error targets](docs/risk-adaptation-protocol.md) |
 
 ## Dataset audit
 
@@ -392,7 +399,7 @@ Conflicting grades retain their source labels and stay in review. No retained gr
 Use Python 3.11 or later. Run commands from the repository root after cloning.
 
 ```bash
-git clone --branch codex/dr-label-efficient https://github.com/mjavadzare/medical-ai-platform.git
+git clone --branch codex/dr-risk-adaptation https://github.com/mjavadzare/medical-ai-platform.git
 cd medical-ai-platform
 python -m venv venv
 ```
@@ -471,6 +478,7 @@ Then [measure oracle bounds and shared errors](docs/oracle-defer.md#reproduce).
 Continue with [grade-zero errors, threshold transfer and feature probes](docs/grade-zero.md#scope-and-reproduction).
 Then [compare local and source probes, measure feature geometry and render UMAP](docs/representation.md#reproduce).
 Use the same patient features to [reproduce the adaptation curves and audit decision errors](docs/label-efficient.md#reproduce).
+Then [compare fitting and calibration budgets under false-zero limits](docs/risk-adaptation.md#scope-and-reproduction).
 
 ### 3. Training
 
