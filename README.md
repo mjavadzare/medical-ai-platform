@@ -17,6 +17,12 @@ A research platform for grading diabetic retinopathy (DR) from retinal photograp
 
 We compared **86 configurations across five matched seeds** on the same 560 Grouped v2 validation images. The 430 fitted classifiers include the previous 250 ResNet50 heads and 180 new runs across four frozen encoders, including scale controls. The **697 test images remain reserved**. Repeated comparisons on one validation set limit what we can conclude about new data.
 
+### Oracle referral and complementarity
+
+With joint risk KD and 20% referral, perfect selection between two frozen graders could remove 16.04% of risk-constrained cost on EyePACS, 15.48% on Tianjin and 16.64% on ODIR. Both graders gave wrong exact grades in 61.55% of EyePACS cases and 60.70% of ODIR cases. On Tianjin, most DINOv3-only correct grades were grade zero and the referral limit left many opportunities unused. The oracle uses the true label to estimate an optimistic bound.
+
+[Cost breakdown and comparisons](docs/oracle-defer.md) · [Complementarity chart](reports/oracle_defer/decomposition.png) · [Grade profiles](reports/oracle_defer/profiles.csv)
+
 ### Distributionally robust learning to defer
 
 At 20% referral with joint risk KD, group DRO lowered worst-group cost from 1.5049 to 1.4488 on 1,485 new ODIR patients with keyword-derived grades. This averaged one fewer severe miss and 15.6 more severe overcalls. Mean cost rose slightly on ODIR, EyePACS and Tianjin compared with risk-constrained referral. The prespecified comparison failed on all three. Exact-grade error remained above 73% on each cohort.
@@ -342,6 +348,7 @@ Mixed augmentation with consistency regularization reduced drift by **40.3%** re
 | Can we reduce severe overcalls without increasing misses beyond tolerance? | [Risk-constrained distillation](docs/risk-kd.md) | [Risk limits and evaluation](docs/risk-kd-protocol.md) |
 | Can referral control severe errors at a fixed workload? | [Risk-constrained referral](docs/risk-defer.md) | [Training and test criteria](docs/risk-defer-protocol.md) |
 | Does worst-group training improve referral across populations? | [Group DRO referral](docs/dro-defer.md) | [Three-cohort protocol](docs/dro-defer-protocol.md) |
+| How much error could perfect referral remove? | [Oracle and complementarity](docs/oracle-defer.md) | [Matched workload protocol](docs/oracle-defer-protocol.md) |
 
 ## Dataset audit
 
@@ -364,7 +371,7 @@ Conflicting grades retain their source labels and stay in review. No retained gr
 Use Python 3.11 or later. Run commands from the repository root after cloning.
 
 ```bash
-git clone --branch codex/dr-dro-defer https://github.com/mjavadzare/medical-ai-platform.git
+git clone --branch codex/dr-oracle-defer https://github.com/mjavadzare/medical-ai-platform.git
 cd medical-ai-platform
 python -m venv venv
 ```
@@ -439,6 +446,7 @@ Then [cross-fit the teachers and train the distilled students](docs/domain-kd.md
 Continue with [risk-constrained training and paired evaluation](docs/risk-kd.md#reproduce).
 Then [fit and evaluate referral policies at four capacities](docs/risk-defer.md#reproduce).
 Continue with [worst-group training and the ODIR evaluation](docs/dro-defer.md#reproduce).
+Then [measure oracle bounds and shared errors](docs/oracle-defer.md#reproduce).
 
 ### 3. Training
 
