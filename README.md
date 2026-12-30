@@ -17,6 +17,12 @@ A research platform for grading diabetic retinopathy (DR) from retinal photograp
 
 We compared **86 configurations across five matched seeds** on the same 560 Grouped v2 validation images. The 430 fitted classifiers include the previous 250 ResNet50 heads and 180 new runs across four frozen encoders, including scale controls. The **697 test images remain reserved**. Repeated comparisons on one validation set limit what we can conclude about new data.
 
+### Grade-zero failure analysis
+
+The joint risk KD system with 20% risk-constrained referral recognized 22.82% of grade-zero patients on EyePACS, 22.09% on Tianjin and 16.28% on ODIR. A decision adjustment selected on DeepDRiD recovered 7.51–10.69 percentage points but raised the fraction of grades 1–4 incorrectly assigned zero by 3.97–5.97 points. The adjustment exceeded the two-point allowance on every main cohort. The original decision rule remains in place.
+
+[Thresholds and ranking](docs/grade-zero.md) · [Error distribution and tradeoffs](reports/grade_zero/failures.png) · [Paired estimates](reports/grade_zero/comparison.json)
+
 ### Oracle referral and complementarity
 
 With joint risk KD and 20% referral, perfect selection between two frozen graders could remove 16.04% of risk-constrained cost on EyePACS, 15.48% on Tianjin and 16.64% on ODIR. Both graders gave wrong exact grades in 61.55% of EyePACS cases and 60.70% of ODIR cases. On Tianjin, most DINOv3-only correct grades were grade zero and the referral limit left many opportunities unused. The oracle uses the true label to estimate an optimistic bound.
@@ -349,6 +355,7 @@ Mixed augmentation with consistency regularization reduced drift by **40.3%** re
 | Can referral control severe errors at a fixed workload? | [Risk-constrained referral](docs/risk-defer.md) | [Training and test criteria](docs/risk-defer-protocol.md) |
 | Does worst-group training improve referral across populations? | [Group DRO referral](docs/dro-defer.md) | [Three-cohort protocol](docs/dro-defer-protocol.md) |
 | How much error could perfect referral remove? | [Oracle and complementarity](docs/oracle-defer.md) | [Matched workload protocol](docs/oracle-defer-protocol.md) |
+| Why are patients with grade zero assigned higher grades? | [Grade-zero analysis](docs/grade-zero.md) | [Decision and transfer protocol](docs/grade-zero-protocol.md) |
 
 ## Dataset audit
 
@@ -371,7 +378,7 @@ Conflicting grades retain their source labels and stay in review. No retained gr
 Use Python 3.11 or later. Run commands from the repository root after cloning.
 
 ```bash
-git clone --branch codex/dr-oracle-defer https://github.com/mjavadzare/medical-ai-platform.git
+git clone --branch codex/dr-grade-zero https://github.com/mjavadzare/medical-ai-platform.git
 cd medical-ai-platform
 python -m venv venv
 ```
@@ -447,6 +454,7 @@ Continue with [risk-constrained training and paired evaluation](docs/risk-kd.md#
 Then [fit and evaluate referral policies at four capacities](docs/risk-defer.md#reproduce).
 Continue with [worst-group training and the ODIR evaluation](docs/dro-defer.md#reproduce).
 Then [measure oracle bounds and shared errors](docs/oracle-defer.md#reproduce).
+Continue with [grade-zero errors, threshold transfer and feature probes](docs/grade-zero.md#scope-and-reproduction).
 
 ### 3. Training
 
