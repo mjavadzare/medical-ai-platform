@@ -17,6 +17,12 @@ A research platform for grading diabetic retinopathy (DR) from retinal photograp
 
 We compared **86 configurations across five matched seeds** on the same 560 Grouped v2 validation images. The 430 fitted classifiers include the previous 250 ResNet50 heads and 180 new runs across four frozen encoders, including scale controls. The **697 test images remain reserved**. Repeated comparisons on one validation set limit what we can conclude about new data.
 
+### Distributionally robust learning to defer
+
+At 20% referral with joint risk KD, group DRO lowered worst-group cost from 1.5049 to 1.4488 on 1,485 new ODIR patients with keyword-derived grades. This averaged one fewer severe miss and 15.6 more severe overcalls. Mean cost rose slightly on ODIR, EyePACS and Tianjin compared with risk-constrained referral. The prespecified comparison failed on all three. Exact-grade error remained above 73% on each cohort.
+
+[Results and limitations](docs/dro-defer.md) · [Paired differences](reports/dro_defer/differences.png) · [Screening audit](reports/dro_defer/audit.json)
+
 ### Risk-constrained learning to defer
 
 At 20% referral to DINOv3, the new router lowered combined KD cost from 0.7891 to 0.7811 on EyePACS and from 0.7760 to 0.7504 on Tianjin. It reduced severe overcalls only on EyePACS, so the primary comparison failed the two-site criterion. The joint risk KD student met both numerical criteria in a secondary comparison. Tianjin had only seven severe patients.
@@ -335,6 +341,7 @@ Mixed augmentation with consistency regularization reduced drift by **40.3%** re
 | Can Atto preserve DINOv3 decisions under imaging changes? | [Domain-robust distillation](docs/domain-kd.md) | [Distillation protocol](docs/domain-kd-protocol.md) |
 | Can we reduce severe overcalls without increasing misses beyond tolerance? | [Risk-constrained distillation](docs/risk-kd.md) | [Risk limits and evaluation](docs/risk-kd-protocol.md) |
 | Can referral control severe errors at a fixed workload? | [Risk-constrained referral](docs/risk-defer.md) | [Training and test criteria](docs/risk-defer-protocol.md) |
+| Does worst-group training improve referral across populations? | [Group DRO referral](docs/dro-defer.md) | [Three-cohort protocol](docs/dro-defer-protocol.md) |
 
 ## Dataset audit
 
@@ -357,7 +364,7 @@ Conflicting grades retain their source labels and stay in review. No retained gr
 Use Python 3.11 or later. Run commands from the repository root after cloning.
 
 ```bash
-git clone --branch codex/dr-risk-defer https://github.com/mjavadzare/medical-ai-platform.git
+git clone --branch codex/dr-dro-defer https://github.com/mjavadzare/medical-ai-platform.git
 cd medical-ai-platform
 python -m venv venv
 ```
@@ -431,6 +438,7 @@ Continue with [encoder-specific training and the Tianjin evaluation](docs/encode
 Then [cross-fit the teachers and train the distilled students](docs/domain-kd.md#reproduce).
 Continue with [risk-constrained training and paired evaluation](docs/risk-kd.md#reproduce).
 Then [fit and evaluate referral policies at four capacities](docs/risk-defer.md#reproduce).
+Continue with [worst-group training and the ODIR evaluation](docs/dro-defer.md#reproduce).
 
 ### 3. Training
 
