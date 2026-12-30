@@ -17,6 +17,12 @@ A research platform for grading diabetic retinopathy (DR) from retinal photograp
 
 We compared **86 configurations across five matched seeds** on the same 560 Grouped v2 validation images. The 430 fitted classifiers include the previous 250 ResNet50 heads and 180 new runs across four frozen encoders, including scale controls. The **697 test images remain reserved**. Repeated comparisons on one validation set limit what we can conclude about new data.
 
+### Risk-constrained knowledge distillation
+
+The joint training penalty reduced severe overcalls on EyePACS and Tianjin. On EyePACS, standalone Atto averaged 32 fewer overcalls and 2.2 more severe misses than combined distillation. The upper 95% endpoint for the increase in miss rate reached 3.14 percentage points, above the prespecified two-point limit. Decisions on Tianjin’s seven severe patients were unchanged within each seed.
+
+[Training limits and external results](docs/risk-kd.md) · [Paired comparisons](reports/risk_kd/comparison.png) · [Error transitions](reports/risk_kd/transitions.json)
+
 ### Domain-robust knowledge distillation
 
 Against encoder-specific training, standalone Atto cost fell from 0.8470 to 0.7872 on EyePACS and from 0.8768 to 0.8440 on Tianjin. All five seeds improved on both cohorts. On EyePACS the student missed 21.8 fewer severe patients on average and incorrectly graded 209.4 more patients as severe. The uncertainty gap from DINOv3 widened on both cohorts. Both datasets informed the design.
@@ -321,6 +327,7 @@ Mixed augmentation with consistency regularization reduced drift by **40.3%** re
 | Does paired training improve transfer and robustness to resizing? | [Robust grading](docs/robust-grading.md) | [Training protocol](docs/robust-grading-protocol.md) |
 | Do separate schedules help Atto and DINOv3 transfer? | [EyePACS and Tianjin](docs/encoder-specific.md) | [Training and evaluation plan](docs/encoder-specific-protocol.md) |
 | Can Atto preserve DINOv3 decisions under imaging changes? | [Domain-robust distillation](docs/domain-kd.md) | [Distillation protocol](docs/domain-kd-protocol.md) |
+| Can we reduce severe overcalls without increasing misses beyond tolerance? | [Risk-constrained distillation](docs/risk-kd.md) | [Risk limits and evaluation](docs/risk-kd-protocol.md) |
 
 ## Dataset audit
 
@@ -343,7 +350,7 @@ Conflicting grades retain their source labels and stay in review. No retained gr
 Use Python 3.11 or later. Run commands from the repository root after cloning.
 
 ```bash
-git clone --branch codex/dr-domain-kd https://github.com/mjavadzare/medical-ai-platform.git
+git clone --branch codex/dr-risk-kd https://github.com/mjavadzare/medical-ai-platform.git
 cd medical-ai-platform
 python -m venv venv
 ```
@@ -415,6 +422,7 @@ Use the same caches to [compare fields and test sensitivity to image changes](do
 Then [train the robust graders and compare the frozen referral policies](docs/robust-grading.md#reproduce).
 Continue with [encoder-specific training and the Tianjin evaluation](docs/encoder-specific.md#reproduce).
 Then [cross-fit the teachers and train the distilled students](docs/domain-kd.md#reproduce).
+Continue with [risk-constrained training and paired evaluation](docs/risk-kd.md#reproduce).
 
 ### 3. Training
 
