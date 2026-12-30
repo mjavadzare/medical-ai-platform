@@ -65,20 +65,26 @@ def aggregate(rows):
     return summary
 
 
+def referral_queues(a, seed, routers, fitted, policy):
+    """Produce historical scores from Atto alone, before any access to labels."""
+    old = dr.scores(*a, routers[str(seed)]["models"])
+    if fitted:
+        parts = risk.components(*a, fitted["models"][str(seed)])
+    for cap in risk.CAPACITIES if fitted else (20,):
+        queues = {k: old[k] for k in ("patient", "direct")}
+        if fitted:
+            queues.update(confidence=old["confidence"], unconstrained=parts[:, 0])
+            for name in ("constrained", "mean_grid", "dro"):
+                queues[name] = risk.score(parts, policy[str(cap)][name]["weights"])
+        yield cap, queues
+
+
 def assess(site, arm, forecasts, y, routers, fitted, policy, records):
     blocks = defaultdict(lambda: defaultdict(list))
     trials = []
     historical = []
     for seed, (a, b) in zip(mv.SEEDS, forecasts, strict=True):
-        old = dr.scores(*a, routers[str(seed)]["models"])
-        if fitted:
-            parts = risk.components(*a, fitted["models"][str(seed)])
-        for cap in risk.CAPACITIES if fitted else (20,):
-            queues = {k: old[k] for k in ("patient", "direct")}
-            if fitted:
-                queues.update(confidence=old["confidence"], unconstrained=parts[:, 0])
-                for name in ("constrained", "mean_grid", "dro"):
-                    queues[name] = risk.score(parts, policy[str(cap)][name]["weights"])
+        for cap, queues in referral_queues(a, seed, routers, fitted, policy):
             rows, base, change = outcomes(
                 y, a[1].argmax(1), b[1].argmax(1), queues, cap
             )
@@ -141,8 +147,8 @@ def replay(records):
     return len(old)
 
 
-@torch.no_grad()
-def evaluate():
+def frozen_forecasts():
+    """Stream the same screened and matched grader outputs to paired studies."""
     trained = oof.study.read(prior.OUTPUT / "routers.json")
     frozen = oof.study.read(study.OUTPUT / "policies.json")
     if (
@@ -160,7 +166,6 @@ def evaluate():
             models[arm, seed, "dinov3"] = models["specific", seed, "dinov3"]
     routers = json.loads(patient_frozen.checked("disagreement/routers.json"))["runs"]
     original = json.loads(patient_frozen.checked("multiview/training.json"))
-    records, sites = [], {}
     for source, loader in SOURCES.items():
         entry = loader()
         for site in (source, source + "_strict"):
@@ -171,24 +176,41 @@ def evaluate():
             )
             raw, grades = prior.external.subset(entry, 1, mask)
             inputs = {k: patient_frozen.expand(v, 1) for k, v in raw.items()}
-            results = {}
             for arm in prior.HISTORY:
                 forecasts = [
                     grading.predict(inputs, models, original, arm, seed)
                     for seed in mv.SEEDS
                 ]
-                results[arm] = assess(
+                yield (
                     site,
+                    grades,
                     arm,
                     forecasts,
-                    grades.numpy().max(1),
                     routers,
                     trained["students"].get(arm),
                     frozen["policies"].get(arm),
-                    records,
                 )
-            sites[site] = {"sample": data.counts(grades), "outcomes": results}
-            print(site, len(grades), results[PRIMARY]["checks"], flush=True)
+
+
+@torch.no_grad()
+def evaluate():
+    records, sites = [], {}
+    for site, grades, arm, forecasts, routers, fitted, policy in frozen_forecasts():
+        if site not in sites:
+            sites[site] = {"sample": data.counts(grades), "outcomes": {}}
+        result = assess(
+            site,
+            arm,
+            forecasts,
+            grades.numpy().max(1),
+            routers,
+            fitted,
+            policy,
+            records,
+        )
+        sites[site]["outcomes"][arm] = result
+        if arm == PRIMARY:
+            print(site, len(grades), result["checks"], flush=True)
     report = {
         "primary": PRIMARY,
         "draws": DRAWS,
