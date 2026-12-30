@@ -1,0 +1,375 @@
+{
+  "key": {
+    "teacher": {
+      "key": {
+        "folds": {
+          "audit": {
+            "key": {
+              "reference": {
+                "revision": "56d8af71319803150d0e7b90533e0918c7bf85ee",
+                "manifest": "54c2f11bf0647fe3cc64496cd83646ea4a4fdf0aab82b1cd4891ad998f220332",
+                "inventory": "33ac859c70c6eb894f8fdc7b041f6345c95edd5aa8a7df18a8fe43a0629d361f",
+                "resize": "full-frame-lanczos-224-v1",
+                "preprocessing": {
+                  "version": 1,
+                  "image_size": 224,
+                  "mean": [
+                    0.485,
+                    0.456,
+                    0.406
+                  ],
+                  "std": [
+                    0.229,
+                    0.224,
+                    0.225
+                  ]
+                },
+                "timm": "1.0.32",
+                "encoders": {
+                  "dinov3": {
+                    "model": "vit_small_patch16_dinov3.lvd1689m",
+                    "revision": "3bf4720a82ec2066db88137180ff1f83a675cef0",
+                    "weights": "2a1ec16ae28ffa07bc0ead0241ee7df9fc26451fe6f9f839b7b3afa0a906b040",
+                    "width": 384,
+                    "prefix": 5
+                  },
+                  "convnextv2": {
+                    "model": "convnextv2_atto.fcmae_ft_in1k",
+                    "revision": "2de59190576d00653aabde4bcd4af7525a93ad1b",
+                    "weights": "6389c2f5a427b01a922e66e6d352c707424cccb62390c6936bc612e3d10b7ebb",
+                    "width": 320,
+                    "prefix": 0
+                  }
+                }
+              },
+              "validation_sha256": {
+                "grades": "2a35b8f8c6554a00203fe831bf29a95ba9a99849b90523c3bd10da8ce5e90f50",
+                "patients": "b0c6ad834b5053f4cff96c379ce3a41364662d3cb8f674319f3f6922f7b3ba2e",
+                "strict": "cfc6a22946bb2e38251d519e4d3e5222b4cc198dd3d2180ae552b669231dc0d2",
+                "dinov3": "9e53f8df4d3159d0619f0883639e49ae9d8aca649a5092012afbd54433a2018d",
+                "convnextv2": "447dc333d25d6b08b0c643692c7f3a5fabd22c028d7b2107a5067575fe086ded"
+              },
+              "csv": "0f26db5cd2cf14939f6a96732a7e9e5aef243ae70a29e099e678d412cb4c47b6",
+              "inventory": "6e2390310f1b7b6a07219236db44f78e5e7784e02b12b645874c034d007b790a",
+              "nonstandard": 4,
+              "screen": {
+                "exact_rows_internal": 0,
+                "exact_rows_cross": 0,
+                "candidate_rows_cross": 112,
+                "candidate_pairs_internal": 251
+              },
+              "screened_out": 96,
+              "train": {
+                "patients": 200,
+                "patient_grades": [
+                  51,
+                  41,
+                  44,
+                  42,
+                  22
+                ],
+                "eye_grades": [
+                  165,
+                  49,
+                  85,
+                  74,
+                  27
+                ],
+                "discordant": 93
+              },
+              "validation": {
+                "patients": 100,
+                "patient_grades": [
+                  30,
+                  20,
+                  20,
+                  20,
+                  10
+                ],
+                "eye_grades": [
+                  87,
+                  23,
+                  46,
+                  34,
+                  10
+                ],
+                "discordant": 45
+              },
+              "images": "f0b241ff4fe1c0cc0165995d0f21aa4a9b34e8ac1f8e06547a7897eaafd43534",
+              "labels": "a2457852f1f2c1e2882efe4a9c5d82d64414662d2c33efbbc4df8685798b9cb2"
+            },
+            "features": {
+              "convnextv2": "d8943657ad038bc1a258d58b8785d163bf1b496a051019e1e63d63766cda0294",
+              "dinov3": "470063590f525478cbdd8744157c1e99df89cf7c7b94eaad9804c8f4f90f0b52"
+            }
+          },
+          "config": {
+            "epochs": 30,
+            "batch": 32,
+            "lr": 0.003,
+            "weight_decay": 0.01,
+            "hidden": 128,
+            "version": 1
+          },
+          "seeds": [
+            10,
+            20,
+            30,
+            40,
+            50
+          ],
+          "split_seed": 42,
+          "fold_hash": "cf2a8b9613b55dc6091f6267f60181e4bc3ad25e68e0b41d1c176b967e9d54f5",
+          "held_out": [
+            {
+              "patients": 40,
+              "patient_grades": [
+                11,
+                9,
+                8,
+                8,
+                4
+              ],
+              "eye_grades": [
+                35,
+                10,
+                17,
+                13,
+                5
+              ],
+              "discordant": 18
+            },
+            {
+              "patients": 40,
+              "patient_grades": [
+                10,
+                8,
+                9,
+                8,
+                5
+              ],
+              "eye_grades": [
+                34,
+                9,
+                16,
+                14,
+                7
+              ],
+              "discordant": 20
+            },
+            {
+              "patients": 40,
+              "patient_grades": [
+                10,
+                8,
+                9,
+                8,
+                5
+              ],
+              "eye_grades": [
+                35,
+                8,
+                14,
+                18,
+                5
+              ],
+              "discordant": 18
+            },
+            {
+              "patients": 40,
+              "patient_grades": [
+                10,
+                8,
+                9,
+                9,
+                4
+              ],
+              "eye_grades": [
+                34,
+                9,
+                18,
+                14,
+                5
+              ],
+              "discordant": 23
+            },
+            {
+              "patients": 40,
+              "patient_grades": [
+                10,
+                8,
+                9,
+                9,
+                4
+              ],
+              "eye_grades": [
+                27,
+                13,
+                20,
+                15,
+                5
+              ],
+              "discordant": 14
+            }
+          ]
+        },
+        "views": [
+          "clean",
+          "resolution",
+          "geometry",
+          "interpolation"
+        ],
+        "features": {
+          "convnextv2": {
+            "resolution": "0ae6c5403ec37c7ff190c4e7c3ff1be9c03e490e02c21b2e2db05dd0d04f63f6",
+            "geometry": "e8b793791355ddbbde5a3f41a749f6e66ccd5f8fc9d94ece45f07660829a3196",
+            "interpolation": "4ee9368cc32a4d0fd36afae175c826edd64e32568cf756cfc2ccae98d32e5405"
+          },
+          "dinov3": {
+            "resolution": "9cba5c72c0b81bf3e03b632560eb484b9033e44cde150ee00c992391243f07ed",
+            "geometry": "d074b2c90f22b0038c11bf531b7ba85e1b0866386b4db1e992cf5b85a27a95e1",
+            "interpolation": "0d1d286a529cdb851726e84e2741820165924c1799d54d0c1560ebd10bf80fb2"
+          }
+        },
+        "config": {
+          "cycles": {
+            "frame": [
+              "geometry",
+              "geometry",
+              "resolution"
+            ],
+            "filter": [
+              "interpolation",
+              "interpolation",
+              "resolution"
+            ]
+          },
+          "weight": 0.0,
+          "optimizer": {
+            "epochs": 30,
+            "batch": 32,
+            "lr": 0.003,
+            "weight_decay": 0.01,
+            "hidden": 128,
+            "version": 1
+          },
+          "seeds": [
+            10,
+            20,
+            30,
+            40,
+            50
+          ]
+        }
+      },
+      "logits": "4d828be1a7d8eb0ecce97e05ef33778f878d442fbc6de87d84aaa5360517169c",
+      "fits": 25,
+      "shape": [
+        5,
+        200,
+        4,
+        3,
+        5
+      ]
+    },
+    "config": {
+      "limits": {
+        "fixed": [
+          null,
+          null
+        ],
+        "overcall": [
+          0.8,
+          null
+        ],
+        "joint": [
+          0.8,
+          1.0
+        ],
+        "tight": [
+          0.6,
+          1.0
+        ],
+        "brier": [
+          0.8,
+          1.0
+        ]
+      },
+      "weights": {
+        "clean": 0.5,
+        "geometry": 0.3333333333333333,
+        "resolution": 0.16666666666666666
+      },
+      "warmup": 10,
+      "step": 5.0,
+      "maximum": 10.0,
+      "baseline": {
+        "temperature": 2.0,
+        "thresholds": [
+          2,
+          1,
+          2,
+          1
+        ],
+        "ordinal": 2.0,
+        "feature": 1.0,
+        "uncertainty": 1.0,
+        "arms": [
+          "hard_ordinal",
+          "clean_soft",
+          "consensus",
+          "feature",
+          "ordinal",
+          "uncertainty",
+          "combined"
+        ],
+        "baseline": {
+          "cycles": {
+            "frame": [
+              "geometry",
+              "geometry",
+              "resolution"
+            ],
+            "filter": [
+              "interpolation",
+              "interpolation",
+              "resolution"
+            ]
+          },
+          "weight": 0.0,
+          "optimizer": {
+            "epochs": 30,
+            "batch": 32,
+            "lr": 0.003,
+            "weight_decay": 0.01,
+            "hidden": 128,
+            "version": 1
+          },
+          "seeds": [
+            10,
+            20,
+            30,
+            40,
+            50
+          ]
+        }
+      },
+      "primary": "joint"
+    },
+    "inner_folds": [
+      "a37ef141646e3accef87a41b27f8356d375672e9c45f5c8437096e634014f00e",
+      "3eadb1d7bde63e9a68619de77d85d1eb8901192c258559f6243712770856b281",
+      "73695e5bc5592e2d54f4aa3c00adf997961be40e960f6d2ec4db1cd5a170b498",
+      "ed06ce47f99efaeb2c3b65a55587913d47a82abe9a44c3d5500d3d58e52943f0",
+      "d6e846f1636bd46f2ce24a4c96403ed49eed6c2035608eebf2052378e5ccdb7d"
+    ]
+  },
+  "hashes": {
+    "combined": "ceeb9ca7bf64138903e8611faef7bd141f1b2e0ba89f09bfa0ee98d797994a19",
+    "joint": "d03d0fadddd1b341e7de14ac9bd03df661d7728523eb05151848f57f0f8f8ca8",
+    "dino": "d63c1d363fd21630853f9b756e2face07058961071e9123cd0bab57286893696"
+  },
+  "outer_replays": 25,
+  "inner_teachers": 125,
+  "students": 50
+}
