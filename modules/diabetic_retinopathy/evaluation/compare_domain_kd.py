@@ -41,11 +41,11 @@ def transfer(p, q, y):
     }
 
 
-def standalone(trials, y, draws=2000):
+def standalone(trials, y, draws=2000, *, candidate=kd.PRIMARY, reference="specific"):
     # No ranking is applied to a standalone student. Work on paired differences
     # before resampling, keeping both eyes and all model seeds together.
-    scores = robust_metrics.inputs(trials[kd.PRIMARY], y)
-    control = robust_metrics.inputs(trials["specific"], y)
+    scores = robust_metrics.inputs(trials[candidate], y)
+    control = robust_metrics.inputs(trials[reference], y)
     delta = scores[1] - control[1]
     norm = scores[3]
     per_seed = delta.sum(1) / norm
@@ -85,7 +85,21 @@ def summarize_transfer(rows):
     return result
 
 
-def analyze(site, entry, models, routers, original, expected, records):
+def analyze(
+    site,
+    entry,
+    models,
+    routers,
+    original,
+    expected,
+    records,
+    *,
+    controls=CONTROLS,
+    arms=kd.ARMS,
+    candidate=kd.PRIMARY,
+    reference="specific",
+    diagnostics=transfer,
+):
     mask = (
         entry["strict"]
         if site.endswith("_strict")
@@ -96,12 +110,12 @@ def analyze(site, entry, models, routers, original, expected, records):
     y = grades.amax(1).numpy()
     budget = len(y) - len(y) * 4 // 5
     outcomes, trials = {}, {}
-    for arm in (*CONTROLS, *kd.ARMS):
+    for arm in (*controls, *arms):
         rows, stats = [], []
         samples, matrices = defaultdict(list), defaultdict(list)
         for seed in mv.SEEDS:
             a, b = predict(x, models, original, arm, seed)
-            stats.append(transfer(a[1], b[1], y))
+            stats.append(diagnostics(a[1], b[1], y))
             block = patient_frozen.prior.evaluate_seed(
                 grades.numpy(),
                 a,
@@ -122,12 +136,12 @@ def analyze(site, entry, models, routers, original, expected, records):
                     method, budget
                 ):
                     raise ValueError("Changed referral budget")
-                if arm in CONTROLS and row != expected.pop((site, arm, method, seed)):
+                if arm in controls and row != expected.pop((site, arm, method, seed)):
                     raise ValueError("Changed historical run")
                 rows.append({"method": method, "seed": seed, **row})
                 records.append({"site": site, "arm": arm, **rows[-1]})
         means = patient_frozen.prior.base.summarize(rows)
-        if arm in kd.ARMS and means["dino"] != outcomes["specific"]["dino"]:
+        if arm in arms and means["dino"] != outcomes[reference]["dino"]:
             raise ValueError("Changed referral teacher")
         frac = budget / len(y)
         outcomes[arm] = {
@@ -136,24 +150,24 @@ def analyze(site, entry, models, routers, original, expected, records):
             "uniform_cost": (1 - frac) * means["atto"]["patient_cost"]
             + frac * means["dino"]["patient_cost"],
         }
-        if arm in (kd.PRIMARY, "specific"):
+        if arm in (candidate, reference):
             trials[arm] = samples["patient"]
     comparisons = {
-        "atto": standalone(trials, y),
-        "patient": robust_metrics.paired(trials, y, kd.PRIMARY, observed_only=True)[
-            "specific"
+        "atto": standalone(trials, y, candidate=candidate, reference=reference),
+        "patient": robust_metrics.paired(trials, y, candidate, observed_only=True)[
+            reference
         ],
     }
     for method, metrics in comparisons.items():
         for k in ("patient_cost", "patient_error", "zero_recall"):
-            diff = outcomes[kd.PRIMARY][method][k] - outcomes["specific"][method][k]
+            diff = outcomes[candidate][method][k] - outcomes[reference][method][k]
             np.testing.assert_allclose(metrics[k]["delta"], diff, atol=1e-12)
     print(site, len(y), budget, flush=True)
     return {
         "sample": data.counts(grades),
         "budget": budget,
         "outcomes": outcomes,
-        "combined_minus_specific": comparisons,
+        f"{candidate}_minus_{reference}": comparisons,
     }
 
 
