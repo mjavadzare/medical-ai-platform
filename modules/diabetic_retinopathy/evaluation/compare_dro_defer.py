@@ -153,7 +153,7 @@ def frozen_forecasts():
         yield record
 
 
-def frozen_batches(arms=prior.HISTORY):
+def frozen_batches(arms=prior.HISTORY, *, sources=None):
     """Keep the screened features in the exact order of their grader outputs."""
     trained = oof.study.read(prior.OUTPUT / "routers.json")
     frozen = oof.study.read(study.OUTPUT / "policies.json")
@@ -172,7 +172,7 @@ def frozen_batches(arms=prior.HISTORY):
             models[arm, seed, "dinov3"] = models["specific", seed, "dinov3"]
     routers = json.loads(patient_frozen.checked("disagreement/routers.json"))["runs"]
     original = json.loads(patient_frozen.checked("multiview/training.json"))
-    for source, loader in SOURCES.items():
+    for source, loader in (SOURCES if sources is None else sources).items():
         entry = loader()
         for site in (source, source + "_strict"):
             mask = (

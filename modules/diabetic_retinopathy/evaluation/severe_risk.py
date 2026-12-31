@@ -9,12 +9,12 @@ LIMITS = {"zero": 0.05, "miss": 0.20, "added": 0.01}
 ALPHA = 0.05 / len(LIMITS)
 
 
-def maximum_errors(n, limit):
+def maximum_errors(n, limit, alpha=ALPHA):
     """Invert the exact lower tail. None means even zero errors would fail."""
-    if n <= 0 or not 0 < limit < 1:
+    if n <= 0 or not 0 < limit < 1 or not 0 < alpha < 1:
         raise ValueError("Invalid population or risk limit")
-    k = int(binom.ppf(ALPHA, n, limit))
-    if binom.cdf(k, n, limit) > ALPHA:
+    k = int(binom.ppf(alpha, n, limit))
+    if binom.cdf(k, n, limit) > alpha:
         k -= 1
     return k if k >= 0 else None
 
@@ -37,7 +37,7 @@ def events(y, pred, baseline):
     }
 
 
-def assess(y, pred, baseline):
+def assess(y, pred, baseline, alpha=ALPHA):
     if (
         not (y >= 3).all()
         or ((pred != baseline) & ((baseline >= 3) | (pred != 0))).any()
@@ -46,17 +46,18 @@ def assess(y, pred, baseline):
     row = events(y, pred, baseline)
     endpoints = {}
     for k, target in LIMITS.items():
-        bound = upper(row[k], len(y), ALPHA)
+        bound = upper(row[k], len(y), alpha)
         endpoints[k] = {
             "events": row[k],
             "rate": row[k] / len(y),
             "upper": bound,
             "limit": target,
-            "maximum": maximum_errors(len(y), target),
+            "maximum": maximum_errors(len(y), target, alpha),
             "passes": bound <= target,
         }
     return {
         "patients": len(y),
+        "alpha": alpha,
         "endpoints": endpoints,
         "zero_observed_additions": row["added"] == 0,
         "passes": all(v["passes"] for v in endpoints.values()),
