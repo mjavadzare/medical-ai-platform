@@ -30,4 +30,6 @@ The [rescue and routing study](severe-rescue.md) found that both graders missed 
 
 The [high-resolution specialist](lesion-specialist.md) recovered few of the shared misses it reached. Higher resolution improved ranking on the main EyePACS screen, but that advantage shrank on the strict screen. Weighting shared misses gave no consistent gain. Keep the original queue. Next, compare weak supervision with explicit lesion annotations and artifact controls. First measure discrimination among patients both graders call low, then check whether routing can reach the recoverable errors at fixed capacity.
 
+The [mask-supervised study](explicit-lesions.md) found that fusion reduced misses on EyePACS and ODIR. Linear adjustment increased the association with image appearance across sites. Keep constrained referral as the reference. Test simple fusion against paired changes to illumination and blur on source patients before independent validation. Measure both score stability and the ability to preserve small lesions.
+
 DeepDRiD, EyePACS, Tianjin and the keyword-derived ODIR subset have informed the research. Keep the 697 APTOS Grouped v2 test images out of method selection.
