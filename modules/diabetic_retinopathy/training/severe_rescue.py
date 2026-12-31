@@ -85,7 +85,7 @@ def components(x, low, model):
 
 def plan(p, old, parts, scales, weight, threshold):
     """Return priority and the provisional grade if the patient is retained."""
-    if weight not in CONFIG["weights"] or threshold not in CONFIG["thresholds"]:
+    if weight not in CONFIG["weights"] or threshold not in (*CONFIG["thresholds"], 0.2):
         raise ValueError("Unknown rescue configuration")
     pred = p.argmax(1)
     if threshold is not None:
