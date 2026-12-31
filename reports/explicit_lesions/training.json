@@ -1,0 +1,511 @@
+{
+  "inputs": {
+    "model": {
+      "epochs": 60,
+      "lr": 0.005,
+      "alpha": 5.0,
+      "C": 1.0,
+      "arms": [
+        "lesions",
+        "dino_probe",
+        "fusion",
+        "adjusted"
+      ]
+    },
+    "masks": {
+      "revision": "ef42758f47852cdd7492bbf092cd6d6fccedabe8",
+      "labels": [
+        "MA",
+        "HE",
+        "EX",
+        "SE"
+      ],
+      "splits": {
+        "train": {
+          "total": 54,
+          "retained": 52,
+          "screen": {
+            "eyepacs": {
+              "images": 5000,
+              "exact_pairs": 0,
+              "perceptual_pairs": 1
+            },
+            "tianjin": {
+              "images": 1070,
+              "exact_pairs": 0,
+              "perceptual_pairs": 0
+            },
+            "odir": {
+              "images": 3356,
+              "exact_pairs": 0,
+              "perceptual_pairs": 0
+            },
+            "train": {
+              "images": 1184,
+              "exact_pairs": 0,
+              "perceptual_pairs": 0
+            },
+            "test": {
+              "images": 27,
+              "exact_pairs": 0,
+              "perceptual_pairs": 1
+            }
+          },
+          "hashes": {
+            "x": "dc7d704f0659c97e73172dc53d45c087ed234fc5f96c8dd0b2b8159838c9e6a4",
+            "y": "bad5f06edb80551e3dba0909cc72615508afc7f82af4af4f271d7c93b1b4db33"
+          },
+          "positive_tiles": [
+            1043,
+            901,
+            917,
+            150
+          ]
+        },
+        "test": {
+          "total": 27,
+          "retained": 26,
+          "screen": {
+            "eyepacs": {
+              "images": 5000,
+              "exact_pairs": 0,
+              "perceptual_pairs": 1
+            },
+            "tianjin": {
+              "images": 1070,
+              "exact_pairs": 0,
+              "perceptual_pairs": 0
+            },
+            "odir": {
+              "images": 3356,
+              "exact_pairs": 0,
+              "perceptual_pairs": 0
+            },
+            "train": {
+              "images": 1184,
+              "exact_pairs": 0,
+              "perceptual_pairs": 0
+            }
+          },
+          "hashes": {
+            "x": "e59b50736a47daa12c57b69f5cdf5893abaab4a109f4c6296fd05591c8f692a9",
+            "y": "e483bf44e5b43bd8b73e454dc97bfa4eb6981e3280c69d8291723c4990e4cfcf"
+          },
+          "positive_tiles": [
+            523,
+            397,
+            526,
+            56
+          ]
+        }
+      }
+    },
+    "upstream": {
+      "region_bank": {
+        "x": "6c941bc88c76cced3ea7b1ea3573873fdda9dc3873c22c005fe7c1c42a604292",
+        "grades": "a2457852f1f2c1e2882efe4a9c5d82d64414662d2c33efbbc4df8685798b9cb2",
+        "strict": "5780af3e31d514b4e9a0615dc672e08845a087ad5e8b605b0064ada75c9ca244"
+      },
+      "rescue": "02a5a95be0cb61a32718529fc6efdfc73f777c2782935edf65ade44cb7636827",
+      "source": {
+        "combined": "ceeb9ca7bf64138903e8611faef7bd141f1b2e0ba89f09bfa0ee98d797994a19",
+        "joint": "d03d0fadddd1b341e7de14ac9bd03df661d7728523eb05151848f57f0f8f8ca8",
+        "dino": "d63c1d363fd21630853f9b756e2face07058961071e9123cd0bab57286893696"
+      }
+    },
+    "selection": {
+      "model": {
+        "arms": {
+          "mean512": 512,
+          "attention224": 224,
+          "attention512": 512,
+          "complementary": 512
+        },
+        "epochs": 32,
+        "learning_rate": 0.01,
+        "width": 24,
+        "minimum_field": 0.25,
+        "shared_weight": 4.0
+      },
+      "grid": [
+        null,
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.5,
+        0.55,
+        0.6,
+        0.65,
+        0.7,
+        0.75,
+        0.8,
+        0.85,
+        0.9,
+        0.95
+      ],
+      "budget": 20,
+      "seeds": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "queues": [
+        "constrained",
+        "miss"
+      ],
+      "max_overcall_delta": 0.02
+    }
+  },
+  "localization": {
+    "MA": {
+      "prevalence": 0.31430288461538464,
+      "ap": 0.6066615444668784,
+      "runs": [
+        0.6127745258957873,
+        0.587922932288055,
+        0.6122635487050335,
+        0.6103233286153128,
+        0.6100233868302031
+      ]
+    },
+    "HE": {
+      "prevalence": 0.23858173076923078,
+      "ap": 0.41984559504777524,
+      "runs": [
+        0.42920137997081564,
+        0.4504279322927402,
+        0.41117075806306363,
+        0.3989755676534108,
+        0.40945233725884567
+      ]
+    },
+    "EX": {
+      "prevalence": 0.3161057692307692,
+      "ap": 0.7484522893747589,
+      "runs": [
+        0.7562639371057066,
+        0.7478117062673207,
+        0.7396766611463036,
+        0.7684657737518047,
+        0.7300433686026594
+      ]
+    },
+    "SE": {
+      "prevalence": 0.03365384615384615,
+      "ap": 0.07025399049959,
+      "runs": [
+        0.10305179818950072,
+        0.054437981449557526,
+        0.05309719788528694,
+        0.06231781187274018,
+        0.07836516310086465
+      ]
+    }
+  },
+  "models": {
+    "10": {
+      "mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+      "scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+      "local.0.weight": "9fa496f696f5ae4245d31c3609e6e31f15f4b6d352542464511a6a292efc2553",
+      "local.0.bias": "46456caf574f971d679bb809e8b36ae658b886918a4196ac0e758029a97276a1",
+      "context.1.weight": "87266da07519e0df24309f068c8642ca7e20fe03941a72a831a3b9504fc9499d",
+      "context.1.bias": "b83d65664c358245718907697a47f8c5d564980c9973a6c49afb6c282a5dc19f",
+      "context.3.weight": "7492d976d40809da9b5be7a0711d2fc6babbdaeaaed110c979edff7f0eda0ad7",
+      "context.3.bias": "691798fb86e0045ab00238c69f6d6003abbe496ae99a5ccb490233e15c714125",
+      "decode.0.weight": "7e234799ae04095e63eb44aa8b1c75dc79a22fc86f8fec63aa4eacbde64a7f4c",
+      "decode.0.bias": "59c0e7549cdf4e05b620abe34e0d9d650ce2838fed26076b6658625f7ce6f552",
+      "decode.2.weight": "9b553aadd5149979d0274dab78f2b2ccdf21bad2b1c47fb08a072383b015e141",
+      "decode.2.bias": "f7028262cf8358f3b4acac8759450a18d977bc80e98716167ffed57d9a089695"
+    },
+    "20": {
+      "mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+      "scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+      "local.0.weight": "ff4b576fc020ab04aafde54b97b98bb84b78826115a42219dc39d076c4cb8f14",
+      "local.0.bias": "3b3d4fd7c5731c0777ed4dbd34cc1548a71ea9b9aeefb3367508495fb42106be",
+      "context.1.weight": "c902c1efa7e555ba78d3f6c0e6fc429b3caf2f702bfe92ebd3080bc82fc489b8",
+      "context.1.bias": "368b440d3169c878c00e39729233cd52bff776fe002c6351399a00589ba78e37",
+      "context.3.weight": "5b7839845289bfc786d7deee1a3edc1451a25ed3a4c17d9b6099e34b12a3b7b8",
+      "context.3.bias": "40790f8701b832d4e8e8ac6507a4af0aa8c77da38a4662cbed2c5d6b7ea7b23e",
+      "decode.0.weight": "7d0f69bf1bfd7552f3dd3e4868b5cde3dcaa541d3d3baaa8596fecc1e5cd451d",
+      "decode.0.bias": "159ccfbf933176a890be7856340b7b5268ec96a40edbd54690b53bbbce22398f",
+      "decode.2.weight": "aaf6ce301299d5a24047b572ba1133b4fd8b5565e3e454cc4774f3625b61d506",
+      "decode.2.bias": "e5fd23a277f894b240cb0dde25ac6aa8b107066d55c3b69e1168a19d5ce30918"
+    },
+    "30": {
+      "mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+      "scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+      "local.0.weight": "603fde4a6f49d3b1b52f6a88c846ef8c76e5227e158a72b32dd711ef9451b2ff",
+      "local.0.bias": "7745710d77319d093e3d85a359e9c027a38b5b85a89e9d146eab02ec4b68d464",
+      "context.1.weight": "175af559cfa2e072c64317835e5928a576d8da29a6832f42ef8da50b85dfe55b",
+      "context.1.bias": "4210cdd526cbc7bb2bbd98cdd72749b14aede3d35a990d7450e13af291ad2f65",
+      "context.3.weight": "39f2e82e2be113c809d0b7eeae0c7d91975cd6c5106915a0380aca2c1acc611c",
+      "context.3.bias": "2eb76ff99115d897f148a477be58d72c3527cffcf7e3dd4fd7575ddd1b8e72b5",
+      "decode.0.weight": "11800dbc20920b07fc7f9e3b9519ba7d5c6aa0c6ee6113ba640f90a34aebe24e",
+      "decode.0.bias": "7184491bb2065f8f23aac2843653abca994904c028492248755858522a6c639d",
+      "decode.2.weight": "35ec777e87b9e0d50423bc8a91a79c54b79bb7490c9039b4d3997ac47806b1c8",
+      "decode.2.bias": "b3fd138f4060de66c039ed41422306cda4c8e9b76f2232ff818c626fe63d43af"
+    },
+    "40": {
+      "mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+      "scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+      "local.0.weight": "ebf7c3eafe66d79bd2abfb69ec424addb9452b4d3bd08a90ed647ccb31712285",
+      "local.0.bias": "23606b340183c7866dd427e60563c03fae3c56ad1448f933b9b448231e1dd560",
+      "context.1.weight": "294743fc645609659c46b04ce45a40875b13fbdf17f9b5cfd4a87a9eca326b1e",
+      "context.1.bias": "3b0ae792a74f2c59148d922bb8f0f45b3ece1da42d7bdebd6ad502266ae8acf2",
+      "context.3.weight": "0f000f964154b553578c6090805e3835c15d4665512f07430d310d27cb26bd21",
+      "context.3.bias": "6e078553d5c18d3056d8212d23d220755c394583fd48045de39d8dbc9ad2b601",
+      "decode.0.weight": "9fbb87a0a870287b98d2353dd155e1ee953c10aed6c8d411fd72758be6bef914",
+      "decode.0.bias": "bfae350928e3443758242cb82d04e88e64263b44ae0469c66211ddbc7e66a592",
+      "decode.2.weight": "da11135f1c49c1be4918a0fe85e893695eb1efeef9f8f94d0dcd714fe17aa8fd",
+      "decode.2.bias": "46c24f883f91b1475d093c9dd9891e35151c803b6ade056c759fda156d6f9ccf"
+    },
+    "50": {
+      "mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+      "scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+      "local.0.weight": "da8a2ab78f97ac37e4a212dc9b837a9d8139bf00d4a53d8de82a9ef8b7810d2b",
+      "local.0.bias": "a54e5164905ec446d9dede05433a2c42916db1f29ff453bd2e785a9f6430421b",
+      "context.1.weight": "a2c35fca3dcafdcc7d6ce1edd7d3d703ec895d5f23d0af6428f2d46f5c228b91",
+      "context.1.bias": "f7a96bd075155c153fa38bc80ac093bf5b732aa2c2e0d70c569790745ca6a6f1",
+      "context.3.weight": "75780f5c4f9cda26ae4a5f69e2d298fde8371e218fec148b171742bad23c9468",
+      "context.3.bias": "2706d8b50654eb2765594299ab4c5e99dc26e1e4c223f07cf123ab8d7f3410dd",
+      "decode.0.weight": "306cc811f5de8c4e034a04fdcb5f77d7cde589528a369273156c607ee6e4db77",
+      "decode.0.bias": "43037d0b093edc7b964ba29ddc5ac0870d20ebc7316152bf634c56b7d4e90f7d",
+      "decode.2.weight": "5a22dd57c77557baddeae0ae31780d83cc461aa82d88ee8ead482209a795bda3",
+      "decode.2.bias": "d9e85d545eb2eab9c3229bc0e58638eaa3780bfaa416145e6e317fede70f84b3"
+    }
+  },
+  "arms": {
+    "lesions": {
+      "constrained": {
+        "baseline": {
+          "patient_cost": 0.534,
+          "overcall_rate": 0.07794117647058824,
+          "severe_miss_rate": 0.1421875,
+          "severe_to_zero": 0.0,
+          "threshold": null,
+          "feasible": true
+        },
+        "selected": {
+          "patient_cost": 0.534,
+          "overcall_rate": 0.07794117647058824,
+          "severe_miss_rate": 0.1421875,
+          "severe_to_zero": 0.0,
+          "threshold": null,
+          "feasible": true
+        },
+        "feasible": 4,
+        "fixed": {
+          "patient_cost": 0.5429999999999999,
+          "overcall_rate": 0.09779411764705882,
+          "severe_miss_rate": 0.140625,
+          "severe_to_zero": 0.0,
+          "threshold": 0.5,
+          "feasible": false
+        }
+      },
+      "miss": {
+        "baseline": {
+          "patient_cost": 0.5495,
+          "overcall_rate": 0.09926470588235294,
+          "severe_miss_rate": 0.128125,
+          "severe_to_zero": 0.003125,
+          "threshold": null,
+          "feasible": true
+        },
+        "selected": {
+          "patient_cost": 0.5495,
+          "overcall_rate": 0.09926470588235294,
+          "severe_miss_rate": 0.128125,
+          "severe_to_zero": 0.003125,
+          "threshold": null,
+          "feasible": true
+        },
+        "feasible": 4,
+        "fixed": {
+          "patient_cost": 0.5529999999999999,
+          "overcall_rate": 0.11764705882352941,
+          "severe_miss_rate": 0.1234375,
+          "severe_to_zero": 0.003125,
+          "threshold": 0.5,
+          "feasible": false
+        }
+      }
+    },
+    "dino_probe": {
+      "constrained": {
+        "baseline": {
+          "patient_cost": 0.534,
+          "overcall_rate": 0.07794117647058824,
+          "severe_miss_rate": 0.1421875,
+          "severe_to_zero": 0.0,
+          "threshold": null,
+          "feasible": true
+        },
+        "selected": {
+          "patient_cost": 0.5095000000000001,
+          "overcall_rate": 0.08897058823529412,
+          "severe_miss_rate": 0.121875,
+          "severe_to_zero": 0.0,
+          "threshold": 0.35,
+          "feasible": true
+        },
+        "feasible": 13,
+        "fixed": {
+          "patient_cost": 0.5355,
+          "overcall_rate": 0.08014705882352942,
+          "severe_miss_rate": 0.1421875,
+          "severe_to_zero": 0.0,
+          "threshold": 0.5,
+          "feasible": false
+        }
+      },
+      "miss": {
+        "baseline": {
+          "patient_cost": 0.5495,
+          "overcall_rate": 0.09926470588235294,
+          "severe_miss_rate": 0.128125,
+          "severe_to_zero": 0.003125,
+          "threshold": null,
+          "feasible": true
+        },
+        "selected": {
+          "patient_cost": 0.488,
+          "overcall_rate": 0.10955882352941176,
+          "severe_miss_rate": 0.084375,
+          "severe_to_zero": 0.003125,
+          "threshold": 0.35,
+          "feasible": true
+        },
+        "feasible": 13,
+        "fixed": {
+          "patient_cost": 0.551,
+          "overcall_rate": 0.10147058823529412,
+          "severe_miss_rate": 0.128125,
+          "severe_to_zero": 0.003125,
+          "threshold": 0.5,
+          "feasible": false
+        }
+      }
+    },
+    "fusion": {
+      "constrained": {
+        "baseline": {
+          "patient_cost": 0.534,
+          "overcall_rate": 0.07794117647058824,
+          "severe_miss_rate": 0.1421875,
+          "severe_to_zero": 0.0,
+          "threshold": null,
+          "feasible": true
+        },
+        "selected": {
+          "patient_cost": 0.5275,
+          "overcall_rate": 0.09558823529411764,
+          "severe_miss_rate": 0.13125,
+          "severe_to_zero": 0.0,
+          "threshold": 0.35,
+          "feasible": true
+        },
+        "feasible": 9,
+        "fixed": {
+          "patient_cost": 0.5375,
+          "overcall_rate": 0.08382352941176471,
+          "severe_miss_rate": 0.1421875,
+          "severe_to_zero": 0.0,
+          "threshold": 0.5,
+          "feasible": false
+        }
+      },
+      "miss": {
+        "baseline": {
+          "patient_cost": 0.5495,
+          "overcall_rate": 0.09926470588235294,
+          "severe_miss_rate": 0.128125,
+          "severe_to_zero": 0.003125,
+          "threshold": null,
+          "feasible": true
+        },
+        "selected": {
+          "patient_cost": 0.509,
+          "overcall_rate": 0.11691176470588235,
+          "severe_miss_rate": 0.0953125,
+          "severe_to_zero": 0.003125,
+          "threshold": 0.35,
+          "feasible": true
+        },
+        "feasible": 10,
+        "fixed": {
+          "patient_cost": 0.5525,
+          "overcall_rate": 0.10441176470588234,
+          "severe_miss_rate": 0.128125,
+          "severe_to_zero": 0.003125,
+          "threshold": 0.5,
+          "feasible": false
+        }
+      }
+    },
+    "adjusted": {
+      "constrained": {
+        "baseline": {
+          "patient_cost": 0.534,
+          "overcall_rate": 0.07794117647058824,
+          "severe_miss_rate": 0.1421875,
+          "severe_to_zero": 0.0,
+          "threshold": null,
+          "feasible": true
+        },
+        "selected": {
+          "patient_cost": 0.525,
+          "overcall_rate": 0.0963235294117647,
+          "severe_miss_rate": 0.1296875,
+          "severe_to_zero": 0.0,
+          "threshold": 0.35,
+          "feasible": true
+        },
+        "feasible": 10,
+        "fixed": {
+          "patient_cost": 0.5295000000000001,
+          "overcall_rate": 0.08308823529411766,
+          "severe_miss_rate": 0.1375,
+          "severe_to_zero": 0.0,
+          "threshold": 0.5,
+          "feasible": true
+        }
+      },
+      "miss": {
+        "baseline": {
+          "patient_cost": 0.5495,
+          "overcall_rate": 0.09926470588235294,
+          "severe_miss_rate": 0.128125,
+          "severe_to_zero": 0.003125,
+          "threshold": null,
+          "feasible": true
+        },
+        "selected": {
+          "patient_cost": 0.5215,
+          "overcall_rate": 0.1161764705882353,
+          "severe_miss_rate": 0.1046875,
+          "severe_to_zero": 0.003125,
+          "threshold": 0.3,
+          "feasible": true
+        },
+        "feasible": 11,
+        "fixed": {
+          "patient_cost": 0.5429999999999999,
+          "overcall_rate": 0.10147058823529412,
+          "severe_miss_rate": 0.1234375,
+          "severe_to_zero": 0.003125,
+          "threshold": 0.5,
+          "feasible": true
+        }
+      }
+    }
+  }
+}
