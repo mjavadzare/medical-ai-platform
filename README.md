@@ -17,6 +17,12 @@ A research platform for grading diabetic retinopathy (DR) from retinal photograp
 
 We compared **86 configurations across five matched seeds** on the same 560 Grouped v2 validation images. The 430 fitted classifiers include the previous 250 ResNet50 heads and 180 new runs across four frozen encoders, including scale controls. The **697 test images remain reserved**. Repeated comparisons on one validation set limit what we can conclude about new data.
 
+### Severe rescue and expert routing on development patients
+
+Both graders missed 96% of the severe cases missed by constrained referral on EyePACS, 100% on Tianjin and 88% on ODIR, based on five-seed totals. Source selection kept the previous 20% queue. An exploratory blend with direct promotion reduced severe misses by 1.82, 2.86 and 4.88 percentage points respectively, but increased overcalls by 3.81, 2.39 and 5.05 points. All exceeded the two-point allowance. Tianjin had seven severe patients and ODIR used keyword labels.
+
+[Rescue and routing study](docs/severe-rescue.md) · [Paired effects](reports/severe_rescue/comparison.png) · [Aggregate results](reports/severe_rescue/comparison.json)
+
 ### Severe-case risk on previously unseen EyePACS patients
 
 The primary policy retained constrained referral. Among 385 new severe patients, it assigned 7 grade zero and 82 a grade below 3. The respective simultaneous upper bounds were 3.89% and 26.11% against research limits of 5% and 20%. Neither active gate added a severe zero, but the sample was too small to establish the separate 1% limit. The joint criteria failed. This is a patient holdout from a familiar dataset without independent label adjudication.
@@ -398,6 +404,7 @@ Mixed augmentation with consistency regularization reduced drift by **40.3%** re
 | Can a calibrated gate improve final grades at fixed capacity? | [Five-grade cascade](docs/risk-cascade.md) | [Queue protection and acceptance criteria](docs/risk-cascade-protocol.md) |
 | Can a separate severe penalty and uncertainty veto reduce false zeros? | [Asymmetric cascade](docs/asymmetric-cascade.md) | [Loss matrix and Pareto selection](docs/asymmetric-cascade-protocol.md) |
 | Do the severe error limits hold for new patients? | [Patient holdout and risk analysis](docs/severe-validation.md) | [Sampling and statistical decision](docs/severe-validation-protocol.md) |
+| Can a different queue recover severe cases? | [Rescue heads and expert routing](docs/severe-rescue.md) | [Source selection and active diagnostics](docs/severe-rescue-protocol.md) |
 
 ## Dataset audit
 
@@ -420,7 +427,7 @@ Conflicting grades retain their source labels and stay in review. No retained gr
 Use Python 3.11 or later. Run commands from the repository root after cloning.
 
 ```bash
-git clone --branch codex/dr-severe-validation https://github.com/mjavadzare/medical-ai-platform.git
+git clone --branch codex/dr-severe-rescue https://github.com/mjavadzare/medical-ai-platform.git
 cd medical-ai-platform
 python -m venv venv
 ```
@@ -502,6 +509,7 @@ Use the same patient features to [reproduce the adaptation curves and audit deci
 Then [compare fitting and calibration budgets under false-zero limits](docs/risk-adaptation.md#scope-and-reproduction).
 [Evaluate complete five-grade cascades at fixed referral capacity](docs/risk-cascade.md#reproduce), then [compare asymmetric selection and uncertainty vetoes](docs/asymmetric-cascade.md#reproduce).
 [Check the frozen policies on disjoint EyePACS patients](docs/severe-validation.md#reproduce).
+[Fit rescue heads and compare expert queues on development patients](docs/severe-rescue.md#reproduce).
 
 ### 3. Training
 
