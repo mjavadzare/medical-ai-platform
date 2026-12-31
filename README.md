@@ -17,6 +17,12 @@ A research platform for grading diabetic retinopathy (DR) from retinal photograp
 
 We compared **86 configurations across five matched seeds** on the same 560 Grouped v2 validation images. The 430 fitted classifiers include the previous 250 ResNet50 heads and 180 new runs across four frozen encoders, including scale controls. The **697 test images remain reserved**. Repeated comparisons on one validation set limit what we can conclude about new data.
 
+### High-resolution specialist for shared severe misses
+
+With 20% referral, a local specialist trained on 200 DeepDRiD patients reduced the mean severe miss rate from 18.51% to 17.52% on EyePACS and from 26.59% to 25.85% on ODIR. Both paired intervals reached zero. No shared severe miss entered the constrained queue on Tianjin, where overcalls increased by 7.38 percentage points. Keep the original queue. The 512-pixel attention model improved severe AUROC over its 224-pixel counterpart on the main EyePACS screen, with no consistent benefit across sites. The model uses local contrasts with eye and patient labels. Lesion localization remains unverified.
+
+[Specialist results](docs/lesion-specialist.md) · [Resolution and referral effects](reports/lesion_specialist/comparison.png) · [Aggregate results](reports/lesion_specialist/comparison.json)
+
 ### Severe rescue and expert routing on development patients
 
 Both graders missed 96% of the severe cases missed by constrained referral on EyePACS, 100% on Tianjin and 88% on ODIR, based on five-seed totals. Source selection kept the previous 20% queue. An exploratory blend with direct promotion reduced severe misses by 1.82, 2.86 and 4.88 percentage points respectively, but increased overcalls by 3.81, 2.39 and 5.05 points. All exceeded the two-point allowance. Tianjin had seven severe patients and ODIR used keyword labels.
@@ -405,6 +411,7 @@ Mixed augmentation with consistency regularization reduced drift by **40.3%** re
 | Can a separate severe penalty and uncertainty veto reduce false zeros? | [Asymmetric cascade](docs/asymmetric-cascade.md) | [Loss matrix and Pareto selection](docs/asymmetric-cascade-protocol.md) |
 | Do the severe error limits hold for new patients? | [Patient holdout and risk analysis](docs/severe-validation.md) | [Sampling and statistical decision](docs/severe-validation-protocol.md) |
 | Can a different queue recover severe cases? | [Rescue heads and expert routing](docs/severe-rescue.md) | [Source selection and active diagnostics](docs/severe-rescue-protocol.md) |
+| Does a local specialist recover shared errors? | [High-resolution attention and complementary training](docs/lesion-specialist.md) | [Study protocol](docs/lesion-specialist-protocol.md) |
 
 ## Dataset audit
 
@@ -427,7 +434,7 @@ Conflicting grades retain their source labels and stay in review. No retained gr
 Use Python 3.11 or later. Run commands from the repository root after cloning.
 
 ```bash
-git clone --branch codex/dr-severe-rescue https://github.com/mjavadzare/medical-ai-platform.git
+git clone --branch codex/dr-lesion-specialist https://github.com/mjavadzare/medical-ai-platform.git
 cd medical-ai-platform
 python -m venv venv
 ```
@@ -510,6 +517,7 @@ Then [compare fitting and calibration budgets under false-zero limits](docs/risk
 [Evaluate complete five-grade cascades at fixed referral capacity](docs/risk-cascade.md#reproduce), then [compare asymmetric selection and uncertainty vetoes](docs/asymmetric-cascade.md#reproduce).
 [Check the frozen policies on disjoint EyePACS patients](docs/severe-validation.md#reproduce).
 [Fit rescue heads and compare expert queues on development patients](docs/severe-rescue.md#reproduce).
+[Build two-resolution region banks and evaluate complementary specialists](docs/lesion-specialist.md#reproduce).
 
 ### 3. Training
 
