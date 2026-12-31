@@ -52,7 +52,7 @@ def auc_draws(ranks, high_counts, low_counts):
     return (high_counts * wins).sum(1) / (high_counts.sum(1) * low_counts.sum(1))
 
 
-def paired_auc(y, scores, stats, draws):
+def paired_auc(y, scores, stats, draws, contrasts=CONTRASTS):
     high = y >= 3
     ranks = {
         name: [rank_counts(s[high], s[~high]) for s in seeds]
@@ -71,11 +71,11 @@ def paired_auc(y, scores, stats, draws):
                 np.concatenate(samples[a]) - np.concatenate(samples[b]), [0.025, 0.975]
             ).tolist(),
         }
-        for name, (a, b) in CONTRASTS.items()
+        for name, (a, b) in contrasts.items()
     }
 
 
-def paired(y, trials, means, draws):
+def paired(y, trials, means, draws, reference="constrained"):
     """Rerank each distinct queue once per draw, sharing it across specialists."""
     norm = prev.denominator(y)
     groups = defaultdict(list)
@@ -115,11 +115,11 @@ def paired(y, trials, means, draws):
     samples = {key: np.concatenate(rows) for key, rows in chunks.items()}
     result = {}
     for name, x in samples.items():
-        if name == "constrained":
+        if name == reference:
             continue
-        bounds = np.quantile(x - samples["constrained"], [0.025, 0.975], axis=0).T
+        bounds = np.quantile(x - samples[reference], [0.025, 0.975], axis=0).T
         result[name] = {
-            k: {"delta": means[name][k] - means["constrained"][k], "ci95": ci.tolist()}
+            k: {"delta": means[name][k] - means[reference][k], "ci95": ci.tolist()}
             for k, ci in zip(prev.METRICS, bounds, strict=True)
         }
     return result
@@ -151,7 +151,19 @@ def aligned(site, grades):
     return {"x": bank["x"][mask]}
 
 
-def assess(raw, batch, policy, models, training, history, records):
+def assess(
+    raw,
+    batch,
+    policy,
+    models,
+    training,
+    history,
+    records,
+    *,
+    additional=None,
+    primary=PRIMARY,
+    contrasts=CONTRASTS,
+):
     site, grades, _, forecasts, routers, fitted, weights = batch
     bank = aligned(site, grades)
     y = grades.amax(1).numpy()
@@ -180,10 +192,13 @@ def assess(raw, batch, policy, models, training, history, records):
         }
         for k in ("combined", "promote_20"):
             plans[k] = (k, *extra[k], expert)
-        for name in mil.ARMS:
-            score = (
-                mil.predict(models[name, seed], mil.bags(bank, name)).numpy().ravel()
-            )
+        predictions = {
+            name: mil.predict(models[name, seed], mil.bags(bank, name)).numpy().ravel()
+            for name in mil.ARMS
+        }
+        if additional is not None:
+            predictions.update(additional(seed, bank, raw))
+        for name, score in predictions.items():
             stats[name].append(diagnostic(y, low, score, original, miss))
             scores[name].append(score)
             for queue in study.CONFIG["queues"]:
@@ -220,15 +235,21 @@ def assess(raw, batch, policy, models, training, history, records):
     means = {k: cascade.summarize(v) for k, v in rows.items()}
     intervals = paired(y, trials, means, prev.DRAWS)
     success = bool(
-        intervals[PRIMARY]["severe_miss_rate"]["ci95"][1] < 0
-        and rescue.feasible(means[PRIMARY], means["constrained"])
+        intervals[primary]["severe_miss_rate"]["ci95"][1] < 0
+        and rescue.feasible(means[primary], means["constrained"])
     )
     diagnostics = {k: gz.average(v) for k, v in stats.items()}
+    comparisons = {}
+    if additional is not None:
+        comparisons["paired_vs_weak"] = paired(
+            y, {k: trials[k] for k in (primary, PRIMARY)}, means, prev.DRAWS, PRIMARY
+        )[primary]
     return {
+        **comparisons,
         "counts": np.bincount(y, minlength=5).tolist(),
         "methods": means,
         "diagnostics": diagnostics,
-        "auroc_contrasts": paired_auc(y, scores, diagnostics, prev.DRAWS),
+        "auroc_contrasts": paired_auc(y, scores, diagnostics, prev.DRAWS, contrasts),
         "paired_vs_constrained": intervals,
         "promising": success,
     }
