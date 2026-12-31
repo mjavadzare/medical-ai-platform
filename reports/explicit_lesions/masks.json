@@ -1,0 +1,88 @@
+{
+  "revision": "ef42758f47852cdd7492bbf092cd6d6fccedabe8",
+  "labels": [
+    "MA",
+    "HE",
+    "EX",
+    "SE"
+  ],
+  "splits": {
+    "train": {
+      "total": 54,
+      "retained": 52,
+      "screen": {
+        "eyepacs": {
+          "images": 5000,
+          "exact_pairs": 0,
+          "perceptual_pairs": 1
+        },
+        "tianjin": {
+          "images": 1070,
+          "exact_pairs": 0,
+          "perceptual_pairs": 0
+        },
+        "odir": {
+          "images": 3356,
+          "exact_pairs": 0,
+          "perceptual_pairs": 0
+        },
+        "train": {
+          "images": 1184,
+          "exact_pairs": 0,
+          "perceptual_pairs": 0
+        },
+        "test": {
+          "images": 27,
+          "exact_pairs": 0,
+          "perceptual_pairs": 1
+        }
+      },
+      "hashes": {
+        "x": "dc7d704f0659c97e73172dc53d45c087ed234fc5f96c8dd0b2b8159838c9e6a4",
+        "y": "bad5f06edb80551e3dba0909cc72615508afc7f82af4af4f271d7c93b1b4db33"
+      },
+      "positive_tiles": [
+        1043,
+        901,
+        917,
+        150
+      ]
+    },
+    "test": {
+      "total": 27,
+      "retained": 26,
+      "screen": {
+        "eyepacs": {
+          "images": 5000,
+          "exact_pairs": 0,
+          "perceptual_pairs": 1
+        },
+        "tianjin": {
+          "images": 1070,
+          "exact_pairs": 0,
+          "perceptual_pairs": 0
+        },
+        "odir": {
+          "images": 3356,
+          "exact_pairs": 0,
+          "perceptual_pairs": 0
+        },
+        "train": {
+          "images": 1184,
+          "exact_pairs": 0,
+          "perceptual_pairs": 0
+        }
+      },
+      "hashes": {
+        "x": "e59b50736a47daa12c57b69f5cdf5893abaab4a109f4c6296fd05591c8f692a9",
+        "y": "e483bf44e5b43bd8b73e454dc97bfa4eb6981e3280c69d8291723c4990e4cfcf"
+      },
+      "positive_tiles": [
+        523,
+        397,
+        526,
+        56
+      ]
+    }
+  }
+}
