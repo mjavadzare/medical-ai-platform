@@ -1,0 +1,6526 @@
+{
+  "sites": {
+    "eyepacs": {
+      "counts": [
+        1615,
+        186,
+        366,
+        63,
+        58
+      ],
+      "reference": {
+        "patient_cost": 0.7780594405594405,
+        "zero_recall": 0.22823529411764704,
+        "false_zero": 0.11887072808320949,
+        "severe_miss_rate": 0.18512396694214878,
+        "severe_to_zero": 0.03140495867768595,
+        "patient_error": 0.7388986013986013,
+        "macro_recall": 0.3563707385590438,
+        "zero_to_severe": 0.18811145510835914,
+        "exits": 0.0,
+        "referrals": 458.0,
+        "replaced": 0.0,
+        "zero_rescues": 0.0,
+        "new_errors": 0.0,
+        "corrected": 0.0,
+        "asymmetric": 1.315297202797203,
+        "half": 1.310576923076923,
+        "double": 1.3247377622377623,
+        "confusion": [
+          [
+            368.6,
+            571.2,
+            371.4,
+            296.0,
+            7.8
+          ],
+          [
+            26.0,
+            72.2,
+            51.6,
+            36.0,
+            0.2
+          ],
+          [
+            50.2,
+            83.8,
+            101.2,
+            126.4,
+            4.4
+          ],
+          [
+            1.2,
+            4.6,
+            8.6,
+            48.4,
+            0.2
+          ],
+          [
+            2.6,
+            0.4,
+            5.0,
+            43.0,
+            7.0
+          ]
+        ]
+      },
+      "budgets": {
+        "50": {
+          "methods": {
+            "projected": {
+              "patient_cost": 0.7665034965034966,
+              "zero_recall": 0.2471578947368421,
+              "false_zero": 0.13126300148588407,
+              "severe_miss_rate": 0.18512396694214878,
+              "severe_to_zero": 0.03322314049586777,
+              "patient_error": 0.7273426573426574,
+              "macro_recall": 0.3568356746885235,
+              "zero_to_severe": 0.18811145510835914,
+              "exits": 95.84,
+              "referrals": 458.0,
+              "replaced": 0.0,
+              "zero_rescues": 30.56,
+              "new_errors": 4.12,
+              "corrected": 30.56,
+              "asymmetric": 1.3043793706293707,
+              "half": 1.2994187062937061,
+              "double": 1.3143006993006991,
+              "confusion": [
+                [
+                  399.16,
+                  550.28,
+                  361.76,
+                  296.0,
+                  7.8
+                ],
+                [
+                  29.2,
+                  70.18,
+                  50.42,
+                  36.0,
+                  0.2
+                ],
+                [
+                  55.12,
+                  80.98,
+                  99.1,
+                  126.4,
+                  4.4
+                ],
+                [
+                  1.42,
+                  4.46,
+                  8.52,
+                  48.4,
+                  0.2
+                ],
+                [
+                  2.6,
+                  0.4,
+                  5.0,
+                  43.0,
+                  7.0
+                ]
+              ]
+            },
+            "agreement": {
+              "patient_cost": 0.7739335664335664,
+              "zero_recall": 0.23504643962848298,
+              "false_zero": 0.12380386329866268,
+              "severe_miss_rate": 0.18512396694214878,
+              "severe_to_zero": 0.03239669421487603,
+              "patient_error": 0.7347727272727272,
+              "macro_recall": 0.3564151464026175,
+              "zero_to_severe": 0.18811145510835914,
+              "exits": 56.9,
+              "referrals": 458.0,
+              "replaced": 0.0,
+              "zero_rescues": 11.0,
+              "new_errors": 1.56,
+              "corrected": 11.0,
+              "asymmetric": 1.311888111888112,
+              "half": 1.3070367132867133,
+              "double": 1.321590909090909,
+              "confusion": [
+                [
+                  379.6,
+                  563.12,
+                  368.48,
+                  296.0,
+                  7.8
+                ],
+                [
+                  27.28,
+                  71.32,
+                  51.2,
+                  36.0,
+                  0.2
+                ],
+                [
+                  52.12,
+                  82.56,
+                  100.52,
+                  126.4,
+                  4.4
+                ],
+                [
+                  1.32,
+                  4.54,
+                  8.54,
+                  48.4,
+                  0.2
+                ],
+                [
+                  2.6,
+                  0.4,
+                  5.0,
+                  43.0,
+                  7.0
+                ]
+              ]
+            },
+            "entropy": {
+              "patient_cost": 0.7751048951048952,
+              "zero_recall": 0.23316408668730648,
+              "false_zero": 0.12246656760772658,
+              "severe_miss_rate": 0.18512396694214878,
+              "severe_to_zero": 0.03206611570247933,
+              "patient_error": 0.735944055944056,
+              "macro_recall": 0.3563411612718123,
+              "zero_to_severe": 0.18811145510835914,
+              "exits": 48.06,
+              "referrals": 458.0,
+              "replaced": 0.0,
+              "zero_rescues": 7.96,
+              "new_errors": 1.2,
+              "corrected": 7.96,
+              "asymmetric": 1.3128933566433567,
+              "half": 1.3080856643356642,
+              "double": 1.322508741258741,
+              "confusion": [
+                [
+                  376.56,
+                  565.22,
+                  369.42,
+                  296.0,
+                  7.8
+                ],
+                [
+                  26.98,
+                  71.52,
+                  51.3,
+                  36.0,
+                  0.2
+                ],
+                [
+                  51.56,
+                  82.96,
+                  100.68,
+                  126.4,
+                  4.4
+                ],
+                [
+                  1.28,
+                  4.58,
+                  8.54,
+                  48.4,
+                  0.2
+                ],
+                [
+                  2.6,
+                  0.4,
+                  5.0,
+                  43.0,
+                  7.0
+                ]
+              ]
+            },
+            "selected": {
+              "patient_cost": 0.7728846153846155,
+              "zero_recall": 0.2366439628482972,
+              "false_zero": 0.12427934621099551,
+              "severe_miss_rate": 0.18512396694214878,
+              "severe_to_zero": 0.031900826446280985,
+              "patient_error": 0.7337237762237763,
+              "macro_recall": 0.35649879700110193,
+              "zero_to_severe": 0.18811145510835914,
+              "exits": 17.22,
+              "referrals": 458.0,
+              "replaced": 0.0,
+              "zero_rescues": 13.58,
+              "new_errors": 1.74,
+              "corrected": 13.58,
+              "asymmetric": 1.310515734265734,
+              "half": 1.3057298951048952,
+              "double": 1.3200874125874122,
+              "confusion": [
+                [
+                  382.18,
+                  561.22,
+                  367.8,
+                  296.0,
+                  7.8
+                ],
+                [
+                  27.5,
+                  71.06,
+                  51.24,
+                  36.0,
+                  0.2
+                ],
+                [
+                  52.28,
+                  82.32,
+                  100.6,
+                  126.4,
+                  4.4
+                ],
+                [
+                  1.26,
+                  4.56,
+                  8.58,
+                  48.4,
+                  0.2
+                ],
+                [
+                  2.6,
+                  0.4,
+                  5.0,
+                  43.0,
+                  7.0
+                ]
+              ]
+            },
+            "no_veto": {
+              "patient_cost": 0.769396853146853,
+              "zero_recall": 0.2424891640866873,
+              "false_zero": 0.12852897473997027,
+              "severe_miss_rate": 0.18512396694214878,
+              "severe_to_zero": 0.03272727272727272,
+              "patient_error": 0.7302360139860141,
+              "macro_recall": 0.3565527306032661,
+              "zero_to_severe": 0.18811145510835914,
+              "exits": 29.52,
+              "referrals": 458.0,
+              "replaced": 0.0,
+              "zero_rescues": 23.02,
+              "new_errors": 3.2,
+              "corrected": 23.02,
+              "asymmetric": 1.307062937062937,
+              "half": 1.3021678321678323,
+              "double": 1.3168531468531466,
+              "confusion": [
+                [
+                  391.62,
+                  555.64,
+                  363.94,
+                  296.0,
+                  7.8
+                ],
+                [
+                  28.54,
+                  70.46,
+                  50.8,
+                  36.0,
+                  0.2
+                ],
+                [
+                  54.0,
+                  81.46,
+                  99.74,
+                  126.4,
+                  4.4
+                ],
+                [
+                  1.36,
+                  4.46,
+                  8.58,
+                  48.4,
+                  0.2
+                ],
+                [
+                  2.6,
+                  0.4,
+                  5.0,
+                  43.0,
+                  7.0
+                ]
+              ]
+            },
+            "no_severe_guard": {
+              "patient_cost": 0.7726573426573425,
+              "zero_recall": 0.2369659442724458,
+              "false_zero": 0.12439821693907872,
+              "severe_miss_rate": 0.18512396694214878,
+              "severe_to_zero": 0.031900826446280985,
+              "patient_error": 0.7334965034965034,
+              "macro_recall": 0.3565631932859316,
+              "zero_to_severe": 0.18811145510835914,
+              "exits": 17.82,
+              "referrals": 458.0,
+              "replaced": 0.0,
+              "zero_rescues": 14.1,
+              "new_errors": 1.74,
+              "corrected": 14.1,
+              "asymmetric": 1.3103583916083918,
+              "half": 1.3055725524475523,
+              "double": 1.3199300699300698,
+              "confusion": [
+                [
+                  382.7,
+                  560.7,
+                  367.8,
+                  296.0,
+                  7.8
+                ],
+                [
+                  27.5,
+                  71.06,
+                  51.24,
+                  36.0,
+                  0.2
+                ],
+                [
+                  52.36,
+                  82.24,
+                  100.6,
+                  126.4,
+                  4.4
+                ],
+                [
+                  1.26,
+                  4.56,
+                  8.58,
+                  48.4,
+                  0.2
+                ],
+                [
+                  2.6,
+                  0.4,
+                  5.0,
+                  43.0,
+                  7.0
+                ]
+              ]
+            },
+            "old_loss": {
+              "patient_cost": 0.7728846153846155,
+              "zero_recall": 0.2366439628482972,
+              "false_zero": 0.12427934621099551,
+              "severe_miss_rate": 0.18512396694214878,
+              "severe_to_zero": 0.031900826446280985,
+              "patient_error": 0.7337237762237763,
+              "macro_recall": 0.35649879700110193,
+              "zero_to_severe": 0.18811145510835914,
+              "exits": 17.22,
+              "referrals": 458.0,
+              "replaced": 0.0,
+              "zero_rescues": 13.58,
+              "new_errors": 1.74,
+              "corrected": 13.58,
+              "asymmetric": 1.310515734265734,
+              "half": 1.3057298951048952,
+              "double": 1.3200874125874122,
+              "confusion": [
+                [
+                  382.18,
+                  561.22,
+                  367.8,
+                  296.0,
+                  7.8
+                ],
+                [
+                  27.5,
+                  71.06,
+                  51.24,
+                  36.0,
+                  0.2
+                ],
+                [
+                  52.28,
+                  82.32,
+                  100.6,
+                  126.4,
+                  4.4
+                ],
+                [
+                  1.26,
+                  4.56,
+                  8.58,
+                  48.4,
+                  0.2
+                ],
+                [
+                  2.6,
+                  0.4,
+                  5.0,
+                  43.0,
+                  7.0
+                ]
+              ]
+            },
+            "confidence": {
+              "patient_cost": 0.7780594405594405,
+              "zero_recall": 0.22823529411764706,
+              "false_zero": 0.11887072808320948,
+              "severe_miss_rate": 0.18512396694214878,
+              "severe_to_zero": 0.031404958677685946,
+              "patient_error": 0.7388986013986014,
+              "macro_recall": 0.3563707385590438,
+              "zero_to_severe": 0.18811145510835914,
+              "exits": 0.0,
+              "referrals": 458.0,
+              "replaced": 0.0,
+              "zero_rescues": 0.0,
+              "new_errors": 0.0,
+              "corrected": 0.0,
+              "asymmetric": 1.315297202797203,
+              "half": 1.3105769230769229,
+              "double": 1.324737762237762,
+              "confusion": [
+                [
+                  368.6,
+                  571.2,
+                  371.4,
+                  296.0,
+                  7.8
+                ],
+                [
+                  26.0,
+                  72.2,
+                  51.6,
+                  36.0,
+                  0.2
+                ],
+                [
+                  50.2,
+                  83.8,
+                  101.2,
+                  126.4,
+                  4.4
+                ],
+                [
+                  1.2,
+                  4.6,
+                  8.6,
+                  48.4,
+                  0.2
+                ],
+                [
+                  2.6,
+                  0.4,
+                  5.0,
+                  43.0,
+                  7.0
+                ]
+              ]
+            }
+          },
+          "selection": {
+            "selected": {
+              "policies": {
+                "reference": 216,
+                "projected_g2_10": 6,
+                "agreement_g2_75": 1,
+                "projected_g1_50": 4,
+                "projected_g2_50": 12,
+                "projected_g2_25": 1,
+                "agreement_g1_50": 2,
+                "projected_g2_75": 6,
+                "projected_g2_all": 1,
+                "agreement_g2_50": 1
+              },
+              "no_severe": 45,
+              "mean_feasible": 17.136,
+              "mean_frontier": 14.86
+            },
+            "no_veto": {
+              "policies": {
+                "reference": 209,
+                "projected_g2_10": 1,
+                "projected_g2_75": 17,
+                "projected_g2_25": 2,
+                "projected_g2_50": 11,
+                "projected_g1_50": 1,
+                "agreement_g1_50": 3,
+                "agreement_g1_75": 1,
+                "agreement_g2_all": 1,
+                "projected_g2_all": 1,
+                "agreement_g2_50": 3
+              },
+              "no_severe": 45,
+              "mean_feasible": 17.056,
+              "mean_frontier": 14.232
+            },
+            "no_severe_guard": {
+              "policies": {
+                "reference": 212,
+                "projected_g2_10": 6,
+                "agreement_g2_75": 1,
+                "projected_g1_50": 5,
+                "projected_g2_50": 12,
+                "projected_g2_25": 1,
+                "agreement_g1_50": 2,
+                "projected_g2_75": 6,
+                "projected_g1_75": 3,
+                "projected_g2_all": 1,
+                "agreement_g2_50": 1
+              },
+              "no_severe": 45,
+              "mean_feasible": 20.736,
+              "mean_frontier": 18.196
+            },
+            "old_loss": {
+              "policies": {
+                "reference": 216,
+                "projected_g2_10": 6,
+                "agreement_g2_75": 1,
+                "projected_g1_50": 4,
+                "projected_g2_50": 12,
+                "projected_g2_25": 1,
+                "agreement_g1_50": 2,
+                "projected_g2_75": 6,
+                "projected_g2_all": 1,
+                "agreement_g2_50": 1
+              },
+              "no_severe": 45,
+              "mean_feasible": 17.136,
+              "mean_frontier": 14.86
+            }
+          }
+        },
+        "200": {
+          "methods": {
+            "projected": {
+              "patient_cost": 0.7470716783216784,
+              "zero_recall": 0.2775975232198143,
+              "false_zero": 0.14695393759286776,
+              "severe_miss_rate": 0.18512396694214878,
+              "severe_to_zero": 0.035041322314049585,
+              "patient_error": 0.7079108391608391,
+              "macro_recall": 0.3587794085994666,
+              "zero_to_severe": 0.18811145510835914,
+              "exits": 238.32,
+              "referrals": 458.0,
+              "replaced": 0.0,
+              "zero_rescues": 79.72,
+              "new_errors": 8.82,
+              "corrected": 79.72,
+              "asymmetric": 1.285472027972028,
+              "half": 1.2802010489510487,
+              "double": 1.296013986013986,
+              "confusion": [
+                [
+                  448.32,
+                  513.54,
+                  349.34,
+                  296.0,
+                  7.8
+                ],
+                [
+                  33.96,
+                  67.2,
+                  48.64,
+                  36.0,
+                  0.2
+                ],
+                [
+                  60.7,
+                  77.12,
+                  97.38,
+                  126.4,
+                  4.4
+                ],
+                [
+                  1.32,
+                  4.6,
+                  8.48,
+                  48.4,
+                  0.2
+                ],
+                [
+                  2.92,
+                  0.4,
+                  4.68,
+                  43.0,
+                  7.0
+                ]
+              ]
+            },
+            "agreement": {
+              "patient_cost": 0.7730332167832168,
+              "zero_recall": 0.23618575851393192,
+              "false_zero": 0.12303120356612181,
+              "severe_miss_rate": 0.18512396694214878,
+              "severe_to_zero": 0.03272727272727272,
+              "patient_error": 0.7338723776223776,
+              "macro_recall": 0.35681611083191966,
+              "zero_to_severe": 0.18811145510835914,
+              "exits": 120.02,
+              "referrals": 458.0,
+              "replaced": 0.0,
+              "zero_rescues": 12.84,
+              "new_errors": 1.34,
+              "corrected": 12.84,
+              "asymmetric": 1.310909090909091,
+              "half": 1.3060052447552448,
+              "double": 1.3207167832167832,
+              "confusion": [
+                [
+                  381.44,
+                  561.26,
+                  368.5,
+                  296.0,
+                  7.8
+                ],
+                [
+                  27.06,
+                  71.42,
+                  51.32,
+                  36.0,
+                  0.2
+                ],
+                [
+                  51.78,
+                  82.78,
+                  100.64,
+                  126.4,
+                  4.4
+                ],
+                [
+                  1.32,
+                  4.6,
+                  8.48,
+                  48.4,
+                  0.2
+                ],
+                [
+                  2.64,
+                  0.4,
+                  4.96,
+                  43.0,
+                  7.0
+                ]
+              ]
+            },
+            "entropy": {
+              "patient_cost": 0.774222027972028,
+              "zero_recall": 0.23430340557275542,
+              "false_zero": 0.12199108469539376,
+              "severe_miss_rate": 0.18512396694214878,
+              "severe_to_zero": 0.03239669421487603,
+              "patient_error": 0.7350611888111886,
+              "macro_recall": 0.35668853853383065,
+              "zero_to_severe": 0.18811145510835914,
+              "exits": 108.64,
+              "referrals": 458.0,
+              "replaced": 0.0,
+              "zero_rescues": 9.8,
+              "new_errors": 1.02,
+              "corrected": 9.8,
+              "asymmetric": 1.311861888111888,
+              "half": 1.3070104895104897,
+              "double": 1.3215646853146854,
+              "confusion": [
+                [
+                  378.4,
+                  563.48,
+                  369.32,
+                  296.0,
+                  7.8
+                ],
+                [
+                  26.9,
+                  71.56,
+                  51.34,
+                  36.0,
+                  0.2
+                ],
+                [
+                  51.28,
+                  83.1,
+                  100.82,
+                  126.4,
+                  4.4
+                ],
+                [
+                  1.32,
+                  4.6,
+                  8.48,
+                  48.4,
+                  0.2
+                ],
+                [
+                  2.6,
+                  0.4,
+                  5.0,
+                  43.0,
+                  7.0
+                ]
+              ]
+            },
+            "selected": {
+              "patient_cost": 0.7668968531468531,
+              "zero_recall": 0.2462786377708978,
+              "false_zero": 0.12953937592867754,
+              "severe_miss_rate": 0.18512396694214878,
+              "severe_to_zero": 0.03157024793388429,
+              "patient_error": 0.727736013986014,
+              "macro_recall": 0.35653149613157653,
+              "zero_to_severe": 0.18811145510835914,
+              "exits": 36.32,
+              "referrals": 458.0,
+              "replaced": 0.0,
+              "zero_rescues": 29.14,
+              "new_errors": 3.6,
+              "corrected": 29.14,
+              "asymmetric": 1.3054632867132867,
+              "half": 1.3007167832167832,
+              "double": 1.3149562937062935,
+              "confusion": [
+                [
+                  397.74,
+                  546.44,
+                  367.02,
+                  296.0,
+                  7.8
+                ],
+                [
+                  29.54,
+                  69.4,
+                  50.86,
+                  36.0,
+                  0.2
+                ],
+                [
+                  53.82,
+                  80.98,
+                  100.4,
+                  126.4,
+                  4.4
+                ],
+                [
+                  1.2,
+                  4.6,
+                  8.6,
+                  48.4,
+                  0.2
+                ],
+                [
+                  2.62,
+                  0.4,
+                  4.98,
+                  43.0,
+                  7.0
+                ]
+              ]
+            },
+            "no_veto": {
+              "patient_cost": 0.7641608391608391,
+              "zero_recall": 0.2505510835913313,
+              "false_zero": 0.13111441307578006,
+              "severe_miss_rate": 0.18512396694214878,
+              "severe_to_zero": 0.031900826446280985,
+              "patient_error": 0.725,
+              "macro_recall": 0.3568247302277978,
+              "zero_to_severe": 0.18811145510835914,
+              "exits": 44.28,
+              "referrals": 458.0,
+              "replaced": 0.0,
+              "zero_rescues": 36.04,
+              "new_errors": 4.24,
+              "corrected": 36.04,
+              "asymmetric": 1.3029982517482517,
+              "half": 1.298199300699301,
+              "double": 1.312596153846154,
+              "confusion": [
+                [
+                  404.64,
+                  540.72,
+                  365.84,
+                  296.0,
+                  7.8
+                ],
+                [
+                  29.84,
+                  69.0,
+                  50.96,
+                  36.0,
+                  0.2
+                ],
+                [
+                  54.54,
+                  80.5,
+                  100.16,
+                  126.4,
+                  4.4
+                ],
+                [
+                  1.2,
+                  4.6,
+                  8.6,
+                  48.4,
+                  0.2
+                ],
+                [
+                  2.66,
+                  0.4,
+                  4.94,
+                  43.0,
+                  7.0
+                ]
+              ]
+            },
+            "no_severe_guard": {
+              "patient_cost": 0.7662762237762237,
+              "zero_recall": 0.24721981424148606,
+              "false_zero": 0.12995542347696878,
+              "severe_miss_rate": 0.18512396694214878,
+              "severe_to_zero": 0.03157024793388429,
+              "patient_error": 0.7271153846153845,
+              "macro_recall": 0.3566227809585692,
+              "zero_to_severe": 0.18811145510835914,
+              "exits": 38.12,
+              "referrals": 458.0,
+              "replaced": 0.0,
+              "zero_rescues": 30.66,
+              "new_errors": 3.7,
+              "corrected": 30.66,
+              "asymmetric": 1.3047639860139861,
+              "half": 1.3000174825174826,
+              "double": 1.3142569930069932,
+              "confusion": [
+                [
+                  399.26,
+                  545.42,
+                  366.52,
+                  296.0,
+                  7.8
+                ],
+                [
+                  29.66,
+                  69.32,
+                  50.82,
+                  36.0,
+                  0.2
+                ],
+                [
+                  53.98,
+                  80.84,
+                  100.38,
+                  126.4,
+                  4.4
+                ],
+                [
+                  1.2,
+                  4.6,
+                  8.6,
+                  48.4,
+                  0.2
+                ],
+                [
+                  2.62,
+                  0.4,
+                  4.98,
+                  43.0,
+                  7.0
+                ]
+              ]
+            },
+            "old_loss": {
+              "patient_cost": 0.7669230769230768,
+              "zero_recall": 0.24620433436532513,
+              "false_zero": 0.12942050520059434,
+              "severe_miss_rate": 0.18512396694214878,
+              "severe_to_zero": 0.03157024793388429,
+              "patient_error": 0.7277622377622379,
+              "macro_recall": 0.3565599987503033,
+              "zero_to_severe": 0.18811145510835914,
+              "exits": 36.12,
+              "referrals": 458.0,
+              "replaced": 0.0,
+              "zero_rescues": 29.02,
+              "new_errors": 3.54,
+              "corrected": 29.02,
+              "asymmetric": 1.3054895104895103,
+              "half": 1.3007430069930068,
+              "double": 1.3149825174825174,
+              "confusion": [
+                [
+                  397.62,
+                  546.48,
+                  367.1,
+                  296.0,
+                  7.8
+                ],
+                [
+                  29.5,
+                  69.42,
+                  50.88,
+                  36.0,
+                  0.2
+                ],
+                [
+                  53.78,
+                  80.98,
+                  100.44,
+                  126.4,
+                  4.4
+                ],
+                [
+                  1.2,
+                  4.6,
+                  8.6,
+                  48.4,
+                  0.2
+                ],
+                [
+                  2.62,
+                  0.4,
+                  4.98,
+                  43.0,
+                  7.0
+                ]
+              ]
+            },
+            "confidence": {
+              "patient_cost": 0.773994755244755,
+              "zero_recall": 0.2343405572755418,
+              "false_zero": 0.12098068350668646,
+              "severe_miss_rate": 0.18512396694214878,
+              "severe_to_zero": 0.031900826446280985,
+              "patient_error": 0.7348339160839161,
+              "macro_recall": 0.35708482838434735,
+              "zero_to_severe": 0.18811145510835914,
+              "exits": 35.88,
+              "referrals": 458.0,
+              "replaced": 0.0,
+              "zero_rescues": 9.86,
+              "new_errors": 0.56,
+              "corrected": 9.86,
+              "asymmetric": 1.3108741258741259,
+              "half": 1.3060795454545455,
+              "double": 1.3204632867132866,
+              "confusion": [
+                [
+                  378.46,
+                  563.94,
+                  368.8,
+                  296.0,
+                  7.8
+                ],
+                [
+                  26.72,
+                  71.82,
+                  51.26,
+                  36.0,
+                  0.2
+                ],
+                [
+                  50.84,
+                  83.34,
+                  101.02,
+                  126.4,
+                  4.4
+                ],
+                [
+                  1.22,
+                  4.6,
+                  8.58,
+                  48.4,
+                  0.2
+                ],
+                [
+                  2.64,
+                  0.4,
+                  4.96,
+                  43.0,
+                  7.0
+                ]
+              ]
+            }
+          },
+          "selection": {
+            "selected": {
+              "policies": {
+                "agreement_g2_50": 8,
+                "agreement_g2_25": 3,
+                "reference": 77,
+                "projected_g2_50": 21,
+                "projected_g1_50": 26,
+                "projected_g1_25": 23,
+                "agreement_g1_25": 6,
+                "agreement_g1_10": 6,
+                "projected_g2_25": 16,
+                "projected_g2_75": 21,
+                "projected_g1_10": 22,
+                "projected_g1_75": 8,
+                "agreement_g1_50": 5,
+                "agreement_g2_75": 2,
+                "agreement_g1_75": 1,
+                "projected_g2_all": 2,
+                "projected_g2_10": 3
+              },
+              "no_severe": 5,
+              "mean_feasible": 16.324,
+              "mean_frontier": 6.932
+            },
+            "no_veto": {
+              "policies": {
+                "agreement_g2_50": 9,
+                "agreement_g2_25": 6,
+                "agreement_g2_75": 6,
+                "projected_g2_50": 24,
+                "reference": 77,
+                "agreement_g1_25": 5,
+                "agreement_g1_10": 6,
+                "projected_g2_75": 18,
+                "agreement_g2_all": 1,
+                "projected_g1_10": 17,
+                "projected_g1_25": 18,
+                "projected_g1_75": 18,
+                "projected_g1_50": 19,
+                "projected_g2_25": 17,
+                "agreement_g1_50": 4,
+                "projected_g2_all": 3,
+                "agreement_g1_75": 1,
+                "projected_g2_10": 1
+              },
+              "no_severe": 5,
+              "mean_feasible": 15.38,
+              "mean_frontier": 6.156
+            },
+            "no_severe_guard": {
+              "policies": {
+                "agreement_g2_50": 8,
+                "agreement_g2_25": 3,
+                "reference": 72,
+                "projected_g2_50": 21,
+                "projected_g1_50": 26,
+                "projected_g1_25": 23,
+                "agreement_g1_25": 6,
+                "agreement_g1_10": 6,
+                "projected_g2_25": 16,
+                "projected_g2_75": 23,
+                "projected_g1_10": 24,
+                "projected_g1_75": 8,
+                "agreement_g1_50": 5,
+                "agreement_g2_75": 2,
+                "agreement_g1_75": 1,
+                "projected_g2_all": 2,
+                "agreement_g2_10": 1,
+                "projected_g2_10": 3
+              },
+              "no_severe": 5,
+              "mean_feasible": 16.628,
+              "mean_frontier": 6.968
+            },
+            "old_loss": {
+              "policies": {
+                "agreement_g2_50": 8,
+                "agreement_g2_25": 3,
+                "reference": 77,
+                "projected_g2_50": 20,
+                "projected_g1_50": 26,
+                "projected_g1_25": 23,
+                "agreement_g1_25": 6,
+                "agreement_g1_10": 6,
+                "projected_g2_25": 15,
+                "projected_g2_75": 21,
+                "projected_g1_10": 22,
+                "projected_g1_75": 9,
+                "agreement_g1_50": 8,
+                "agreement_g2_75": 2,
+                "agreement_g1_75": 1,
+                "projected_g2_all": 2,
+                "projected_g2_10": 1
+              },
+              "no_severe": 5,
+              "mean_feasible": 16.324,
+              "mean_frontier": 7.064
+            }
+          }
+        }
+      },
+      "paired": {
+        "asymmetric": {
+          "delta": -0.00983391608391609,
+          "ci95": [
+            -0.012194274475524482,
+            -0.007464816433566428
+          ]
+        },
+        "patient_cost": {
+          "delta": -0.011162587412587428,
+          "ci95": [
+            -0.01291979895104898,
+            -0.009440559440559453
+          ]
+        },
+        "zero_recall": {
+          "delta": 0.01804334365325081,
+          "ci95": [
+            0.015838699690402507,
+            0.02039628482972141
+          ]
+        },
+        "false_zero": {
+          "delta": 0.01066864784546805,
+          "ci95": [
+            0.007874442793462106,
+            0.01399777117384843
+          ]
+        },
+        "severe_miss_rate": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "severe_to_zero": {
+          "delta": 0.00016528925619834712,
+          "ci95": [
+            0.0,
+            0.0004958677685950413
+          ]
+        }
+      },
+      "checks": {
+        "lower_cost": true,
+        "higher_recall": true,
+        "false_zero_limit": true,
+        "miss_limit": true,
+        "severe_zero_limit": false,
+        "passes": false
+      }
+    },
+    "eyepacs_strict": {
+      "counts": [
+        871,
+        92,
+        190,
+        29,
+        34
+      ],
+      "reference": {
+        "patient_cost": 0.7907894736842105,
+        "zero_recall": 0.21561423650975892,
+        "false_zero": 0.13855072463768117,
+        "severe_miss_rate": 0.17777777777777776,
+        "severe_to_zero": 0.031746031746031744,
+        "patient_error": 0.7539473684210526,
+        "macro_recall": 0.344750996075862,
+        "zero_to_severe": 0.2121699196326062,
+        "exits": 0.0,
+        "referrals": 244.0,
+        "replaced": 0.0,
+        "zero_rescues": 0.0,
+        "new_errors": 0.0,
+        "corrected": 0.0,
+        "asymmetric": 1.414473684210526,
+        "half": 1.409703947368421,
+        "double": 1.424013157894737,
+        "confusion": [
+          [
+            187.8,
+            257.6,
+            240.8,
+            177.8,
+            7.0
+          ],
+          [
+            16.6,
+            24.6,
+            27.2,
+            23.6,
+            0.0
+          ],
+          [
+            29.2,
+            23.8,
+            59.0,
+            74.4,
+            3.6
+          ],
+          [
+            0.4,
+            1.8,
+            4.6,
+            22.2,
+            0.0
+          ],
+          [
+            1.6,
+            0.6,
+            2.2,
+            24.0,
+            5.6
+          ]
+        ]
+      },
+      "budgets": {
+        "50": {
+          "methods": {
+            "projected": {
+              "patient_cost": 0.7871217105263156,
+              "zero_recall": 0.2214006888633754,
+              "false_zero": 0.14150724637681159,
+              "severe_miss_rate": 0.17777777777777776,
+              "severe_to_zero": 0.03238095238095238,
+              "patient_error": 0.7502796052631578,
+              "macro_recall": 0.34507350393788966,
+              "zero_to_severe": 0.21216991963260623,
+              "exits": 21.96,
+              "referrals": 244.0,
+              "replaced": 0.0,
+              "zero_rescues": 5.04,
+              "new_errors": 0.58,
+              "corrected": 5.04,
+              "asymmetric": 1.4101644736842105,
+              "half": 1.4052960526315785,
+              "double": 1.4199013157894738,
+              "confusion": [
+                [
+                  192.84,
+                  254.66,
+                  238.7,
+                  177.8,
+                  7.0
+                ],
+                [
+                  17.04,
+                  24.4,
+                  26.96,
+                  23.6,
+                  0.0
+                ],
+                [
+                  29.74,
+                  23.64,
+                  58.62,
+                  74.4,
+                  3.6
+                ],
+                [
+                  0.4,
+                  1.8,
+                  4.6,
+                  22.2,
+                  0.0
+                ],
+                [
+                  1.64,
+                  0.56,
+                  2.2,
+                  24.0,
+                  5.6
+                ]
+              ]
+            },
+            "agreement": {
+              "patient_cost": 0.7896052631578947,
+              "zero_recall": 0.2177726750861079,
+              "false_zero": 0.140231884057971,
+              "severe_miss_rate": 0.17777777777777776,
+              "severe_to_zero": 0.03174603174603174,
+              "patient_error": 0.7527631578947368,
+              "macro_recall": 0.3445176952327795,
+              "zero_to_severe": 0.21216991963260623,
+              "exits": 15.26,
+              "referrals": 244.0,
+              "replaced": 0.0,
+              "zero_rescues": 1.88,
+              "new_errors": 0.44,
+              "corrected": 1.88,
+              "asymmetric": 1.413108552631579,
+              "half": 1.4083388157894734,
+              "double": 1.4226480263157897,
+              "confusion": [
+                [
+                  189.68,
+                  256.54,
+                  239.98,
+                  177.8,
+                  7.0
+                ],
+                [
+                  16.88,
+                  24.42,
+                  27.1,
+                  23.6,
+                  0.0
+                ],
+                [
+                  29.5,
+                  23.76,
+                  58.74,
+                  74.4,
+                  3.6
+                ],
+                [
+                  0.4,
+                  1.8,
+                  4.6,
+                  22.2,
+                  0.0
+                ],
+                [
+                  1.6,
+                  0.6,
+                  2.2,
+                  24.0,
+                  5.6
+                ]
+              ]
+            },
+            "entropy": {
+              "patient_cost": 0.7899177631578947,
+              "zero_recall": 0.21715269804822043,
+              "false_zero": 0.13953623188405795,
+              "severe_miss_rate": 0.17777777777777776,
+              "severe_to_zero": 0.03174603174603174,
+              "patient_error": 0.7530756578947367,
+              "macro_recall": 0.34462939776570545,
+              "zero_to_severe": 0.21216991963260623,
+              "exits": 12.88,
+              "referrals": 244.0,
+              "replaced": 0.0,
+              "zero_rescues": 1.34,
+              "new_errors": 0.28,
+              "corrected": 1.34,
+              "asymmetric": 1.4133059210526318,
+              "half": 1.4085361842105264,
+              "double": 1.4228453947368422,
+              "confusion": [
+                [
+                  189.14,
+                  256.94,
+                  240.12,
+                  177.8,
+                  7.0
+                ],
+                [
+                  16.78,
+                  24.48,
+                  27.14,
+                  23.6,
+                  0.0
+                ],
+                [
+                  29.36,
+                  23.8,
+                  58.84,
+                  74.4,
+                  3.6
+                ],
+                [
+                  0.4,
+                  1.8,
+                  4.6,
+                  22.2,
+                  0.0
+                ],
+                [
+                  1.6,
+                  0.6,
+                  2.2,
+                  24.0,
+                  5.6
+                ]
+              ]
+            },
+            "selected": {
+              "patient_cost": 0.790032894736842,
+              "zero_recall": 0.21683122847301955,
+              "false_zero": 0.13924637681159419,
+              "severe_miss_rate": 0.17777777777777776,
+              "severe_to_zero": 0.03174603174603174,
+              "patient_error": 0.7531907894736841,
+              "macro_recall": 0.3448246004181709,
+              "zero_to_severe": 0.21216991963260623,
+              "exits": 1.3,
+              "referrals": 244.0,
+              "replaced": 0.0,
+              "zero_rescues": 1.06,
+              "new_errors": 0.14,
+              "corrected": 1.06,
+              "asymmetric": 1.4133552631578947,
+              "half": 1.408585526315789,
+              "double": 1.4228947368421052,
+              "confusion": [
+                [
+                  188.86,
+                  257.22,
+                  240.12,
+                  177.8,
+                  7.0
+                ],
+                [
+                  16.72,
+                  24.58,
+                  27.1,
+                  23.6,
+                  0.0
+                ],
+                [
+                  29.32,
+                  23.8,
+                  58.88,
+                  74.4,
+                  3.6
+                ],
+                [
+                  0.4,
+                  1.8,
+                  4.6,
+                  22.2,
+                  0.0
+                ],
+                [
+                  1.6,
+                  0.6,
+                  2.2,
+                  24.0,
+                  5.6
+                ]
+              ]
+            },
+            "no_veto": {
+              "patient_cost": 0.788782894736842,
+              "zero_recall": 0.21885189437428246,
+              "false_zero": 0.14046376811594205,
+              "severe_miss_rate": 0.17777777777777776,
+              "severe_to_zero": 0.03238095238095238,
+              "patient_error": 0.7519407894736841,
+              "macro_recall": 0.3448639738730231,
+              "zero_to_severe": 0.21216991963260623,
+              "exits": 3.48,
+              "referrals": 244.0,
+              "replaced": 0.0,
+              "zero_rescues": 2.82,
+              "new_errors": 0.38,
+              "corrected": 2.82,
+              "asymmetric": 1.4121217105263162,
+              "half": 1.4072532894736838,
+              "double": 1.4218585526315792,
+              "confusion": [
+                [
+                  190.62,
+                  256.04,
+                  239.54,
+                  177.8,
+                  7.0
+                ],
+                [
+                  16.92,
+                  24.48,
+                  27.0,
+                  23.6,
+                  0.0
+                ],
+                [
+                  29.5,
+                  23.76,
+                  58.74,
+                  74.4,
+                  3.6
+                ],
+                [
+                  0.4,
+                  1.8,
+                  4.6,
+                  22.2,
+                  0.0
+                ],
+                [
+                  1.64,
+                  0.56,
+                  2.2,
+                  24.0,
+                  5.6
+                ]
+              ]
+            },
+            "no_severe_guard": {
+              "patient_cost": 0.7899506578947367,
+              "zero_recall": 0.21694603903559126,
+              "false_zero": 0.13930434782608694,
+              "severe_miss_rate": 0.17777777777777776,
+              "severe_to_zero": 0.03174603174603174,
+              "patient_error": 0.7531085526315789,
+              "macro_recall": 0.34484756253068527,
+              "zero_to_severe": 0.21216991963260623,
+              "exits": 1.42,
+              "referrals": 244.0,
+              "replaced": 0.0,
+              "zero_rescues": 1.16,
+              "new_errors": 0.14,
+              "corrected": 1.16,
+              "asymmetric": 1.4133059210526318,
+              "half": 1.408536184210526,
+              "double": 1.4228453947368422,
+              "confusion": [
+                [
+                  188.96,
+                  257.12,
+                  240.12,
+                  177.8,
+                  7.0
+                ],
+                [
+                  16.72,
+                  24.58,
+                  27.1,
+                  23.6,
+                  0.0
+                ],
+                [
+                  29.34,
+                  23.78,
+                  58.88,
+                  74.4,
+                  3.6
+                ],
+                [
+                  0.4,
+                  1.8,
+                  4.6,
+                  22.2,
+                  0.0
+                ],
+                [
+                  1.6,
+                  0.6,
+                  2.2,
+                  24.0,
+                  5.6
+                ]
+              ]
+            },
+            "old_loss": {
+              "patient_cost": 0.790032894736842,
+              "zero_recall": 0.21683122847301955,
+              "false_zero": 0.13924637681159419,
+              "severe_miss_rate": 0.17777777777777776,
+              "severe_to_zero": 0.03174603174603174,
+              "patient_error": 0.7531907894736841,
+              "macro_recall": 0.3448246004181709,
+              "zero_to_severe": 0.21216991963260623,
+              "exits": 1.3,
+              "referrals": 244.0,
+              "replaced": 0.0,
+              "zero_rescues": 1.06,
+              "new_errors": 0.14,
+              "corrected": 1.06,
+              "asymmetric": 1.4133552631578947,
+              "half": 1.408585526315789,
+              "double": 1.4228947368421052,
+              "confusion": [
+                [
+                  188.86,
+                  257.22,
+                  240.12,
+                  177.8,
+                  7.0
+                ],
+                [
+                  16.72,
+                  24.58,
+                  27.1,
+                  23.6,
+                  0.0
+                ],
+                [
+                  29.32,
+                  23.8,
+                  58.88,
+                  74.4,
+                  3.6
+                ],
+                [
+                  0.4,
+                  1.8,
+                  4.6,
+                  22.2,
+                  0.0
+                ],
+                [
+                  1.6,
+                  0.6,
+                  2.2,
+                  24.0,
+                  5.6
+                ]
+              ]
+            },
+            "confidence": {
+              "patient_cost": 0.7907894736842106,
+              "zero_recall": 0.2156142365097589,
+              "false_zero": 0.13855072463768114,
+              "severe_miss_rate": 0.17777777777777776,
+              "severe_to_zero": 0.03174603174603174,
+              "patient_error": 0.7539473684210526,
+              "macro_recall": 0.344750996075862,
+              "zero_to_severe": 0.21216991963260623,
+              "exits": 0.0,
+              "referrals": 244.0,
+              "replaced": 0.0,
+              "zero_rescues": 0.0,
+              "new_errors": 0.0,
+              "corrected": 0.0,
+              "asymmetric": 1.4144736842105263,
+              "half": 1.4097039473684208,
+              "double": 1.424013157894737,
+              "confusion": [
+                [
+                  187.8,
+                  257.6,
+                  240.8,
+                  177.8,
+                  7.0
+                ],
+                [
+                  16.6,
+                  24.6,
+                  27.2,
+                  23.6,
+                  0.0
+                ],
+                [
+                  29.2,
+                  23.8,
+                  59.0,
+                  74.4,
+                  3.6
+                ],
+                [
+                  0.4,
+                  1.8,
+                  4.6,
+                  22.2,
+                  0.0
+                ],
+                [
+                  1.6,
+                  0.6,
+                  2.2,
+                  24.0,
+                  5.6
+                ]
+              ]
+            }
+          },
+          "selection": {
+            "selected": {
+              "policies": {
+                "reference": 242,
+                "projected_g2_50": 1,
+                "agreement_g2_25": 1,
+                "agreement_g2_10": 5,
+                "projected_g2_75": 1
+              },
+              "no_severe": 70,
+              "mean_feasible": 15.336,
+              "mean_frontier": 14.916
+            },
+            "no_veto": {
+              "policies": {
+                "reference": 239,
+                "projected_g2_50": 3,
+                "projected_g2_75": 2,
+                "agreement_g2_10": 3,
+                "projected_g1_75": 3
+              },
+              "no_severe": 70,
+              "mean_feasible": 15.292,
+              "mean_frontier": 14.588
+            },
+            "no_severe_guard": {
+              "policies": {
+                "reference": 239,
+                "projected_g2_50": 1,
+                "agreement_g2_25": 1,
+                "agreement_g2_10": 5,
+                "projected_g2_75": 1,
+                "projected_g1_25": 2,
+                "projected_g1_10": 1
+              },
+              "no_severe": 70,
+              "mean_feasible": 20.936,
+              "mean_frontier": 20.368
+            },
+            "old_loss": {
+              "policies": {
+                "reference": 242,
+                "projected_g2_50": 1,
+                "agreement_g2_25": 1,
+                "agreement_g2_10": 5,
+                "projected_g2_75": 1
+              },
+              "no_severe": 70,
+              "mean_feasible": 15.336,
+              "mean_frontier": 14.916
+            }
+          }
+        },
+        "200": {
+          "methods": {
+            "projected": {
+              "patient_cost": 0.7489802631578947,
+              "zero_recall": 0.27908151549942595,
+              "false_zero": 0.1687536231884058,
+              "severe_miss_rate": 0.17777777777777776,
+              "severe_to_zero": 0.039999999999999994,
+              "patient_error": 0.7121381578947369,
+              "macro_recall": 0.35073003539782294,
+              "zero_to_severe": 0.21216991963260623,
+              "exits": 144.06,
+              "referrals": 244.0,
+              "replaced": 0.0,
+              "zero_rescues": 55.28,
+              "new_errors": 4.44,
+              "corrected": 55.28,
+              "asymmetric": 1.364736842105263,
+              "half": 1.3587911184210524,
+              "double": 1.3766282894736843,
+              "confusion": [
+                [
+                  243.08,
+                  224.28,
+                  218.84,
+                  177.8,
+                  7.0
+                ],
+                [
+                  22.02,
+                  22.78,
+                  23.6,
+                  23.6,
+                  0.0
+                ],
+                [
+                  33.68,
+                  21.94,
+                  56.38,
+                  74.4,
+                  3.6
+                ],
+                [
+                  0.66,
+                  1.64,
+                  4.5,
+                  22.2,
+                  0.0
+                ],
+                [
+                  1.86,
+                  0.44,
+                  2.1,
+                  24.0,
+                  5.6
+                ]
+              ]
+            },
+            "agreement": {
+              "patient_cost": 0.7867763157894737,
+              "zero_recall": 0.22185993111366245,
+              "false_zero": 0.14179710144927538,
+              "severe_miss_rate": 0.17777777777777776,
+              "severe_to_zero": 0.033650793650793646,
+              "patient_error": 0.7499342105263159,
+              "macro_recall": 0.3449845743559105,
+              "zero_to_severe": 0.21216991963260623,
+              "exits": 55.08,
+              "referrals": 244.0,
+              "replaced": 0.0,
+              "zero_rescues": 5.44,
+              "new_errors": 0.56,
+              "corrected": 5.44,
+              "asymmetric": 1.4105098684210526,
+              "half": 1.4054605263157893,
+              "double": 1.4206085526315788,
+              "confusion": [
+                [
+                  193.24,
+                  253.7,
+                  239.26,
+                  177.8,
+                  7.0
+                ],
+                [
+                  17.18,
+                  24.22,
+                  27.0,
+                  23.6,
+                  0.0
+                ],
+                [
+                  29.62,
+                  23.56,
+                  58.82,
+                  74.4,
+                  3.6
+                ],
+                [
+                  0.44,
+                  1.8,
+                  4.56,
+                  22.2,
+                  0.0
+                ],
+                [
+                  1.68,
+                  0.52,
+                  2.2,
+                  24.0,
+                  5.6
+                ]
+              ]
+            },
+            "entropy": {
+              "patient_cost": 0.7875493421052632,
+              "zero_recall": 0.22057405281285875,
+              "false_zero": 0.14081159420289854,
+              "severe_miss_rate": 0.17777777777777776,
+              "severe_to_zero": 0.0326984126984127,
+              "patient_error": 0.7507072368421054,
+              "macro_recall": 0.345051426155704,
+              "zero_to_severe": 0.21216991963260623,
+              "exits": 50.08,
+              "referrals": 244.0,
+              "replaced": 0.0,
+              "zero_rescues": 4.32,
+              "new_errors": 0.38,
+              "corrected": 4.32,
+              "asymmetric": 1.4110197368421051,
+              "half": 1.4061101973684214,
+              "double": 1.4208388157894734,
+              "confusion": [
+                [
+                  192.12,
+                  254.44,
+                  239.64,
+                  177.8,
+                  7.0
+                ],
+                [
+                  17.06,
+                  24.34,
+                  27.0,
+                  23.6,
+                  0.0
+                ],
+                [
+                  29.46,
+                  23.66,
+                  58.88,
+                  74.4,
+                  3.6
+                ],
+                [
+                  0.42,
+                  1.8,
+                  4.58,
+                  22.2,
+                  0.0
+                ],
+                [
+                  1.64,
+                  0.56,
+                  2.2,
+                  24.0,
+                  5.6
+                ]
+              ]
+            },
+            "selected": {
+              "patient_cost": 0.7711348684210526,
+              "zero_recall": 0.2455797933409874,
+              "false_zero": 0.1542608695652174,
+              "severe_miss_rate": 0.17777777777777776,
+              "severe_to_zero": 0.033650793650793646,
+              "patient_error": 0.7342927631578948,
+              "macro_recall": 0.34708278021098643,
+              "zero_to_severe": 0.21216991963260623,
+              "exits": 31.52,
+              "referrals": 244.0,
+              "replaced": 0.0,
+              "zero_rescues": 26.1,
+              "new_errors": 2.2,
+              "corrected": 26.1,
+              "asymmetric": 1.391611842105263,
+              "half": 1.3865625000000004,
+              "double": 1.4017105263157894,
+              "confusion": [
+                [
+                  213.9,
+                  240.36,
+                  231.94,
+                  177.8,
+                  7.0
+                ],
+                [
+                  19.8,
+                  23.4,
+                  25.2,
+                  23.6,
+                  0.0
+                ],
+                [
+                  31.3,
+                  22.7,
+                  58.0,
+                  74.4,
+                  3.6
+                ],
+                [
+                  0.44,
+                  1.8,
+                  4.56,
+                  22.2,
+                  0.0
+                ],
+                [
+                  1.68,
+                  0.52,
+                  2.2,
+                  24.0,
+                  5.6
+                ]
+              ]
+            },
+            "no_veto": {
+              "patient_cost": 0.7685361842105265,
+              "zero_recall": 0.24927669345579795,
+              "false_zero": 0.15368115942028984,
+              "severe_miss_rate": 0.17777777777777776,
+              "severe_to_zero": 0.033650793650793646,
+              "patient_error": 0.7316940789473685,
+              "macro_recall": 0.34757959730488686,
+              "zero_to_severe": 0.21216991963260623,
+              "exits": 34.54,
+              "referrals": 244.0,
+              "replaced": 0.0,
+              "zero_rescues": 29.32,
+              "new_errors": 2.26,
+              "corrected": 29.32,
+              "asymmetric": 1.389078947368421,
+              "half": 1.3840296052631578,
+              "double": 1.3991776315789475,
+              "confusion": [
+                [
+                  217.12,
+                  237.06,
+                  232.02,
+                  177.8,
+                  7.0
+                ],
+                [
+                  19.6,
+                  23.24,
+                  25.56,
+                  23.6,
+                  0.0
+                ],
+                [
+                  31.3,
+                  22.6,
+                  58.1,
+                  74.4,
+                  3.6
+                ],
+                [
+                  0.44,
+                  1.8,
+                  4.56,
+                  22.2,
+                  0.0
+                ],
+                [
+                  1.68,
+                  0.52,
+                  2.2,
+                  24.0,
+                  5.6
+                ]
+              ]
+            },
+            "no_severe_guard": {
+              "patient_cost": 0.7705592105263159,
+              "zero_recall": 0.2465442020665901,
+              "false_zero": 0.1547826086956522,
+              "severe_miss_rate": 0.17777777777777776,
+              "severe_to_zero": 0.033650793650793646,
+              "patient_error": 0.7337171052631578,
+              "macro_recall": 0.34697131413001997,
+              "zero_to_severe": 0.21216991963260623,
+              "exits": 32.54,
+              "referrals": 244.0,
+              "replaced": 0.0,
+              "zero_rescues": 26.94,
+              "new_errors": 2.34,
+              "corrected": 26.94,
+              "asymmetric": 1.3910690789473683,
+              "half": 1.3860197368421054,
+              "double": 1.4011677631578947,
+              "confusion": [
+                [
+                  214.74,
+                  239.56,
+                  231.9,
+                  177.8,
+                  7.0
+                ],
+                [
+                  19.94,
+                  23.26,
+                  25.2,
+                  23.6,
+                  0.0
+                ],
+                [
+                  31.34,
+                  22.66,
+                  58.0,
+                  74.4,
+                  3.6
+                ],
+                [
+                  0.44,
+                  1.8,
+                  4.56,
+                  22.2,
+                  0.0
+                ],
+                [
+                  1.68,
+                  0.52,
+                  2.2,
+                  24.0,
+                  5.6
+                ]
+              ]
+            },
+            "old_loss": {
+              "patient_cost": 0.7711677631578947,
+              "zero_recall": 0.24560275545350177,
+              "false_zero": 0.15408695652173912,
+              "severe_miss_rate": 0.17777777777777776,
+              "severe_to_zero": 0.033650793650793646,
+              "patient_error": 0.7343256578947368,
+              "macro_recall": 0.34695693785088055,
+              "zero_to_severe": 0.21216991963260623,
+              "exits": 31.48,
+              "referrals": 244.0,
+              "replaced": 0.0,
+              "zero_rescues": 26.12,
+              "new_errors": 2.26,
+              "corrected": 26.12,
+              "asymmetric": 1.3921381578947367,
+              "half": 1.3870888157894736,
+              "double": 1.4022368421052631,
+              "confusion": [
+                [
+                  213.92,
+                  239.74,
+                  232.54,
+                  177.8,
+                  7.0
+                ],
+                [
+                  19.74,
+                  23.34,
+                  25.32,
+                  23.6,
+                  0.0
+                ],
+                [
+                  31.3,
+                  22.7,
+                  58.0,
+                  74.4,
+                  3.6
+                ],
+                [
+                  0.44,
+                  1.8,
+                  4.56,
+                  22.2,
+                  0.0
+                ],
+                [
+                  1.68,
+                  0.52,
+                  2.2,
+                  24.0,
+                  5.6
+                ]
+              ]
+            },
+            "confidence": {
+              "patient_cost": 0.7841611842105265,
+              "zero_recall": 0.22546498277841565,
+              "false_zero": 0.1433623188405797,
+              "severe_miss_rate": 0.17777777777777776,
+              "severe_to_zero": 0.03301587301587301,
+              "patient_error": 0.7473190789473685,
+              "macro_recall": 0.34606164876208767,
+              "zero_to_severe": 0.21216991963260623,
+              "exits": 27.84,
+              "referrals": 244.0,
+              "replaced": 0.0,
+              "zero_rescues": 8.58,
+              "new_errors": 0.52,
+              "corrected": 8.58,
+              "asymmetric": 1.4066118421052634,
+              "half": 1.4016776315789474,
+              "double": 1.4164802631578945,
+              "confusion": [
+                [
+                  196.38,
+                  252.28,
+                  237.54,
+                  177.8,
+                  7.0
+                ],
+                [
+                  17.5,
+                  24.5,
+                  26.4,
+                  23.6,
+                  0.0
+                ],
+                [
+                  29.88,
+                  23.54,
+                  58.58,
+                  74.4,
+                  3.6
+                ],
+                [
+                  0.48,
+                  1.72,
+                  4.6,
+                  22.2,
+                  0.0
+                ],
+                [
+                  1.6,
+                  0.6,
+                  2.2,
+                  24.0,
+                  5.6
+                ]
+              ]
+            }
+          },
+          "selection": {
+            "selected": {
+              "policies": {
+                "projected_g2_25": 28,
+                "reference": 47,
+                "projected_g2_50": 40,
+                "projected_g1_50": 37,
+                "projected_g1_25": 12,
+                "projected_g2_all": 4,
+                "projected_g1_75": 6,
+                "agreement_g2_25": 4,
+                "projected_g2_75": 40,
+                "agreement_g1_10": 4,
+                "agreement_g2_10": 3,
+                "projected_g2_10": 4,
+                "agreement_g2_50": 2,
+                "agreement_g2_75": 7,
+                "projected_g1_10": 8,
+                "agreement_g1_25": 4
+              },
+              "no_severe": 5,
+              "mean_feasible": 18.232,
+              "mean_frontier": 5.66
+            },
+            "no_veto": {
+              "policies": {
+                "projected_g1_50": 33,
+                "reference": 44,
+                "projected_g2_25": 31,
+                "projected_g1_25": 9,
+                "projected_g2_all": 4,
+                "projected_g1_75": 21,
+                "projected_g2_75": 34,
+                "projected_g2_50": 39,
+                "agreement_g2_50": 4,
+                "agreement_g2_75": 4,
+                "projected_g1_10": 7,
+                "agreement_g1_10": 5,
+                "agreement_g2_10": 2,
+                "agreement_g2_25": 3,
+                "projected_g2_10": 5,
+                "agreement_g1_25": 4,
+                "projected_g1_all": 1
+              },
+              "no_severe": 5,
+              "mean_feasible": 17.152,
+              "mean_frontier": 4.696
+            },
+            "no_severe_guard": {
+              "policies": {
+                "projected_g2_25": 29,
+                "reference": 42,
+                "projected_g2_50": 40,
+                "projected_g1_50": 40,
+                "projected_g1_25": 12,
+                "projected_g2_all": 4,
+                "projected_g1_75": 6,
+                "agreement_g2_25": 4,
+                "projected_g2_75": 40,
+                "agreement_g1_10": 4,
+                "agreement_g2_10": 3,
+                "projected_g2_10": 4,
+                "agreement_g2_75": 8,
+                "agreement_g2_50": 2,
+                "projected_g1_10": 8,
+                "agreement_g1_25": 4
+              },
+              "no_severe": 5,
+              "mean_feasible": 18.572,
+              "mean_frontier": 5.7
+            },
+            "old_loss": {
+              "policies": {
+                "projected_g2_25": 21,
+                "reference": 47,
+                "projected_g2_50": 38,
+                "projected_g1_50": 45,
+                "projected_g1_25": 12,
+                "projected_g2_all": 4,
+                "projected_g1_75": 9,
+                "agreement_g2_25": 4,
+                "projected_g2_75": 40,
+                "agreement_g1_10": 4,
+                "agreement_g2_10": 3,
+                "projected_g2_10": 3,
+                "agreement_g2_75": 7,
+                "projected_g1_10": 8,
+                "agreement_g1_25": 4,
+                "agreement_g2_50": 1
+              },
+              "no_severe": 5,
+              "mean_feasible": 18.232,
+              "mean_frontier": 5.74
+            }
+          }
+        }
+      }
+    },
+    "tianjin": {
+      "counts": [
+        364,
+        43,
+        86,
+        6,
+        1
+      ],
+      "reference": {
+        "patient_cost": 0.7624000000000001,
+        "zero_recall": 0.2208791208791209,
+        "false_zero": 0.1911764705882353,
+        "severe_miss_rate": 0.5714285714285714,
+        "severe_to_zero": 0.0,
+        "patient_error": 0.7304,
+        "macro_recall": 0.2376641962688474,
+        "zero_to_severe": 0.07307692307692307,
+        "exits": 0.0,
+        "referrals": 100.0,
+        "replaced": 0.0,
+        "zero_rescues": 0.0,
+        "new_errors": 0.0,
+        "corrected": 0.0,
+        "asymmetric": 1.1992,
+        "half": 1.1992,
+        "double": 1.1992,
+        "confusion": [
+          [
+            80.4,
+            145.4,
+            111.6,
+            21.2,
+            5.4
+          ],
+          [
+            7.2,
+            20.8,
+            12.8,
+            1.6,
+            0.6
+          ],
+          [
+            18.8,
+            27.0,
+            33.0,
+            4.8,
+            2.4
+          ],
+          [
+            0.0,
+            0.8,
+            2.2,
+            0.6,
+            2.4
+          ],
+          [
+            0.0,
+            0.6,
+            0.4,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "budgets": {
+        "50": {
+          "methods": {
+            "projected": {
+              "patient_cost": 0.7537999999999999,
+              "zero_recall": 0.2355494505494506,
+              "false_zero": 0.20235294117647057,
+              "severe_miss_rate": 0.5714285714285714,
+              "severe_to_zero": 0.0,
+              "patient_error": 0.7218000000000001,
+              "macro_recall": 0.23762151801686685,
+              "zero_to_severe": 0.07307692307692307,
+              "exits": 9.9,
+              "referrals": 100.0,
+              "replaced": 0.0,
+              "zero_rescues": 5.34,
+              "new_errors": 1.04,
+              "corrected": 5.34,
+              "asymmetric": 1.1912800000000001,
+              "half": 1.1912800000000001,
+              "double": 1.1912800000000001,
+              "confusion": [
+                [
+                  85.74,
+                  142.04,
+                  109.62,
+                  21.2,
+                  5.4
+                ],
+                [
+                  7.56,
+                  20.56,
+                  12.68,
+                  1.6,
+                  0.6
+                ],
+                [
+                  19.96,
+                  26.64,
+                  32.2,
+                  4.8,
+                  2.4
+                ],
+                [
+                  0.0,
+                  0.8,
+                  2.2,
+                  0.6,
+                  2.4
+                ],
+                [
+                  0.0,
+                  0.6,
+                  0.4,
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "agreement": {
+              "patient_cost": 0.7584000000000002,
+              "zero_recall": 0.22813186813186812,
+              "false_zero": 0.19838235294117645,
+              "severe_miss_rate": 0.5714285714285714,
+              "severe_to_zero": 0.0,
+              "patient_error": 0.7264,
+              "macro_recall": 0.23711474571939686,
+              "zero_to_severe": 0.07307692307692307,
+              "exits": 6.18,
+              "referrals": 100.0,
+              "replaced": 0.0,
+              "zero_rescues": 2.64,
+              "new_errors": 0.64,
+              "corrected": 2.64,
+              "asymmetric": 1.1958799999999998,
+              "half": 1.1958799999999998,
+              "double": 1.1958799999999998,
+              "confusion": [
+                [
+                  83.04,
+                  143.82,
+                  110.54,
+                  21.2,
+                  5.4
+                ],
+                [
+                  7.48,
+                  20.58,
+                  12.74,
+                  1.6,
+                  0.6
+                ],
+                [
+                  19.5,
+                  26.72,
+                  32.58,
+                  4.8,
+                  2.4
+                ],
+                [
+                  0.0,
+                  0.8,
+                  2.2,
+                  0.6,
+                  2.4
+                ],
+                [
+                  0.0,
+                  0.6,
+                  0.4,
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "entropy": {
+              "patient_cost": 0.7590800000000002,
+              "zero_recall": 0.22703296703296702,
+              "false_zero": 0.19764705882352943,
+              "severe_miss_rate": 0.5714285714285714,
+              "severe_to_zero": 0.0,
+              "patient_error": 0.72708,
+              "macro_recall": 0.23703450038333757,
+              "zero_to_severe": 0.07307692307692307,
+              "exits": 4.9,
+              "referrals": 100.0,
+              "replaced": 0.0,
+              "zero_rescues": 2.24,
+              "new_errors": 0.58,
+              "corrected": 2.24,
+              "asymmetric": 1.19648,
+              "half": 1.19648,
+              "double": 1.19648,
+              "confusion": [
+                [
+                  82.64,
+                  144.1,
+                  110.66,
+                  21.2,
+                  5.4
+                ],
+                [
+                  7.46,
+                  20.58,
+                  12.76,
+                  1.6,
+                  0.6
+                ],
+                [
+                  19.42,
+                  26.74,
+                  32.64,
+                  4.8,
+                  2.4
+                ],
+                [
+                  0.0,
+                  0.8,
+                  2.2,
+                  0.6,
+                  2.4
+                ],
+                [
+                  0.0,
+                  0.6,
+                  0.4,
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "selected": {
+              "patient_cost": 0.76188,
+              "zero_recall": 0.22164835164835167,
+              "false_zero": 0.19132352941176467,
+              "severe_miss_rate": 0.5714285714285714,
+              "severe_to_zero": 0.0,
+              "patient_error": 0.72988,
+              "macro_recall": 0.23772501916687958,
+              "zero_to_severe": 0.07307692307692307,
+              "exits": 0.3,
+              "referrals": 100.0,
+              "replaced": 0.0,
+              "zero_rescues": 0.28,
+              "new_errors": 0.02,
+              "corrected": 0.28,
+              "asymmetric": 1.1984000000000001,
+              "half": 1.1984000000000001,
+              "double": 1.1984000000000001,
+              "confusion": [
+                [
+                  80.68,
+                  145.26,
+                  111.46,
+                  21.2,
+                  5.4
+                ],
+                [
+                  7.22,
+                  20.78,
+                  12.8,
+                  1.6,
+                  0.6
+                ],
+                [
+                  18.8,
+                  27.0,
+                  33.0,
+                  4.8,
+                  2.4
+                ],
+                [
+                  0.0,
+                  0.8,
+                  2.2,
+                  0.6,
+                  2.4
+                ],
+                [
+                  0.0,
+                  0.6,
+                  0.4,
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "no_veto": {
+              "patient_cost": 0.76176,
+              "zero_recall": 0.22181318681318685,
+              "false_zero": 0.19132352941176467,
+              "severe_miss_rate": 0.5714285714285714,
+              "severe_to_zero": 0.0,
+              "patient_error": 0.72976,
+              "macro_recall": 0.23775798619984662,
+              "zero_to_severe": 0.07307692307692307,
+              "exits": 0.36,
+              "referrals": 100.0,
+              "replaced": 0.0,
+              "zero_rescues": 0.34,
+              "new_errors": 0.02,
+              "corrected": 0.34,
+              "asymmetric": 1.1982,
+              "half": 1.1982,
+              "double": 1.1982,
+              "confusion": [
+                [
+                  80.74,
+                  145.24,
+                  111.42,
+                  21.2,
+                  5.4
+                ],
+                [
+                  7.22,
+                  20.78,
+                  12.8,
+                  1.6,
+                  0.6
+                ],
+                [
+                  18.8,
+                  27.0,
+                  33.0,
+                  4.8,
+                  2.4
+                ],
+                [
+                  0.0,
+                  0.8,
+                  2.2,
+                  0.6,
+                  2.4
+                ],
+                [
+                  0.0,
+                  0.6,
+                  0.4,
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "no_severe_guard": {
+              "patient_cost": 0.75896,
+              "zero_recall": 0.2260989010989011,
+              "false_zero": 0.1926470588235294,
+              "severe_miss_rate": 0.5714285714285714,
+              "severe_to_zero": 0.0,
+              "patient_error": 0.7269599999999999,
+              "macro_recall": 0.2381965244058267,
+              "zero_to_severe": 0.07307692307692307,
+              "exits": 2.1,
+              "referrals": 100.0,
+              "replaced": 0.0,
+              "zero_rescues": 1.9,
+              "new_errors": 0.18,
+              "corrected": 1.9,
+              "asymmetric": 1.19476,
+              "half": 1.19476,
+              "double": 1.19476,
+              "confusion": [
+                [
+                  82.3,
+                  144.28,
+                  110.82,
+                  21.2,
+                  5.4
+                ],
+                [
+                  7.26,
+                  20.76,
+                  12.78,
+                  1.6,
+                  0.6
+                ],
+                [
+                  18.94,
+                  27.0,
+                  32.86,
+                  4.8,
+                  2.4
+                ],
+                [
+                  0.0,
+                  0.8,
+                  2.2,
+                  0.6,
+                  2.4
+                ],
+                [
+                  0.0,
+                  0.6,
+                  0.4,
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "old_loss": {
+              "patient_cost": 0.76188,
+              "zero_recall": 0.22164835164835167,
+              "false_zero": 0.19132352941176467,
+              "severe_miss_rate": 0.5714285714285714,
+              "severe_to_zero": 0.0,
+              "patient_error": 0.72988,
+              "macro_recall": 0.23772501916687958,
+              "zero_to_severe": 0.07307692307692307,
+              "exits": 0.3,
+              "referrals": 100.0,
+              "replaced": 0.0,
+              "zero_rescues": 0.28,
+              "new_errors": 0.02,
+              "corrected": 0.28,
+              "asymmetric": 1.1984000000000001,
+              "half": 1.1984000000000001,
+              "double": 1.1984000000000001,
+              "confusion": [
+                [
+                  80.68,
+                  145.26,
+                  111.46,
+                  21.2,
+                  5.4
+                ],
+                [
+                  7.22,
+                  20.78,
+                  12.8,
+                  1.6,
+                  0.6
+                ],
+                [
+                  18.8,
+                  27.0,
+                  33.0,
+                  4.8,
+                  2.4
+                ],
+                [
+                  0.0,
+                  0.8,
+                  2.2,
+                  0.6,
+                  2.4
+                ],
+                [
+                  0.0,
+                  0.6,
+                  0.4,
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "confidence": {
+              "patient_cost": 0.7624000000000001,
+              "zero_recall": 0.22087912087912095,
+              "false_zero": 0.19117647058823525,
+              "severe_miss_rate": 0.5714285714285714,
+              "severe_to_zero": 0.0,
+              "patient_error": 0.7303999999999999,
+              "macro_recall": 0.2376641962688474,
+              "zero_to_severe": 0.07307692307692307,
+              "exits": 0.0,
+              "referrals": 100.0,
+              "replaced": 0.0,
+              "zero_rescues": 0.0,
+              "new_errors": 0.0,
+              "corrected": 0.0,
+              "asymmetric": 1.1991999999999998,
+              "half": 1.1991999999999998,
+              "double": 1.1991999999999998,
+              "confusion": [
+                [
+                  80.4,
+                  145.4,
+                  111.6,
+                  21.2,
+                  5.4
+                ],
+                [
+                  7.2,
+                  20.8,
+                  12.8,
+                  1.6,
+                  0.6
+                ],
+                [
+                  18.8,
+                  27.0,
+                  33.0,
+                  4.8,
+                  2.4
+                ],
+                [
+                  0.0,
+                  0.8,
+                  2.2,
+                  0.6,
+                  2.4
+                ],
+                [
+                  0.0,
+                  0.6,
+                  0.4,
+                  0.0,
+                  0.0
+                ]
+              ]
+            }
+          },
+          "selection": {
+            "selected": {
+              "policies": {
+                "reference": 241,
+                "agreement_g1_10": 5,
+                "projected_g2_all": 4
+              },
+              "no_severe": 185,
+              "mean_feasible": 6.2,
+              "mean_frontier": 5.86
+            },
+            "no_veto": {
+              "policies": {
+                "reference": 240,
+                "agreement_g1_10": 5,
+                "projected_g2_all": 5
+              },
+              "no_severe": 185,
+              "mean_feasible": 6.2,
+              "mean_frontier": 5.78
+            },
+            "no_severe_guard": {
+              "policies": {
+                "reference": 210,
+                "agreement_g1_10": 8,
+                "agreement_g2_50": 2,
+                "projected_g1_25": 2,
+                "projected_g2_75": 4,
+                "projected_g2_all": 7,
+                "projected_g2_50": 6,
+                "agreement_g2_all": 4,
+                "agreement_g1_25": 2,
+                "projected_g1_10": 3,
+                "projected_g2_25": 1,
+                "projected_g1_75": 1
+              },
+              "no_severe": 185,
+              "mean_feasible": 20.676,
+              "mean_frontier": 18.592
+            },
+            "old_loss": {
+              "policies": {
+                "reference": 241,
+                "agreement_g1_10": 5,
+                "projected_g2_all": 4
+              },
+              "no_severe": 185,
+              "mean_feasible": 6.2,
+              "mean_frontier": 5.86
+            }
+          }
+        },
+        "200": {
+          "methods": {
+            "projected": {
+              "patient_cost": 0.70684,
+              "zero_recall": 0.30494505494505497,
+              "false_zero": 0.23205882352941176,
+              "severe_miss_rate": 0.5714285714285714,
+              "severe_to_zero": 0.028571428571428567,
+              "patient_error": 0.67484,
+              "macro_recall": 0.24522156912854584,
+              "zero_to_severe": 0.07307692307692307,
+              "exits": 48.62,
+              "referrals": 100.0,
+              "replaced": 0.0,
+              "zero_rescues": 30.6,
+              "new_errors": 2.82,
+              "corrected": 30.6,
+              "asymmetric": 1.14072,
+              "half": 1.13952,
+              "double": 1.14312,
+              "confusion": [
+                [
+                  111.0,
+                  124.26,
+                  102.14,
+                  21.2,
+                  5.4
+                ],
+                [
+                  9.28,
+                  19.64,
+                  11.88,
+                  1.6,
+                  0.6
+                ],
+                [
+                  22.08,
+                  25.38,
+                  31.34,
+                  4.8,
+                  2.4
+                ],
+                [
+                  0.0,
+                  0.8,
+                  2.2,
+                  0.6,
+                  2.4
+                ],
+                [
+                  0.2,
+                  0.48,
+                  0.32,
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "agreement": {
+              "patient_cost": 0.7428399999999997,
+              "zero_recall": 0.24961538461538463,
+              "false_zero": 0.19985294117647057,
+              "severe_miss_rate": 0.5714285714285714,
+              "severe_to_zero": 0.014285714285714284,
+              "patient_error": 0.71084,
+              "macro_recall": 0.24173703041144903,
+              "zero_to_severe": 0.07307692307692307,
+              "exits": 20.98,
+              "referrals": 100.0,
+              "replaced": 0.0,
+              "zero_rescues": 10.46,
+              "new_errors": 0.68,
+              "corrected": 10.46,
+              "asymmetric": 1.17796,
+              "half": 1.17736,
+              "double": 1.17916,
+              "confusion": [
+                [
+                  90.86,
+                  138.18,
+                  108.36,
+                  21.2,
+                  5.4
+                ],
+                [
+                  7.44,
+                  20.76,
+                  12.6,
+                  1.6,
+                  0.6
+                ],
+                [
+                  19.64,
+                  26.8,
+                  32.36,
+                  4.8,
+                  2.4
+                ],
+                [
+                  0.0,
+                  0.8,
+                  2.2,
+                  0.6,
+                  2.4
+                ],
+                [
+                  0.1,
+                  0.54,
+                  0.36,
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "entropy": {
+              "patient_cost": 0.7461999999999999,
+              "zero_recall": 0.24439560439560445,
+              "false_zero": 0.19617647058823529,
+              "severe_miss_rate": 0.5714285714285714,
+              "severe_to_zero": 0.00857142857142857,
+              "patient_error": 0.7142000000000001,
+              "macro_recall": 0.24125121390237667,
+              "zero_to_severe": 0.07307692307692307,
+              "exits": 15.7,
+              "referrals": 100.0,
+              "replaced": 0.0,
+              "zero_rescues": 8.56,
+              "new_errors": 0.46,
+              "corrected": 8.56,
+              "asymmetric": 1.18076,
+              "half": 1.1804000000000001,
+              "double": 1.1814799999999999,
+              "confusion": [
+                [
+                  88.96,
+                  139.32,
+                  109.12,
+                  21.2,
+                  5.4
+                ],
+                [
+                  7.32,
+                  20.78,
+                  12.7,
+                  1.6,
+                  0.6
+                ],
+                [
+                  19.3,
+                  26.94,
+                  32.56,
+                  4.8,
+                  2.4
+                ],
+                [
+                  0.0,
+                  0.8,
+                  2.2,
+                  0.6,
+                  2.4
+                ],
+                [
+                  0.06,
+                  0.54,
+                  0.4,
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "selected": {
+              "patient_cost": 0.7449999999999999,
+              "zero_recall": 0.24659340659340656,
+              "false_zero": 0.19985294117647057,
+              "severe_miss_rate": 0.5714285714285714,
+              "severe_to_zero": 0.002857142857142857,
+              "patient_error": 0.713,
+              "macro_recall": 0.2405744952721697,
+              "zero_to_severe": 0.07307692307692307,
+              "exits": 10.54,
+              "referrals": 100.0,
+              "replaced": 0.0,
+              "zero_rescues": 9.36,
+              "new_errors": 0.66,
+              "corrected": 9.36,
+              "asymmetric": 1.1816799999999998,
+              "half": 1.18156,
+              "double": 1.1819199999999999,
+              "confusion": [
+                [
+                  89.76,
+                  137.66,
+                  109.98,
+                  21.2,
+                  5.4
+                ],
+                [
+                  7.64,
+                  20.5,
+                  12.66,
+                  1.6,
+                  0.6
+                ],
+                [
+                  19.52,
+                  26.64,
+                  32.64,
+                  4.8,
+                  2.4
+                ],
+                [
+                  0.0,
+                  0.8,
+                  2.2,
+                  0.6,
+                  2.4
+                ],
+                [
+                  0.02,
+                  0.58,
+                  0.4,
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "no_veto": {
+              "patient_cost": 0.74332,
+              "zero_recall": 0.2491208791208791,
+              "false_zero": 0.20205882352941174,
+              "severe_miss_rate": 0.5714285714285714,
+              "severe_to_zero": 0.00857142857142857,
+              "patient_error": 0.7113200000000001,
+              "macro_recall": 0.24084743163812927,
+              "zero_to_severe": 0.07307692307692307,
+              "exits": 11.76,
+              "referrals": 100.0,
+              "replaced": 0.0,
+              "zero_rescues": 10.28,
+              "new_errors": 0.74,
+              "corrected": 10.28,
+              "asymmetric": 1.1810800000000001,
+              "half": 1.18072,
+              "double": 1.1818,
+              "confusion": [
+                [
+                  90.68,
+                  136.88,
+                  109.84,
+                  21.2,
+                  5.4
+                ],
+                [
+                  7.74,
+                  20.48,
+                  12.58,
+                  1.6,
+                  0.6
+                ],
+                [
+                  19.68,
+                  26.54,
+                  32.58,
+                  4.8,
+                  2.4
+                ],
+                [
+                  0.0,
+                  0.8,
+                  2.2,
+                  0.6,
+                  2.4
+                ],
+                [
+                  0.06,
+                  0.58,
+                  0.36,
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "no_severe_guard": {
+              "patient_cost": 0.7414399999999999,
+              "zero_recall": 0.25258241758241756,
+              "false_zero": 0.20352941176470588,
+              "severe_miss_rate": 0.5714285714285714,
+              "severe_to_zero": 0.00857142857142857,
+              "patient_error": 0.7094399999999998,
+              "macro_recall": 0.24037694863276254,
+              "zero_to_severe": 0.07307692307692307,
+              "exits": 13.22,
+              "referrals": 100.0,
+              "replaced": 0.0,
+              "zero_rescues": 11.54,
+              "new_errors": 1.06,
+              "corrected": 11.54,
+              "asymmetric": 1.17836,
+              "half": 1.178,
+              "double": 1.17908,
+              "confusion": [
+                [
+                  91.94,
+                  136.08,
+                  109.38,
+                  21.2,
+                  5.4
+                ],
+                [
+                  7.86,
+                  20.3,
+                  12.64,
+                  1.6,
+                  0.6
+                ],
+                [
+                  19.76,
+                  26.6,
+                  32.44,
+                  4.8,
+                  2.4
+                ],
+                [
+                  0.0,
+                  0.8,
+                  2.2,
+                  0.6,
+                  2.4
+                ],
+                [
+                  0.06,
+                  0.54,
+                  0.4,
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "old_loss": {
+              "patient_cost": 0.74476,
+              "zero_recall": 0.24681318681318679,
+              "false_zero": 0.19955882352941173,
+              "severe_miss_rate": 0.5714285714285714,
+              "severe_to_zero": 0.002857142857142857,
+              "patient_error": 0.7127600000000001,
+              "macro_recall": 0.24071147457193967,
+              "zero_to_severe": 0.07307692307692307,
+              "exits": 10.58,
+              "referrals": 100.0,
+              "replaced": 0.0,
+              "zero_rescues": 9.44,
+              "new_errors": 0.62,
+              "corrected": 9.44,
+              "asymmetric": 1.1814799999999999,
+              "half": 1.18136,
+              "double": 1.1817199999999999,
+              "confusion": [
+                [
+                  89.84,
+                  137.52,
+                  110.04,
+                  21.2,
+                  5.4
+                ],
+                [
+                  7.62,
+                  20.5,
+                  12.68,
+                  1.6,
+                  0.6
+                ],
+                [
+                  19.5,
+                  26.62,
+                  32.68,
+                  4.8,
+                  2.4
+                ],
+                [
+                  0.0,
+                  0.8,
+                  2.2,
+                  0.6,
+                  2.4
+                ],
+                [
+                  0.02,
+                  0.58,
+                  0.4,
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "confidence": {
+              "patient_cost": 0.75224,
+              "zero_recall": 0.23571428571428568,
+              "false_zero": 0.195,
+              "severe_miss_rate": 0.5714285714285714,
+              "severe_to_zero": 0.0,
+              "patient_error": 0.72024,
+              "macro_recall": 0.2396079734219269,
+              "zero_to_severe": 0.07307692307692307,
+              "exits": 8.18,
+              "referrals": 100.0,
+              "replaced": 0.0,
+              "zero_rescues": 5.4,
+              "new_errors": 0.32,
+              "corrected": 5.4,
+              "asymmetric": 1.18668,
+              "half": 1.18668,
+              "double": 1.18668,
+              "confusion": [
+                [
+                  85.8,
+                  141.94,
+                  109.66,
+                  21.2,
+                  5.4
+                ],
+                [
+                  7.34,
+                  20.68,
+                  12.78,
+                  1.6,
+                  0.6
+                ],
+                [
+                  19.18,
+                  26.82,
+                  32.8,
+                  4.8,
+                  2.4
+                ],
+                [
+                  0.0,
+                  0.8,
+                  2.2,
+                  0.6,
+                  2.4
+                ],
+                [
+                  0.0,
+                  0.6,
+                  0.4,
+                  0.0,
+                  0.0
+                ]
+              ]
+            }
+          },
+          "selection": {
+            "selected": {
+              "policies": {
+                "projected_g1_10": 16,
+                "projected_g2_10": 1,
+                "reference": 89,
+                "agreement_g1_10": 14,
+                "agreement_g2_75": 18,
+                "agreement_g2_all": 10,
+                "projected_g2_50": 22,
+                "projected_g1_75": 10,
+                "projected_g2_25": 11,
+                "projected_g2_all": 9,
+                "projected_g1_25": 10,
+                "projected_g1_50": 10,
+                "agreement_g2_10": 4,
+                "agreement_g2_50": 3,
+                "agreement_g1_25": 3,
+                "projected_g2_75": 13,
+                "agreement_g1_50": 2,
+                "agreement_g2_25": 5
+              },
+              "no_severe": 55,
+              "mean_feasible": 11.684,
+              "mean_frontier": 3.412
+            },
+            "no_veto": {
+              "policies": {
+                "projected_g1_10": 17,
+                "projected_g2_10": 2,
+                "reference": 92,
+                "agreement_g1_10": 13,
+                "agreement_g2_75": 15,
+                "projected_g2_50": 19,
+                "agreement_g2_all": 18,
+                "projected_g1_25": 8,
+                "projected_g1_all": 6,
+                "projected_g1_50": 6,
+                "projected_g1_75": 13,
+                "agreement_g2_10": 7,
+                "agreement_g2_25": 3,
+                "projected_g2_25": 11,
+                "agreement_g1_25": 5,
+                "projected_g2_75": 7,
+                "projected_g2_all": 1,
+                "agreement_g2_50": 5,
+                "agreement_g1_75": 1,
+                "agreement_g1_50": 1
+              },
+              "no_severe": 55,
+              "mean_feasible": 10.692,
+              "mean_frontier": 3.168
+            },
+            "no_severe_guard": {
+              "policies": {
+                "projected_g1_10": 19,
+                "projected_g2_10": 3,
+                "projected_g1_50": 15,
+                "projected_g1_25": 13,
+                "projected_g2_50": 25,
+                "projected_g2_75": 22,
+                "projected_g2_all": 14,
+                "reference": 47,
+                "agreement_g1_10": 14,
+                "agreement_g2_75": 23,
+                "agreement_g2_all": 10,
+                "projected_g1_75": 12,
+                "projected_g2_25": 15,
+                "agreement_g2_10": 5,
+                "agreement_g2_50": 3,
+                "agreement_g1_25": 3,
+                "agreement_g1_50": 2,
+                "agreement_g2_25": 5
+              },
+              "no_severe": 55,
+              "mean_feasible": 15.344,
+              "mean_frontier": 4.412
+            },
+            "old_loss": {
+              "policies": {
+                "projected_g1_10": 16,
+                "projected_g2_10": 1,
+                "reference": 89,
+                "agreement_g1_10": 14,
+                "agreement_g2_75": 17,
+                "agreement_g2_all": 10,
+                "projected_g2_50": 18,
+                "projected_g1_75": 15,
+                "projected_g2_25": 11,
+                "projected_g2_all": 9,
+                "projected_g1_25": 10,
+                "projected_g1_50": 10,
+                "agreement_g2_10": 4,
+                "agreement_g2_50": 3,
+                "agreement_g1_25": 3,
+                "projected_g2_75": 13,
+                "agreement_g1_50": 2,
+                "agreement_g2_25": 5
+              },
+              "no_severe": 55,
+              "mean_feasible": 11.684,
+              "mean_frontier": 3.576
+            }
+          }
+        }
+      },
+      "paired": {
+        "asymmetric": {
+          "delta": -0.017519999999999997,
+          "ci95": [
+            -0.024880999999999997,
+            -0.01096
+          ]
+        },
+        "patient_cost": {
+          "delta": -0.017399999999999992,
+          "ci95": [
+            -0.023720999999999985,
+            -0.011839999999999998
+          ]
+        },
+        "zero_recall": {
+          "delta": 0.025714285714285707,
+          "ci95": [
+            0.018240384615384606,
+            0.03445192307692306
+          ]
+        },
+        "false_zero": {
+          "delta": 0.008676470588235294,
+          "ci95": [
+            0.004852941176470588,
+            0.013238970588235277
+          ]
+        },
+        "severe_miss_rate": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "severe_to_zero": {
+          "delta": 0.0028571428571428576,
+          "ci95": [
+            0.0028571428571428576,
+            0.0028571428571428576
+          ]
+        }
+      },
+      "checks": {
+        "lower_cost": true,
+        "higher_recall": true,
+        "false_zero_limit": true,
+        "miss_limit": true,
+        "severe_zero_limit": false,
+        "passes": false
+      }
+    },
+    "tianjin_strict": {
+      "counts": [
+        87,
+        6,
+        14,
+        1,
+        0
+      ],
+      "reference": {
+        "patient_cost": 0.7611111111111111,
+        "zero_recall": 0.19770114942528738,
+        "false_zero": 0.18095238095238092,
+        "severe_miss_rate": 0.0,
+        "severe_to_zero": 0.0,
+        "patient_error": 0.7611111111111111,
+        "macro_recall": 0.26490147783251233,
+        "zero_to_severe": 0.1632183908045977,
+        "exits": 0.0,
+        "referrals": 22.0,
+        "replaced": 0.0,
+        "zero_rescues": 0.0,
+        "new_errors": 0.0,
+        "corrected": 0.0,
+        "asymmetric": 1.388888888888889,
+        "half": 1.388888888888889,
+        "double": 1.388888888888889,
+        "confusion": [
+          [
+            17.2,
+            26.6,
+            29.0,
+            11.0,
+            3.2
+          ],
+          [
+            0.8,
+            2.6,
+            1.6,
+            1.0,
+            0.0
+          ],
+          [
+            3.0,
+            4.2,
+            6.0,
+            0.6,
+            0.2
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "budgets": {
+        "50": {
+          "methods": {
+            "projected": {
+              "patient_cost": 0.7611111111111112,
+              "zero_recall": 0.19770114942528738,
+              "false_zero": 0.18095238095238086,
+              "severe_miss_rate": 0.0,
+              "severe_to_zero": 0.0,
+              "patient_error": 0.7611111111111112,
+              "macro_recall": 0.26490147783251233,
+              "zero_to_severe": 0.1632183908045977,
+              "exits": 0.0,
+              "referrals": 22.0,
+              "replaced": 0.0,
+              "zero_rescues": 0.0,
+              "new_errors": 0.0,
+              "corrected": 0.0,
+              "asymmetric": 1.388888888888889,
+              "half": 1.388888888888889,
+              "double": 1.388888888888889,
+              "confusion": [
+                [
+                  17.2,
+                  26.6,
+                  29.0,
+                  11.0,
+                  3.2
+                ],
+                [
+                  0.8,
+                  2.6,
+                  1.6,
+                  1.0,
+                  0.0
+                ],
+                [
+                  3.0,
+                  4.2,
+                  6.0,
+                  0.6,
+                  0.2
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "agreement": {
+              "patient_cost": 0.7611111111111112,
+              "zero_recall": 0.19770114942528738,
+              "false_zero": 0.18095238095238086,
+              "severe_miss_rate": 0.0,
+              "severe_to_zero": 0.0,
+              "patient_error": 0.7611111111111112,
+              "macro_recall": 0.26490147783251233,
+              "zero_to_severe": 0.1632183908045977,
+              "exits": 0.0,
+              "referrals": 22.0,
+              "replaced": 0.0,
+              "zero_rescues": 0.0,
+              "new_errors": 0.0,
+              "corrected": 0.0,
+              "asymmetric": 1.388888888888889,
+              "half": 1.388888888888889,
+              "double": 1.388888888888889,
+              "confusion": [
+                [
+                  17.2,
+                  26.6,
+                  29.0,
+                  11.0,
+                  3.2
+                ],
+                [
+                  0.8,
+                  2.6,
+                  1.6,
+                  1.0,
+                  0.0
+                ],
+                [
+                  3.0,
+                  4.2,
+                  6.0,
+                  0.6,
+                  0.2
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "entropy": {
+              "patient_cost": 0.7611111111111112,
+              "zero_recall": 0.19770114942528738,
+              "false_zero": 0.18095238095238086,
+              "severe_miss_rate": 0.0,
+              "severe_to_zero": 0.0,
+              "patient_error": 0.7611111111111112,
+              "macro_recall": 0.26490147783251233,
+              "zero_to_severe": 0.1632183908045977,
+              "exits": 0.0,
+              "referrals": 22.0,
+              "replaced": 0.0,
+              "zero_rescues": 0.0,
+              "new_errors": 0.0,
+              "corrected": 0.0,
+              "asymmetric": 1.388888888888889,
+              "half": 1.388888888888889,
+              "double": 1.388888888888889,
+              "confusion": [
+                [
+                  17.2,
+                  26.6,
+                  29.0,
+                  11.0,
+                  3.2
+                ],
+                [
+                  0.8,
+                  2.6,
+                  1.6,
+                  1.0,
+                  0.0
+                ],
+                [
+                  3.0,
+                  4.2,
+                  6.0,
+                  0.6,
+                  0.2
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "selected": {
+              "patient_cost": 0.7611111111111112,
+              "zero_recall": 0.19770114942528738,
+              "false_zero": 0.18095238095238086,
+              "severe_miss_rate": 0.0,
+              "severe_to_zero": 0.0,
+              "patient_error": 0.7611111111111112,
+              "macro_recall": 0.26490147783251233,
+              "zero_to_severe": 0.1632183908045977,
+              "exits": 0.0,
+              "referrals": 22.0,
+              "replaced": 0.0,
+              "zero_rescues": 0.0,
+              "new_errors": 0.0,
+              "corrected": 0.0,
+              "asymmetric": 1.388888888888889,
+              "half": 1.388888888888889,
+              "double": 1.388888888888889,
+              "confusion": [
+                [
+                  17.2,
+                  26.6,
+                  29.0,
+                  11.0,
+                  3.2
+                ],
+                [
+                  0.8,
+                  2.6,
+                  1.6,
+                  1.0,
+                  0.0
+                ],
+                [
+                  3.0,
+                  4.2,
+                  6.0,
+                  0.6,
+                  0.2
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "no_veto": {
+              "patient_cost": 0.7611111111111112,
+              "zero_recall": 0.19770114942528738,
+              "false_zero": 0.18095238095238086,
+              "severe_miss_rate": 0.0,
+              "severe_to_zero": 0.0,
+              "patient_error": 0.7611111111111112,
+              "macro_recall": 0.26490147783251233,
+              "zero_to_severe": 0.1632183908045977,
+              "exits": 0.0,
+              "referrals": 22.0,
+              "replaced": 0.0,
+              "zero_rescues": 0.0,
+              "new_errors": 0.0,
+              "corrected": 0.0,
+              "asymmetric": 1.388888888888889,
+              "half": 1.388888888888889,
+              "double": 1.388888888888889,
+              "confusion": [
+                [
+                  17.2,
+                  26.6,
+                  29.0,
+                  11.0,
+                  3.2
+                ],
+                [
+                  0.8,
+                  2.6,
+                  1.6,
+                  1.0,
+                  0.0
+                ],
+                [
+                  3.0,
+                  4.2,
+                  6.0,
+                  0.6,
+                  0.2
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "no_severe_guard": {
+              "patient_cost": 0.7611111111111112,
+              "zero_recall": 0.19770114942528738,
+              "false_zero": 0.18095238095238086,
+              "severe_miss_rate": 0.0,
+              "severe_to_zero": 0.0,
+              "patient_error": 0.7611111111111112,
+              "macro_recall": 0.26490147783251233,
+              "zero_to_severe": 0.1632183908045977,
+              "exits": 0.0,
+              "referrals": 22.0,
+              "replaced": 0.0,
+              "zero_rescues": 0.0,
+              "new_errors": 0.0,
+              "corrected": 0.0,
+              "asymmetric": 1.388888888888889,
+              "half": 1.388888888888889,
+              "double": 1.388888888888889,
+              "confusion": [
+                [
+                  17.2,
+                  26.6,
+                  29.0,
+                  11.0,
+                  3.2
+                ],
+                [
+                  0.8,
+                  2.6,
+                  1.6,
+                  1.0,
+                  0.0
+                ],
+                [
+                  3.0,
+                  4.2,
+                  6.0,
+                  0.6,
+                  0.2
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "old_loss": {
+              "patient_cost": 0.7611111111111112,
+              "zero_recall": 0.19770114942528738,
+              "false_zero": 0.18095238095238086,
+              "severe_miss_rate": 0.0,
+              "severe_to_zero": 0.0,
+              "patient_error": 0.7611111111111112,
+              "macro_recall": 0.26490147783251233,
+              "zero_to_severe": 0.1632183908045977,
+              "exits": 0.0,
+              "referrals": 22.0,
+              "replaced": 0.0,
+              "zero_rescues": 0.0,
+              "new_errors": 0.0,
+              "corrected": 0.0,
+              "asymmetric": 1.388888888888889,
+              "half": 1.388888888888889,
+              "double": 1.388888888888889,
+              "confusion": [
+                [
+                  17.2,
+                  26.6,
+                  29.0,
+                  11.0,
+                  3.2
+                ],
+                [
+                  0.8,
+                  2.6,
+                  1.6,
+                  1.0,
+                  0.0
+                ],
+                [
+                  3.0,
+                  4.2,
+                  6.0,
+                  0.6,
+                  0.2
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "confidence": {
+              "patient_cost": 0.7611111111111112,
+              "zero_recall": 0.19770114942528738,
+              "false_zero": 0.18095238095238086,
+              "severe_miss_rate": 0.0,
+              "severe_to_zero": 0.0,
+              "patient_error": 0.7611111111111112,
+              "macro_recall": 0.26490147783251233,
+              "zero_to_severe": 0.1632183908045977,
+              "exits": 0.0,
+              "referrals": 22.0,
+              "replaced": 0.0,
+              "zero_rescues": 0.0,
+              "new_errors": 0.0,
+              "corrected": 0.0,
+              "asymmetric": 1.388888888888889,
+              "half": 1.388888888888889,
+              "double": 1.388888888888889,
+              "confusion": [
+                [
+                  17.2,
+                  26.6,
+                  29.0,
+                  11.0,
+                  3.2
+                ],
+                [
+                  0.8,
+                  2.6,
+                  1.6,
+                  1.0,
+                  0.0
+                ],
+                [
+                  3.0,
+                  4.2,
+                  6.0,
+                  0.6,
+                  0.2
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            }
+          },
+          "selection": {
+            "selected": {
+              "policies": {
+                "reference": 250
+              },
+              "no_severe": 175,
+              "mean_feasible": 7.0,
+              "mean_frontier": 7.0
+            },
+            "no_veto": {
+              "policies": {
+                "reference": 250
+              },
+              "no_severe": 175,
+              "mean_feasible": 7.0,
+              "mean_frontier": 7.0
+            },
+            "no_severe_guard": {
+              "policies": {
+                "reference": 250
+              },
+              "no_severe": 175,
+              "mean_feasible": 21.0,
+              "mean_frontier": 21.0
+            },
+            "old_loss": {
+              "policies": {
+                "reference": 250
+              },
+              "no_severe": 175,
+              "mean_feasible": 7.0,
+              "mean_frontier": 7.0
+            }
+          }
+        }
+      }
+    },
+    "odir": {
+      "counts": [
+        881,
+        195,
+        327,
+        68,
+        14
+      ],
+      "reference": {
+        "patient_cost": 0.7901683501683501,
+        "zero_recall": 0.16276958002270148,
+        "false_zero": 0.07185430463576159,
+        "severe_miss_rate": 0.2658536585365853,
+        "severe_to_zero": 0.012195121951219513,
+        "patient_error": 0.7314478114478116,
+        "macro_recall": 0.40399713154057826,
+        "zero_to_severe": 0.11872871736662882,
+        "exits": 0.0,
+        "referrals": 297.0,
+        "replaced": 0.0,
+        "zero_rescues": 0.0,
+        "new_errors": 0.0,
+        "corrected": 0.0,
+        "asymmetric": 1.1233670033670033,
+        "half": 1.1216835016835016,
+        "double": 1.1267340067340068,
+        "confusion": [
+          [
+            143.4,
+            450.4,
+            182.6,
+            92.6,
+            12.0
+          ],
+          [
+            20.0,
+            114.2,
+            50.8,
+            9.8,
+            0.2
+          ],
+          [
+            22.4,
+            134.0,
+            95.4,
+            69.4,
+            5.8
+          ],
+          [
+            1.0,
+            5.2,
+            13.8,
+            40.4,
+            7.6
+          ],
+          [
+            0.0,
+            0.8,
+            1.0,
+            6.8,
+            5.4
+          ]
+        ]
+      },
+      "budgets": {
+        "50": {
+          "methods": {
+            "projected": {
+              "patient_cost": 0.7757171717171717,
+              "zero_recall": 0.19616345062429058,
+              "false_zero": 0.09718543046357617,
+              "severe_miss_rate": 0.2658536585365854,
+              "severe_to_zero": 0.016585365853658537,
+              "patient_error": 0.7169966329966332,
+              "macro_recall": 0.4029423841365489,
+              "zero_to_severe": 0.11872871736662884,
+              "exits": 89.14,
+              "referrals": 297.0,
+              "replaced": 0.0,
+              "zero_rescues": 29.42,
+              "new_errors": 7.96,
+              "corrected": 29.42,
+              "asymmetric": 1.117063973063973,
+              "half": 1.1147744107744106,
+              "double": 1.1216430976430976,
+              "confusion": [
+                [
+                  172.82,
+                  425.4,
+                  178.18,
+                  92.6,
+                  12.0
+                ],
+                [
+                  27.84,
+                  107.28,
+                  49.88,
+                  9.8,
+                  0.2
+                ],
+                [
+                  29.5,
+                  127.94,
+                  94.36,
+                  69.4,
+                  5.8
+                ],
+                [
+                  1.36,
+                  5.1,
+                  13.54,
+                  40.4,
+                  7.6
+                ],
+                [
+                  0.0,
+                  0.8,
+                  1.0,
+                  6.8,
+                  5.4
+                ]
+              ]
+            },
+            "agreement": {
+              "patient_cost": 0.7849562289562289,
+              "zero_recall": 0.17550510783200907,
+              "false_zero": 0.08185430463576158,
+              "severe_miss_rate": 0.2658536585365854,
+              "severe_to_zero": 0.012439024390243905,
+              "patient_error": 0.72623569023569,
+              "macro_recall": 0.40309093199775864,
+              "zero_to_severe": 0.11872871736662884,
+              "exits": 54.38,
+              "referrals": 297.0,
+              "replaced": 0.0,
+              "zero_rescues": 11.22,
+              "new_errors": 3.48,
+              "corrected": 11.22,
+              "asymmetric": 1.1206329966329964,
+              "half": 1.1189158249158246,
+              "double": 1.12406734006734,
+              "confusion": [
+                [
+                  154.62,
+                  440.36,
+                  181.42,
+                  92.6,
+                  12.0
+                ],
+                [
+                  23.64,
+                  111.0,
+                  50.36,
+                  9.8,
+                  0.2
+                ],
+                [
+                  24.78,
+                  131.9,
+                  95.12,
+                  69.4,
+                  5.8
+                ],
+                [
+                  1.02,
+                  5.18,
+                  13.8,
+                  40.4,
+                  7.6
+                ],
+                [
+                  0.0,
+                  0.8,
+                  1.0,
+                  6.8,
+                  5.4
+                ]
+              ]
+            },
+            "entropy": {
+              "patient_cost": 0.7861010101010101,
+              "zero_recall": 0.17282633371169123,
+              "false_zero": 0.07937086092715231,
+              "severe_miss_rate": 0.2658536585365854,
+              "severe_to_zero": 0.012439024390243905,
+              "patient_error": 0.7273804713804712,
+              "macro_recall": 0.40317413741834335,
+              "zero_to_severe": 0.11872871736662884,
+              "exits": 46.28,
+              "referrals": 297.0,
+              "replaced": 0.0,
+              "zero_rescues": 8.86,
+              "new_errors": 2.82,
+              "corrected": 8.86,
+              "asymmetric": 1.120996632996633,
+              "half": 1.1192794612794612,
+              "double": 1.1244309764309763,
+              "confusion": [
+                [
+                  152.26,
+                  442.28,
+                  181.86,
+                  92.6,
+                  12.0
+                ],
+                [
+                  22.94,
+                  111.52,
+                  50.54,
+                  9.8,
+                  0.2
+                ],
+                [
+                  23.98,
+                  132.56,
+                  95.26,
+                  69.4,
+                  5.8
+                ],
+                [
+                  1.02,
+                  5.18,
+                  13.8,
+                  40.4,
+                  7.6
+                ],
+                [
+                  0.0,
+                  0.8,
+                  1.0,
+                  6.8,
+                  5.4
+                ]
+              ]
+            },
+            "selected": {
+              "patient_cost": 0.786949494949495,
+              "zero_recall": 0.17014755959137345,
+              "false_zero": 0.07649006622516558,
+              "severe_miss_rate": 0.2658536585365854,
+              "severe_to_zero": 0.012195121951219514,
+              "patient_error": 0.7282289562289564,
+              "macro_recall": 0.4037169052948208,
+              "zero_to_severe": 0.11872871736662884,
+              "exits": 9.3,
+              "referrals": 297.0,
+              "replaced": 0.0,
+              "zero_rescues": 6.5,
+              "new_errors": 1.72,
+              "corrected": 6.5,
+              "asymmetric": 1.1213602693602693,
+              "half": 1.1196767676767676,
+              "double": 1.1247272727272728,
+              "confusion": [
+                [
+                  149.9,
+                  444.22,
+                  182.28,
+                  92.6,
+                  12.0
+                ],
+                [
+                  21.74,
+                  112.5,
+                  50.76,
+                  9.8,
+                  0.2
+                ],
+                [
+                  23.46,
+                  132.96,
+                  95.38,
+                  69.4,
+                  5.8
+                ],
+                [
+                  1.0,
+                  5.2,
+                  13.8,
+                  40.4,
+                  7.6
+                ],
+                [
+                  0.0,
+                  0.8,
+                  1.0,
+                  6.8,
+                  5.4
+                ]
+              ]
+            },
+            "no_veto": {
+              "patient_cost": 0.7848350168350169,
+              "zero_recall": 0.17502837684449488,
+              "false_zero": 0.08016556291390728,
+              "severe_miss_rate": 0.2658536585365854,
+              "severe_to_zero": 0.013414634146341465,
+              "patient_error": 0.7261144781144782,
+              "macro_recall": 0.40365237243869373,
+              "zero_to_severe": 0.11872871736662884,
+              "exits": 15.82,
+              "referrals": 297.0,
+              "replaced": 0.0,
+              "zero_rescues": 10.8,
+              "new_errors": 2.88,
+              "corrected": 10.8,
+              "asymmetric": 1.120915824915825,
+              "half": 1.119063973063973,
+              "double": 1.1246195286195286,
+              "confusion": [
+                [
+                  154.2,
+                  440.62,
+                  181.58,
+                  92.6,
+                  12.0
+                ],
+                [
+                  22.62,
+                  111.7,
+                  50.68,
+                  9.8,
+                  0.2
+                ],
+                [
+                  24.7,
+                  132.08,
+                  95.02,
+                  69.4,
+                  5.8
+                ],
+                [
+                  1.1,
+                  5.2,
+                  13.7,
+                  40.4,
+                  7.6
+                ],
+                [
+                  0.0,
+                  0.8,
+                  1.0,
+                  6.8,
+                  5.4
+                ]
+              ]
+            },
+            "no_severe_guard": {
+              "patient_cost": 0.7858989898989901,
+              "zero_recall": 0.1726901248581158,
+              "false_zero": 0.07834437086092716,
+              "severe_miss_rate": 0.2658536585365854,
+              "severe_to_zero": 0.012195121951219514,
+              "patient_error": 0.7271784511784513,
+              "macro_recall": 0.40353626285534405,
+              "zero_to_severe": 0.11872871736662884,
+              "exits": 12.66,
+              "referrals": 297.0,
+              "replaced": 0.0,
+              "zero_rescues": 8.74,
+              "new_errors": 2.4,
+              "corrected": 8.74,
+              "asymmetric": 1.1207138047138046,
+              "half": 1.1190303030303028,
+              "double": 1.124080808080808,
+              "confusion": [
+                [
+                  152.14,
+                  442.22,
+                  182.04,
+                  92.6,
+                  12.0
+                ],
+                [
+                  22.44,
+                  111.84,
+                  50.72,
+                  9.8,
+                  0.2
+                ],
+                [
+                  23.88,
+                  132.56,
+                  95.36,
+                  69.4,
+                  5.8
+                ],
+                [
+                  1.0,
+                  5.2,
+                  13.8,
+                  40.4,
+                  7.6
+                ],
+                [
+                  0.0,
+                  0.8,
+                  1.0,
+                  6.8,
+                  5.4
+                ]
+              ]
+            },
+            "old_loss": {
+              "patient_cost": 0.786949494949495,
+              "zero_recall": 0.17014755959137345,
+              "false_zero": 0.07649006622516558,
+              "severe_miss_rate": 0.2658536585365854,
+              "severe_to_zero": 0.012195121951219514,
+              "patient_error": 0.7282289562289564,
+              "macro_recall": 0.4037169052948208,
+              "zero_to_severe": 0.11872871736662884,
+              "exits": 9.3,
+              "referrals": 297.0,
+              "replaced": 0.0,
+              "zero_rescues": 6.5,
+              "new_errors": 1.72,
+              "corrected": 6.5,
+              "asymmetric": 1.1213602693602693,
+              "half": 1.1196767676767676,
+              "double": 1.1247272727272728,
+              "confusion": [
+                [
+                  149.9,
+                  444.22,
+                  182.28,
+                  92.6,
+                  12.0
+                ],
+                [
+                  21.74,
+                  112.5,
+                  50.76,
+                  9.8,
+                  0.2
+                ],
+                [
+                  23.46,
+                  132.96,
+                  95.38,
+                  69.4,
+                  5.8
+                ],
+                [
+                  1.0,
+                  5.2,
+                  13.8,
+                  40.4,
+                  7.6
+                ],
+                [
+                  0.0,
+                  0.8,
+                  1.0,
+                  6.8,
+                  5.4
+                ]
+              ]
+            },
+            "confidence": {
+              "patient_cost": 0.7901683501683503,
+              "zero_recall": 0.16276958002270148,
+              "false_zero": 0.0718543046357616,
+              "severe_miss_rate": 0.2658536585365854,
+              "severe_to_zero": 0.012195121951219514,
+              "patient_error": 0.7314478114478117,
+              "macro_recall": 0.4039971315405782,
+              "zero_to_severe": 0.11872871736662884,
+              "exits": 0.0,
+              "referrals": 297.0,
+              "replaced": 0.0,
+              "zero_rescues": 0.0,
+              "new_errors": 0.0,
+              "corrected": 0.0,
+              "asymmetric": 1.1233670033670033,
+              "half": 1.1216835016835016,
+              "double": 1.1267340067340066,
+              "confusion": [
+                [
+                  143.4,
+                  450.4,
+                  182.6,
+                  92.6,
+                  12.0
+                ],
+                [
+                  20.0,
+                  114.2,
+                  50.8,
+                  9.8,
+                  0.2
+                ],
+                [
+                  22.4,
+                  134.0,
+                  95.4,
+                  69.4,
+                  5.8
+                ],
+                [
+                  1.0,
+                  5.2,
+                  13.8,
+                  40.4,
+                  7.6
+                ],
+                [
+                  0.0,
+                  0.8,
+                  1.0,
+                  6.8,
+                  5.4
+                ]
+              ]
+            }
+          },
+          "selection": {
+            "selected": {
+              "policies": {
+                "reference": 232,
+                "agreement_g1_all": 2,
+                "projected_g2_75": 5,
+                "projected_g1_25": 5,
+                "projected_g2_25": 2,
+                "projected_g1_50": 1,
+                "projected_g2_50": 1,
+                "agreement_g1_50": 1,
+                "projected_g2_all": 1
+              },
+              "no_severe": 75,
+              "mean_feasible": 13.616,
+              "mean_frontier": 12.504
+            },
+            "no_veto": {
+              "policies": {
+                "reference": 225,
+                "agreement_g1_all": 7,
+                "projected_g2_75": 14,
+                "projected_g2_25": 1,
+                "projected_g2_all": 3
+              },
+              "no_severe": 75,
+              "mean_feasible": 13.28,
+              "mean_frontier": 11.564
+            },
+            "no_severe_guard": {
+              "policies": {
+                "reference": 221,
+                "agreement_g1_75": 1,
+                "agreement_g1_all": 2,
+                "projected_g2_75": 9,
+                "projected_g1_25": 5,
+                "projected_g2_25": 2,
+                "agreement_g1_50": 3,
+                "agreement_g2_75": 3,
+                "agreement_g2_all": 1,
+                "projected_g1_50": 1,
+                "projected_g2_50": 1,
+                "projected_g2_all": 1
+              },
+              "no_severe": 75,
+              "mean_feasible": 19.252,
+              "mean_frontier": 17.472
+            },
+            "old_loss": {
+              "policies": {
+                "reference": 232,
+                "agreement_g1_all": 2,
+                "projected_g2_75": 5,
+                "projected_g1_25": 5,
+                "projected_g2_25": 2,
+                "projected_g1_50": 1,
+                "projected_g2_50": 1,
+                "agreement_g1_50": 1,
+                "projected_g2_all": 1
+              },
+              "no_severe": 75,
+              "mean_feasible": 13.616,
+              "mean_frontier": 12.504
+            }
+          }
+        },
+        "200": {
+          "methods": {
+            "projected": {
+              "patient_cost": 0.7547070707070707,
+              "zero_recall": 0.23816118047673093,
+              "false_zero": 0.11132450331125829,
+              "severe_miss_rate": 0.2658536585365854,
+              "severe_to_zero": 0.016341463414634147,
+              "patient_error": 0.6959865319865318,
+              "macro_recall": 0.40560850267819676,
+              "zero_to_severe": 0.11872871736662884,
+              "exits": 179.04,
+              "referrals": 297.0,
+              "replaced": 0.0,
+              "zero_rescues": 66.42,
+              "new_errors": 13.76,
+              "corrected": 66.42,
+              "asymmetric": 1.0958653198653199,
+              "half": 1.0936094276094277,
+              "double": 1.1003771043771045,
+              "confusion": [
+                [
+                  209.82,
+                  393.5,
+                  173.08,
+                  92.6,
+                  12.0
+                ],
+                [
+                  33.7,
+                  102.0,
+                  49.3,
+                  9.8,
+                  0.2
+                ],
+                [
+                  32.2,
+                  125.76,
+                  93.84,
+                  69.4,
+                  5.8
+                ],
+                [
+                  1.34,
+                  4.88,
+                  13.78,
+                  40.4,
+                  7.6
+                ],
+                [
+                  0.0,
+                  0.8,
+                  1.0,
+                  6.8,
+                  5.4
+                ]
+              ]
+            },
+            "agreement": {
+              "patient_cost": 0.783003367003367,
+              "zero_recall": 0.18043132803632236,
+              "false_zero": 0.08470198675496686,
+              "severe_miss_rate": 0.2658536585365854,
+              "severe_to_zero": 0.012195121951219514,
+              "patient_error": 0.7242828282828284,
+              "macro_recall": 0.4025909725570875,
+              "zero_to_severe": 0.11872871736662884,
+              "exits": 93.64,
+              "referrals": 297.0,
+              "replaced": 0.0,
+              "zero_rescues": 15.56,
+              "new_errors": 4.92,
+              "corrected": 15.56,
+              "asymmetric": 1.119057239057239,
+              "half": 1.1173737373737374,
+              "double": 1.1224242424242425,
+              "confusion": [
+                [
+                  158.96,
+                  436.12,
+                  181.32,
+                  92.6,
+                  12.0
+                ],
+                [
+                  25.0,
+                  109.54,
+                  50.46,
+                  9.8,
+                  0.2
+                ],
+                [
+                  25.16,
+                  131.5,
+                  95.14,
+                  69.4,
+                  5.8
+                ],
+                [
+                  1.0,
+                  5.2,
+                  13.8,
+                  40.4,
+                  7.6
+                ],
+                [
+                  0.0,
+                  0.8,
+                  1.0,
+                  6.8,
+                  5.4
+                ]
+              ]
+            },
+            "entropy": {
+              "patient_cost": 0.7844444444444444,
+              "zero_recall": 0.17688989784335982,
+              "false_zero": 0.08215231788079468,
+              "severe_miss_rate": 0.2658536585365854,
+              "severe_to_zero": 0.012195121951219514,
+              "patient_error": 0.7257239057239058,
+              "macro_recall": 0.40283813229595916,
+              "zero_to_severe": 0.11872871736662884,
+              "exits": 81.3,
+              "referrals": 297.0,
+              "replaced": 0.0,
+              "zero_rescues": 12.44,
+              "new_errors": 3.94,
+              "corrected": 12.44,
+              "asymmetric": 1.12006734006734,
+              "half": 1.1183838383838383,
+              "double": 1.1234343434343435,
+              "confusion": [
+                [
+                  155.84,
+                  438.68,
+                  181.88,
+                  92.6,
+                  12.0
+                ],
+                [
+                  24.06,
+                  110.4,
+                  50.54,
+                  9.8,
+                  0.2
+                ],
+                [
+                  24.56,
+                  131.98,
+                  95.26,
+                  69.4,
+                  5.8
+                ],
+                [
+                  1.0,
+                  5.2,
+                  13.8,
+                  40.4,
+                  7.6
+                ],
+                [
+                  0.0,
+                  0.8,
+                  1.0,
+                  6.8,
+                  5.4
+                ]
+              ]
+            },
+            "selected": {
+              "patient_cost": 0.781993265993266,
+              "zero_recall": 0.1808399545970488,
+              "false_zero": 0.08112582781456953,
+              "severe_miss_rate": 0.2658536585365854,
+              "severe_to_zero": 0.012682926829268294,
+              "patient_error": 0.7232727272727274,
+              "macro_recall": 0.40376740499696745,
+              "zero_to_severe": 0.11872871736662884,
+              "exits": 21.52,
+              "referrals": 297.0,
+              "replaced": 0.0,
+              "zero_rescues": 15.92,
+              "new_errors": 3.78,
+              "corrected": 15.92,
+              "asymmetric": 1.1172794612794612,
+              "half": 1.1155286195286194,
+              "double": 1.1207811447811449,
+              "confusion": [
+                [
+                  159.32,
+                  435.18,
+                  181.9,
+                  92.6,
+                  12.0
+                ],
+                [
+                  23.76,
+                  110.5,
+                  50.74,
+                  9.8,
+                  0.2
+                ],
+                [
+                  24.2,
+                  132.28,
+                  95.32,
+                  69.4,
+                  5.8
+                ],
+                [
+                  1.04,
+                  5.16,
+                  13.8,
+                  40.4,
+                  7.6
+                ],
+                [
+                  0.0,
+                  0.8,
+                  1.0,
+                  6.8,
+                  5.4
+                ]
+              ]
+            },
+            "no_veto": {
+              "patient_cost": 0.7825858585858586,
+              "zero_recall": 0.17981838819523266,
+              "false_zero": 0.0808609271523179,
+              "severe_miss_rate": 0.2658536585365854,
+              "severe_to_zero": 0.013170731707317074,
+              "patient_error": 0.7238653198653198,
+              "macro_recall": 0.40358360453711706,
+              "zero_to_severe": 0.11872871736662884,
+              "exits": 20.46,
+              "referrals": 297.0,
+              "replaced": 0.0,
+              "zero_rescues": 15.02,
+              "new_errors": 3.76,
+              "corrected": 15.02,
+              "asymmetric": 1.117885521885522,
+              "half": 1.1160673400673402,
+              "double": 1.1215218855218856,
+              "confusion": [
+                [
+                  158.42,
+                  435.9,
+                  182.08,
+                  92.6,
+                  12.0
+                ],
+                [
+                  23.74,
+                  110.52,
+                  50.74,
+                  9.8,
+                  0.2
+                ],
+                [
+                  24.02,
+                  132.46,
+                  95.32,
+                  69.4,
+                  5.8
+                ],
+                [
+                  1.08,
+                  5.12,
+                  13.8,
+                  40.4,
+                  7.6
+                ],
+                [
+                  0.0,
+                  0.8,
+                  1.0,
+                  6.8,
+                  5.4
+                ]
+              ]
+            },
+            "no_severe_guard": {
+              "patient_cost": 0.781993265993266,
+              "zero_recall": 0.1808399545970488,
+              "false_zero": 0.08112582781456953,
+              "severe_miss_rate": 0.2658536585365854,
+              "severe_to_zero": 0.012682926829268294,
+              "patient_error": 0.7232727272727274,
+              "macro_recall": 0.40376740499696745,
+              "zero_to_severe": 0.11872871736662884,
+              "exits": 21.52,
+              "referrals": 297.0,
+              "replaced": 0.0,
+              "zero_rescues": 15.92,
+              "new_errors": 3.78,
+              "corrected": 15.92,
+              "asymmetric": 1.1172794612794612,
+              "half": 1.1155286195286194,
+              "double": 1.1207811447811449,
+              "confusion": [
+                [
+                  159.32,
+                  435.18,
+                  181.9,
+                  92.6,
+                  12.0
+                ],
+                [
+                  23.76,
+                  110.5,
+                  50.74,
+                  9.8,
+                  0.2
+                ],
+                [
+                  24.2,
+                  132.28,
+                  95.32,
+                  69.4,
+                  5.8
+                ],
+                [
+                  1.04,
+                  5.16,
+                  13.8,
+                  40.4,
+                  7.6
+                ],
+                [
+                  0.0,
+                  0.8,
+                  1.0,
+                  6.8,
+                  5.4
+                ]
+              ]
+            },
+            "old_loss": {
+              "patient_cost": 0.78196632996633,
+              "zero_recall": 0.18088535754824064,
+              "false_zero": 0.081158940397351,
+              "severe_miss_rate": 0.2658536585365854,
+              "severe_to_zero": 0.012682926829268294,
+              "patient_error": 0.7232457912457915,
+              "macro_recall": 0.4037764855872058,
+              "zero_to_severe": 0.11872871736662884,
+              "exits": 21.58,
+              "referrals": 297.0,
+              "replaced": 0.0,
+              "zero_rescues": 15.96,
+              "new_errors": 3.78,
+              "corrected": 15.96,
+              "asymmetric": 1.1172794612794612,
+              "half": 1.1155286195286194,
+              "double": 1.1207811447811449,
+              "confusion": [
+                [
+                  159.36,
+                  435.14,
+                  181.9,
+                  92.6,
+                  12.0
+                ],
+                [
+                  23.76,
+                  110.5,
+                  50.74,
+                  9.8,
+                  0.2
+                ],
+                [
+                  24.22,
+                  132.26,
+                  95.32,
+                  69.4,
+                  5.8
+                ],
+                [
+                  1.04,
+                  5.16,
+                  13.8,
+                  40.4,
+                  7.6
+                ],
+                [
+                  0.0,
+                  0.8,
+                  1.0,
+                  6.8,
+                  5.4
+                ]
+              ]
+            },
+            "confidence": {
+              "patient_cost": 0.7814006734006734,
+              "zero_recall": 0.18129398410896705,
+              "false_zero": 0.08003311258278145,
+              "severe_miss_rate": 0.2658536585365854,
+              "severe_to_zero": 0.013170731707317074,
+              "patient_error": 0.7226801346801348,
+              "macro_recall": 0.40444988344698696,
+              "zero_to_severe": 0.11872871736662884,
+              "exits": 66.14,
+              "referrals": 297.0,
+              "replaced": 0.0,
+              "zero_rescues": 16.32,
+              "new_errors": 3.3,
+              "corrected": 16.32,
+              "asymmetric": 1.1154747474747473,
+              "half": 1.1136565656565656,
+              "double": 1.1191111111111112,
+              "confusion": [
+                [
+                  159.72,
+                  436.3,
+                  180.38,
+                  92.6,
+                  12.0
+                ],
+                [
+                  23.3,
+                  111.22,
+                  50.48,
+                  9.8,
+                  0.2
+                ],
+                [
+                  23.96,
+                  132.76,
+                  95.08,
+                  69.4,
+                  5.8
+                ],
+                [
+                  1.08,
+                  5.12,
+                  13.8,
+                  40.4,
+                  7.6
+                ],
+                [
+                  0.0,
+                  0.8,
+                  1.0,
+                  6.8,
+                  5.4
+                ]
+              ]
+            }
+          },
+          "selection": {
+            "selected": {
+              "policies": {
+                "projected_g1_75": 9,
+                "projected_g2_50": 7,
+                "projected_g2_75": 13,
+                "projected_g1_50": 30,
+                "projected_g1_10": 20,
+                "projected_g1_25": 22,
+                "agreement_g1_50": 10,
+                "agreement_g2_75": 1,
+                "agreement_g2_25": 3,
+                "reference": 83,
+                "agreement_g2_50": 4,
+                "agreement_g1_75": 2,
+                "agreement_g1_25": 12,
+                "agreement_g1_10": 25,
+                "agreement_g2_all": 2,
+                "projected_g2_25": 4,
+                "agreement_g2_10": 1,
+                "projected_g2_10": 2
+              },
+              "no_severe": 0,
+              "mean_feasible": 11.316,
+              "mean_frontier": 5.06
+            },
+            "no_veto": {
+              "policies": {
+                "projected_g1_75": 5,
+                "projected_g2_75": 3,
+                "reference": 81,
+                "projected_g1_10": 21,
+                "projected_g1_25": 24,
+                "projected_g1_50": 16,
+                "agreement_g2_75": 5,
+                "agreement_g2_25": 5,
+                "agreement_g2_50": 4,
+                "agreement_g1_75": 3,
+                "agreement_g1_50": 20,
+                "agreement_g1_25": 18,
+                "agreement_g1_10": 22,
+                "agreement_g1_all": 1,
+                "projected_g2_all": 1,
+                "agreement_g2_all": 7,
+                "projected_g2_50": 5,
+                "projected_g2_25": 7,
+                "agreement_g2_10": 1,
+                "projected_g2_10": 1
+              },
+              "no_severe": 0,
+              "mean_feasible": 9.852,
+              "mean_frontier": 4.532
+            },
+            "no_severe_guard": {
+              "policies": {
+                "projected_g1_75": 9,
+                "projected_g2_50": 7,
+                "projected_g2_75": 13,
+                "projected_g1_50": 30,
+                "projected_g1_10": 20,
+                "projected_g1_25": 22,
+                "agreement_g1_50": 10,
+                "agreement_g2_75": 1,
+                "agreement_g2_25": 3,
+                "reference": 83,
+                "agreement_g2_50": 4,
+                "agreement_g1_75": 2,
+                "agreement_g1_25": 12,
+                "agreement_g1_10": 25,
+                "agreement_g2_all": 2,
+                "projected_g2_25": 4,
+                "agreement_g2_10": 1,
+                "projected_g2_10": 2
+              },
+              "no_severe": 0,
+              "mean_feasible": 11.316,
+              "mean_frontier": 5.06
+            },
+            "old_loss": {
+              "policies": {
+                "projected_g1_75": 9,
+                "projected_g2_50": 7,
+                "projected_g2_75": 13,
+                "projected_g1_50": 30,
+                "projected_g1_10": 20,
+                "projected_g1_25": 22,
+                "agreement_g1_50": 10,
+                "agreement_g2_75": 1,
+                "agreement_g2_25": 3,
+                "reference": 83,
+                "agreement_g2_50": 4,
+                "agreement_g1_75": 2,
+                "agreement_g1_25": 12,
+                "agreement_g1_10": 25,
+                "agreement_g2_all": 2,
+                "projected_g2_25": 4,
+                "agreement_g2_10": 1,
+                "projected_g1_all": 1,
+                "projected_g2_10": 1
+              },
+              "no_severe": 0,
+              "mean_feasible": 11.316,
+              "mean_frontier": 5.064
+            }
+          }
+        }
+      },
+      "paired": {
+        "asymmetric": {
+          "delta": -0.006087542087542086,
+          "ci95": [
+            -0.008768013468013472,
+            -0.003299663299663298
+          ]
+        },
+        "patient_cost": {
+          "delta": -0.008175084175084169,
+          "ci95": [
+            -0.010424242424242416,
+            -0.005750505050505043
+          ]
+        },
+        "zero_recall": {
+          "delta": 0.018070374574347323,
+          "ci95": [
+            0.014551645856980688,
+            0.021498864926220204
+          ]
+        },
+        "false_zero": {
+          "delta": 0.009271523178807944,
+          "ci95": [
+            0.006456953642384107,
+            0.012384105960264895
+          ]
+        },
+        "severe_miss_rate": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "severe_to_zero": {
+          "delta": 0.0004878048780487805,
+          "ci95": [
+            0.0,
+            0.0014634146341463417
+          ]
+        }
+      },
+      "checks": {
+        "lower_cost": true,
+        "higher_recall": true,
+        "false_zero_limit": true,
+        "miss_limit": true,
+        "severe_zero_limit": false,
+        "passes": false
+      }
+    },
+    "odir_strict": {
+      "counts": [
+        652,
+        132,
+        241,
+        51,
+        10
+      ],
+      "reference": {
+        "patient_cost": 0.7867403314917127,
+        "zero_recall": 0.18006134969325155,
+        "false_zero": 0.08064516129032258,
+        "severe_miss_rate": 0.2721311475409836,
+        "severe_to_zero": 0.009836065573770491,
+        "patient_error": 0.725598526703499,
+        "macro_recall": 0.38070211690723776,
+        "zero_to_severe": 0.12699386503067484,
+        "exits": 0.0,
+        "referrals": 218.0,
+        "replaced": 0.0,
+        "zero_rescues": 0.0,
+        "new_errors": 0.0,
+        "corrected": 0.0,
+        "asymmetric": 1.129097605893186,
+        "half": 1.1277163904235727,
+        "double": 1.1318600368324125,
+        "confusion": [
+          [
+            117.4,
+            326.6,
+            125.2,
+            73.2,
+            9.6
+          ],
+          [
+            15.8,
+            74.4,
+            35.4,
+            6.2,
+            0.2
+          ],
+          [
+            18.6,
+            89.6,
+            73.2,
+            55.4,
+            4.2
+          ],
+          [
+            0.6,
+            3.8,
+            10.4,
+            30.4,
+            5.8
+          ],
+          [
+            0.0,
+            0.8,
+            1.0,
+            5.6,
+            2.6
+          ]
+        ]
+      },
+      "budgets": {
+        "50": {
+          "methods": {
+            "projected": {
+              "patient_cost": 0.7719889502762431,
+              "zero_recall": 0.21303680981595088,
+              "false_zero": 0.10368663594470046,
+              "severe_miss_rate": 0.2721311475409836,
+              "severe_to_zero": 0.011147540983606558,
+              "patient_error": 0.7108471454880295,
+              "macro_recall": 0.37972057118501545,
+              "zero_to_severe": 0.12699386503067486,
+              "exits": 72.88,
+              "referrals": 218.0,
+              "replaced": 0.0,
+              "zero_rescues": 21.5,
+              "new_errors": 5.48,
+              "corrected": 21.5,
+              "asymmetric": 1.1213259668508286,
+              "half": 1.1197605893186005,
+              "double": 1.1244567219152855,
+              "confusion": [
+                [
+                  138.9,
+                  307.84,
+                  122.46,
+                  73.2,
+                  9.6
+                ],
+                [
+                  20.76,
+                  69.98,
+                  34.86,
+                  6.2,
+                  0.2
+                ],
+                [
+                  23.56,
+                  85.7,
+                  72.14,
+                  55.4,
+                  4.2
+                ],
+                [
+                  0.68,
+                  3.72,
+                  10.4,
+                  30.4,
+                  5.8
+                ],
+                [
+                  0.0,
+                  0.8,
+                  1.0,
+                  5.6,
+                  2.6
+                ]
+              ]
+            },
+            "agreement": {
+              "patient_cost": 0.7823388581952118,
+              "zero_recall": 0.1906441717791411,
+              "false_zero": 0.08788018433179724,
+              "severe_miss_rate": 0.2721311475409836,
+              "severe_to_zero": 0.009836065573770493,
+              "patient_error": 0.7211970534069981,
+              "macro_recall": 0.3798532594710271,
+              "zero_to_severe": 0.12699386503067486,
+              "exits": 40.7,
+              "referrals": 218.0,
+              "replaced": 0.0,
+              "zero_rescues": 6.9,
+              "new_errors": 2.12,
+              "corrected": 6.9,
+              "asymmetric": 1.1264456721915284,
+              "half": 1.1250644567219152,
+              "double": 1.1292081031307553,
+              "confusion": [
+                [
+                  124.3,
+                  320.2,
+                  124.7,
+                  73.2,
+                  9.6
+                ],
+                [
+                  17.74,
+                  72.64,
+                  35.22,
+                  6.2,
+                  0.2
+                ],
+                [
+                  19.8,
+                  88.76,
+                  72.84,
+                  55.4,
+                  4.2
+                ],
+                [
+                  0.6,
+                  3.8,
+                  10.4,
+                  30.4,
+                  5.8
+                ],
+                [
+                  0.0,
+                  0.8,
+                  1.0,
+                  5.6,
+                  2.6
+                ]
+              ]
+            },
+            "entropy": {
+              "patient_cost": 0.7832412523020257,
+              "zero_recall": 0.18822085889570553,
+              "false_zero": 0.08576036866359446,
+              "severe_miss_rate": 0.2721311475409836,
+              "severe_to_zero": 0.009836065573770493,
+              "patient_error": 0.722099447513812,
+              "macro_recall": 0.3801680436439942,
+              "zero_to_severe": 0.12699386503067486,
+              "exits": 34.54,
+              "referrals": 218.0,
+              "replaced": 0.0,
+              "zero_rescues": 5.32,
+              "new_errors": 1.52,
+              "corrected": 5.32,
+              "asymmetric": 1.1267587476979741,
+              "half": 1.1253775322283608,
+              "double": 1.1295211786372008,
+              "confusion": [
+                [
+                  122.72,
+                  321.62,
+                  124.86,
+                  73.2,
+                  9.6
+                ],
+                [
+                  17.22,
+                  73.08,
+                  35.3,
+                  6.2,
+                  0.2
+                ],
+                [
+                  19.4,
+                  89.0,
+                  73.0,
+                  55.4,
+                  4.2
+                ],
+                [
+                  0.6,
+                  3.8,
+                  10.4,
+                  30.4,
+                  5.8
+                ],
+                [
+                  0.0,
+                  0.8,
+                  1.0,
+                  5.6,
+                  2.6
+                ]
+              ]
+            },
+            "selected": {
+              "patient_cost": 0.7833333333333334,
+              "zero_recall": 0.1876073619631902,
+              "false_zero": 0.08552995391705069,
+              "severe_miss_rate": 0.2721311475409836,
+              "severe_to_zero": 0.009836065573770493,
+              "patient_error": 0.7221915285451197,
+              "macro_recall": 0.38039024555259976,
+              "zero_to_severe": 0.12699386503067486,
+              "exits": 7.04,
+              "referrals": 218.0,
+              "replaced": 0.0,
+              "zero_rescues": 4.92,
+              "new_errors": 1.22,
+              "corrected": 4.92,
+              "asymmetric": 1.1271639042357273,
+              "half": 1.1257826887661142,
+              "double": 1.1299263351749542,
+              "confusion": [
+                [
+                  122.32,
+                  321.88,
+                  125.0,
+                  73.2,
+                  9.6
+                ],
+                [
+                  17.02,
+                  73.22,
+                  35.36,
+                  6.2,
+                  0.2
+                ],
+                [
+                  19.5,
+                  88.74,
+                  73.16,
+                  55.4,
+                  4.2
+                ],
+                [
+                  0.6,
+                  3.8,
+                  10.4,
+                  30.4,
+                  5.8
+                ],
+                [
+                  0.0,
+                  0.8,
+                  1.0,
+                  5.6,
+                  2.6
+                ]
+              ]
+            },
+            "no_veto": {
+              "patient_cost": 0.7819337016574586,
+              "zero_recall": 0.190920245398773,
+              "false_zero": 0.08857142857142858,
+              "severe_miss_rate": 0.2721311475409836,
+              "severe_to_zero": 0.009836065573770493,
+              "patient_error": 0.720791896869245,
+              "macro_recall": 0.3801379473497379,
+              "zero_to_severe": 0.12699386503067486,
+              "exits": 10.52,
+              "referrals": 218.0,
+              "replaced": 0.0,
+              "zero_rescues": 7.08,
+              "new_errors": 1.86,
+              "corrected": 7.08,
+              "asymmetric": 1.1268508287292818,
+              "half": 1.1254696132596684,
+              "double": 1.1296132596685085,
+              "confusion": [
+                [
+                  124.48,
+                  319.98,
+                  124.74,
+                  73.2,
+                  9.6
+                ],
+                [
+                  17.62,
+                  72.66,
+                  35.32,
+                  6.2,
+                  0.2
+                ],
+                [
+                  20.22,
+                  88.1,
+                  73.08,
+                  55.4,
+                  4.2
+                ],
+                [
+                  0.6,
+                  3.8,
+                  10.4,
+                  30.4,
+                  5.8
+                ],
+                [
+                  0.0,
+                  0.8,
+                  1.0,
+                  5.6,
+                  2.6
+                ]
+              ]
+            },
+            "no_severe_guard": {
+              "patient_cost": 0.7829097605893186,
+              "zero_recall": 0.18858895705521472,
+              "false_zero": 0.08594470046082948,
+              "severe_miss_rate": 0.2721311475409836,
+              "severe_to_zero": 0.009836065573770493,
+              "patient_error": 0.721767955801105,
+              "macro_recall": 0.38031383729827745,
+              "zero_to_severe": 0.12699386503067486,
+              "exits": 7.86,
+              "referrals": 218.0,
+              "replaced": 0.0,
+              "zero_rescues": 5.56,
+              "new_errors": 1.4,
+              "corrected": 5.56,
+              "asymmetric": 1.1267403314917126,
+              "half": 1.1253591160220995,
+              "double": 1.1295027624309393,
+              "confusion": [
+                [
+                  122.96,
+                  321.24,
+                  125.0,
+                  73.2,
+                  9.6
+                ],
+                [
+                  17.2,
+                  73.04,
+                  35.36,
+                  6.2,
+                  0.2
+                ],
+                [
+                  19.5,
+                  88.74,
+                  73.16,
+                  55.4,
+                  4.2
+                ],
+                [
+                  0.6,
+                  3.8,
+                  10.4,
+                  30.4,
+                  5.8
+                ],
+                [
+                  0.0,
+                  0.8,
+                  1.0,
+                  5.6,
+                  2.6
+                ]
+              ]
+            },
+            "old_loss": {
+              "patient_cost": 0.7830755064456723,
+              "zero_recall": 0.18803680981595094,
+              "false_zero": 0.0856221198156682,
+              "severe_miss_rate": 0.2721311475409836,
+              "severe_to_zero": 0.009836065573770493,
+              "patient_error": 0.7219337016574586,
+              "macro_recall": 0.3804624296032224,
+              "zero_to_severe": 0.12699386503067486,
+              "exits": 7.36,
+              "referrals": 218.0,
+              "replaced": 0.0,
+              "zero_rescues": 5.2,
+              "new_errors": 1.22,
+              "corrected": 5.2,
+              "asymmetric": 1.1270165745856353,
+              "half": 1.125635359116022,
+              "double": 1.129779005524862,
+              "confusion": [
+                [
+                  122.6,
+                  321.56,
+                  125.04,
+                  73.2,
+                  9.6
+                ],
+                [
+                  17.02,
+                  73.2,
+                  35.38,
+                  6.2,
+                  0.2
+                ],
+                [
+                  19.54,
+                  88.68,
+                  73.18,
+                  55.4,
+                  4.2
+                ],
+                [
+                  0.6,
+                  3.8,
+                  10.4,
+                  30.4,
+                  5.8
+                ],
+                [
+                  0.0,
+                  0.8,
+                  1.0,
+                  5.6,
+                  2.6
+                ]
+              ]
+            },
+            "confidence": {
+              "patient_cost": 0.7867403314917126,
+              "zero_recall": 0.18006134969325158,
+              "false_zero": 0.08064516129032256,
+              "severe_miss_rate": 0.2721311475409836,
+              "severe_to_zero": 0.009836065573770493,
+              "patient_error": 0.725598526703499,
+              "macro_recall": 0.3807021169072378,
+              "zero_to_severe": 0.12699386503067486,
+              "exits": 0.0,
+              "referrals": 218.0,
+              "replaced": 0.0,
+              "zero_rescues": 0.0,
+              "new_errors": 0.0,
+              "corrected": 0.0,
+              "asymmetric": 1.1290976058931859,
+              "half": 1.1277163904235727,
+              "double": 1.1318600368324125,
+              "confusion": [
+                [
+                  117.4,
+                  326.6,
+                  125.2,
+                  73.2,
+                  9.6
+                ],
+                [
+                  15.8,
+                  74.4,
+                  35.4,
+                  6.2,
+                  0.2
+                ],
+                [
+                  18.6,
+                  89.6,
+                  73.2,
+                  55.4,
+                  4.2
+                ],
+                [
+                  0.6,
+                  3.8,
+                  10.4,
+                  30.4,
+                  5.8
+                ],
+                [
+                  0.0,
+                  0.8,
+                  1.0,
+                  5.6,
+                  2.6
+                ]
+              ]
+            }
+          },
+          "selection": {
+            "selected": {
+              "policies": {
+                "reference": 189,
+                "projected_g1_75": 10,
+                "projected_g2_50": 6,
+                "projected_g1_10": 2,
+                "projected_g1_50": 2,
+                "projected_g1_25": 3,
+                "agreement_g1_10": 18,
+                "projected_g2_75": 2,
+                "agreement_g2_all": 1,
+                "agreement_g1_50": 1,
+                "agreement_g2_25": 1,
+                "agreement_g2_10": 1,
+                "agreement_g1_75": 5,
+                "projected_g1_all": 2,
+                "projected_g2_25": 3,
+                "projected_g2_10": 3,
+                "agreement_g1_25": 1
+              },
+              "no_severe": 50,
+              "mean_feasible": 15.204,
+              "mean_frontier": 12.54
+            },
+            "no_veto": {
+              "policies": {
+                "reference": 175,
+                "projected_g2_50": 6,
+                "projected_g1_10": 3,
+                "projected_g1_25": 3,
+                "projected_g1_50": 2,
+                "agreement_g1_10": 18,
+                "projected_g2_75": 8,
+                "projected_g2_25": 4,
+                "agreement_g2_all": 5,
+                "agreement_g2_25": 1,
+                "agreement_g2_10": 1,
+                "agreement_g1_50": 2,
+                "agreement_g1_75": 6,
+                "projected_g1_all": 4,
+                "projected_g1_75": 7,
+                "projected_g2_10": 3,
+                "agreement_g1_25": 1,
+                "agreement_g1_all": 1
+              },
+              "no_severe": 50,
+              "mean_feasible": 14.704,
+              "mean_frontier": 11.172
+            },
+            "no_severe_guard": {
+              "policies": {
+                "reference": 183,
+                "agreement_g1_10": 19,
+                "projected_g1_75": 11,
+                "projected_g2_50": 6,
+                "projected_g1_10": 2,
+                "projected_g1_50": 4,
+                "projected_g1_25": 5,
+                "projected_g2_75": 2,
+                "agreement_g2_all": 1,
+                "agreement_g1_50": 1,
+                "agreement_g2_25": 1,
+                "agreement_g2_10": 1,
+                "agreement_g1_75": 5,
+                "projected_g1_all": 2,
+                "projected_g2_25": 3,
+                "projected_g2_10": 3,
+                "agreement_g1_25": 1
+              },
+              "no_severe": 50,
+              "mean_feasible": 18.884,
+              "mean_frontier": 15.968
+            },
+            "old_loss": {
+              "policies": {
+                "reference": 189,
+                "projected_g1_75": 10,
+                "projected_g2_50": 6,
+                "projected_g1_10": 2,
+                "projected_g1_50": 4,
+                "projected_g1_25": 3,
+                "agreement_g1_10": 18,
+                "projected_g2_75": 2,
+                "agreement_g2_all": 1,
+                "agreement_g1_50": 1,
+                "agreement_g2_25": 1,
+                "agreement_g2_10": 1,
+                "agreement_g1_75": 5,
+                "projected_g1_all": 2,
+                "projected_g2_25": 2,
+                "agreement_g1_25": 1,
+                "projected_g2_10": 2
+              },
+              "no_severe": 50,
+              "mean_feasible": 15.204,
+              "mean_frontier": 12.564
+            }
+          }
+        },
+        "200": {
+          "methods": {
+            "projected": {
+              "patient_cost": 0.7465930018416206,
+              "zero_recall": 0.261319018404908,
+              "false_zero": 0.11926267281105991,
+              "severe_miss_rate": 0.2721311475409836,
+              "severe_to_zero": 0.017704918032786888,
+              "patient_error": 0.685451197053407,
+              "macro_recall": 0.3834130999139977,
+              "zero_to_severe": 0.12699386503067486,
+              "exits": 143.28,
+              "referrals": 218.0,
+              "replaced": 0.0,
+              "zero_rescues": 52.98,
+              "new_errors": 9.38,
+              "corrected": 52.98,
+              "asymmetric": 1.0979373848987108,
+              "half": 1.0954511970534069,
+              "double": 1.1029097605893186,
+              "confusion": [
+                [
+                  170.38,
+                  280.38,
+                  118.44,
+                  73.2,
+                  9.6
+                ],
+                [
+                  25.24,
+                  66.0,
+                  34.36,
+                  6.2,
+                  0.2
+                ],
+                [
+                  25.44,
+                  83.74,
+                  72.22,
+                  55.4,
+                  4.2
+                ],
+                [
+                  1.08,
+                  3.54,
+                  10.18,
+                  30.4,
+                  5.8
+                ],
+                [
+                  0.0,
+                  0.8,
+                  1.0,
+                  5.6,
+                  2.6
+                ]
+              ]
+            },
+            "agreement": {
+              "patient_cost": 0.7810313075506445,
+              "zero_recall": 0.1956441717791411,
+              "false_zero": 0.09336405529953916,
+              "severe_miss_rate": 0.2721311475409836,
+              "severe_to_zero": 0.009836065573770493,
+              "patient_error": 0.7198895027624309,
+              "macro_recall": 0.3780379696432891,
+              "zero_to_severe": 0.12699386503067486,
+              "exits": 70.12,
+              "referrals": 218.0,
+              "replaced": 0.0,
+              "zero_rescues": 10.16,
+              "new_errors": 3.96,
+              "corrected": 10.16,
+              "asymmetric": 1.125911602209945,
+              "half": 1.1245303867403316,
+              "double": 1.1286740331491714,
+              "confusion": [
+                [
+                  127.56,
+                  317.18,
+                  124.46,
+                  73.2,
+                  9.6
+                ],
+                [
+                  19.58,
+                  70.76,
+                  35.26,
+                  6.2,
+                  0.2
+                ],
+                [
+                  20.34,
+                  88.18,
+                  72.88,
+                  55.4,
+                  4.2
+                ],
+                [
+                  0.6,
+                  3.8,
+                  10.4,
+                  30.4,
+                  5.8
+                ],
+                [
+                  0.0,
+                  0.8,
+                  1.0,
+                  5.6,
+                  2.6
+                ]
+              ]
+            },
+            "entropy": {
+              "patient_cost": 0.781841620626151,
+              "zero_recall": 0.19319018404907976,
+              "false_zero": 0.09110599078341013,
+              "severe_miss_rate": 0.2721311475409836,
+              "severe_to_zero": 0.009836065573770493,
+              "patient_error": 0.7206998158379373,
+              "macro_recall": 0.37854214254867885,
+              "zero_to_severe": 0.12699386503067486,
+              "exits": 62.2,
+              "referrals": 218.0,
+              "replaced": 0.0,
+              "zero_rescues": 8.56,
+              "new_errors": 3.24,
+              "corrected": 8.56,
+              "asymmetric": 1.1264088397790055,
+              "half": 1.1250276243093924,
+              "double": 1.129171270718232,
+              "confusion": [
+                [
+                  125.96,
+                  318.48,
+                  124.76,
+                  73.2,
+                  9.6
+                ],
+                [
+                  18.92,
+                  71.34,
+                  35.34,
+                  6.2,
+                  0.2
+                ],
+                [
+                  20.02,
+                  88.36,
+                  73.02,
+                  55.4,
+                  4.2
+                ],
+                [
+                  0.6,
+                  3.8,
+                  10.4,
+                  30.4,
+                  5.8
+                ],
+                [
+                  0.0,
+                  0.8,
+                  1.0,
+                  5.6,
+                  2.6
+                ]
+              ]
+            },
+            "selected": {
+              "patient_cost": 0.7744198895027624,
+              "zero_recall": 0.20420245398773004,
+              "false_zero": 0.0899078341013825,
+              "severe_miss_rate": 0.2721311475409836,
+              "severe_to_zero": 0.011147540983606558,
+              "patient_error": 0.7132780847145487,
+              "macro_recall": 0.38195458019037587,
+              "zero_to_severe": 0.12699386503067486,
+              "exits": 19.76,
+              "referrals": 218.0,
+              "replaced": 0.0,
+              "zero_rescues": 15.74,
+              "new_errors": 2.36,
+              "corrected": 15.74,
+              "asymmetric": 1.1191712707182322,
+              "half": 1.1176058931860036,
+              "double": 1.1223020257826888,
+              "confusion": [
+                [
+                  133.14,
+                  311.62,
+                  124.44,
+                  73.2,
+                  9.6
+                ],
+                [
+                  18.34,
+                  72.04,
+                  35.22,
+                  6.2,
+                  0.2
+                ],
+                [
+                  20.0,
+                  88.2,
+                  73.2,
+                  55.4,
+                  4.2
+                ],
+                [
+                  0.68,
+                  3.8,
+                  10.32,
+                  30.4,
+                  5.8
+                ],
+                [
+                  0.0,
+                  0.8,
+                  1.0,
+                  5.6,
+                  2.6
+                ]
+              ]
+            },
+            "no_veto": {
+              "patient_cost": 0.7750276243093923,
+              "zero_recall": 0.20404907975460118,
+              "false_zero": 0.09129032258064516,
+              "severe_miss_rate": 0.2721311475409836,
+              "severe_to_zero": 0.011147540983606558,
+              "patient_error": 0.7138858195211786,
+              "macro_recall": 0.3810891260151949,
+              "zero_to_severe": 0.12699386503067486,
+              "exits": 20.26,
+              "referrals": 218.0,
+              "replaced": 0.0,
+              "zero_rescues": 15.64,
+              "new_errors": 2.92,
+              "corrected": 15.64,
+              "asymmetric": 1.1196869244935543,
+              "half": 1.118121546961326,
+              "double": 1.122817679558011,
+              "confusion": [
+                [
+                  133.04,
+                  311.94,
+                  124.22,
+                  73.2,
+                  9.6
+                ],
+                [
+                  18.88,
+                  71.5,
+                  35.22,
+                  6.2,
+                  0.2
+                ],
+                [
+                  20.06,
+                  88.16,
+                  73.18,
+                  55.4,
+                  4.2
+                ],
+                [
+                  0.68,
+                  3.8,
+                  10.32,
+                  30.4,
+                  5.8
+                ],
+                [
+                  0.0,
+                  0.8,
+                  1.0,
+                  5.6,
+                  2.6
+                ]
+              ]
+            },
+            "no_severe_guard": {
+              "patient_cost": 0.7744198895027624,
+              "zero_recall": 0.20420245398773004,
+              "false_zero": 0.0899078341013825,
+              "severe_miss_rate": 0.2721311475409836,
+              "severe_to_zero": 0.011147540983606558,
+              "patient_error": 0.7132780847145487,
+              "macro_recall": 0.38195458019037587,
+              "zero_to_severe": 0.12699386503067486,
+              "exits": 19.76,
+              "referrals": 218.0,
+              "replaced": 0.0,
+              "zero_rescues": 15.74,
+              "new_errors": 2.36,
+              "corrected": 15.74,
+              "asymmetric": 1.1191712707182322,
+              "half": 1.1176058931860036,
+              "double": 1.1223020257826888,
+              "confusion": [
+                [
+                  133.14,
+                  311.62,
+                  124.44,
+                  73.2,
+                  9.6
+                ],
+                [
+                  18.34,
+                  72.04,
+                  35.22,
+                  6.2,
+                  0.2
+                ],
+                [
+                  20.0,
+                  88.2,
+                  73.2,
+                  55.4,
+                  4.2
+                ],
+                [
+                  0.68,
+                  3.8,
+                  10.32,
+                  30.4,
+                  5.8
+                ],
+                [
+                  0.0,
+                  0.8,
+                  1.0,
+                  5.6,
+                  2.6
+                ]
+              ]
+            },
+            "old_loss": {
+              "patient_cost": 0.7744383057090239,
+              "zero_recall": 0.20417177914110426,
+              "false_zero": 0.0899078341013825,
+              "severe_miss_rate": 0.2721311475409836,
+              "severe_to_zero": 0.011147540983606558,
+              "patient_error": 0.7132965009208102,
+              "macro_recall": 0.3819484452210507,
+              "zero_to_severe": 0.12699386503067486,
+              "exits": 19.74,
+              "referrals": 218.0,
+              "replaced": 0.0,
+              "zero_rescues": 15.72,
+              "new_errors": 2.36,
+              "corrected": 15.72,
+              "asymmetric": 1.1192265193370168,
+              "half": 1.1176611418047881,
+              "double": 1.1223572744014734,
+              "confusion": [
+                [
+                  133.12,
+                  311.6,
+                  124.48,
+                  73.2,
+                  9.6
+                ],
+                [
+                  18.34,
+                  72.04,
+                  35.22,
+                  6.2,
+                  0.2
+                ],
+                [
+                  20.0,
+                  88.2,
+                  73.2,
+                  55.4,
+                  4.2
+                ],
+                [
+                  0.68,
+                  3.8,
+                  10.32,
+                  30.4,
+                  5.8
+                ],
+                [
+                  0.0,
+                  0.8,
+                  1.0,
+                  5.6,
+                  2.6
+                ]
+              ]
+            },
+            "confidence": {
+              "patient_cost": 0.7750460405156538,
+              "zero_recall": 0.20386503067484665,
+              "false_zero": 0.09078341013824884,
+              "severe_miss_rate": 0.2721311475409836,
+              "severe_to_zero": 0.011147540983606558,
+              "patient_error": 0.7139042357274401,
+              "macro_recall": 0.38127235895040706,
+              "zero_to_severe": 0.12699386503067486,
+              "exits": 57.48,
+              "referrals": 218.0,
+              "replaced": 0.0,
+              "zero_rescues": 15.52,
+              "new_errors": 2.82,
+              "corrected": 15.52,
+              "asymmetric": 1.1187661141804788,
+              "half": 1.1172007366482506,
+              "double": 1.1218968692449356,
+              "confusion": [
+                [
+                  132.92,
+                  312.92,
+                  123.36,
+                  73.2,
+                  9.6
+                ],
+                [
+                  18.66,
+                  71.7,
+                  35.24,
+                  6.2,
+                  0.2
+                ],
+                [
+                  20.06,
+                  88.26,
+                  73.08,
+                  55.4,
+                  4.2
+                ],
+                [
+                  0.68,
+                  3.72,
+                  10.4,
+                  30.4,
+                  5.8
+                ],
+                [
+                  0.0,
+                  0.8,
+                  1.0,
+                  5.6,
+                  2.6
+                ]
+              ]
+            }
+          },
+          "selection": {
+            "selected": {
+              "policies": {
+                "projected_g1_25": 28,
+                "projected_g1_10": 32,
+                "projected_g2_all": 5,
+                "projected_g1_75": 9,
+                "agreement_g2_50": 10,
+                "reference": 89,
+                "projected_g2_25": 8,
+                "projected_g2_50": 12,
+                "projected_g2_10": 5,
+                "projected_g2_75": 10,
+                "agreement_g1_25": 11,
+                "projected_g1_50": 14,
+                "agreement_g1_50": 7,
+                "agreement_g1_10": 6,
+                "agreement_g1_75": 2,
+                "agreement_g2_25": 2
+              },
+              "no_severe": 0,
+              "mean_feasible": 12.468,
+              "mean_frontier": 5.364
+            },
+            "no_veto": {
+              "policies": {
+                "projected_g1_25": 29,
+                "projected_g1_10": 33,
+                "projected_g2_all": 7,
+                "projected_g1_all": 1,
+                "agreement_g2_50": 10,
+                "reference": 86,
+                "projected_g2_25": 7,
+                "projected_g2_50": 17,
+                "projected_g2_10": 6,
+                "projected_g2_75": 6,
+                "projected_g1_75": 3,
+                "projected_g1_50": 8,
+                "agreement_g1_25": 9,
+                "agreement_g1_75": 4,
+                "agreement_g2_75": 2,
+                "agreement_g2_all": 5,
+                "agreement_g1_50": 6,
+                "agreement_g1_10": 4,
+                "agreement_g2_25": 3,
+                "agreement_g2_10": 4
+              },
+              "no_severe": 0,
+              "mean_feasible": 11.372,
+              "mean_frontier": 4.44
+            },
+            "no_severe_guard": {
+              "policies": {
+                "projected_g1_25": 28,
+                "projected_g1_10": 32,
+                "projected_g2_all": 5,
+                "projected_g1_75": 9,
+                "agreement_g2_50": 10,
+                "reference": 89,
+                "projected_g2_25": 8,
+                "projected_g2_50": 12,
+                "projected_g2_10": 5,
+                "projected_g2_75": 10,
+                "agreement_g1_25": 11,
+                "projected_g1_50": 14,
+                "agreement_g1_50": 7,
+                "agreement_g1_10": 6,
+                "agreement_g1_75": 2,
+                "agreement_g2_25": 2
+              },
+              "no_severe": 0,
+              "mean_feasible": 12.468,
+              "mean_frontier": 5.364
+            },
+            "old_loss": {
+              "policies": {
+                "projected_g1_25": 28,
+                "projected_g1_10": 32,
+                "projected_g2_all": 5,
+                "projected_g1_75": 10,
+                "agreement_g2_50": 10,
+                "reference": 89,
+                "projected_g2_25": 7,
+                "projected_g2_50": 12,
+                "projected_g2_10": 5,
+                "projected_g2_75": 10,
+                "agreement_g1_25": 11,
+                "projected_g1_50": 14,
+                "agreement_g1_50": 7,
+                "agreement_g1_10": 6,
+                "agreement_g1_75": 2,
+                "agreement_g2_25": 2
+              },
+              "no_severe": 0,
+              "mean_feasible": 12.468,
+              "mean_frontier": 5.372
+            }
+          }
+        }
+      }
+    }
+  },
+  "losses": {
+    "asymmetric": [
+      [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0
+      ],
+      [
+        1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0
+      ],
+      [
+        3.0,
+        1.0,
+        0.0,
+        1.0,
+        2.0
+      ],
+      [
+        12.0,
+        7.0,
+        5.0,
+        0.0,
+        1.0
+      ],
+      [
+        16.0,
+        10.0,
+        7.0,
+        2.0,
+        0.0
+      ]
+    ],
+    "half": [
+      [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0
+      ],
+      [
+        1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0
+      ],
+      [
+        3.0,
+        1.0,
+        0.0,
+        1.0,
+        2.0
+      ],
+      [
+        9.5,
+        7.0,
+        5.0,
+        0.0,
+        1.0
+      ],
+      [
+        13.0,
+        10.0,
+        7.0,
+        2.0,
+        0.0
+      ]
+    ],
+    "double": [
+      [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0
+      ],
+      [
+        1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0
+      ],
+      [
+        3.0,
+        1.0,
+        0.0,
+        1.0,
+        2.0
+      ],
+      [
+        17.0,
+        7.0,
+        5.0,
+        0.0,
+        1.0
+      ],
+      [
+        22.0,
+        10.0,
+        7.0,
+        2.0,
+        0.0
+      ]
+    ]
+  },
+  "draws": 2000,
+  "replayed": 1680,
+  "capacity": 20,
+  "passes": false
+}
