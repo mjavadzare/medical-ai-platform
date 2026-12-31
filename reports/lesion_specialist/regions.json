@@ -1,0 +1,74 @@
+{
+  "config": {
+    "sizes": [
+      224,
+      512
+    ],
+    "grid": 8,
+    "channels": 25,
+    "windows": [
+      7,
+      17,
+      33
+    ],
+    "version": 1
+  },
+  "sites": {
+    "train": {
+      "hashes": {
+        "x": "6c941bc88c76cced3ea7b1ea3573873fdda9dc3873c22c005fe7c1c42a604292",
+        "grades": "a2457852f1f2c1e2882efe4a9c5d82d64414662d2c33efbbc4df8685798b9cb2",
+        "strict": "5780af3e31d514b4e9a0615dc672e08845a087ad5e8b605b0064ada75c9ca244"
+      },
+      "source": "598ef3b5eae4aa86c9c055dba528b0600294a3e09979e1e59b3a9a579751349e",
+      "patients": 200,
+      "strict": 200,
+      "photos": 800,
+      "short_edge_min": 1592,
+      "below_512": 0,
+      "empty_fields": 0
+    },
+    "eyepacs": {
+      "hashes": {
+        "x": "5fcb4c1c06263b211265a7a1c07efd63abe587b9dc0ef6ba4dca7dd6c44700bd",
+        "grades": "5557b389a0660a6ce067c88725f1b17c0c3761df9e4f8d2816413b88718c0483",
+        "strict": "734f4375ee18d264328704fd93f3944495cdcce2c30f9b72e3066826f5f81393"
+      },
+      "source": "11cc6330f49251a5b226e4f1497a23ebbd59d92389b43abfe0994df319bb1938",
+      "patients": 2288,
+      "strict": 1216,
+      "photos": 4576,
+      "short_edge_min": 315,
+      "below_512": 4,
+      "empty_fields": 3
+    },
+    "tianjin": {
+      "hashes": {
+        "x": "87f58dcf465f4acbc169a87c663a57882b8ef9c5df9c8d7f16d5770873f7da90",
+        "grades": "3bd2e57515c9c58f8de526d9d19aeaa97b82c3c789cd4bb9fb030fa295662e1c",
+        "strict": "da663e8cf1d519b4c11c79203f378c6dec04363c433845c6623d1a1c1dd753d6"
+      },
+      "source": "e0b9f4d117de90d9c57703a831ae5178cbd749fa83b40f2bf943e0e8c8f5dd7c",
+      "patients": 500,
+      "strict": 108,
+      "photos": 1000,
+      "short_edge_min": 1424,
+      "below_512": 0,
+      "empty_fields": 0
+    },
+    "odir": {
+      "hashes": {
+        "x": "9906f464e783e2ad94921e3992a3d49da3c97b4058f1dad10ccea169852b762d",
+        "grades": "73716a99a2a6a8d23fa46bc257427717b90fa677b8e672853f9d643f3afb07eb",
+        "strict": "b19fb2162189934561aca620ce454470b38f21348b3d94f26c6f00db95366a06"
+      },
+      "source": "d578031a59dbe9adf6cd9719fe5a9b6332f86da4c485de7767cc2915be9e3dda",
+      "patients": 1485,
+      "strict": 1086,
+      "photos": 2970,
+      "short_edge_min": 512,
+      "below_512": 0,
+      "empty_fields": 0
+    }
+  }
+}
