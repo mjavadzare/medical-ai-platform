@@ -132,6 +132,27 @@ def fingerprint():
     }
 
 
+def fit_seed(x, y, missed, name, seed, inputs):
+    """Resume a completed source fit only for identical data and settings."""
+    path = data.CACHE / f"{name}_{seed}.pt"
+    key = (CONFIG, inputs, name, seed, oof.digest(missed))
+    if path.exists():
+        record = torch.load(path, weights_only=True, map_location="cpu")
+        if record["key"] == key:
+            held, state = record["held"], record["state"]
+            checks = {k: oof.digest(v) for k, v in dict(state, held=held).items()}
+            if record["checks"] != checks:
+                raise ValueError("Damaged specialist checkpoint")
+            return held, state
+    held, model = mil.crossfit(x, y, missed, name, seed)
+    state = model.state_dict()
+    checks = {k: oof.digest(v) for k, v in dict(state, held=held).items()}
+    tmp = path.with_suffix(".tmp")
+    torch.save({"key": key, "held": held, "state": state, "checks": checks}, tmp)
+    tmp.replace(path)
+    return held, state
+
+
 def train():
     policy = archived()
     bank = data.load("train")
@@ -139,6 +160,7 @@ def train():
     y = bank["grades"]
     np.testing.assert_array_equal(y.numpy(), grades)
     trials = source_trials(outputs, policy)
+    inputs = fingerprint()
     models = {}
     arms = {}
     for name in mil.ARMS:
@@ -149,9 +171,9 @@ def train():
                 y,
                 *[torch.from_numpy(outputs[k][i, :, :, 2]) for k in ("joint", "dino")],
             )
-            held, model = mil.crossfit(x, y, missed, name, seed)
+            held, state = fit_seed(x, y, missed, name, seed, inputs)
             scores.extend(held.T.numpy())
-            models[name, seed] = model.state_dict()
+            models[name, seed] = state
             print(name, seed, "complete", flush=True)
         arms[name] = {
             q: select(grades.max(1), trials, scores, q) for q in CONFIG["queues"]

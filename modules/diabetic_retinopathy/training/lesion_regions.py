@@ -166,6 +166,28 @@ def screen(site, keys, refs, y, digest):
     return keep, mask
 
 
+def extract_batch(site, offset, photos, pool):
+    """Checkpoint expensive pixel processing, but always replay source screening."""
+    path = CACHE / f"tiles_{site}_{offset}.pt"
+    key = (CONFIG, [hashlib.sha256(p).hexdigest() for p in photos])
+    if path.exists():
+        record = torch.load(path, weights_only=True, map_location="cpu")
+        if record["key"] == key:
+            x = record["tiles"]
+            if record["digest"] != oof.digest(x):
+                raise ValueError("Damaged tile checkpoint")
+            return zip(record["keys"], x.numpy(), record["sizes"], strict=True)
+    keys, features, sizes = zip(*pool.map(extract, photos), strict=True)
+    x = torch.from_numpy(np.stack(features))
+    tmp = path.with_suffix(".tmp")
+    torch.save(
+        {"key": key, "tiles": x, "keys": keys, "sizes": sizes, "digest": oof.digest(x)},
+        tmp,
+    )
+    tmp.replace(path)
+    return zip(keys, features, sizes, strict=True)
+
+
 def prepare_site(site, refs, pool):
     keys, labels, features, sizes = [], [], [], []
     digest = hashlib.sha256()
@@ -178,7 +200,7 @@ def prepare_site(site, refs, pool):
             for raw in files:
                 digest.update(hashlib.sha256(raw).digest())
                 photos.append(raw)
-        for key, x, size in pool.map(extract, photos):
+        for key, x, size in extract_batch(site, len(keys), photos, pool):
             keys.append(key)
             features.append(x)
             sizes.append(size)
