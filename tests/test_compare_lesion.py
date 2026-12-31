@@ -3,6 +3,21 @@ import numpy as np
 from modules.diabetic_retinopathy.evaluation import compare_lesion as study
 
 
+def test_weighted_rank_statistic_matches_explicit_patient_resampling():
+    high = np.array([0.7, 0.2, 0.9])
+    low = np.array([0.5, 0.2, 0.7, 0.1])
+    a = np.array([[1, 1, 1], [0, 2, 1], [3, 0, 0]])
+    b = np.array([[1, 1, 1, 1], [2, 1, 0, 1], [0, 0, 4, 0]])
+    result = study.auc_draws(study.rank_counts(high, low), a, b)
+    expected = [
+        study.roc_auc_score(
+            [1] * 3 + [0] * 4, np.r_[np.repeat(high, p), np.repeat(low, q)]
+        )
+        for p, q in zip(a, b, strict=True)
+    ]
+    np.testing.assert_allclose(result, expected)
+
+
 def test_paired_fast_reranking_matches_historical_algorithm():
     rng = np.random.default_rng(12)
     y = np.array([0, 0, 1, 1, 2, 3, 3, 4, 4, 4, 4])

@@ -27,6 +27,52 @@ from modules.diabetic_retinopathy.training.train_grl import save_result
 OUTPUT = study.OUTPUT
 CONTROLS = ("constrained", "dro", "miss", "combined", "promote_20")
 PRIMARY = "complementary"
+CONTRASTS = {
+    "resolution": ("attention512", "attention224"),
+    "attention": ("attention512", "mean512"),
+    "weighting": ("complementary", "attention512"),
+}
+
+
+def rank_counts(positive, negative):
+    """Count lower and tied negatives for each positive on each bootstrap draw."""
+    order = np.argsort(negative, kind="stable")
+    ordered = negative[order]
+    return (
+        order,
+        np.searchsorted(ordered, positive),
+        np.searchsorted(ordered, positive, side="right"),
+    )
+
+
+def auc_draws(ranks, high_counts, low_counts):
+    order, left, right = ranks
+    cumulative = np.pad(low_counts[:, order].cumsum(1), ((0, 0), (1, 0)))
+    wins = (cumulative[:, left] + cumulative[:, right]) * 0.5
+    return (high_counts * wins).sum(1) / (high_counts.sum(1) * low_counts.sum(1))
+
+
+def paired_auc(y, scores, stats, draws):
+    high = y >= 3
+    ranks = {
+        name: [rank_counts(s[high], s[~high]) for s in seeds]
+        for name, seeds in scores.items()
+    }
+    samples = defaultdict(list)
+    for ix in robust_metrics.resamples(y, draws, observed_only=True):
+        counts = np.stack([np.bincount(row, minlength=len(y)) for row in ix])
+        a, b = counts[:, high], counts[:, ~high]
+        for name, runs in ranks.items():
+            samples[name].append(np.mean([auc_draws(r, a, b) for r in runs], axis=0))
+    return {
+        name: {
+            "delta": stats[a]["auroc"] - stats[b]["auroc"],
+            "ci95": np.quantile(
+                np.concatenate(samples[a]) - np.concatenate(samples[b]), [0.025, 0.975]
+            ).tolist(),
+        }
+        for name, (a, b) in CONTRASTS.items()
+    }
 
 
 def paired(y, trials, means, draws):
@@ -113,6 +159,7 @@ def assess(raw, batch, policy, models, training, history, records):
         dr.predict(rep.bilateral(raw["convnextv2"], len(y), 1)[:, 0], policy["head"])
     )
     stats = defaultdict(list)
+    scores = defaultdict(list)
     rows = defaultdict(list)
     trials = {}
     for seed, (a, b) in zip(mv.SEEDS, forecasts, strict=True):
@@ -138,6 +185,7 @@ def assess(raw, batch, policy, models, training, history, records):
                 mil.predict(models[name, seed], mil.bags(bank, name)).numpy().ravel()
             )
             stats[name].append(diagnostic(y, low, score, original, miss))
+            scores[name].append(score)
             for queue in study.CONFIG["queues"]:
                 threshold = training["arms"][name][queue]["selected"]["threshold"]
                 tag = name if queue == "constrained" else name + "_miss"
@@ -175,10 +223,12 @@ def assess(raw, batch, policy, models, training, history, records):
         intervals[PRIMARY]["severe_miss_rate"]["ci95"][1] < 0
         and rescue.feasible(means[PRIMARY], means["constrained"])
     )
+    diagnostics = {k: gz.average(v) for k, v in stats.items()}
     return {
         "counts": np.bincount(y, minlength=5).tolist(),
         "methods": means,
-        "diagnostics": {k: gz.average(v) for k, v in stats.items()},
+        "diagnostics": diagnostics,
+        "auroc_contrasts": paired_auc(y, scores, diagnostics, prev.DRAWS),
         "paired_vs_constrained": intervals,
         "promising": success,
     }
