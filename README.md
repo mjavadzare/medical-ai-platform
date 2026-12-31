@@ -17,6 +17,12 @@ A research platform for grading diabetic retinopathy (DR) from retinal photograp
 
 We compared **86 configurations across five matched seeds** on the same 560 Grouped v2 validation images. The 430 fitted classifiers include the previous 250 ResNet50 heads and 180 new runs across four frozen encoders, including scale controls. The **697 test images remain reserved**. Repeated comparisons on one validation set limit what we can conclude about new data.
 
+### Severe-case risk on previously unseen EyePACS patients
+
+The primary policy retained constrained referral. Among 385 new severe patients, it assigned 7 grade zero and 82 a grade below 3. The respective simultaneous upper bounds were 3.89% and 26.11% against research limits of 5% and 20%. Neither active gate added a severe zero, but the sample was too small to establish the separate 1% limit. The joint criteria failed. This is a patient holdout from a familiar dataset without independent label adjudication.
+
+[Risk limits and workload](docs/severe-validation.md) · [Upper bounds](reports/severe_validation/risk.png) · [Aggregate results](reports/severe_validation/comparison.json)
+
 ### Asymmetric risk and uncertainty in the cascade
 
 With 200 local labels and the same 20% referral queue, the selected policy improved grade-zero recall over constrained referral by 1.80, 2.57 and 1.81 percentage points on EyePACS, Tianjin and ODIR. It reduced mean asymmetric cost but added severe-to-zero errors on all three main cohorts. Compared with the prior agreement gate, these extra decisions fell from 8 to 1 on EyePACS and 5 to 1 on Tianjin, and rose from 0 to 2 on ODIR across 50 repeated runs per site. The reference remains unchanged.
@@ -391,6 +397,7 @@ Mixed augmentation with consistency regularization reduced drift by **40.3%** re
 | How should labels be split between adaptation and calibration? | [Risk-controlled decisions](docs/risk-adaptation.md) | [Allocation and error targets](docs/risk-adaptation-protocol.md) |
 | Can a calibrated gate improve final grades at fixed capacity? | [Five-grade cascade](docs/risk-cascade.md) | [Queue protection and acceptance criteria](docs/risk-cascade-protocol.md) |
 | Can a separate severe penalty and uncertainty veto reduce false zeros? | [Asymmetric cascade](docs/asymmetric-cascade.md) | [Loss matrix and Pareto selection](docs/asymmetric-cascade-protocol.md) |
+| Do the severe error limits hold for new patients? | [Patient holdout and risk analysis](docs/severe-validation.md) | [Sampling and statistical decision](docs/severe-validation-protocol.md) |
 
 ## Dataset audit
 
@@ -413,7 +420,7 @@ Conflicting grades retain their source labels and stay in review. No retained gr
 Use Python 3.11 or later. Run commands from the repository root after cloning.
 
 ```bash
-git clone --branch codex/dr-asymmetric-cascade https://github.com/mjavadzare/medical-ai-platform.git
+git clone --branch codex/dr-severe-validation https://github.com/mjavadzare/medical-ai-platform.git
 cd medical-ai-platform
 python -m venv venv
 ```
@@ -494,6 +501,7 @@ Then [compare local and source probes, measure feature geometry and render UMAP]
 Use the same patient features to [reproduce the adaptation curves and audit decision errors](docs/label-efficient.md#reproduce).
 Then [compare fitting and calibration budgets under false-zero limits](docs/risk-adaptation.md#scope-and-reproduction).
 [Evaluate complete five-grade cascades at fixed referral capacity](docs/risk-cascade.md#reproduce), then [compare asymmetric selection and uncertainty vetoes](docs/asymmetric-cascade.md#reproduce).
+[Check the frozen policies on disjoint EyePACS patients](docs/severe-validation.md#reproduce).
 
 ### 3. Training
 
