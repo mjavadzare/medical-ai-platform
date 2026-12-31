@@ -36,7 +36,6 @@ METRICS = (
     "asymmetric",
     "patient_error",
 )
-PAIRED = ("constrained", "selected", "dro", "benefit", *EXTRA)
 DRAWS = 2000
 
 
@@ -173,7 +172,7 @@ def assess(raw, batch, policy, history, records):
                 np.testing.assert_array_equal(
                     [row[k] for k in prior.CELLS], history[site, seed, name]
                 )
-            if name in PAIRED:
+            if score is not None:
                 trials[name].append((score, terms(y, retained), terms(y, expert)))
             rows[name].append(row)
             records.append(

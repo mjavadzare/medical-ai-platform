@@ -74,6 +74,11 @@ def test_matched_patients_and_gross_transitions():
             for key, val in mean.items():
                 if key != "confusion":
                     assert val == pytest.approx(np.mean([float(r[key]) for r in rows]))
+        assert set(screen["paired_vs_constrained"]) == set(screen["methods"]) - {
+            "atto",
+            "dino",
+            "constrained",
+        }
         for name, metrics in screen["paired_vs_constrained"].items():
             for key, d in metrics.items():
                 assert d["delta"] == pytest.approx(
