@@ -1,0 +1,2727 @@
+{
+  "inputs": {
+    "settings": {
+      "arms": [
+        "equal",
+        "gate",
+        "equal_cf",
+        "joint"
+      ],
+      "steps": 48,
+      "batch": 48,
+      "lr": 0.003,
+      "local_lr": 0.0003,
+      "branch": 0.5,
+      "mask": 0.5,
+      "gate": 0.25,
+      "occupancy": 4.0,
+      "embedding": 0.25,
+      "patient": 4.0
+    },
+    "views": {
+      "encoder": {
+        "model": "vit_small_patch16_dinov3.lvd1689m",
+        "revision": "3bf4720a82ec2066db88137180ff1f83a675cef0",
+        "weights": "2a1ec16ae28ffa07bc0ead0241ee7df9fc26451fe6f9f839b7b3afa0a906b040",
+        "width": 384,
+        "prefix": 5
+      },
+      "processing": {
+        "version": 1,
+        "image_size": 224,
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ]
+      },
+      "changes": {
+        "views": [
+          "exposure",
+          "color",
+          "blur",
+          "jpeg"
+        ],
+        "levels": [
+          1.0,
+          0.5,
+          0.25,
+          0.125,
+          0.0
+        ],
+        "min_ratio": 0.7,
+        "mass": 0.9,
+        "window": 13,
+        "sample": 64,
+        "seed": 42,
+        "version": 1
+      },
+      "seed": 42,
+      "version": 1
+    },
+    "train": {
+      "local": "4abdafbb93d793d6341fd0f0debc34900d8af466cdcf42575e7ce1387daf02f6",
+      "family": "96682bf5e723cb218ae76b2201bcac436477bab976fd27cd24ef7d0e8ffe6644",
+      "global": "12daff0772f257a24763b4202f3cadd99679e19e24075ed36a96b5ba367f905e"
+    },
+    "initial": {
+      "augment_10": {
+        "mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+        "scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+        "local.0.weight": "7dd73c9cbbb281a201ff28d27c93f545a7ebeca25314584102fedcc82e0b540c",
+        "local.0.bias": "8efce67f3611ec883d7ac71344c1dcb5ac9f20c5fefc184b8680771056676c4d",
+        "context.1.weight": "d253b9e7ff45835461d67d8e362b9800bf0602fd997129359097c7e6175a27d1",
+        "context.1.bias": "901923e3775e8b83b86582d5fc8e774dc33cda9de33132a43c3796287dc77719",
+        "context.3.weight": "1237185a5702ea2e9e49fa0697b8830ec826de2fa55182a07fa0a121f1c02ea8",
+        "context.3.bias": "7347ef22b36435c91b0b4c057fa5c551c34e924518795fde6b2933a4e7fd485b",
+        "decode.0.weight": "a57bd1ab33b50d7b93f4c9468fed863903799092bb5ef5589663269cbc4f40fc",
+        "decode.0.bias": "18592d444072ff0a3e768523ec6ff43129b6c4efa371d9b02df48c185b2cb80c",
+        "decode.2.weight": "1899cb3b2070886c1ff68f8fd07adbac6ad3c95642761c83c31c38610dae34b2",
+        "decode.2.bias": "fc8fda8447a93657ba61c29215b45fda75a434eb8a1821bee7226b2d51e177c6"
+      },
+      "guarded_10": {
+        "mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+        "scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+        "local.0.weight": "9ee99db8d473240822309f905cfcd24f0a445d2a32c2ecf40d1b98b4e10d0c2c",
+        "local.0.bias": "4ead22acfa890e79bde8b58fc8635d56ec0bda28970db3d2401e68039b0fb021",
+        "context.1.weight": "a05710e13d9da1f1fa671a913db2fbd19012b3df293ffc89e01da790758b3c72",
+        "context.1.bias": "df407bccc28e0751e93431dab06da5f4ca7a8dba9c0106f3e6be0cab3e579fa5",
+        "context.3.weight": "83e04a8e1cc2319ecbd4552cba2b549ec4f6c8d334c913d719618900ad313eb3",
+        "context.3.bias": "2f76f16945a296bad1faf03b4b0ee3e3918352cfdf25c754cad057f44fdee4e2",
+        "decode.0.weight": "ec1af0dba5f6a336e9d629ed0d3dc20830a89325f75b610112070c84b7d51375",
+        "decode.0.bias": "68e567a70d2fe5fde544131f9336d0b0a1ab91b3188b9343d0f65070d5765612",
+        "decode.2.weight": "cd4b3fbe2331d4d3cead702eeba4fc151c9376e25f573c577a38ff15e5da280d",
+        "decode.2.bias": "cb1961b83c97fdb31e6191d3aaddb76e592a808c34c425a39a37a544755144f7"
+      },
+      "consistent_10": {
+        "mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+        "scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+        "local.0.weight": "eff2fb88acdff3dda4e390684e597e90aa29f2cc9c6b6ae6edef28db6bc14327",
+        "local.0.bias": "858db10d27f9edf29bfedd6c994f6993db053e7315e1bf17fa04ebff939ffdf3",
+        "context.1.weight": "2d76ff65919e714339baa7ab216ceac54b7c5a6fb43bea533326ad918a53e3e0",
+        "context.1.bias": "4f5203fabf63d60651992e9252a03462b79f61e51de14696908aff83bf29e833",
+        "context.3.weight": "eb94d4461bbbee7222333a38998d76f6c8157b04858b5a7ec216fde3afee3c76",
+        "context.3.bias": "f61eea426bb2db388a8ee9badf3e9053f8e796d80bc9cb72602aff4a57fda7cb",
+        "decode.0.weight": "ebe8e887a84585ccfe4c4156a090611e479a96b6a4a192cb82e02cf607fa3f37",
+        "decode.0.bias": "096ea13a9dec7a831dc7461ed05795250d5cf644a6a9e80fbf1045a389bc4446",
+        "decode.2.weight": "24554dd25f416b7e7b5023909f9f4c66786ef30a4060f06644677943129ede55",
+        "decode.2.bias": "4f9f3e622405e90ad01b914c31d5dc6922fe664a6085cb9654168515042fa8fa"
+      },
+      "augment_20": {
+        "mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+        "scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+        "local.0.weight": "720868c0459223a1ea4a0685d431b1700f5d96461a7d0f744d2e39b02a7d8651",
+        "local.0.bias": "1034e4bd8abbc76b6ca5f6b25b1cc09a88b41f067fd0e6ad65e9b65b7af8d1ba",
+        "context.1.weight": "3ed3181125fa4c9b2417e9819c580a2f8d54b0fdd4a89d80cb1cab6a06776773",
+        "context.1.bias": "40ea17754351861b30ae7102b4be6157ce7c091a31bc22babefa05667b73dc74",
+        "context.3.weight": "1b55d3e45a14ff283ffa9a169231218e9108be7924e5acc316df4c63621ff4e1",
+        "context.3.bias": "be43faa0a10f6662abff0518e55fb14d9c6a641cac0c9388e71ab38bb754d33d",
+        "decode.0.weight": "ca42a8285b690484767103c13d3fbf6ceb2402b114933989d1f925f0c26a8083",
+        "decode.0.bias": "6a4c5dd68d6b09245de2ec25cbf088260091935a3c4d95479df1f3e58b0fc62f",
+        "decode.2.weight": "de490c16565ddac933bb264bb6c14f7a36d7239bdea9029f6ec9a440874d3b7d",
+        "decode.2.bias": "97daf5f8fe758ba091a31d5556c8cddcb11046ef9f6c1fc2d34d0e8d2f50d971"
+      },
+      "guarded_20": {
+        "mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+        "scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+        "local.0.weight": "181ec4054fd36621361641719060623ffcb6532c2cab0c1b389e317fdf9d65e7",
+        "local.0.bias": "1a5406ad295b915028d3f981b8de6a469a3064c880a34e0e06b1f91c5baba775",
+        "context.1.weight": "e0b368fca9c969be25ae6b51aabff8329903db73c2a8fdeae026caa766d27ccc",
+        "context.1.bias": "07f2641edfad98bd8b8ecab3d5eb95847ef32bf51ac78b7e3ba7f07a365f368d",
+        "context.3.weight": "6e00d611fc41f033b781454b7c6e09d43518c6363162d248698b0675b159606e",
+        "context.3.bias": "d8e127d4c7e00c43b490c2d2d75810a1277bfdf9cd0a5e4ef4afd4b2810217c0",
+        "decode.0.weight": "4bf6e3a4dd51b6f73f40405ee1b9fad80ff8ac75e26941d6c844f49703f5a38e",
+        "decode.0.bias": "6b857f27d1ca23d1b7b6d835f6e261dcc9633b5e4b89e12f2b6412200661b453",
+        "decode.2.weight": "f276fda3f3700d713cd905ea0327839abe949b01f2506ef3b3f155a4dfdd51c3",
+        "decode.2.bias": "61bd20d70cad9c9e81a2fbdf9a12863ced61ad2055b95e39b896a3bffcd9ef9e"
+      },
+      "consistent_20": {
+        "mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+        "scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+        "local.0.weight": "e7c247bbc08db5316616de939fe04de8c851cc5af199c355c85a895b0570aafa",
+        "local.0.bias": "398f0cdf18817cd2f868dd5c577f56b9b3354269f8049ba07a3fd239a969aaaa",
+        "context.1.weight": "a09a9edcf262b56d9d4875856f5a993dd7112b39e7730594e3b59c3c4bdb0e6e",
+        "context.1.bias": "163c57d6dbf468615128b30c8df2bc38249bfea322351ced29f74fd8e301f6ae",
+        "context.3.weight": "59ba1136bba043b73421b7c86c98bc54ae95d89ef9cac20e7b8eccd203d18ae1",
+        "context.3.bias": "f1eae35fd7e786517f1a7221b23ae74acad2391604d3cd9c36db5267407d80b7",
+        "decode.0.weight": "e2c9c12e490a45907a7b87b51522c8ac88df7c461384a12011234936a7769563",
+        "decode.0.bias": "aa957c6e2f297828f0053c67aeb74841e0301d89daf041b7ca0eebadf3876558",
+        "decode.2.weight": "78e3901f8ac094b348968b2077f7d0c222f6a863d4331af8d2a8a0b3bbbfec8b",
+        "decode.2.bias": "720d301054336d79c826f856e5078d71c240099eb72934f6abd1bc3ca0edaa31"
+      },
+      "augment_30": {
+        "mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+        "scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+        "local.0.weight": "e47fbe4ef8496ea3cf112a743308a1b086f35c19b65a6215d7d0f85ceb049d11",
+        "local.0.bias": "9db708afc6cd7e3587495403a8a2a0e462f229fc2833d3370416c91599fffb14",
+        "context.1.weight": "5456e75bad208ce517fe05563dcd8ceaffde10afad8a9017329dbacd1833d8c4",
+        "context.1.bias": "a3b05ff6aac3c89ad0958593ddd67173549f9fba58975646c5be72aa12274e14",
+        "context.3.weight": "4a4f31b79101591cca477bf4172792be6edecf3e5da30f9e8dbe54178036e70f",
+        "context.3.bias": "4df553c923dc2849dc3da73cdb7005510bd4b7adcb24497341887f37fd293a91",
+        "decode.0.weight": "213aff1ef3b63a7b93b34c47b6a3f4d37f1880a83f7a1ff057d4cd16a753f069",
+        "decode.0.bias": "dda19e9dca0d9c23e510bc84cffe719d4a186d661b19ed1f74b527a5bfcf4f13",
+        "decode.2.weight": "e358f22ad5cbfe1c239c521392de37a94e2776a5dd1e509ec8174f15f7d2c272",
+        "decode.2.bias": "fe7a4bc0fcca0c6f8a2bf92d8932b6f968d9fba2523d25d40860c72daff9e106"
+      },
+      "guarded_30": {
+        "mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+        "scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+        "local.0.weight": "1b574e9f6da46db12ddd3274d063ce310aa37f1e541281e74255386219d8b2eb",
+        "local.0.bias": "26d32e4ce9ad07ad8f8eddb8e309ca86a1c5847302b43102d5e3f4653a6269ca",
+        "context.1.weight": "3cb89db9f13a589e5f9ae19b6c2f043062cef2fa2f12c9c745dbc7be34f592f3",
+        "context.1.bias": "bfb2cbe0542d9150b1af199c797a442210db163106eaa9864fafbcba20758b48",
+        "context.3.weight": "fb25c9539722c70fb05c974198b8993f69c26146b97c7e7448238a6e1a3136af",
+        "context.3.bias": "502093d3cc63574ee975f6db2684dec6bdecaa26370866e6640828381dfd1250",
+        "decode.0.weight": "df795b41bfe9d65737df9ad06bfba5284e07d2a5c72ac48bf9f6c56b92458121",
+        "decode.0.bias": "d6a04c344d4846a38a9c59ac8bd9b7cb3bd302940e289c1c4bba505e02e55c95",
+        "decode.2.weight": "9876adf071dff62d5e47b632053855e0114891aa348b186aefe954a8f4a6ef4d",
+        "decode.2.bias": "5510771f1999d59e1a92ab17c0aacfa09e34a299d383075e7ab414fbb1363229"
+      },
+      "consistent_30": {
+        "mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+        "scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+        "local.0.weight": "78ce293838faf6e3407644f56e65a79d842684d425cfa0e65c067468663481c6",
+        "local.0.bias": "88e724524304efd8d983b1be7848e7b5e2ba78e17b023f33ec58a5d18a4d4965",
+        "context.1.weight": "36d5569983701a3dc67685beec9783ccdf6a6633fbe4e3681e72e39c20259704",
+        "context.1.bias": "82ac0aee8987d3db5ac6f2e3582a2a770db069eacfdadf01b1d1a618b8f72371",
+        "context.3.weight": "b44461c87df79b17800a7e398edb70b6b138089d11d377de2646dc4de1e134e0",
+        "context.3.bias": "e59330f44a49b3c09ea099ac978b79022bea300e9e9943f1dadfd14b9583f338",
+        "decode.0.weight": "cfa3e64590612c2fa766dd7a5ed34a9294ffac72d247328d509c7f471685bbf5",
+        "decode.0.bias": "16e9727e4fe85ae709b12921187e4db21e4098ecdc1fb627d502914aaef7ecd2",
+        "decode.2.weight": "9e0e31a186b2edf1e39886a74ab8e738dd5045b417656fcf4e0ac47d3d3b0284",
+        "decode.2.bias": "3df4350d4306f65adc6dc38e407a34a2dfcd500d1e8d3ab1a377e2a86147d527"
+      },
+      "augment_40": {
+        "mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+        "scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+        "local.0.weight": "c2999575461c1f7cca5f2a9fcbfb0fc12bf61c6707eb256d61829e9956dbf7cd",
+        "local.0.bias": "fac4670149908890b1312fb6f9cf97fdd79f8858680836eb56a4a7e3eecb77eb",
+        "context.1.weight": "8dbd9de63bc36db91e260011b02aee74ae1af9d685a57fdb2ad252f7c0c841ba",
+        "context.1.bias": "b729803ca0b37ac47d61d25b6edd0ba83bea285d9306165279356279b9a720c7",
+        "context.3.weight": "5e21a6fbbeec09651652d83cbdb5b5426074c95c180d7332d9a26d41ffb679dc",
+        "context.3.bias": "f7b330a26155cb8b78d16bd88112804775f2e78b3265864a43362c43e4ef044d",
+        "decode.0.weight": "5935307115005879fa5fddaa889706b147d8d61d1a85f8fa1904e4dd0e8d2660",
+        "decode.0.bias": "f28900740675fda2a12757962b6a236b1b6bc1d1fdc11637249e9aea87e5b0a3",
+        "decode.2.weight": "b70872280b30fc4712d8989c7a0b27b3d808d63d0311a0a14efb9998f19885b5",
+        "decode.2.bias": "d0a295d6ecd8922da7c6d4527b71b2409cf184e7d01eff4571f59e12cfc61424"
+      },
+      "guarded_40": {
+        "mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+        "scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+        "local.0.weight": "34206c3a69d7408252a6b52fd757040faebc1e3962820820289234345e702139",
+        "local.0.bias": "39f94f90714154f7f8bdc002f859bd60c9d6b77a4d06a83f365cd135bda6127a",
+        "context.1.weight": "33568a73338a86a71240ab45ed4d499c4c0e4110980282d1282b92d86dc68b03",
+        "context.1.bias": "214f4cbc5883ff911782afe3673bebc316b81e8febd9a7770537bf32415cadb1",
+        "context.3.weight": "c02466059a614dc05e49e09f5cd77a439e1d07d9ade67fe74afef93a24c76ce2",
+        "context.3.bias": "c44d970fe2d146d25927d72a6894e57af02b5b424807ccf3b0061136f8dd3aab",
+        "decode.0.weight": "6b3be13072c9c5d188e0e8b3a6995ebe8cfe9b3e29bb2e66b6a6b6250d0256c3",
+        "decode.0.bias": "2a48d279a1d7647acd30a4fc4093fc7145590acf6072e5e8b5c571bae88f9250",
+        "decode.2.weight": "17d49ac7b0fd7c62d7e03cac6a7f8a2f673202c0137369c657854f3fc9d26ba2",
+        "decode.2.bias": "b448b83a8bc6c8f007520a308e04077270007c921b3a83e967ab5e8e6ebeab27"
+      },
+      "consistent_40": {
+        "mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+        "scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+        "local.0.weight": "f603107e114052fad8cd48b35a00b15e3e5d24f2484213eec65ccc0a8e78ac54",
+        "local.0.bias": "e265d726b31d70e714a3ff6d5d3ef5cbf26d7e5160016fbea52b89fcedc0975a",
+        "context.1.weight": "696fe16ff613c391328a9031637717a3b292e1fbac37cefb6359f7cc8de31faf",
+        "context.1.bias": "6d339efddbbf999f221a9e674631ef2a27f6334e89c3a6359110e7e4067ca422",
+        "context.3.weight": "f479dcdd79181204f6a721141ac3d46641b8a5efcdf548c21c8bf19fb7c09a05",
+        "context.3.bias": "b6120cb6e785c94ec00fb6ce9b034bf35fb8ed295990c4ae91421097541fb56e",
+        "decode.0.weight": "72513d7ca7b80d40fc74b668ea9dd153223daec1e396e844358c547b64d26d39",
+        "decode.0.bias": "4c6e227907655b7a371ea68ae0f5b20b6fa7371ae581bb4de26089fb9c1d71d2",
+        "decode.2.weight": "cc0e2539aa7e9a85b28701ff49c1dfb91c7b821c52708e819d09ba8b6febf8ac",
+        "decode.2.bias": "bc2777e60fb29a1ecb47d05f42cd84115833c571f7c07ca12b384b731d30ca75"
+      },
+      "augment_50": {
+        "mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+        "scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+        "local.0.weight": "3602f435420a011053169096dd26609cbf7075b90bcf894d044ca25cbeb00505",
+        "local.0.bias": "43bf0c55f2f46e1cacf778883a9c41ad500c3f71d10559ca86d091ea1cbbb6a7",
+        "context.1.weight": "9c8a2e6324e5b817d239641bee539153bf4aa45c1651899c16d0af27d6a8ec44",
+        "context.1.bias": "60ce55ab2d9cb9c0570061f6e6787aa433f371711a81940ec7ef3d2d4656bd72",
+        "context.3.weight": "a002f26c8cbf7f92774cd5b85c27f62a1ef6342cc5e4dc3223ad8b5772e3e58b",
+        "context.3.bias": "f21b7994d242ca79f9aadcc814b40f569f6a1b5ffa2224c03f266fc140e3d1c1",
+        "decode.0.weight": "bc4d2ec48af8852b9b6732c9fca4fd36bcbac082bb58f4b8f28cf73dc44627ad",
+        "decode.0.bias": "9d947592b0780ef9e2fd22c4020b211e04d7fca04e2a99cc05d07cbfc81ba133",
+        "decode.2.weight": "19b74de732391efc369688173d0ff42499e783882edaeecb3e57d59f90078509",
+        "decode.2.bias": "fd43a94e3d68c419c9a7d69b6155fd8ee91a139a1324a5f39a913035434840f0"
+      },
+      "guarded_50": {
+        "mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+        "scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+        "local.0.weight": "5b0601e80920f8613f7fa27eb70d467f0a620769677e64e7ea8c36791c85cc26",
+        "local.0.bias": "e89b49f6a0073fe6ae1f874af19f697152737769b0104544d79ef2ab7c1ec8c3",
+        "context.1.weight": "72bb2c792756134392493d59f450b66056a1698b40fa425b8a8879d08e9a1a35",
+        "context.1.bias": "e374e5e1dbbc191e3507e50bea8f34b9665ef43a15fb9a88a5cc7be9f4dca7b1",
+        "context.3.weight": "7029e2e918b8d63bf507f832527f9c02aad232c603bf0620f51a12d99be51474",
+        "context.3.bias": "44dfac1542b4016af1a1d285dd71ab7d5e8cf4c015c71293d97e673a8c1da8ad",
+        "decode.0.weight": "6a16de3d80060ca9d13e80e1226b3f3df6445f86a5b0c4871bc9a8ac6a3b49d1",
+        "decode.0.bias": "b03b6d3348217a1ffb13f02c8e089234036caa37741258634961292c3292d500",
+        "decode.2.weight": "0e4fb37b3de6368768b4056e89993f3c2a440d1bd1126821fadce0916ff10a7c",
+        "decode.2.bias": "208a0806617835dae77fcac5f8a6e86387f7286abffd081ad4ffc7e64b3e2835"
+      },
+      "consistent_50": {
+        "mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+        "scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+        "local.0.weight": "a3642e74652b280cbee14ac76dee5a36b2eaeae72c5ae91755e90c305ae057de",
+        "local.0.bias": "d96255d1091e032bedc5a0b2f3f4ed180104ce582c87f3f0cc8989a07a2f3076",
+        "context.1.weight": "7d6b5a7f27275809db8604f0abbba289129f9afcd3fa9891e71b47f988102ae9",
+        "context.1.bias": "0b1eefc962290e69881de861aad4895e43464806d60a8fc7638749285b042783",
+        "context.3.weight": "f1944c68e35941f13379a05a6987434cbcc892d5645eab8feb21672e108a0d05",
+        "context.3.bias": "b745f39631022b1d51dd0cd136ee36e1428fdd0df886511b2d8ffa2959e87891",
+        "decode.0.weight": "607fa47f323f711b4dfbf9943ac0bd68aaeb7238662228936b2846224e3152e8",
+        "decode.0.bias": "06115f6f5d59418b50abbd86df498e4e44ff0ff0cd3c8ac2bdc37b5812f3d3ef",
+        "decode.2.weight": "80914d4a8db7fec9af760ff6068446c5814d141e33d82c106e8fbbd79b40cc29",
+        "decode.2.bias": "8120ce956d03e3f327f4812b6d5c2392dfdcb2622c85945dc283da76b2440058"
+      }
+    },
+    "prior": {
+      "config": {
+        "arms": [
+          "augment",
+          "guarded",
+          "consistent"
+        ],
+        "weight": 4.0,
+        "views": {
+          "views": [
+            "exposure",
+            "color",
+            "blur",
+            "jpeg"
+          ],
+          "levels": [
+            1.0,
+            0.5,
+            0.25,
+            0.125,
+            0.0
+          ],
+          "min_ratio": 0.7,
+          "mass": 0.9,
+          "window": 13,
+          "sample": 64,
+          "seed": 42,
+          "version": 1
+        },
+        "optimizer": {
+          "epochs": 60,
+          "lr": 0.005,
+          "alpha": 5.0,
+          "C": 1.0,
+          "arms": [
+            "lesions",
+            "dino_probe",
+            "fusion",
+            "adjusted"
+          ]
+        }
+      },
+      "banks": {
+        "train": {
+          "x": "dc7d704f0659c97e73172dc53d45c087ed234fc5f96c8dd0b2b8159838c9e6a4",
+          "y": "bad5f06edb80551e3dba0909cc72615508afc7f82af4af4f271d7c93b1b4db33",
+          "views": "e937066cefc582d4d834eb1a8660128355f41e561d8361625029c6b50ed3ab42",
+          "guarded": "ade004b7d4f7d7cd83dbaffc1f5011acf5c7637dcf4206fce99739714d0e47db",
+          "levels": "8298a3970c157ad7e06e9b6ebf053f29cc80ac25fe707f56895620a81b5d48eb"
+        },
+        "test": {
+          "x": "e59b50736a47daa12c57b69f5cdf5893abaab4a109f4c6296fd05591c8f692a9",
+          "y": "e483bf44e5b43bd8b73e454dc97bfa4eb6981e3280c69d8291723c4990e4cfcf",
+          "views": "186916e374c10782789faaa854d27f19e951cfcb444884b1afb5d294e9e912fc",
+          "guarded": "bb6f35b5e8c0c8998176c90a3592d082f08b2b3e7bd0f3af7bd76da5b059cc8f",
+          "levels": "509255a66ddfb65c0f6730497dd1b1fad8bd26377b2d750cfb612995e9366e94"
+        }
+      },
+      "prior": {
+        "model": {
+          "epochs": 60,
+          "lr": 0.005,
+          "alpha": 5.0,
+          "C": 1.0,
+          "arms": [
+            "lesions",
+            "dino_probe",
+            "fusion",
+            "adjusted"
+          ]
+        },
+        "masks": {
+          "revision": "ef42758f47852cdd7492bbf092cd6d6fccedabe8",
+          "labels": [
+            "MA",
+            "HE",
+            "EX",
+            "SE"
+          ],
+          "splits": {
+            "train": {
+              "total": 54,
+              "retained": 52,
+              "screen": {
+                "eyepacs": {
+                  "images": 5000,
+                  "exact_pairs": 0,
+                  "perceptual_pairs": 1
+                },
+                "tianjin": {
+                  "images": 1070,
+                  "exact_pairs": 0,
+                  "perceptual_pairs": 0
+                },
+                "odir": {
+                  "images": 3356,
+                  "exact_pairs": 0,
+                  "perceptual_pairs": 0
+                },
+                "train": {
+                  "images": 1184,
+                  "exact_pairs": 0,
+                  "perceptual_pairs": 0
+                },
+                "test": {
+                  "images": 27,
+                  "exact_pairs": 0,
+                  "perceptual_pairs": 1
+                }
+              },
+              "hashes": {
+                "x": "dc7d704f0659c97e73172dc53d45c087ed234fc5f96c8dd0b2b8159838c9e6a4",
+                "y": "bad5f06edb80551e3dba0909cc72615508afc7f82af4af4f271d7c93b1b4db33"
+              },
+              "positive_tiles": [
+                1043,
+                901,
+                917,
+                150
+              ]
+            },
+            "test": {
+              "total": 27,
+              "retained": 26,
+              "screen": {
+                "eyepacs": {
+                  "images": 5000,
+                  "exact_pairs": 0,
+                  "perceptual_pairs": 1
+                },
+                "tianjin": {
+                  "images": 1070,
+                  "exact_pairs": 0,
+                  "perceptual_pairs": 0
+                },
+                "odir": {
+                  "images": 3356,
+                  "exact_pairs": 0,
+                  "perceptual_pairs": 0
+                },
+                "train": {
+                  "images": 1184,
+                  "exact_pairs": 0,
+                  "perceptual_pairs": 0
+                }
+              },
+              "hashes": {
+                "x": "e59b50736a47daa12c57b69f5cdf5893abaab4a109f4c6296fd05591c8f692a9",
+                "y": "e483bf44e5b43bd8b73e454dc97bfa4eb6981e3280c69d8291723c4990e4cfcf"
+              },
+              "positive_tiles": [
+                523,
+                397,
+                526,
+                56
+              ]
+            }
+          }
+        },
+        "upstream": {
+          "region_bank": {
+            "x": "6c941bc88c76cced3ea7b1ea3573873fdda9dc3873c22c005fe7c1c42a604292",
+            "grades": "a2457852f1f2c1e2882efe4a9c5d82d64414662d2c33efbbc4df8685798b9cb2",
+            "strict": "5780af3e31d514b4e9a0615dc672e08845a087ad5e8b605b0064ada75c9ca244"
+          },
+          "rescue": "02a5a95be0cb61a32718529fc6efdfc73f777c2782935edf65ade44cb7636827",
+          "source": {
+            "combined": "ceeb9ca7bf64138903e8611faef7bd141f1b2e0ba89f09bfa0ee98d797994a19",
+            "joint": "d03d0fadddd1b341e7de14ac9bd03df661d7728523eb05151848f57f0f8f8ca8",
+            "dino": "d63c1d363fd21630853f9b756e2face07058961071e9123cd0bab57286893696"
+          }
+        },
+        "selection": {
+          "model": {
+            "arms": {
+              "mean512": 512,
+              "attention224": 224,
+              "attention512": 512,
+              "complementary": 512
+            },
+            "epochs": 32,
+            "learning_rate": 0.01,
+            "width": 24,
+            "minimum_field": 0.25,
+            "shared_weight": 4.0
+          },
+          "grid": [
+            null,
+            0.05,
+            0.1,
+            0.15,
+            0.2,
+            0.25,
+            0.3,
+            0.35,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8,
+            0.85,
+            0.9,
+            0.95
+          ],
+          "budget": 20,
+          "seeds": [
+            10,
+            20,
+            30,
+            40,
+            50
+          ],
+          "queues": [
+            "constrained",
+            "miss"
+          ],
+          "max_overcall_delta": 0.02
+        }
+      }
+    }
+  },
+  "stress": {
+    "equal": [
+      {
+        "clean": {
+          "ap": [
+            0.618460480719349,
+            0.4431268273655597,
+            0.7588920624183846,
+            0.11524537770190142
+          ],
+          "macro_ap": 0.4839311870512987,
+          "positive_drift": 0.0,
+          "negative_drift": 0.0
+        },
+        "exposure": {
+          "ap": [
+            0.617583719399581,
+            0.46118987959120294,
+            0.7508258685946011,
+            0.10464717970220411
+          ],
+          "macro_ap": 0.4835616618218973,
+          "positive_drift": 0.0692359209060669,
+          "negative_drift": 0.05128711089491844
+        },
+        "color": {
+          "ap": [
+            0.6108781751304267,
+            0.42897301591314796,
+            0.7577277612017717,
+            0.10050899033381323
+          ],
+          "macro_ap": 0.4745219856447899,
+          "positive_drift": 0.03669500723481178,
+          "negative_drift": 0.021423589438199997
+        },
+        "blur": {
+          "ap": [
+            0.6084953783750773,
+            0.4257640479484075,
+            0.7152901658952056,
+            0.11158506853343073
+          ],
+          "macro_ap": 0.46528366518803027,
+          "positive_drift": 0.08108296990394592,
+          "negative_drift": 0.050728604197502136
+        },
+        "jpeg": {
+          "ap": [
+            0.6134754067972412,
+            0.4076574377212524,
+            0.7421351333174531,
+            0.11469348529712192
+          ],
+          "macro_ap": 0.46949036578326714,
+          "positive_drift": 0.05743670463562012,
+          "negative_drift": 0.041374776512384415
+        },
+        "compound": {
+          "ap": [
+            0.6089773930405609,
+            0.43250572964944073,
+            0.7042021273101255,
+            0.07270510108824496
+          ],
+          "macro_ap": 0.454597587772093,
+          "positive_drift": 0.10645703226327896,
+          "negative_drift": 0.08232329040765762
+        }
+      },
+      {
+        "clean": {
+          "ap": [
+            0.5963361585449068,
+            0.4518560489347263,
+            0.7449302042743837,
+            0.076219872881933
+          ],
+          "macro_ap": 0.4673355711589875,
+          "positive_drift": 0.0,
+          "negative_drift": 0.0
+        },
+        "exposure": {
+          "ap": [
+            0.5980349754716714,
+            0.4499286323631289,
+            0.7425437417952564,
+            0.06403124982143768
+          ],
+          "macro_ap": 0.4636346498628736,
+          "positive_drift": 0.06395149230957031,
+          "negative_drift": 0.05061190575361252
+        },
+        "color": {
+          "ap": [
+            0.5938740555207597,
+            0.4495571984469086,
+            0.7469545378821234,
+            0.07453672585335365
+          ],
+          "macro_ap": 0.4662306294257863,
+          "positive_drift": 0.0289990846067667,
+          "negative_drift": 0.019779425114393234
+        },
+        "blur": {
+          "ap": [
+            0.5836521900803059,
+            0.42786443277095737,
+            0.7168226117758085,
+            0.056684892329436076
+          ],
+          "macro_ap": 0.446256031739127,
+          "positive_drift": 0.0804697573184967,
+          "negative_drift": 0.05807946249842644
+        },
+        "jpeg": {
+          "ap": [
+            0.5883456523211738,
+            0.41970942234470043,
+            0.735754966753368,
+            0.0683808730312725
+          ],
+          "macro_ap": 0.45304772861262865,
+          "positive_drift": 0.05580911785364151,
+          "negative_drift": 0.044641513377428055
+        },
+        "compound": {
+          "ap": [
+            0.5727752738438828,
+            0.4164702313631957,
+            0.6977325951830899,
+            0.048158986356664844
+          ],
+          "macro_ap": 0.43378427168670836,
+          "positive_drift": 0.10145930200815201,
+          "negative_drift": 0.08155620843172073
+        }
+      },
+      {
+        "clean": {
+          "ap": [
+            0.6027146372991209,
+            0.40513028520692196,
+            0.7384118566047994,
+            0.05771412832682455
+          ],
+          "macro_ap": 0.4509927268594167,
+          "positive_drift": 0.0,
+          "negative_drift": 0.0
+        },
+        "exposure": {
+          "ap": [
+            0.6012079092990009,
+            0.4109037531285984,
+            0.7511596625711048,
+            0.06060612685078529
+          ],
+          "macro_ap": 0.4559693629623724,
+          "positive_drift": 0.09223407506942749,
+          "negative_drift": 0.06380018591880798
+        },
+        "color": {
+          "ap": [
+            0.598079885926922,
+            0.4004091306859199,
+            0.7429982720861377,
+            0.05692488027922694
+          ],
+          "macro_ap": 0.44960304224455166,
+          "positive_drift": 0.03141583874821663,
+          "negative_drift": 0.021122105419635773
+        },
+        "blur": {
+          "ap": [
+            0.5878401069640128,
+            0.39208294211318023,
+            0.6975168290583921,
+            0.06185930649779431
+          ],
+          "macro_ap": 0.4348247961583449,
+          "positive_drift": 0.09864067286252975,
+          "negative_drift": 0.06039177626371384
+        },
+        "jpeg": {
+          "ap": [
+            0.5890316936459246,
+            0.36462515691318276,
+            0.7235234502791063,
+            0.05369017452229277
+          ],
+          "macro_ap": 0.4327176188401266,
+          "positive_drift": 0.06623763591051102,
+          "negative_drift": 0.053020406514406204
+        },
+        "compound": {
+          "ap": [
+            0.5476223861406959,
+            0.37632940903770473,
+            0.7016957174329231,
+            0.06436208349561978
+          ],
+          "macro_ap": 0.4225023990267359,
+          "positive_drift": 0.14407005906105042,
+          "negative_drift": 0.11209216713905334
+        }
+      },
+      {
+        "clean": {
+          "ap": [
+            0.6119618143846545,
+            0.41012802506689167,
+            0.7502668195070517,
+            0.06620715926490642
+          ],
+          "macro_ap": 0.45964095455587606,
+          "positive_drift": 0.0,
+          "negative_drift": 0.0
+        },
+        "exposure": {
+          "ap": [
+            0.5822782642374207,
+            0.424667966900872,
+            0.7440884441422569,
+            0.06867810498662194
+          ],
+          "macro_ap": 0.45492819506679283,
+          "positive_drift": 0.0811275914311409,
+          "negative_drift": 0.06640254706144333
+        },
+        "color": {
+          "ap": [
+            0.6047696064597826,
+            0.40080066218394717,
+            0.7495438272509134,
+            0.06368525408449875
+          ],
+          "macro_ap": 0.4546998374947855,
+          "positive_drift": 0.03747256472706795,
+          "negative_drift": 0.022475047037005424
+        },
+        "blur": {
+          "ap": [
+            0.5955844771637293,
+            0.38859616579711376,
+            0.7205374396321552,
+            0.06477794291048894
+          ],
+          "macro_ap": 0.4423740063758718,
+          "positive_drift": 0.07939573377370834,
+          "negative_drift": 0.05447040870785713
+        },
+        "jpeg": {
+          "ap": [
+            0.5940471414526834,
+            0.3775131613652346,
+            0.7402756405101893,
+            0.06167239657265104
+          ],
+          "macro_ap": 0.44337708497518963,
+          "positive_drift": 0.056413207203149796,
+          "negative_drift": 0.04280168563127518
+        },
+        "compound": {
+          "ap": [
+            0.5532680832963904,
+            0.3748014581884605,
+            0.7141249523180052,
+            0.06141087661528616
+          ],
+          "macro_ap": 0.4259013426045356,
+          "positive_drift": 0.10666492581367493,
+          "negative_drift": 0.10287895798683167
+        }
+      },
+      {
+        "clean": {
+          "ap": [
+            0.6013422866368021,
+            0.42753416806619793,
+            0.7403530148927897,
+            0.10417630934441104
+          ],
+          "macro_ap": 0.4683514447350502,
+          "positive_drift": 0.0,
+          "negative_drift": 0.0
+        },
+        "exposure": {
+          "ap": [
+            0.5823156550180959,
+            0.4310419011617309,
+            0.7553390851435372,
+            0.05339928894475808
+          ],
+          "macro_ap": 0.4555239825670305,
+          "positive_drift": 0.07501859962940216,
+          "negative_drift": 0.04917008429765701
+        },
+        "color": {
+          "ap": [
+            0.5984901698144961,
+            0.4270988136505421,
+            0.7473858241858593,
+            0.08737935091092526
+          ],
+          "macro_ap": 0.4650885396404557,
+          "positive_drift": 0.02415964938700199,
+          "negative_drift": 0.01500579621642828
+        },
+        "blur": {
+          "ap": [
+            0.568981045827191,
+            0.38359071763947133,
+            0.7028043227985888,
+            0.05487118473831744
+          ],
+          "macro_ap": 0.4275618177508922,
+          "positive_drift": 0.10604407638311386,
+          "negative_drift": 0.05816253647208214
+        },
+        "jpeg": {
+          "ap": [
+            0.5766752196396416,
+            0.38905423163242536,
+            0.7278524859023812,
+            0.05770163712904478
+          ],
+          "macro_ap": 0.4378208935758733,
+          "positive_drift": 0.06683836877346039,
+          "negative_drift": 0.04487718641757965
+        },
+        "compound": {
+          "ap": [
+            0.5445154995406097,
+            0.37778556135301455,
+            0.7093183528529563,
+            0.047762785280517354
+          ],
+          "macro_ap": 0.4198455497567745,
+          "positive_drift": 0.15013077855110168,
+          "negative_drift": 0.08193517476320267
+        }
+      }
+    ],
+    "gate": [
+      {
+        "clean": {
+          "ap": [
+            0.6190284952529815,
+            0.441429461471025,
+            0.7590730306295496,
+            0.11323888667251249
+          ],
+          "macro_ap": 0.48319246850651715,
+          "positive_drift": 0.0,
+          "negative_drift": 0.0
+        },
+        "exposure": {
+          "ap": [
+            0.6176370577607956,
+            0.46022195702938834,
+            0.7512410393271394,
+            0.10441442418605115
+          ],
+          "macro_ap": 0.4833786195758436,
+          "positive_drift": 0.06917016208171844,
+          "negative_drift": 0.051323261111974716
+        },
+        "color": {
+          "ap": [
+            0.6108020066497306,
+            0.42796826127391296,
+            0.758006792030403,
+            0.10117572638657892
+          ],
+          "macro_ap": 0.4744881965851564,
+          "positive_drift": 0.03605227544903755,
+          "negative_drift": 0.02117268554866314
+        },
+        "blur": {
+          "ap": [
+            0.6086950173565645,
+            0.4244128366236193,
+            0.7161513065681225,
+            0.10960989393068266
+          ],
+          "macro_ap": 0.4647172636197472,
+          "positive_drift": 0.08130281418561935,
+          "negative_drift": 0.05052507296204567
+        },
+        "jpeg": {
+          "ap": [
+            0.6136614888484787,
+            0.40679722392054396,
+            0.7425567604281752,
+            0.11439508233101311
+          ],
+          "macro_ap": 0.4693526388820527,
+          "positive_drift": 0.05726658180356026,
+          "negative_drift": 0.04118591547012329
+        },
+        "compound": {
+          "ap": [
+            0.6094613207634957,
+            0.43171725741881684,
+            0.7049162365139232,
+            0.07209327331135015
+          ],
+          "macro_ap": 0.4545470220018965,
+          "positive_drift": 0.10626480728387833,
+          "negative_drift": 0.08174274861812592
+        }
+      },
+      {
+        "clean": {
+          "ap": [
+            0.5964676589134587,
+            0.45109373234181543,
+            0.7443950761060557,
+            0.0737806975756781
+          ],
+          "macro_ap": 0.466434291234252,
+          "positive_drift": 0.0,
+          "negative_drift": 0.0
+        },
+        "exposure": {
+          "ap": [
+            0.5982213211906415,
+            0.4488270594381302,
+            0.7429712344257823,
+            0.06425471768587969
+          ],
+          "macro_ap": 0.4635685831851084,
+          "positive_drift": 0.06379349529743195,
+          "negative_drift": 0.05023365095257759
+        },
+        "color": {
+          "ap": [
+            0.5940444009634254,
+            0.4489422586153536,
+            0.7464408773221889,
+            0.07482041422918088
+          ],
+          "macro_ap": 0.46606198778253716,
+          "positive_drift": 0.027513889595866203,
+          "negative_drift": 0.018925268203020096
+        },
+        "blur": {
+          "ap": [
+            0.5837913995801084,
+            0.42707198862938334,
+            0.7172078467923408,
+            0.05652880969983355
+          ],
+          "macro_ap": 0.4461500111754165,
+          "positive_drift": 0.08119164407253265,
+          "negative_drift": 0.05785694718360901
+        },
+        "jpeg": {
+          "ap": [
+            0.5876539874594153,
+            0.4186464262014925,
+            0.7357563072935993,
+            0.06781712004589727
+          ],
+          "macro_ap": 0.45246846025010107,
+          "positive_drift": 0.056111373007297516,
+          "negative_drift": 0.044484443962574005
+        },
+        "compound": {
+          "ap": [
+            0.5727361744377935,
+            0.41523558389546733,
+            0.6987813647592669,
+            0.048051930756097136
+          ],
+          "macro_ap": 0.4337012634621562,
+          "positive_drift": 0.10158371180295944,
+          "negative_drift": 0.08018208295106888
+        }
+      },
+      {
+        "clean": {
+          "ap": [
+            0.6027046699182909,
+            0.4049094560264952,
+            0.7385201388265414,
+            0.057806934183365424
+          ],
+          "macro_ap": 0.4509852997386732,
+          "positive_drift": 0.0,
+          "negative_drift": 0.0
+        },
+        "exposure": {
+          "ap": [
+            0.600365732216557,
+            0.4096923505711528,
+            0.7508989662932061,
+            0.06127772820295818
+          ],
+          "macro_ap": 0.45555869432096846,
+          "positive_drift": 0.09113955497741699,
+          "negative_drift": 0.06320007145404816
+        },
+        "color": {
+          "ap": [
+            0.5990974384156253,
+            0.40035790272000105,
+            0.7434466154922778,
+            0.05686331392424099
+          ],
+          "macro_ap": 0.4499413176380363,
+          "positive_drift": 0.02924068085849285,
+          "negative_drift": 0.019958583638072014
+        },
+        "blur": {
+          "ap": [
+            0.5879731478401303,
+            0.3916687837254044,
+            0.6971536370642308,
+            0.06243185755819816
+          ],
+          "macro_ap": 0.4348068565469909,
+          "positive_drift": 0.09900456666946411,
+          "negative_drift": 0.060240134596824646
+        },
+        "jpeg": {
+          "ap": [
+            0.588590767466861,
+            0.3641387158907589,
+            0.7235467376527254,
+            0.05384782197073241
+          ],
+          "macro_ap": 0.4325310107452694,
+          "positive_drift": 0.06589745730161667,
+          "negative_drift": 0.05258750542998314
+        },
+        "compound": {
+          "ap": [
+            0.5481815380796023,
+            0.3756182150009532,
+            0.7015079966037495,
+            0.06403459596514476
+          ],
+          "macro_ap": 0.42233558641236246,
+          "positive_drift": 0.14347518980503082,
+          "negative_drift": 0.10911131650209427
+        }
+      },
+      {
+        "clean": {
+          "ap": [
+            0.6119895563238488,
+            0.4100970801688016,
+            0.7510577325179497,
+            0.06645551339793572
+          ],
+          "macro_ap": 0.45989997060213395,
+          "positive_drift": 0.0,
+          "negative_drift": 0.0
+        },
+        "exposure": {
+          "ap": [
+            0.5829981666912238,
+            0.4248426832204088,
+            0.745046881530482,
+            0.06867637154525083
+          ],
+          "macro_ap": 0.45539102574684137,
+          "positive_drift": 0.07998233288526535,
+          "negative_drift": 0.06414071470499039
+        },
+        "color": {
+          "ap": [
+            0.6054282495611417,
+            0.401318736407947,
+            0.7506742852795381,
+            0.06409914503605017
+          ],
+          "macro_ap": 0.45538010407116924,
+          "positive_drift": 0.03601912409067154,
+          "negative_drift": 0.021630162373185158
+        },
+        "blur": {
+          "ap": [
+            0.5946263570009935,
+            0.38842377469260825,
+            0.7213755145467375,
+            0.06578372109540839
+          ],
+          "macro_ap": 0.44255234183393694,
+          "positive_drift": 0.0802120640873909,
+          "negative_drift": 0.05364382639527321
+        },
+        "jpeg": {
+          "ap": [
+            0.5939714685075621,
+            0.3776244893960232,
+            0.7410244932076169,
+            0.06138444008214777
+          ],
+          "macro_ap": 0.4435012227983375,
+          "positive_drift": 0.05655241385102272,
+          "negative_drift": 0.042187560349702835
+        },
+        "compound": {
+          "ap": [
+            0.5542864113508815,
+            0.37471017777474047,
+            0.7155816398498428,
+            0.06212145716860774
+          ],
+          "macro_ap": 0.42667492153601816,
+          "positive_drift": 0.10609153658151627,
+          "negative_drift": 0.09895122796297073
+        }
+      },
+      {
+        "clean": {
+          "ap": [
+            0.6017454308788333,
+            0.42668148671340544,
+            0.7404703487865378,
+            0.10677430571885323
+          ],
+          "macro_ap": 0.46891789302440745,
+          "positive_drift": 0.0,
+          "negative_drift": 0.0
+        },
+        "exposure": {
+          "ap": [
+            0.5831312683333004,
+            0.4306920558817521,
+            0.7546395570716325,
+            0.053918476473205176
+          ],
+          "macro_ap": 0.45559533943997255,
+          "positive_drift": 0.07508062571287155,
+          "negative_drift": 0.04929589480161667
+        },
+        "color": {
+          "ap": [
+            0.5985378996842518,
+            0.426050911867471,
+            0.7469857357361788,
+            0.0897196325520678
+          ],
+          "macro_ap": 0.4653235449599923,
+          "positive_drift": 0.024060575291514397,
+          "negative_drift": 0.014855807647109032
+        },
+        "blur": {
+          "ap": [
+            0.5691844490007656,
+            0.38246127895282606,
+            0.7017457540004937,
+            0.055383025002147285
+          ],
+          "macro_ap": 0.42719362673905814,
+          "positive_drift": 0.10586968064308167,
+          "negative_drift": 0.05826862156391144
+        },
+        "jpeg": {
+          "ap": [
+            0.5772000877841845,
+            0.387994927066726,
+            0.7275266528806048,
+            0.05747908455569266
+          ],
+          "macro_ap": 0.437550188071802,
+          "positive_drift": 0.06651519238948822,
+          "negative_drift": 0.04473127797245979
+        },
+        "compound": {
+          "ap": [
+            0.5457962967410717,
+            0.3768248371911127,
+            0.7088212362673939,
+            0.048353284882042505
+          ],
+          "macro_ap": 0.4199489137704052,
+          "positive_drift": 0.14963899552822113,
+          "negative_drift": 0.08214721083641052
+        }
+      }
+    ],
+    "equal_cf": [
+      {
+        "clean": {
+          "ap": [
+            0.6270084482820246,
+            0.4498951489265567,
+            0.760161550093274,
+            0.10957156668652468
+          ],
+          "macro_ap": 0.48665917849709506,
+          "positive_drift": 0.0,
+          "negative_drift": 0.0
+        },
+        "exposure": {
+          "ap": [
+            0.6250397012490347,
+            0.462093482842227,
+            0.7518494719544564,
+            0.09178292279110309
+          ],
+          "macro_ap": 0.4826913947092053,
+          "positive_drift": 0.06369934231042862,
+          "negative_drift": 0.045363541692495346
+        },
+        "color": {
+          "ap": [
+            0.6190548738781113,
+            0.4369760463551714,
+            0.7596977278109533,
+            0.0981823859491224
+          ],
+          "macro_ap": 0.4784777584983396,
+          "positive_drift": 0.026860641315579414,
+          "negative_drift": 0.016501670703291893
+        },
+        "blur": {
+          "ap": [
+            0.6123665079846462,
+            0.42958130812335943,
+            0.7153827863256651,
+            0.10594283690935209
+          ],
+          "macro_ap": 0.46581835983575565,
+          "positive_drift": 0.08638346940279007,
+          "negative_drift": 0.047337986528873444
+        },
+        "jpeg": {
+          "ap": [
+            0.6176496479936667,
+            0.4126658297281662,
+            0.7432213116245382,
+            0.10411277377059822
+          ],
+          "macro_ap": 0.4694123907792423,
+          "positive_drift": 0.0569596067070961,
+          "negative_drift": 0.03757328912615776
+        },
+        "compound": {
+          "ap": [
+            0.6101669510129939,
+            0.43049327537880283,
+            0.7062639996237807,
+            0.06023732391639354
+          ],
+          "macro_ap": 0.4517903874829928,
+          "positive_drift": 0.10477276146411896,
+          "negative_drift": 0.07155676931142807
+        }
+      },
+      {
+        "clean": {
+          "ap": [
+            0.59837506700987,
+            0.44947821534623944,
+            0.7460784291054938,
+            0.07838735034551705
+          ],
+          "macro_ap": 0.4680797654517801,
+          "positive_drift": 0.0,
+          "negative_drift": 0.0
+        },
+        "exposure": {
+          "ap": [
+            0.6027083446277819,
+            0.4495761699460194,
+            0.746845677863868,
+            0.06603071000985973
+          ],
+          "macro_ap": 0.46629022561188227,
+          "positive_drift": 0.059730470180511475,
+          "negative_drift": 0.046362537890672684
+        },
+        "color": {
+          "ap": [
+            0.5971892881258358,
+            0.4481998435153752,
+            0.7488847105548782,
+            0.07627025975071469
+          ],
+          "macro_ap": 0.46763602548670097,
+          "positive_drift": 0.022308923304080963,
+          "negative_drift": 0.015808090567588806
+        },
+        "blur": {
+          "ap": [
+            0.5862533484287658,
+            0.4266165427270272,
+            0.7147729317797533,
+            0.06073457743577103
+          ],
+          "macro_ap": 0.44709435009282933,
+          "positive_drift": 0.0871901735663414,
+          "negative_drift": 0.05648791790008545
+        },
+        "jpeg": {
+          "ap": [
+            0.5876127355545021,
+            0.41723863939533534,
+            0.7370743715981939,
+            0.07312979296185852
+          ],
+          "macro_ap": 0.45376388487747243,
+          "positive_drift": 0.056263308972120285,
+          "negative_drift": 0.041099149733781815
+        },
+        "compound": {
+          "ap": [
+            0.574346827656488,
+            0.4165688682914733,
+            0.6988282983400483,
+            0.050003523781494266
+          ],
+          "macro_ap": 0.434936879517376,
+          "positive_drift": 0.10266253352165222,
+          "negative_drift": 0.07308715581893921
+        }
+      },
+      {
+        "clean": {
+          "ap": [
+            0.6073791140353014,
+            0.4078303697658766,
+            0.7445356133462904,
+            0.06075282052140735
+          ],
+          "macro_ap": 0.45512447941721895,
+          "positive_drift": 0.0,
+          "negative_drift": 0.0
+        },
+        "exposure": {
+          "ap": [
+            0.6060084675100829,
+            0.4136573120648534,
+            0.7542250387951156,
+            0.062310202542923084
+          ],
+          "macro_ap": 0.4590502552282438,
+          "positive_drift": 0.07932098954916,
+          "negative_drift": 0.052592065185308456
+        },
+        "color": {
+          "ap": [
+            0.606442832000326,
+            0.40427439150547556,
+            0.7480764354018972,
+            0.05816208387111682
+          ],
+          "macro_ap": 0.45423893569470386,
+          "positive_drift": 0.0221231821924448,
+          "negative_drift": 0.014984050765633583
+        },
+        "blur": {
+          "ap": [
+            0.5945966630323967,
+            0.3983009192798984,
+            0.6998324907521932,
+            0.06741033508947755
+          ],
+          "macro_ap": 0.44003510203849144,
+          "positive_drift": 0.09652597457170486,
+          "negative_drift": 0.05135316774249077
+        },
+        "jpeg": {
+          "ap": [
+            0.5909570417326493,
+            0.3665527884628066,
+            0.7272973003559193,
+            0.0549378226565852
+          ],
+          "macro_ap": 0.43493623830199013,
+          "positive_drift": 0.0614340640604496,
+          "negative_drift": 0.04515795782208443
+        },
+        "compound": {
+          "ap": [
+            0.5674867051364856,
+            0.3807254940310589,
+            0.7079600173763634,
+            0.060743926681500575
+          ],
+          "macro_ap": 0.42922903580635213,
+          "positive_drift": 0.12874355912208557,
+          "negative_drift": 0.08122909814119339
+        }
+      },
+      {
+        "clean": {
+          "ap": [
+            0.6136079154106494,
+            0.4103280256401601,
+            0.7501445819534224,
+            0.06580064375055852
+          ],
+          "macro_ap": 0.45997029168869763,
+          "positive_drift": 0.0,
+          "negative_drift": 0.0
+        },
+        "exposure": {
+          "ap": [
+            0.5838593774802407,
+            0.42328921074949455,
+            0.7429239068015788,
+            0.06742717834718046
+          ],
+          "macro_ap": 0.4543749183446236,
+          "positive_drift": 0.07472310215234756,
+          "negative_drift": 0.059242527931928635
+        },
+        "color": {
+          "ap": [
+            0.6084229260106951,
+            0.4048493420147048,
+            0.749157299386866,
+            0.06518742003724194
+          ],
+          "macro_ap": 0.45690424686237696,
+          "positive_drift": 0.028450677171349525,
+          "negative_drift": 0.01788828894495964
+        },
+        "blur": {
+          "ap": [
+            0.5969153059956177,
+            0.39332437001365383,
+            0.7173259326981027,
+            0.06677592171121362
+          ],
+          "macro_ap": 0.44358538260464697,
+          "positive_drift": 0.08359624445438385,
+          "negative_drift": 0.05058611184358597
+        },
+        "jpeg": {
+          "ap": [
+            0.5939244722856308,
+            0.38133209278893954,
+            0.7375514979040885,
+            0.062019703673423104
+          ],
+          "macro_ap": 0.4437069416630205,
+          "positive_drift": 0.054438214749097824,
+          "negative_drift": 0.039120543748140335
+        },
+        "compound": {
+          "ap": [
+            0.5587644955971651,
+            0.3798833817379127,
+            0.7118314210579224,
+            0.06244476742275601
+          ],
+          "macro_ap": 0.4282310164539391,
+          "positive_drift": 0.10359524935483932,
+          "negative_drift": 0.08698230981826782
+        }
+      },
+      {
+        "clean": {
+          "ap": [
+            0.6039353220282959,
+            0.4283487852125006,
+            0.7431978052925057,
+            0.1012414097464474
+          ],
+          "macro_ap": 0.46918083056993737,
+          "positive_drift": 0.0,
+          "negative_drift": 0.0
+        },
+        "exposure": {
+          "ap": [
+            0.5861318302616866,
+            0.43388268034895944,
+            0.7561074367745244,
+            0.05338918290121636
+          ],
+          "macro_ap": 0.45737778257159667,
+          "positive_drift": 0.07316984236240387,
+          "negative_drift": 0.04587547108530998
+        },
+        "color": {
+          "ap": [
+            0.6009699344383435,
+            0.4288601269110036,
+            0.7497062164737779,
+            0.08963730931720519
+          ],
+          "macro_ap": 0.46729339678508247,
+          "positive_drift": 0.02424919791519642,
+          "negative_drift": 0.014839423820376396
+        },
+        "blur": {
+          "ap": [
+            0.5716950928717702,
+            0.38984457971134956,
+            0.7071849308914057,
+            0.05510379340557323
+          ],
+          "macro_ap": 0.4309570992200247,
+          "positive_drift": 0.11152970045804977,
+          "negative_drift": 0.05533276125788689
+        },
+        "jpeg": {
+          "ap": [
+            0.5771290108403738,
+            0.390814643047786,
+            0.7312736305796299,
+            0.061036990316212236
+          ],
+          "macro_ap": 0.4400635686960005,
+          "positive_drift": 0.0673961415886879,
+          "negative_drift": 0.041592150926589966
+        },
+        "compound": {
+          "ap": [
+            0.5466236982622115,
+            0.3825311277396763,
+            0.7112581545595911,
+            0.047640855536335416
+          ],
+          "macro_ap": 0.4220134590244536,
+          "positive_drift": 0.1514161080121994,
+          "negative_drift": 0.07411813735961914
+        }
+      }
+    ],
+    "joint": [
+      {
+        "clean": {
+          "ap": [
+            0.6274130042799446,
+            0.44848795657662505,
+            0.760797743425669,
+            0.10679754186445384
+          ],
+          "macro_ap": 0.4858740615366731,
+          "positive_drift": 0.0,
+          "negative_drift": 0.0
+        },
+        "exposure": {
+          "ap": [
+            0.624842306465777,
+            0.4608709877771906,
+            0.7523281393113213,
+            0.09045237600184736
+          ],
+          "macro_ap": 0.48212345238903404,
+          "positive_drift": 0.06396565586328506,
+          "negative_drift": 0.04562421888113022
+        },
+        "color": {
+          "ap": [
+            0.6189218303386378,
+            0.43690537366554427,
+            0.7601125768549564,
+            0.09765195462992404
+          ],
+          "macro_ap": 0.4783979338722656,
+          "positive_drift": 0.026064004749059677,
+          "negative_drift": 0.016168911010026932
+        },
+        "blur": {
+          "ap": [
+            0.6124020657767478,
+            0.42842906868714353,
+            0.716654456591059,
+            0.10523665439154664
+          ],
+          "macro_ap": 0.4656805613616242,
+          "positive_drift": 0.087041474878788,
+          "negative_drift": 0.047354571521282196
+        },
+        "jpeg": {
+          "ap": [
+            0.6170760318362745,
+            0.4111588386291601,
+            0.7437494069090604,
+            0.10369285796830428
+          ],
+          "macro_ap": 0.4689192838356998,
+          "positive_drift": 0.05711105093359947,
+          "negative_drift": 0.03750757873058319
+        },
+        "compound": {
+          "ap": [
+            0.6101783369273341,
+            0.42899637050236405,
+            0.7067400788912839,
+            0.05995011342895955
+          ],
+          "macro_ap": 0.4514662249374854,
+          "positive_drift": 0.10504064708948135,
+          "negative_drift": 0.07148199528455734
+        }
+      },
+      {
+        "clean": {
+          "ap": [
+            0.5985425818713427,
+            0.4489148496867587,
+            0.7460239205418924,
+            0.07854303185773605
+          ],
+          "macro_ap": 0.46800609598943244,
+          "positive_drift": 0.0,
+          "negative_drift": 0.0
+        },
+        "exposure": {
+          "ap": [
+            0.6021382304763028,
+            0.4492490382203289,
+            0.7470507641366361,
+            0.06815461884116278
+          ],
+          "macro_ap": 0.4666481629186076,
+          "positive_drift": 0.05971169099211693,
+          "negative_drift": 0.046079955995082855
+        },
+        "color": {
+          "ap": [
+            0.597183406967304,
+            0.4478920868629898,
+            0.748577890655677,
+            0.07649224751926977
+          ],
+          "macro_ap": 0.46753640800131013,
+          "positive_drift": 0.021575119346380234,
+          "negative_drift": 0.015310635790228844
+        },
+        "blur": {
+          "ap": [
+            0.5862762918507196,
+            0.42554425378550825,
+            0.7148183538108468,
+            0.0614044619281675
+          ],
+          "macro_ap": 0.44701084034381056,
+          "positive_drift": 0.08854114264249802,
+          "negative_drift": 0.056789543479681015
+        },
+        "jpeg": {
+          "ap": [
+            0.5880647483703754,
+            0.4163182405819796,
+            0.7368435787044603,
+            0.07316855371280123
+          ],
+          "macro_ap": 0.45359878034240414,
+          "positive_drift": 0.056868135929107666,
+          "negative_drift": 0.041187647730112076
+        },
+        "compound": {
+          "ap": [
+            0.574374602034165,
+            0.41540848101162114,
+            0.7001551041349968,
+            0.05103040762058807
+          ],
+          "macro_ap": 0.4352421487003428,
+          "positive_drift": 0.10346730798482895,
+          "negative_drift": 0.07261659950017929
+        }
+      },
+      {
+        "clean": {
+          "ap": [
+            0.6072206432548974,
+            0.4080705821603483,
+            0.7445956767134728,
+            0.060884816717568076
+          ],
+          "macro_ap": 0.4551929297115717,
+          "positive_drift": 0.0,
+          "negative_drift": 0.0
+        },
+        "exposure": {
+          "ap": [
+            0.6050880438869887,
+            0.41388037262220345,
+            0.7538942089339393,
+            0.06160691568065174
+          ],
+          "macro_ap": 0.4586173852809458,
+          "positive_drift": 0.07934965193271637,
+          "negative_drift": 0.05230379104614258
+        },
+        "color": {
+          "ap": [
+            0.6068326346608559,
+            0.4047668859151995,
+            0.7485132384702627,
+            0.058330165574940265
+          ],
+          "macro_ap": 0.4546107311553146,
+          "positive_drift": 0.021144971251487732,
+          "negative_drift": 0.014402247965335846
+        },
+        "blur": {
+          "ap": [
+            0.593782166584232,
+            0.3993602580856701,
+            0.6996551103398243,
+            0.06752216282838054
+          ],
+          "macro_ap": 0.44007992445952676,
+          "positive_drift": 0.0983198881149292,
+          "negative_drift": 0.051634788513183594
+        },
+        "jpeg": {
+          "ap": [
+            0.5903807260730745,
+            0.36649215748466857,
+            0.7275349105744537,
+            0.055131048229746
+          ],
+          "macro_ap": 0.43488471059048567,
+          "positive_drift": 0.061760105192661285,
+          "negative_drift": 0.04479460045695305
+        },
+        "compound": {
+          "ap": [
+            0.5690088133734189,
+            0.38034111629974016,
+            0.7074306265547727,
+            0.0590049232776005
+          ],
+          "macro_ap": 0.42894636987638307,
+          "positive_drift": 0.1302921026945114,
+          "negative_drift": 0.07954342663288116
+        }
+      },
+      {
+        "clean": {
+          "ap": [
+            0.613600447518299,
+            0.4106710502067984,
+            0.7511299063880967,
+            0.06612093358891714
+          ],
+          "macro_ap": 0.4603805844255278,
+          "positive_drift": 0.0,
+          "negative_drift": 0.0
+        },
+        "exposure": {
+          "ap": [
+            0.5850844594291744,
+            0.4235232705033899,
+            0.7442204521395283,
+            0.06671193079992667
+          ],
+          "macro_ap": 0.4548850282180048,
+          "positive_drift": 0.07346472144126892,
+          "negative_drift": 0.05716758966445923
+        },
+        "color": {
+          "ap": [
+            0.60901928450715,
+            0.4056640671192435,
+            0.7500371838303339,
+            0.06562117225809713
+          ],
+          "macro_ap": 0.45758542692870613,
+          "positive_drift": 0.026194456964731216,
+          "negative_drift": 0.016841037198901176
+        },
+        "blur": {
+          "ap": [
+            0.5970564619853378,
+            0.39400520130686556,
+            0.7183512231070424,
+            0.06731622868301107
+          ],
+          "macro_ap": 0.4441822787705642,
+          "positive_drift": 0.08472014218568802,
+          "negative_drift": 0.05030136555433273
+        },
+        "jpeg": {
+          "ap": [
+            0.5941060848821899,
+            0.38129324475537185,
+            0.7382935666706794,
+            0.061908408432573656
+          ],
+          "macro_ap": 0.44390032618520364,
+          "positive_drift": 0.05464011803269386,
+          "negative_drift": 0.03879812732338905
+        },
+        "compound": {
+          "ap": [
+            0.5598022676502012,
+            0.3799360601198808,
+            0.7127415790805084,
+            0.060876619835525315
+          ],
+          "macro_ap": 0.4283391316715289,
+          "positive_drift": 0.10363144427537918,
+          "negative_drift": 0.08374907821416855
+        }
+      },
+      {
+        "clean": {
+          "ap": [
+            0.6044878016270415,
+            0.4281155779542093,
+            0.7434201614819532,
+            0.10526762945963886
+          ],
+          "macro_ap": 0.4703227926307107,
+          "positive_drift": 0.0,
+          "negative_drift": 0.0
+        },
+        "exposure": {
+          "ap": [
+            0.5870912435528176,
+            0.43389958057578437,
+            0.755886113821195,
+            0.053767666759157326
+          ],
+          "macro_ap": 0.4576611511772386,
+          "positive_drift": 0.07336043566465378,
+          "negative_drift": 0.045721761882305145
+        },
+        "color": {
+          "ap": [
+            0.601707228422228,
+            0.4284779578874063,
+            0.7497842225555664,
+            0.09257869443198549
+          ],
+          "macro_ap": 0.46813702582429656,
+          "positive_drift": 0.02427106536924839,
+          "negative_drift": 0.01467758696526289
+        },
+        "blur": {
+          "ap": [
+            0.5723821960924206,
+            0.3897637584333379,
+            0.7067643534730675,
+            0.05616316381965886
+          ],
+          "macro_ap": 0.4312683679546212,
+          "positive_drift": 0.11182653158903122,
+          "negative_drift": 0.055303093045949936
+        },
+        "jpeg": {
+          "ap": [
+            0.5782008327919627,
+            0.3901900585833657,
+            0.7310263469920087,
+            0.06140593972027557
+          ],
+          "macro_ap": 0.4402057945219031,
+          "positive_drift": 0.06711098551750183,
+          "negative_drift": 0.0413040854036808
+        },
+        "compound": {
+          "ap": [
+            0.5475021762270171,
+            0.38278473566432303,
+            0.7109041878403752,
+            0.047958906645796266
+          ],
+          "macro_ap": 0.4222875015943779,
+          "positive_drift": 0.1516837179660797,
+          "negative_drift": 0.07383046299219131
+        }
+      }
+    ]
+  },
+  "models": {
+    "equal_10": {
+      "center": "4a102c829dd9d2a66a202cc6af06270a18b59c635d0bcf2b1c9cab9429382c56",
+      "scale": "79a80e86edda369250f5d9626f5b35544cf573f105c0bb0eacf015d7da5ae08f",
+      "segment.mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+      "segment.scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+      "segment.local.0.weight": "910457caea12afe0474c69b4c7ab32ed1853f360a789cb8aeb1cf1e6fdc611d4",
+      "segment.local.0.bias": "7f4bc3d7737918f60ef881427bb769a65f1cf06c69d5beb5ebc5cfa37f459075",
+      "segment.context.1.weight": "ab1273fa53a90a5a27cd13871b5154b8fb1539479058d47bb2d1445754e17714",
+      "segment.context.1.bias": "99431705ff0b551b5693659e7b080c2efc0fa3e47f8120ad10610a1a4d41f5f1",
+      "segment.context.3.weight": "d1fd5b6aa1b01a6f37bf395bc235672646ee1097c29151c007d4e1947259cdd7",
+      "segment.context.3.bias": "f4a5cd18f613f7cf4f57430354233b0a36dcbc1629eb6eede7865a2893e371dc",
+      "segment.decode.0.weight": "7983d59437d0ea7ef6f148e414870cf001a64191ae75c48f5992dedbad0e9432",
+      "segment.decode.0.bias": "36b1dd175849d68babc6eb536f8c81e4892bfc62acb494d7baf946f75c89f11c",
+      "segment.decode.2.weight": "c83a9ff6ff9b64bf973b56c55bc7fa2350c7d34ffd43a4cb7ad496287d54b40f",
+      "segment.decode.2.bias": "e651ab852dc194fef497a9ef6b56e39af44ab1b076c4d7b38d0715937bb063e7",
+      "local.0.weight": "ef9b852ade03a62e9c9eff8e450b3e8e5af2f4446a408bb0aa0d9c8640fe4866",
+      "local.0.bias": "a061e59f77c40874eaebcf777dde6a3ae7519eb9a2b2c74406abd3f406d6e278",
+      "local.2.weight": "0d9a259e704f61afd7637c4eca23052b3d02047a26e994c8165302f1e54c0b0c",
+      "local.2.bias": "023701dadd3a72cf599007952ef8c25672c342af9049e059786c3179566bdd70",
+      "adapter.0.weight": "3d04f2d783fb5aacb7cb8d06f2e11904ace8880472f60390114e3088741e4c43",
+      "adapter.0.bias": "0a3958153ef8316aa523f436994347a2404f9a56184e85e9eba2311105dd130f",
+      "adapter.1.weight": "dd242449a94542c3c5481c81e6defd737b0766bf5d311f250c2bef13b3dd73be",
+      "adapter.1.bias": "60b4f5357e31f25eb013bba8a2197f9ab2e49b2d0fd4c4f517e36733891a03d5",
+      "global_head.weight": "de054e42c6276f225581fd9cf1f0f7895356c1231282c788d4f5144a61cbc967",
+      "global_head.bias": "d8ec9e40bd67e4a80bd7694fd78c0624c160a8251a60fde97c858160219ffbb1",
+      "gate.0.weight": "cb30b9c54c023d38c0f3c132c0f74ea010d2c09093e5e89dbe2b87187a1afb4a",
+      "gate.0.bias": "c76d28838809eba7d2c0bc58a8787b531f90aefdbf2ec4906552839445fc6d09",
+      "gate.2.weight": "a60c8df2f52101eb93988777f6e2592be59cacaadb3b75f78b747e61055bc1d7",
+      "gate.2.bias": "82b93887cf0950cb14d3129f25431ff6f46b7420f349355f15801df8504179b5",
+      "held": "aa952392fc2416f193d49569b40e4d839cd94731224eb2946fde1cfdc8db6db1"
+    },
+    "gate_10": {
+      "center": "4a102c829dd9d2a66a202cc6af06270a18b59c635d0bcf2b1c9cab9429382c56",
+      "scale": "79a80e86edda369250f5d9626f5b35544cf573f105c0bb0eacf015d7da5ae08f",
+      "segment.mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+      "segment.scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+      "segment.local.0.weight": "8e024cc83667409243c23fa8f1bbd0fbb9a717f143b8357cde6169d38ba8c96e",
+      "segment.local.0.bias": "a83301a39e389f6dd3726f5300e198f479cae2d874325cfd0632c60e9ddf0af7",
+      "segment.context.1.weight": "f8bafa2b578fdee779cfdb54c15ad1e01dcd16d84fc2d3aab29e55c8049d293d",
+      "segment.context.1.bias": "e1aa9f25422b410bf8c9af975059b251b61b989b03512fc4de484e464077e21a",
+      "segment.context.3.weight": "05bd5391f20ca42fdd38c3dc784d8b22cddded1dba95576b5582c69d7a30fd4c",
+      "segment.context.3.bias": "b879db70c0ba1f1ea78d8a7d96cae0764ac682f7b407815b616039a6f17d49d8",
+      "segment.decode.0.weight": "4bd78d3f3c595ec17a51ba2411349ddaabeb842fd99d0fb1b182db1d6d442e3d",
+      "segment.decode.0.bias": "9911f2de39d6a8d0b8afd16208d42ae5cfc91d8695a48bac51a10ba84308b0a4",
+      "segment.decode.2.weight": "8ef56a34f1161027b20bd4728ede6a950ea6f5b36195c8b60f2391e37c71b62d",
+      "segment.decode.2.bias": "7bfe3e106519b88801b3bf5b877c2707b336894aa2362a29566b91bb0ac9cdb9",
+      "local.0.weight": "a3a7bbc1253721c3cfdf5a645371b1943e291878d29bcee23521274c8e73693e",
+      "local.0.bias": "3dfbb417729280ffe3ba97be2577f6e1488f1983403239e6de80d33f6ae9af80",
+      "local.2.weight": "9e56aefb87fe30889fbbf6685ea64888ecb07c5e373ad8ce621ac91c923aa70e",
+      "local.2.bias": "7fc5923fc1d0895f6774dbfc1dbc0e6bd371a0311d0684a78a377ce09633f4c8",
+      "adapter.0.weight": "a7ed9da21ab9e81a322c342c9c37f6d404dcc75bae600e4984427f978f96b22a",
+      "adapter.0.bias": "935c5224ab68b742bd5a7e2f7e6cdf8c92bdb209572c63098df78e960c247374",
+      "adapter.1.weight": "b3a343262b4c21c9e2fece56dd0032e11aa4d14197bb7f4ffb38528f90b7224c",
+      "adapter.1.bias": "0ba6b6cd69f4bbda90595565c7a8d44bafedd60757302c321380759e7dd8091a",
+      "global_head.weight": "e88876ac7c4db6e11ca363f9e7545ee4458a050bcb92e50ad8321222d198fac3",
+      "global_head.bias": "381b68580f2d1b60b198795c96edece0113d85b5cbcea1fd87a0b32d173bd8ea",
+      "gate.0.weight": "05814ea82830b66b0effc2b0c712eb8e5404b661ad30796ba4e2857e15235812",
+      "gate.0.bias": "099e62ad7981d1550526756d3b0335632b3d060274d0233304f48b66ddff32f2",
+      "gate.2.weight": "ceeeabbcec5616483080ad286612320a2b76f606f653e3e8b38444afc296b3f3",
+      "gate.2.bias": "3de24674dfc707e392e1cc3b57838090f67bbab6984830cd316ede488380a65d",
+      "held": "223828d5380d3df10e7b5d1c732079a87521925ece9a1633c66228669eaaa69e"
+    },
+    "equal_cf_10": {
+      "center": "4a102c829dd9d2a66a202cc6af06270a18b59c635d0bcf2b1c9cab9429382c56",
+      "scale": "79a80e86edda369250f5d9626f5b35544cf573f105c0bb0eacf015d7da5ae08f",
+      "segment.mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+      "segment.scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+      "segment.local.0.weight": "c3df83f0e35936970f1c5ce600450585ea1fd29e57620ab92b36928436bf46b3",
+      "segment.local.0.bias": "6bf35d21149142ea752b1149fc3a0791256f25ed36dd3f9e5fef0d821d0a6e3f",
+      "segment.context.1.weight": "874d42b2532f473c4cfe01f3919b51e10c7007729e1b97747c9358758dfdaa53",
+      "segment.context.1.bias": "c70f4a538f6241a686684ba0d0c8b1d3e079567ab7f8428715b830ce010acb4f",
+      "segment.context.3.weight": "bf6d89ee4c055407fcd17ab605fb828652a0e13710970bbf7a8fa2e208b08742",
+      "segment.context.3.bias": "803528c4dfe5eb11fbc2426fe5a22183d5fafaf67e4c9176506a9133ac7015a4",
+      "segment.decode.0.weight": "a0f7755d363752d80cb5affac06d694e0871822ad95837a485fb55cf213f6a16",
+      "segment.decode.0.bias": "c61de50ce2e98b0a5c418478ea986cb8f79c5887e1132e24ef5c540ffecac6ca",
+      "segment.decode.2.weight": "8cb01c54aa25361888ec5467121ef2676ac866c3a7404759a741d383f9910031",
+      "segment.decode.2.bias": "06ddc49f39e102e5efdf6900d56d85e421c182ade9d835f7ec55ccc8d84e0d3b",
+      "local.0.weight": "57fc531600d8a7b86e81826ba1e5ea526fa2e704ae23131432569a4f368e0945",
+      "local.0.bias": "2b40b5b96ee23b3b273125f67544c2cf708335dfb861ee4831ef053aa6c25a4a",
+      "local.2.weight": "fdad92c54ef71ed9e98a3dbb3f9d0e07dd1ce7d508874d3419d4b855fefba352",
+      "local.2.bias": "954ff7af1cb341262555e789edac4634a6fa9740fe906b5417501803b9502ac9",
+      "adapter.0.weight": "639ae111d19f12c930e4415c66d59178911fc84accdf96ccc80ccc1911a523b8",
+      "adapter.0.bias": "71a19616541b4be2b8495896f269ae2809ccd80ca9f0b3d61d5e9c673ba6baa1",
+      "adapter.1.weight": "84099aa80a7cdfc3cd76c3bf3e29ec04202b6aa800207c604f1885b0ddd8cd35",
+      "adapter.1.bias": "fccdc2162748bfa20d8f2ca44d3b69b74182c704b7547adbc0fadec43e725571",
+      "global_head.weight": "017cef026e8e833132a3d68b5f8ed4ba3528d5f8948c09550e921987d3680440",
+      "global_head.bias": "f031e928c083eea9d25107eea32da1424c33ff12cf0bdb164b5121e3368c34b1",
+      "gate.0.weight": "cb30b9c54c023d38c0f3c132c0f74ea010d2c09093e5e89dbe2b87187a1afb4a",
+      "gate.0.bias": "c76d28838809eba7d2c0bc58a8787b531f90aefdbf2ec4906552839445fc6d09",
+      "gate.2.weight": "a60c8df2f52101eb93988777f6e2592be59cacaadb3b75f78b747e61055bc1d7",
+      "gate.2.bias": "82b93887cf0950cb14d3129f25431ff6f46b7420f349355f15801df8504179b5",
+      "held": "7d75344c8a58955b373988bd20f8d57669feac7e3c77429b72c7085210905c9a"
+    },
+    "joint_10": {
+      "center": "4a102c829dd9d2a66a202cc6af06270a18b59c635d0bcf2b1c9cab9429382c56",
+      "scale": "79a80e86edda369250f5d9626f5b35544cf573f105c0bb0eacf015d7da5ae08f",
+      "segment.mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+      "segment.scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+      "segment.local.0.weight": "a6515ca2e572263d537b1749f0b1dd4071bfced23dc2cab32de384fd18d741b0",
+      "segment.local.0.bias": "3998b8dae2b9ae24906722b1424502a62f9d656714c3d9baf8f28b42c43690e3",
+      "segment.context.1.weight": "dab5af73fc43e4e737d783d08325213500dc13bf289a44cb15ae02915f697044",
+      "segment.context.1.bias": "a36f943e76ecb64c7644fa4f4026a7fd0e905c2ccd5a7c5fac9f874ff68e077d",
+      "segment.context.3.weight": "0d896c999af47e90f6245d3e3d396aa1e092c8d57fc93d4d4512742f0d78815d",
+      "segment.context.3.bias": "388c197e12de8ca034c9f79f1b876d4ede1e04285e84c36a17b101cf89da35a8",
+      "segment.decode.0.weight": "52f6acca4d2ca9bf08f3b9aaeff0eea76929994d5823fdf0fb76234ce54bd006",
+      "segment.decode.0.bias": "b1f37900348825a6a8a725ddbcb010c966a4abd9e1747e60b695228084f11376",
+      "segment.decode.2.weight": "7831476df85646e9b80f7b8e66eb5eac9f2a457faae9e0e4a42e317c91cca04e",
+      "segment.decode.2.bias": "b7623d67f263d8be857867afbf75118e8b63fef9b8b34297e6e86e5a5404a6ca",
+      "local.0.weight": "69fed92bb538d8f99809bfd84f0b917a4f8b2dea9941cfdbf6cc806472a9c264",
+      "local.0.bias": "7442571f5a56b6fe042cb055aa611a4eab3d78def564f0d58b6c3fa71b375ffa",
+      "local.2.weight": "ef078bdb818f599deaf9b81445d332b4bf54e79f026ece8c75695773fb7275bc",
+      "local.2.bias": "c9f7ba0d9c46b08df66612e3d45c019f2df974da4acd4aa78f6fa4736adffd8b",
+      "adapter.0.weight": "01d813f4a45b27b5a47a15efce9d486e86502231ed4cddc3674b9e06a9c0d30d",
+      "adapter.0.bias": "c8a120e7f4f8336ec8624c4abbe4d5e55618afc9641ede81de3ea1116c78383f",
+      "adapter.1.weight": "c1bab2453c40fbfe15aa77afc95833bd0a47835ed17bc433b42446e014cfaae9",
+      "adapter.1.bias": "31900cc16c0aba191f02bf072349fc4698596bfc04605598d870d881ea5ab018",
+      "global_head.weight": "97db44bc4fb012bb44a0f57960417f3df7c5564384b8232f2d4011b46a9b4f84",
+      "global_head.bias": "d9c3ddeab1dde554ae7601163c807ca07f79baf95edfe1cf476555878d3b9c1b",
+      "gate.0.weight": "ab6132a0cf8711b4be39be7752afe2254f5def006fc69d13392a94d944615c93",
+      "gate.0.bias": "8cd4023b718265a36495f293d0c57ccdb0277715b524adffd9c5288e8fcf3f5a",
+      "gate.2.weight": "cfab9f85a82ed3ae2a0c9cd24ad898bb9eaa9bbe065e809578c7e75f12fd2105",
+      "gate.2.bias": "ac5e7e3e8836f357417a61f0ff8586d55b2dc850de557edcef2636df659f9b49",
+      "held": "7dca4a4d618eba4051ac1033d4fc35cd4a63a7e0c7099ee983c47e65a6ad7145"
+    },
+    "equal_20": {
+      "center": "4a102c829dd9d2a66a202cc6af06270a18b59c635d0bcf2b1c9cab9429382c56",
+      "scale": "79a80e86edda369250f5d9626f5b35544cf573f105c0bb0eacf015d7da5ae08f",
+      "segment.mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+      "segment.scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+      "segment.local.0.weight": "0159c2953dbbb85f16a730ded3b8588f7d02f021c8c67e75787b5ad034ca41b8",
+      "segment.local.0.bias": "c10ccc305711300a2e6e6dec9065221a322f9471e66b436c4929aa50e40311d2",
+      "segment.context.1.weight": "6d7eeddbe3d3925d0224ee29f77398683ecbbfdffe5166b5d23f763ba2b72797",
+      "segment.context.1.bias": "7abd9d666ae63c656f6fa658b34a453b584c614e547c4ec37393337529a35cc5",
+      "segment.context.3.weight": "c425063c9de5d0f44d105d90b2b1a77265ccf2b2490867687fe8da6ad9eaafd6",
+      "segment.context.3.bias": "3703d24beaa858b0576d1f8fef5c80aaf1222fc8f06bde21ea27f0fae092cffd",
+      "segment.decode.0.weight": "6df173d5d99636b247342af8f50faa4c2de68de69864f250ef2546abbba710d0",
+      "segment.decode.0.bias": "f946806532429c726651c80bc544acfcfce6c4ed7d64f3bf3fee5afe2e3c840b",
+      "segment.decode.2.weight": "8f2bdaf0bc5679934374c5866a6565ecc48f9005e8228bd04a2a6c40f58b478e",
+      "segment.decode.2.bias": "679377bf9b1c9525d9e8c851efc472848a61f37cf103b88507608fc00f7ef1ff",
+      "local.0.weight": "e90b8b1c0448971cd20626af625fb38a0d5c00c90e3df8f6009d29e20da2b98b",
+      "local.0.bias": "767c9a75d0434df7b10375408425f4128cdf4d364f37730c3b8ccd63399689ce",
+      "local.2.weight": "35047cca7f67628269617281b035750533ab41472c8b75f768eab655669ac2f6",
+      "local.2.bias": "8b38329c707f927a878d69fb84e4c706dd50927387ba4110e5076e921b0e096b",
+      "adapter.0.weight": "688a4001cde09485bdab095dddea529931c6eafbcce445834467ed4288db06de",
+      "adapter.0.bias": "6f0ea4d74df76e56ae87df901399268ffeaadb06f1d5a1a1d463af64a9b1f693",
+      "adapter.1.weight": "386eb12ab89ddf95094c55cd9c0a1f31591bbcd17e2c0b0ccba63fd1511acc77",
+      "adapter.1.bias": "5ebe90acbf9bf3a6b62d6e3a02c4dd802d7c8d18de951341201e7693ddfefaea",
+      "global_head.weight": "552f29fc830098c448043a657579361612d0ec68a1acc27714b0c9b97e48a935",
+      "global_head.bias": "0c9620ce0e474484d73df3dfe706d003236f2a41d53a735f7b82d04268683a6e",
+      "gate.0.weight": "55f36ab8fc0980ed379bb8ed3d3b12d339062fac1f1b8393fd756f9a4d11d191",
+      "gate.0.bias": "00ded05b3979a427e96d8770fcb0d611a482bcf5e2738855620d3184393918e6",
+      "gate.2.weight": "514f74aac6fc5ffde8b6142bcca2f5123d37dfddbe75bbdbb940ba139146b5e1",
+      "gate.2.bias": "b9bf230b1fb9ad9f343598047da599a06805467bc367051f863a1f769ee7a42f",
+      "held": "e0be840d629a36602c91c47f840a9352aeaaff82441ac23153f8c50332bc1019"
+    },
+    "gate_20": {
+      "center": "4a102c829dd9d2a66a202cc6af06270a18b59c635d0bcf2b1c9cab9429382c56",
+      "scale": "79a80e86edda369250f5d9626f5b35544cf573f105c0bb0eacf015d7da5ae08f",
+      "segment.mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+      "segment.scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+      "segment.local.0.weight": "7214bb8e6834caf91634dfc269f4a7684913326d424b37a8493ea2a74083367e",
+      "segment.local.0.bias": "31c8616b36dc84e1cf3de27fe997c10d3c2cb6c2625a1e3b7e4ffa751cb20770",
+      "segment.context.1.weight": "95da0927e800a9d59a4198c85f0416062b8e22dfad4d16e269332cd44a7fa791",
+      "segment.context.1.bias": "078ffcf3f8651a5d989e5c66317a24768fc12d4a9e6f2254543978d208b96340",
+      "segment.context.3.weight": "17055c79df4eccf442bcec5bfba3b2bd30e2f59c69e2de9ee00b5e8a55c205c8",
+      "segment.context.3.bias": "0934e1d83b00d0f157f1ae1ab38dd761d5417173acdf5e2e26b30d5d220813f1",
+      "segment.decode.0.weight": "71e582e27b0151b0142ad7697ac3018da498a0e2dd3683e0b54e265ee645fec8",
+      "segment.decode.0.bias": "b882182e981b96f6c18d59be2cc20933cf245975c859cd365c523076268c415f",
+      "segment.decode.2.weight": "4b0989f9def9f74a9ca40aa7471e1697a4e3ee41881ac0d4807fa3c37e427cff",
+      "segment.decode.2.bias": "9f43329e529f4132fafd59f04d9d42640c1a6b7567f8be15ce90ef63b3a1d274",
+      "local.0.weight": "af6ba730e2113d346488843776a6ad756e521f1e1eea67f6a95e97eff580b666",
+      "local.0.bias": "daf70174128b5d9e3cb2f7e498633f4688511a80d169ab8f5bd6076f375eeb2b",
+      "local.2.weight": "1755137d01e633b4c0dcddd1df7c99e8bfea59c8a089b564b24d358a1f1cc7d1",
+      "local.2.bias": "24f315bd8fa9a8d61df6b12947c50b21c478bd87c199a9118eba2ee7d1174b0d",
+      "adapter.0.weight": "1c33d74d6f6676a4f80e55aa421510184c5a4ec7c552a242853e1d7a7511f1bf",
+      "adapter.0.bias": "f48b4e28f37c40714c23929e243b61b290cfa8f398b14ba581850759e7c7393e",
+      "adapter.1.weight": "0f21e374125dc5f37c6174151303ca802aa9bec3c96c0d9591c69abe2a4d5761",
+      "adapter.1.bias": "970e71802e8b33d76451958f7925f374bf1dbab2652a3c633a51eb439ede2fa1",
+      "global_head.weight": "fdd093b050fa9e5d28cbbd0558a35ab6ff4082c5873202f755b1744ab972b3cd",
+      "global_head.bias": "80d7c17a2cd1b4e71b46d349f02bb317c1579dc6e480d00457e1ceb863521e97",
+      "gate.0.weight": "aff67eef953d242a277da8d385e3d50e8120e842c2260a4fea7e83b6e481eddf",
+      "gate.0.bias": "eda76e1f888e6240404eb303dd865ab0ed5c31919272e06ae8594a0e10e21933",
+      "gate.2.weight": "eb11bd3459e3ed7fc1b756690c74ab1e16454e621883194550a4cd9b33a9c05c",
+      "gate.2.bias": "346b680f288f384ef76b89907b0378eab5ee7c8e98e9841243808ce6f91878b4",
+      "held": "12f268c0e50cceb92e73367b8af15aa31ba218b0fd7fd54cddbd47a335d5f20b"
+    },
+    "equal_cf_20": {
+      "center": "4a102c829dd9d2a66a202cc6af06270a18b59c635d0bcf2b1c9cab9429382c56",
+      "scale": "79a80e86edda369250f5d9626f5b35544cf573f105c0bb0eacf015d7da5ae08f",
+      "segment.mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+      "segment.scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+      "segment.local.0.weight": "b2ab4845b35baf1d47ca53ac21475cc68289e5e96a32af0a6fe8f36818b9bf10",
+      "segment.local.0.bias": "4d4f66739f6a3bcc07cf92d7d185a79b6d9a9c9923fc9931c544fabd3e17cc72",
+      "segment.context.1.weight": "e9ad6b9445153098a83a6bdbfce446717d553b2b22cb07f7e84f2d2431cabe1c",
+      "segment.context.1.bias": "060a712c6f1aa151f594851c7c78f53d152cd7b5157abb960f566c1eef0a9898",
+      "segment.context.3.weight": "3899c74f6c18830f65d805acf426063d8ce6b1f5a6382e79f46d07da28bbd9a0",
+      "segment.context.3.bias": "d1edf18cdd04c6cf1b5ed470fc18ba8f0d479050e868653ade6ca10c241d0d78",
+      "segment.decode.0.weight": "04842b24cf5e6a99f7fc862f61540e7d8a969a76e4c1466baa7a12bb44870b3b",
+      "segment.decode.0.bias": "3b7d4509d0bf7e0b9b8065bee99475737cc35df1c7e5121faf27c921a9221ceb",
+      "segment.decode.2.weight": "e3b3a0967c97371041719b52bb24e57ef69fc5584f451749ee9116b40d45f475",
+      "segment.decode.2.bias": "f878e44b01e03e6fbbe45b02048eca89afa679b349c3df99bebf2d88ac154c1a",
+      "local.0.weight": "784c98ebd2effec41ecbc99521898e250f3b00304ca669cde26517e6a07c9ea5",
+      "local.0.bias": "39545a92c5d7d7bc1f295c9e2717c189996924d3c926a46f96767d0a229b552f",
+      "local.2.weight": "21687932e5dc13e6faa4519e36a0f15b53aaeb86b7b2547b0037c5a33e4bc6ae",
+      "local.2.bias": "9ad202cb6ef8d7b84004c0cdc6776f731b30c5e91c1d1052e428e328831d73fc",
+      "adapter.0.weight": "9f1ae055c9b926b9744d7f15dd756c3c35cb8529eca7af7e7fc7875930e23dc8",
+      "adapter.0.bias": "c0335c0f5619db87a394bb9cf8faa04ef4eacd71a74f56e2a79d75acc01a7e78",
+      "adapter.1.weight": "1fb01548e8230c33a8e7567b0d14c5e7edd277e414e7c7348e13bba6d3403250",
+      "adapter.1.bias": "e3d88b0ca917f5ee335084fe3871df9259bef675cb0be5eacfebfdc8c7ad0b2c",
+      "global_head.weight": "327d38e0d3dbb7e578e2e4e550c8981a9931eca059513f48b4497b3a11bb5e1f",
+      "global_head.bias": "c685b68c12d115010c3d8f7ad3262f0fb5e8aa9c9bc07a00fcfc94f730baaeb7",
+      "gate.0.weight": "55f36ab8fc0980ed379bb8ed3d3b12d339062fac1f1b8393fd756f9a4d11d191",
+      "gate.0.bias": "00ded05b3979a427e96d8770fcb0d611a482bcf5e2738855620d3184393918e6",
+      "gate.2.weight": "514f74aac6fc5ffde8b6142bcca2f5123d37dfddbe75bbdbb940ba139146b5e1",
+      "gate.2.bias": "b9bf230b1fb9ad9f343598047da599a06805467bc367051f863a1f769ee7a42f",
+      "held": "11c28427279b590ed126e45b77edb49f7559e4adae7b0cfd95047f2cfdd09bdf"
+    },
+    "joint_20": {
+      "center": "4a102c829dd9d2a66a202cc6af06270a18b59c635d0bcf2b1c9cab9429382c56",
+      "scale": "79a80e86edda369250f5d9626f5b35544cf573f105c0bb0eacf015d7da5ae08f",
+      "segment.mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+      "segment.scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+      "segment.local.0.weight": "4fdec3253ea74c073f6672b91bcdbcb739a1fbc599272c7b623bfecee3ebd596",
+      "segment.local.0.bias": "ca9e97fb657baa07f4ce26b89a497f83db4f3d0825d7a9d01041ef160d81addd",
+      "segment.context.1.weight": "b0d5c904c6110517b5657d8fbe70e0f4df9822d78fecb1ade3394971927c9536",
+      "segment.context.1.bias": "a07d4559feb159dce50718415d34a38bace94ff08a815558719ad3a5e929e869",
+      "segment.context.3.weight": "14cc75052e6acd9bcd53257573375403a66a2543148da793198b4e2751fd2ae4",
+      "segment.context.3.bias": "41bb10a8682e96904a4a2963bae38fce2eff2fce64e9dbaef5b13c3bf5f9b04d",
+      "segment.decode.0.weight": "4f974b87c4e9135c226a3af55811e148064fd0214835e620f4b7cea353b0ed19",
+      "segment.decode.0.bias": "c7b5b17ec7aacda826734e73abd5d02baa4dfeaddab708fb4e329aa04ccbb70c",
+      "segment.decode.2.weight": "b6345bb53a42ed747dcf718e9f4b74100eb23145146b5388b0bdd76801415daa",
+      "segment.decode.2.bias": "af5384bda926fee5f6ebf303098c89520a092c9af1924b4e3f95ebff89940195",
+      "local.0.weight": "d064d99688a2cac23ef9078d6f70d18eaa3fca2f5867299b30a79ed09427e2be",
+      "local.0.bias": "ce66380510324e3c61961c6d66dc92dfd87724a4a40ce2b11d384f03e86bfcb7",
+      "local.2.weight": "ddd28e7f8c0434eb7dc649fa915725dd2038975abb28a28cd2df774773e223ee",
+      "local.2.bias": "65fd5d8dfb3b2785be6bae2984406fc7239013991e6f1a046d2fc691b315365b",
+      "adapter.0.weight": "c9b3f1f49dc88aa9443887d504c740878de80135196400a2085063fbfcd827ef",
+      "adapter.0.bias": "36201ca85e6ead6439ca882bc14942504192aac8283f8fc732a932039ae05da7",
+      "adapter.1.weight": "c4feadd05103465fb7df51b47f3625c97097c3624fd4ba3c39b5e499d0c1eaec",
+      "adapter.1.bias": "5720259f97c13c0e7decc1f7de1733ba443ab51ac544f7375da96d9bd215feb7",
+      "global_head.weight": "f33e9a7335acfe016dd3e86d1510b4355aa12599708c71c74be09b3f5a0b8a7b",
+      "global_head.bias": "27e5672f2eb0170e0219a4fdd4633f13d7d49ec732df85725db393a97ddfb48b",
+      "gate.0.weight": "539f4435c5a5ed49de5ea9c4d64d4140a7e5f339fb006867f1b4f42c0eed4412",
+      "gate.0.bias": "a6d986fa38a9c7b8a842d07a26ffde50aa44e4d728181bad660b7ff1211675f7",
+      "gate.2.weight": "6994fd2dea5402e03f9998007856022797a81746ae91accb6f2c1c5cc033606f",
+      "gate.2.bias": "770f5a4613621f3550fd7a8204b1116795af207827a072a4df884b1782d31897",
+      "held": "3ae6947576374e3f85f4d323f7a3a0bfc87444cda3e5fafdb49fb9cefc289200"
+    },
+    "equal_30": {
+      "center": "4a102c829dd9d2a66a202cc6af06270a18b59c635d0bcf2b1c9cab9429382c56",
+      "scale": "79a80e86edda369250f5d9626f5b35544cf573f105c0bb0eacf015d7da5ae08f",
+      "segment.mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+      "segment.scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+      "segment.local.0.weight": "dc2b93f4e7d9abf472cfa4315494e3d36e778b3ca2ec523638eadbd98cc2aa74",
+      "segment.local.0.bias": "748b77d4249d50361a79981578935f231ab5d06099f70d8f7a0ae27829f12447",
+      "segment.context.1.weight": "74ff84d4623d75c6d37dc1a8fe80072f93d116834c799ddc89420ebd18efcc08",
+      "segment.context.1.bias": "250615475e2ccce9c4f22efe41161129831f0262abe1cf10a7319bb34a9a3051",
+      "segment.context.3.weight": "83ea64bfb52c07dab8bc8c71fdc708d1868fff2ae98d9038cb62c3e0eb7ba6d9",
+      "segment.context.3.bias": "3a10302116511367b0f9c73c94d2cc15d7f73fa557cec96ee632a88f0e5e71d4",
+      "segment.decode.0.weight": "f61a4b8aa069130957cac06a1c8f1e12f891e5661dc2eecaa8c0bd922a036944",
+      "segment.decode.0.bias": "c099ded300bd824aa3bcb366d1bf4cf85b01cfc60bbdab98c6cf15fef88d98e3",
+      "segment.decode.2.weight": "078e6794145ffff23cc638902b486dd762eb1e43e0d2c6061bb92ee959888a75",
+      "segment.decode.2.bias": "d999fcf98e800d90b1a81221c5219cdf947d749cdfda79cc4c1de9223b0dca6c",
+      "local.0.weight": "27f01b83a924357b6dbfe6e1c319894c5671ac073ab7f48700aae78fdf61e17a",
+      "local.0.bias": "0b7db78b860178951f5ea207e29edca6903c7ba46521198ad80e584a8bd52d9f",
+      "local.2.weight": "247d32e3cbb9b4601fb959282395cfef9bf793597f71ba964fe9c6ed72808bba",
+      "local.2.bias": "641405d4e0022b9a7dd3252755ea9abcff17888e4f278e02e33eae4edc1bd06e",
+      "adapter.0.weight": "6a46dc8c562c3bf85d14f04ae9cb09c06752f784d605d54464e0349ec054c390",
+      "adapter.0.bias": "0acad917b3736814435e9e3a3b95fe506c8ad4dbbaadc80fbf2c7a121e17ab59",
+      "adapter.1.weight": "b416c236a4ae3c2d54faa4e3e3fcf3f4ad68a19fbd862e09e99c64a0eebfe651",
+      "adapter.1.bias": "8be00d3fa00e7b827d1d76430855c74c016790fc8faa9702e0c09c6eef7467ab",
+      "global_head.weight": "a44a5158d9c3c7ef1c5bcef9e6dd852afe38effba9e989a0d942d4615059fb8e",
+      "global_head.bias": "106d271755762274e2d3ebcbd05c6bd2e1fbfcbaa5c0a92a28b9d24222eb511f",
+      "gate.0.weight": "448feec748dcc73e122ba5aca51473ca2030ddde7de71fc02be7bc7fc3e9add6",
+      "gate.0.bias": "5cce9962f97a8798404db5751654ae8100741e6f92c900ec08afb5d5d5dea09b",
+      "gate.2.weight": "a2d5788ce1aa39b5189064b0e65712a5dcf2d4b8b1128086bd227086b15a8a67",
+      "gate.2.bias": "1494f7106e27a2970bfa1246e346015c5d070d6d63ed8ee1d82b7776070d5ad2",
+      "held": "387955b4d34cd637651ea32ef9300ff4e538d15fff967fc43b23f1b6d792cb7d"
+    },
+    "gate_30": {
+      "center": "4a102c829dd9d2a66a202cc6af06270a18b59c635d0bcf2b1c9cab9429382c56",
+      "scale": "79a80e86edda369250f5d9626f5b35544cf573f105c0bb0eacf015d7da5ae08f",
+      "segment.mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+      "segment.scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+      "segment.local.0.weight": "576b1133b9fdfa9668cd0e3735cc37096f4f61935416ca1672491d8588224413",
+      "segment.local.0.bias": "534ba90c862960a3e6d0b2d8adfd92dcf36f5112317ffe481222913f428db1e3",
+      "segment.context.1.weight": "492d70000cc310733c5f004f52b0ea349d608ea85d280874f0ed4e6f848bca18",
+      "segment.context.1.bias": "7bf5f971b87c86e94278c8b632bdf295044f3600898625fe92b8361676e380ab",
+      "segment.context.3.weight": "9ab66154dabc1271e7345001b746adab22e7eae017ceda10f1aba1b2fbf90672",
+      "segment.context.3.bias": "a70ac4d5cc7d9e21c2a66703671e2513f6d9b1430d86a5e2c0963ec62afe6f09",
+      "segment.decode.0.weight": "441e4148804db94e94f09a89f7a5a4277729af83769db2afab6d7dfdeaad4e56",
+      "segment.decode.0.bias": "6dc12d5ec8f0213f905bab3009afb324d2dca5510ccbeaec63573b8107ff7d65",
+      "segment.decode.2.weight": "57673703f5392eef4c9437125419444d4d938d2f34c4cdd30a69ea1f27d272ec",
+      "segment.decode.2.bias": "fedc2171156d95f8b2ebd83258d0d19fed64fdc5b4f504b4141e2d6dba452bfa",
+      "local.0.weight": "9f2380e10d291a3114503d8ded52c6e3ec43a15901a756b58b89dbd0f9b8be6c",
+      "local.0.bias": "11186008bc39e6bd53930095210a43e0901e076ed87e9184bf677aa1a224d0e8",
+      "local.2.weight": "8a6a27aa947c7934921e9e288155f1039d37845ed96c3a19386157886c6f2c9a",
+      "local.2.bias": "7ff327fb1dd942c3b30d2eb038738c48fb139c0292d3dc8410d8c9a952e05e54",
+      "adapter.0.weight": "09044dd90bf6cd9448e58688393c79b479fa748a11d6c1a93be80d486a356ce5",
+      "adapter.0.bias": "771a469c83dacb9e4e8bbdc0db9525b0358177985d06c86aee00fbd65acaba5b",
+      "adapter.1.weight": "b8538a367e30dad25d9bae0670926deada867da0dde4146106c9853bfcd4bf96",
+      "adapter.1.bias": "488998b555fd188cec33ac79284e746ddb021d9a070e5b35058d89470cb0c263",
+      "global_head.weight": "27d7d0e843884cb9c6d56f2642bcaaf701c94360e722ab6970da3ca0a03bea55",
+      "global_head.bias": "b214544d4c62e4f02384c1f528e0ec4e2387a8b6c33057b029713dc7f68fdd5f",
+      "gate.0.weight": "03cd25ff9fdba720756e591d8c101168d53a8a135a40ef2a55af1c07a9b21dd8",
+      "gate.0.bias": "a837730036236ce5317d15f2755889ed18ffda82f3f0bcfc5300c8637f516f87",
+      "gate.2.weight": "b6b65bd7af6474980435ab34e45d5d74c50cdddf222453ca5f9a140152b1f821",
+      "gate.2.bias": "f067090e673b49794a7cd09577fdd8e5293d1184b01e544ce8c8e140289052fd",
+      "held": "b42b6ffe474c988d8ffd654be3ad8b8eb07a13f8c4bded0f0535bdd5ffcddf8d"
+    },
+    "equal_cf_30": {
+      "center": "4a102c829dd9d2a66a202cc6af06270a18b59c635d0bcf2b1c9cab9429382c56",
+      "scale": "79a80e86edda369250f5d9626f5b35544cf573f105c0bb0eacf015d7da5ae08f",
+      "segment.mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+      "segment.scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+      "segment.local.0.weight": "1d03728e54464fb522adfc65880ce78e607f5e901199d6b94be6ab27b0afc69c",
+      "segment.local.0.bias": "5dcfc38fcc248c71c72330c6c1a8a2e88eb875caf95cc6e7ccd97963494f50b2",
+      "segment.context.1.weight": "d246e05b3e66e03837df2f7ca9df6111d32197bf55036b4b87cc7f106015b548",
+      "segment.context.1.bias": "e01f248183979a0f00c6edf4ce5c0605c5ba3ffe74eac7fd2d51635f44f4c71a",
+      "segment.context.3.weight": "d2449e2b050b6cff6984d33d6c6478ec7b998ac0d5db382db30367860da52e84",
+      "segment.context.3.bias": "290afbf40b96a9f3500cf9692f1a76a6ee98c617c9bd170c001eed9969fe87a4",
+      "segment.decode.0.weight": "37bcc0354266b6ba35c0f916f05def75aa3083ad2c94daaf8c7effa40143a54d",
+      "segment.decode.0.bias": "531c727d1b0dd3f7f5548d09342f3672a6b4c731f4734088297e09a6f53660dd",
+      "segment.decode.2.weight": "b5b5b36a383d49ef93337f2115ba61cb3b3228bf4f62d36418e6bb3ceee16574",
+      "segment.decode.2.bias": "f13ca893ad7b94677aee3c0f57349aba5e881109daec4274599ff1f74a9f7d20",
+      "local.0.weight": "9a6d0f687b867581b6459fe384e3cb212107de32ca98ca200ba2a900dfe7103c",
+      "local.0.bias": "c2ee9204cf5791b7a5e8f090f66a2dee2c755a7af0b28907c2c585d43dc9a1cf",
+      "local.2.weight": "84e75738cacdc1f3f314384f565a711efb58118d5cfc62efc8541e8920b8cad4",
+      "local.2.bias": "e7755b4f40e8cafdc00a9e08be12b6b848e94a04017412654eb3c30461d95262",
+      "adapter.0.weight": "8367bc4dd0af986d74ec4b90b27c1eff48dda60e3cccb2f37555afe00e2eab3f",
+      "adapter.0.bias": "eddeff8c487365d4aa42735ce3813b40bbcd459fc676b253913ef3e97cd7cda6",
+      "adapter.1.weight": "ed5edcc8d1eb650bf79c023a2eb1b5940fca2646defeee39afa063595af93eaa",
+      "adapter.1.bias": "c25cb94d3de996329b80d4ff90fcf2791b7366c76dbf1f6fbeafae40a1faa23c",
+      "global_head.weight": "1db121911480aba2f2108b27f65f4819af0b24755e91ccfdab03ef05fe20eebc",
+      "global_head.bias": "933495717a6c0bbe8286fb24a567604a06b49a2d93d2ab69345aaa6e8a016b29",
+      "gate.0.weight": "448feec748dcc73e122ba5aca51473ca2030ddde7de71fc02be7bc7fc3e9add6",
+      "gate.0.bias": "5cce9962f97a8798404db5751654ae8100741e6f92c900ec08afb5d5d5dea09b",
+      "gate.2.weight": "a2d5788ce1aa39b5189064b0e65712a5dcf2d4b8b1128086bd227086b15a8a67",
+      "gate.2.bias": "1494f7106e27a2970bfa1246e346015c5d070d6d63ed8ee1d82b7776070d5ad2",
+      "held": "bca14407d28fb7d7cd7fa67889a5fac59c978be21f92b4633b95c9889972776a"
+    },
+    "joint_30": {
+      "center": "4a102c829dd9d2a66a202cc6af06270a18b59c635d0bcf2b1c9cab9429382c56",
+      "scale": "79a80e86edda369250f5d9626f5b35544cf573f105c0bb0eacf015d7da5ae08f",
+      "segment.mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+      "segment.scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+      "segment.local.0.weight": "4094996264a538bd51d90625f9b683056544c5af142831d8c8a7d196d2ff70b7",
+      "segment.local.0.bias": "515923f0190d7afa3b098c59ff973dcfe66975d1c03d0a21869f36e61ccead17",
+      "segment.context.1.weight": "e2690f70b72b8a0848ac0693f724a475418ae6ff11cb34251dc3b55443107c4b",
+      "segment.context.1.bias": "147e63339fd37f35d4cea314ce5c9b8979e8ae73f30714bd382db5994dcfa994",
+      "segment.context.3.weight": "c7f5e4a0c9050ac9a4b250df37f5afeb7448191963b74f944057ee491f99aad2",
+      "segment.context.3.bias": "2b6ba3add39099cd8b29f669922fb3cc5bcb092b9fa9d5e888a427886049bcdc",
+      "segment.decode.0.weight": "bc11872fd5534f27461e629afa4753940ddb572e620c6b6e29557816330b5066",
+      "segment.decode.0.bias": "73029dde7e4d97ed0446e7033969b04021fab3be2973fd2b42d74be641e024b2",
+      "segment.decode.2.weight": "6d74eecad014bf894683ce6f877bc048d68d9c7719f2770f92939fbbecaba5a7",
+      "segment.decode.2.bias": "b4bbdb264838681e1f6c14854a0c88909ab48b01e90977548cbbcbc49a0c6523",
+      "local.0.weight": "749ceccd39f5c8f9c287e5b773bd66f4194eb35b33e9bc78ba9b6fbebb742a69",
+      "local.0.bias": "e1dd0157adac6fe126bb7b512dac19b482e796944b19c1e2d04fe817f83d828d",
+      "local.2.weight": "076f81e9b8b886cb488beb47c682079d05dcf5718e710c089f9083b14c6ab4dd",
+      "local.2.bias": "efcbf0e8b37a1d073f8e6ab7333919c9aee15dea9905269dcad86a7f5d464ccb",
+      "adapter.0.weight": "752f66d0d2468de857157addd99c280650b04d55b06a48b7d01a11346fb794b6",
+      "adapter.0.bias": "92fec539cff714262dba0e8ec3ab68ccbe9b7684a3d764357f262dbe71b724a0",
+      "adapter.1.weight": "81970f3f8070703fa453743efc391f8700ec5f0ea68673edd3abc8994f4b7dfc",
+      "adapter.1.bias": "36595408b7c483b87a28e61d0fea20bea0ce9d1408fd44090465a153a9e1d1e2",
+      "global_head.weight": "8bfc9229c63e4b0a49725ed1a3a88a9f3aaa4e51dc1a8d43fe9ce66e266416d7",
+      "global_head.bias": "229d65c67aff3ca49d0f50e09a6154e17d0be0a3fdee1346bc31bf6b1dd87604",
+      "gate.0.weight": "5ce0a6cf56867a76381a716a48f9e7ce81929c297860b860ec1f28c5b03abdf9",
+      "gate.0.bias": "3af21a59b8832096c56bd56b9fffdd9b89b049ab1148769f85d7f16d99bf734a",
+      "gate.2.weight": "1508cc4a41f19e85a3a5137ccae191872c2d99b433e60e6a9b5d423b556864c4",
+      "gate.2.bias": "29cc6e55701874981b717e93c4904a51eb1c82fd3d731228480515c04b7bae72",
+      "held": "2296a153b305379a665ddf501a7f7fb69d660de6a20667e6be4592ac285dfad0"
+    },
+    "equal_40": {
+      "center": "4a102c829dd9d2a66a202cc6af06270a18b59c635d0bcf2b1c9cab9429382c56",
+      "scale": "79a80e86edda369250f5d9626f5b35544cf573f105c0bb0eacf015d7da5ae08f",
+      "segment.mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+      "segment.scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+      "segment.local.0.weight": "37c9011331e5b1e1c105f5135b17f16072fa83cc13bf4e96601653943377d404",
+      "segment.local.0.bias": "4b4be86c1bbab97c81b3b5847f387f9476f26b3dc38ec2fbee5cd8b40aad3b8b",
+      "segment.context.1.weight": "da666d0e81e2ac24c0d4b723e7e830178c2e044afd0a3384dc1d658312e4ddfc",
+      "segment.context.1.bias": "f65a5437396466d33ea22dd3aba43de143c388e2d2f77a1648b185b513d18349",
+      "segment.context.3.weight": "51a69d37b85deb7a5f747178c40a6e969d2a05891357fcab4a7c697c1fd52ae8",
+      "segment.context.3.bias": "818c633ddd111de93d555c033eb9c1a70d4d64141f45bb5a3d660d4ce2184866",
+      "segment.decode.0.weight": "2367b3e6084af4b027a20002532186ad9d7ad6f4b482ecc56c41fee3f01e2def",
+      "segment.decode.0.bias": "6cbd1af877c99ead5b688afed3a5faff18a824b33ab6d4f2a37ef6ae7232f2a5",
+      "segment.decode.2.weight": "f709c263ddcf58f24be0ac60f1c51806135b4463f9cb80917351ef3a9895e662",
+      "segment.decode.2.bias": "55d36aa6cb2f639db21178809e3e85acb20baba4a64f57f733656bc106f0e17c",
+      "local.0.weight": "734781e0e5538b601e9279327b6f49f7d1f0c554985baecb9aecba85734fd3f5",
+      "local.0.bias": "10d47a2cf0cb33e2b9a5440e5917f087ee1c6867b45beeb2fef72f3c6b26615c",
+      "local.2.weight": "9dbec1e32f58582e4d2fe01bdfedd8a6ae4a7493798f7ae318c8bd87d209457b",
+      "local.2.bias": "e8128b60433a37a06225d7e28f3b2ae689ed1a28b874df352bfbdbe659aa67b8",
+      "adapter.0.weight": "d6a459c2203ce0c2999f89e5dd538503728d05634c47eaeb18471faa87f3b919",
+      "adapter.0.bias": "2796d18b3900b6a278f28e6b7ec3bad2d264a3c1f6c5b17547d71f058e6aee48",
+      "adapter.1.weight": "4db80d393ceb2fce09f8532bfc332f50d9668cf4cdd978be99e8926edc1c4d08",
+      "adapter.1.bias": "2f46effbacb94fc5613f566c299daf3d8dfafa970da80f34553b31560ff8d83e",
+      "global_head.weight": "282651c834f23832101d81e65f83273c923942f0476b8b7f35b2ba29b9e38897",
+      "global_head.bias": "fb4ce85b783d6b4b91d12c47987bb8f1e756d6c8c27014f0bb57d160d903bb9c",
+      "gate.0.weight": "cec08881d335895f76a1f050ccf349be56792a6f868a6fb97e8282f8b188c652",
+      "gate.0.bias": "6988315c195a5cd8880978c8c7fd25c8d142961cd76c6511890a762a0fee7655",
+      "gate.2.weight": "a7491623c1099db8ddfe406c2024f241aa9892f529e16cb507ad7cb49055e134",
+      "gate.2.bias": "4e385b120720b96f1ae9f12e0c55ee0351819174fd1ba94a10d7de114fb37ae8",
+      "held": "5ca75a83572b52988ce97ed5291c154b5797ac0b57bd4d24815eabf38d806954"
+    },
+    "gate_40": {
+      "center": "4a102c829dd9d2a66a202cc6af06270a18b59c635d0bcf2b1c9cab9429382c56",
+      "scale": "79a80e86edda369250f5d9626f5b35544cf573f105c0bb0eacf015d7da5ae08f",
+      "segment.mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+      "segment.scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+      "segment.local.0.weight": "93e21289a717e92c29ad8f2c12439f26800f14d1098baecf0622b0c875517be3",
+      "segment.local.0.bias": "0650e2349832f5128ebad2d09bd5eef9a0dea981a530e08d75222099d40d35d0",
+      "segment.context.1.weight": "cd2b58c83439f5ec8e89907926fb6917ef11b14eb7b665f0be58e30a7a26eac1",
+      "segment.context.1.bias": "ecbd78e084ed1089aa34e05d11d8099c3e8d190eeda9b767515ac799f5746f70",
+      "segment.context.3.weight": "a57f344596446f72f185b3506b76dbc6b6401bf89b8dd3812a1c075a2218bede",
+      "segment.context.3.bias": "72aa40e19a4ddf92425fe91bc1af364a4410526866db1df9695af569b6301b47",
+      "segment.decode.0.weight": "84c2fb5a707cc55905d11ad30c895151acc967d07cf34c672231fd0f2baffc2f",
+      "segment.decode.0.bias": "336766ab862fe957fb5037b9bb207db66def79f35e45af9decc5d85ea5532c44",
+      "segment.decode.2.weight": "96b1c69a63294991034005a99f025b1fcc825e7d63dbe2ca4780c21850bfd215",
+      "segment.decode.2.bias": "946d31f4ed2ff1b505a6d1c2aa020f9ccfe2ea02dfddb817e99f0661a3340d83",
+      "local.0.weight": "9380d9891b5b3e8d7cd1f70e33dec80b7125ab4c7e88692d1b39f8de5abd89a2",
+      "local.0.bias": "f1fcabe88b427bf1da647cf4fd3194c52e206c0a16d2cf576876923b02849564",
+      "local.2.weight": "cc174989a715d98f973be1c334a1c000886a5c6f609b103410da93497d053ca8",
+      "local.2.bias": "eee7251a0e466359e1fded3b26ef49d29522a8cb0e013a08d12e059c37210753",
+      "adapter.0.weight": "c64a0c00c5fe7d1330a8af17aedb24234401299a0af523d189765613812a67f0",
+      "adapter.0.bias": "e89b13e828ffa8db9e6717b70c39d89aef5d02284fd7326b426bd52bb917ca5c",
+      "adapter.1.weight": "538b74f9c7b42e07b2c0fd7d07efa24edaef9b5ad47cb16ff2e9af0408c20051",
+      "adapter.1.bias": "4fbcc5149b2e248570a25c337d081ab0cac93087dca105d759c82acda1e527b2",
+      "global_head.weight": "c19851e122ff636830733da70cf108910256a9d493bd04311fc42ecec2e967c5",
+      "global_head.bias": "62cca375efbe7ed3aceff28a682903186731b0dae57d22ee615d1ded978df74e",
+      "gate.0.weight": "817299dcdb2b6b8ba3a4789bc6464bf03baa01a742a6038275d39359e77192d3",
+      "gate.0.bias": "ece91103dbc5e4d820f87403a763f726900bdd22e4de5e00dabf00685f730540",
+      "gate.2.weight": "b39d7e5b5dbe4ec8a03e8991efc6dd9f49cba09d116f4c7376d8971d94749ba4",
+      "gate.2.bias": "3db3dd2ec41e3214f0663d8564ce10bb2e21838bac5663a9c05086c521663b83",
+      "held": "4a21372c76bd078b6e70cbff496d025655509914abda6ee97dcc536838e02428"
+    },
+    "equal_cf_40": {
+      "center": "4a102c829dd9d2a66a202cc6af06270a18b59c635d0bcf2b1c9cab9429382c56",
+      "scale": "79a80e86edda369250f5d9626f5b35544cf573f105c0bb0eacf015d7da5ae08f",
+      "segment.mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+      "segment.scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+      "segment.local.0.weight": "994419b6c3aa4247b93b6f5faafc5952c3a38970f2b6b3ab01486757837a2478",
+      "segment.local.0.bias": "f07c775b0766a117b3334e8580ddecb25e153a1b97a2cdf5288e0d72d2eb9671",
+      "segment.context.1.weight": "74e23ea2c16c56156f2a219458fad49225f2ae74a270a01a306a1a7a3ef246ec",
+      "segment.context.1.bias": "0704559bd18fd0a176a8904dd984ee6ce2a04453b5a3a75c8e57140872f91b73",
+      "segment.context.3.weight": "05c83cc545e0ce7b77b636c4180ab5a359cb3e8dca07d29640f0de1d68ef1ff3",
+      "segment.context.3.bias": "c3abf88b4cdefe96e5474f2bb33fd3268d193e8037aaaf2830a73eec40cdd2c3",
+      "segment.decode.0.weight": "98188b6fb8db314f1b8b434ffcdd68158a74bdd8d035619647be45e427638913",
+      "segment.decode.0.bias": "90cf6397134c4da6cbe3fb97c5c2f19a8e52c3750d5540104a953077dff8be66",
+      "segment.decode.2.weight": "d6c6ccccbc74fc6a950249eaa8bad3dca9b5d7dd7fbab26869e5b1723f8d28b4",
+      "segment.decode.2.bias": "83cb8d334db0323e93a77f0a99d0be5688ad088f30b945b20105290a2ca1d056",
+      "local.0.weight": "2dcd8826922d53edaea647e6abe55b8045661fdf6d4295759a7ce994db2f62d7",
+      "local.0.bias": "808cf35321772251697149488b5d95d1813f525fdcdca5acc0c5d6b6dbd73975",
+      "local.2.weight": "5fc30b42513be7828dcf5b1e0df22aebafc0dd7c91b74761c88a12265c527710",
+      "local.2.bias": "f28d0064327aa2a688c8071bd477afb199b106d22145033395dee2e74a64e882",
+      "adapter.0.weight": "b3b3c04f6bd45c427d131a00c6d647ccf917c0a114b7f892c58cd78da7216b6d",
+      "adapter.0.bias": "adaf2fb137fee89f042524386cefae5e75ffd27f26649e7c530ee1bdedb46760",
+      "adapter.1.weight": "5d21066422baa1cd5ae40c63baf7fcfe5c9feb053e6850949dfdcf406941fe5a",
+      "adapter.1.bias": "85bef835ac5d88aa67c23a3abfd702939f7d537b33f05eeff3bc21189ef0dd7f",
+      "global_head.weight": "ccb1fc5a63eeb308ea01b5a248509d0f54ab3b292bcd857c32d943846e005139",
+      "global_head.bias": "3bb6c78fee949132790d10d184d155e42b3cb22017e24eea0a89aba9abcbf622",
+      "gate.0.weight": "cec08881d335895f76a1f050ccf349be56792a6f868a6fb97e8282f8b188c652",
+      "gate.0.bias": "6988315c195a5cd8880978c8c7fd25c8d142961cd76c6511890a762a0fee7655",
+      "gate.2.weight": "a7491623c1099db8ddfe406c2024f241aa9892f529e16cb507ad7cb49055e134",
+      "gate.2.bias": "4e385b120720b96f1ae9f12e0c55ee0351819174fd1ba94a10d7de114fb37ae8",
+      "held": "3881152615fba7016d96e1f73f3d689e771ca1c6e85dfba047864d7f71704c04"
+    },
+    "joint_40": {
+      "center": "4a102c829dd9d2a66a202cc6af06270a18b59c635d0bcf2b1c9cab9429382c56",
+      "scale": "79a80e86edda369250f5d9626f5b35544cf573f105c0bb0eacf015d7da5ae08f",
+      "segment.mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+      "segment.scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+      "segment.local.0.weight": "b5fcf62e0df3578a1caced67071e1c2e0056a7d687af3817de60d00b71467c3c",
+      "segment.local.0.bias": "7b91bbc3674970d6af8020a3c8db75194aff68d7ea9d697107403e4b168f7184",
+      "segment.context.1.weight": "0766a75edd510b2d87250cd4bb39479fd543acfa13af2f0b92dc3106f75ce619",
+      "segment.context.1.bias": "95defa4785899c92e03a49a93dba2a0b39cb357913608a6dc0980936dc196078",
+      "segment.context.3.weight": "f7772930187f4a25e8e9a2533f0dcc9f3852ab76e18b93cec4c1d762e24abb90",
+      "segment.context.3.bias": "464a6cfbf6cab81e2986ac909d70d5db6b506789dd8128e47f28b17e44154e92",
+      "segment.decode.0.weight": "2c96db08b47e663343b1b6c8218e06dfbf22b6d64db9e90b390ead87ae590a62",
+      "segment.decode.0.bias": "cff9bbc6d0bcbf585520abeeda0577e08081c77ca248f758168d6ca976ddebf0",
+      "segment.decode.2.weight": "f768bab20e160fa5eb1efaab9325033c0111dee9678ecacf84fe79de99f3169d",
+      "segment.decode.2.bias": "762fdd71e4fae66046ebf2a554138c9ce54b8c776c04b5440b76fbe687dd438e",
+      "local.0.weight": "649838187534b0393a78e6bd7f17f70a9c6a6baa9d77e9e0ba1caa813ada5658",
+      "local.0.bias": "01e833e52cb6ca17e0ac4ec490a62bacc821e17259427c17c865d9f38ef0bc71",
+      "local.2.weight": "e5dceb11ec0cec2205cfa7ea0f59401104cb0fa892b3d938a03502474dc785fe",
+      "local.2.bias": "641e98e01110a26f2d7218b79632300cf8bf2d00e8a50b14f0264f778693c6c0",
+      "adapter.0.weight": "37207788966dc7d48fba0f776068b9b1f05d0e71971b4b5eb483946d40454fa2",
+      "adapter.0.bias": "af27a1ac37cb7e1a88706c5ab33ae8cbf7ca985722546cfd517001b08b28f1ac",
+      "adapter.1.weight": "f3c653c9128037a1a0758576cb9623fd174d75670ffeecfc9dd06cebcf759bf6",
+      "adapter.1.bias": "418f4e9b845653f622495d13d869505e7d6155c9bfe0c8187c72d8f9106b6189",
+      "global_head.weight": "e19cb70efdb3dc11505ff768a8aeabbb84949196f0c55fb6edec02c6b9ee9a22",
+      "global_head.bias": "1ef756b85ecabe1294f15c95ac149b0af4028f5e2adfda310a6a5f21c332e470",
+      "gate.0.weight": "bff8cb9c377b1217c34a9d9df2805d3323498392c95013cab884c485300d9506",
+      "gate.0.bias": "66cdb3956cdfa026fe38ff90a24a0d9f00857649b877e9704a603cefa4289d0d",
+      "gate.2.weight": "e2e30d9439058a18baea82e32c600933f2989c79b73f9775fa1e54be18543af6",
+      "gate.2.bias": "e55c7ae9ac59528e1767967d063f3bf61324480182495c875b65eebc252c1b44",
+      "held": "65c4992e1721956922e475aabc80a2fcc67967561d19a5ab10d4018218da36f8"
+    },
+    "equal_50": {
+      "center": "4a102c829dd9d2a66a202cc6af06270a18b59c635d0bcf2b1c9cab9429382c56",
+      "scale": "79a80e86edda369250f5d9626f5b35544cf573f105c0bb0eacf015d7da5ae08f",
+      "segment.mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+      "segment.scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+      "segment.local.0.weight": "d10002174f2ecf28caf6ee546adcd044883a7b5449bb77add830cb414aa3578a",
+      "segment.local.0.bias": "ab158dbf25b55078173aa20b7d2370ba96bf2108bf67b42228241a4bb697170a",
+      "segment.context.1.weight": "aff0e05048d61c184e25ab2af09faea73068289915479ee5dbad870fa4d042dd",
+      "segment.context.1.bias": "3aec517a63fe84c20c9f342a881fdbff1643cc20933554bf56b0c8d55979968d",
+      "segment.context.3.weight": "98ca36f2764e4338aac3d7de2ab00467783ed6a2231e04f9a401f28e90aeb8ba",
+      "segment.context.3.bias": "7f2f746db6659c2aaff43335a19b0e1b972fd7f5c704b3ce796ad0bc1734c496",
+      "segment.decode.0.weight": "b85f4c02355744ea5e31142f271c947bd74570775021c938dc4d3c346316833f",
+      "segment.decode.0.bias": "64fe1925401fafcbb374ad55abcc073b1134d11a1da840ffd09f370b8c120b85",
+      "segment.decode.2.weight": "8b820199e178d4ab5879ebd39b64b673b8d319629df8c9e7971c0a3023af0087",
+      "segment.decode.2.bias": "fa4716174c1f6d78f873a548a8ff591866b60cdbd1e1d86ce51eac9f805512f9",
+      "local.0.weight": "00ffb21e24e3f45fea465df461c9e8604c3ca6e07423e87614d945a65e32ac81",
+      "local.0.bias": "20beec7f21dfcdc6b204b0c93db42d3a2ddefc1f045b76e60596e2e9648d90eb",
+      "local.2.weight": "50e52e3fa3623353c0d4dd601fade9ffecd4f32320d0be28ed3db3aea8882d91",
+      "local.2.bias": "0faef0d3c1034513a1bdb9e515049dc8670f58f1179d242f1fe21305a1f08f27",
+      "adapter.0.weight": "a12b95e08a91b13fe6b0cd7ded5f43db6fc0e4f5e2ab61efb599885e42c9d176",
+      "adapter.0.bias": "b462b2ce531b3ca218dcfdeceb722b05b37cb54bce5bfbbca004fc1ae5dcf5fb",
+      "adapter.1.weight": "bf2da55b87ba0b118a5d2df6da1494ec14be10c470df84a3424312160764a948",
+      "adapter.1.bias": "d67ca7deca79fcc489930d49737704d5a7d524e1610a792b55012fc389097fe5",
+      "global_head.weight": "58146e41914bc063fec7074e39774e6e3121a57507880fd74b56e57c073b516e",
+      "global_head.bias": "e2ad8cd4cfd7abde432bc32e79197f81e54ce1bfd5fedde421d13e37df6b8f3b",
+      "gate.0.weight": "1fe6eb8b9241436df9a14281593af6dea243750c8cc6976a22d595e20a16ad53",
+      "gate.0.bias": "1149f44de41044e121c33a4738ec786145d8a989bbe7b0fe99b6e8e1f6094c63",
+      "gate.2.weight": "b81c6086da882f4736dc7f91aeff2c4e230cf8beb5bf19c03b9251bbe01f2c7d",
+      "gate.2.bias": "cc1eb99a5e36af2da14f124f4c3938ab03b4de514925a74e8a9079473ce13d36",
+      "held": "7f292c7a0c0c174bd984fd67f7cc321664639801fba930c0646fbc25c7315795"
+    },
+    "gate_50": {
+      "center": "4a102c829dd9d2a66a202cc6af06270a18b59c635d0bcf2b1c9cab9429382c56",
+      "scale": "79a80e86edda369250f5d9626f5b35544cf573f105c0bb0eacf015d7da5ae08f",
+      "segment.mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+      "segment.scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+      "segment.local.0.weight": "ea144fc46d70941dc67d5df361fe0512409a4733a1fe60d4e1dace2a93e95c0b",
+      "segment.local.0.bias": "1b3901e74ccdb55b4a08df7a77d30f048d85f5352a5b2a07954a115b3ddf5382",
+      "segment.context.1.weight": "7a55e8cb59a6db399beb7f44d06ffd94ac9c29277e3a30d534f64b6c64d766b0",
+      "segment.context.1.bias": "9a5db7758516937f1e25c57a098ab17173af7d35823f719ac7fd4af9d70761ee",
+      "segment.context.3.weight": "1d60d126b204bf46f6d79e9b0624fff664db1a068ab6c687706b313f69f20d51",
+      "segment.context.3.bias": "e29f9f009fc11bd399b57bd13c8743c12217f76839eae3b35a8d98f35485a56e",
+      "segment.decode.0.weight": "a6edd55c2f85bf15f22d6a6e208f47ddabdd1b70cb175394de777bb417a1898e",
+      "segment.decode.0.bias": "0edb4f542b17f2769857ce0995cb3baa931d0c219d39139f510ecef61dc48020",
+      "segment.decode.2.weight": "49e36133f2ef953b49c7bac3a047a313a313ca0639ee1a69e3ad68ae3db52d3d",
+      "segment.decode.2.bias": "a5026f7b6dd96a77da21c090f0323bcdd07df91f660957112cc45c11800e2d8c",
+      "local.0.weight": "316eda0e69f6898f590b1fafea7cc8ef9f858d28e75025be49eced0ac362325d",
+      "local.0.bias": "9f1f807bec5901bb6c748e0eba9311e12913295d419796ba2b79622f64bb662b",
+      "local.2.weight": "11c1bcfe0553057040254eeb3c22b24d8140f947ef3cde37d6889545569f0ddc",
+      "local.2.bias": "8d627530355aea25f40065c49860893e79945d70895086d11ad504da087cf6da",
+      "adapter.0.weight": "c74f64439e6588aa5a6a76c46012595bd1ffa5aafdff07b1f369a9fd1bd1914f",
+      "adapter.0.bias": "3b58d285411cebdeb877380929f49d2bf3b8dbafbff2ba3e4bb7013e0a1bf964",
+      "adapter.1.weight": "118524063fd8b89e1b3a3c55af59052c7ea0ff4565bd5d8681b71b5d6c3d6717",
+      "adapter.1.bias": "b87fa79e4c0dc9ed31ae9b7ab2432f5adbe87146d6920869706c69cc88f775fc",
+      "global_head.weight": "641634ded5dc5cea5eb3fecd8329616f5c122fbba76c0d25fbfc7eaa441c6799",
+      "global_head.bias": "38b6cffe43c1cae4a2cb9cc7a64a17762fdfd098720b8edcf7b878ad271467ed",
+      "gate.0.weight": "d8a719ec62cb9f168a4c0c103103816a5178240b94a4904929b73d7f4bcc8b41",
+      "gate.0.bias": "414891485199d952400b46459395a11c8b4539e7af841ade7358591b36c8d599",
+      "gate.2.weight": "19b83603097974b245832564ad5bb89c3565c174a3691fc7e14d264503b98181",
+      "gate.2.bias": "ad8d7ba54561b6a284959a1698b77e1fee4e997e9a65f4f151fda3c3537906c5",
+      "held": "d9f99226ae42291f56e7520060ba7fc6b36d2d44e18e1f2723517f7313518576"
+    },
+    "equal_cf_50": {
+      "center": "4a102c829dd9d2a66a202cc6af06270a18b59c635d0bcf2b1c9cab9429382c56",
+      "scale": "79a80e86edda369250f5d9626f5b35544cf573f105c0bb0eacf015d7da5ae08f",
+      "segment.mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+      "segment.scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+      "segment.local.0.weight": "966828b48f8c6de4cf8f6476246e74e4b7e877a9a503028fc52ef8c35e18886f",
+      "segment.local.0.bias": "e9dfb2ddfe76b965db122257ff5de260e0b271539fd5506694ea84adc3062358",
+      "segment.context.1.weight": "00503dfa0eb4571c6aeaa7b0b5b95ea3320d5b5a19f06cb7037c68f70bac1762",
+      "segment.context.1.bias": "f90d34625643fa9cea6b5fd3ac1d3eadd9eac44dd19b2ff872ea62ed09e5c849",
+      "segment.context.3.weight": "bd05713d8c47baffec2ebd7f75570ba9016905ced4dc7a324326239a38407c45",
+      "segment.context.3.bias": "ebe4e2906ba709d78161acec47301cf4b72f50a11319fc72f9be86bb6bdb0291",
+      "segment.decode.0.weight": "8904a57beee38da0774bdcfa1c04093fcd13c0121f0518fdc04351388e261d19",
+      "segment.decode.0.bias": "2872c3baf1e3dfeb480022cb27ab157e68ce7795a44b525b6b7ba23a174eddf5",
+      "segment.decode.2.weight": "737d5e5ebc2e3966fcfed1f094c4b8776f857d37d386cbf25789e270aef98432",
+      "segment.decode.2.bias": "3a2817ddf009463ba905b457cb2348daa9eb1ccc009e996af5d80e10e5788d45",
+      "local.0.weight": "99ed9588430324001ae011df1e05bbcf5297477151399e01a21ba3c0f7483ae3",
+      "local.0.bias": "07c4ade80006cf148b2f978419f9f1a49a12296bce865c02b041ec487c181846",
+      "local.2.weight": "1f3132fd88ed94c308f7ec27ef36112aad459d92f07e7da80c719d6b5fa0e990",
+      "local.2.bias": "59c96b7cc70ce34b4b24f13aee61710859691c398d688b0b2ffbd5cb59debfb2",
+      "adapter.0.weight": "07db3971aa1d7e69033865e4d0e8d76d8671db5a04baf064bce26359030c76e6",
+      "adapter.0.bias": "540404835f8ef24537f040be27f726d426bb79f63acc87e9cdc1bfa431295a0d",
+      "adapter.1.weight": "f52d852958a1af7e2cb139c6c5ecb0d4d204d38055c5c16e1be1dd2cdd74fabe",
+      "adapter.1.bias": "801f451a00a50480aa5a98501d552746963a2a4b64397af51dcaa742995cb165",
+      "global_head.weight": "d4cfa3a64fec827f8344ced97ad23225ab50d55daf7f8cfc084f1f74471abe4a",
+      "global_head.bias": "f0a07ba7c05e8f27c07f06e0e18255e418f81eebe09f30e233240c86c957bfbc",
+      "gate.0.weight": "1fe6eb8b9241436df9a14281593af6dea243750c8cc6976a22d595e20a16ad53",
+      "gate.0.bias": "1149f44de41044e121c33a4738ec786145d8a989bbe7b0fe99b6e8e1f6094c63",
+      "gate.2.weight": "b81c6086da882f4736dc7f91aeff2c4e230cf8beb5bf19c03b9251bbe01f2c7d",
+      "gate.2.bias": "cc1eb99a5e36af2da14f124f4c3938ab03b4de514925a74e8a9079473ce13d36",
+      "held": "62c127d5a699948db6c5a758e64d97eccd2e05e35ec590cbcd0198ee95bb51cb"
+    },
+    "joint_50": {
+      "center": "4a102c829dd9d2a66a202cc6af06270a18b59c635d0bcf2b1c9cab9429382c56",
+      "scale": "79a80e86edda369250f5d9626f5b35544cf573f105c0bb0eacf015d7da5ae08f",
+      "segment.mu": "0030a1f4a45f8c368f69089820f18c901aa0606fb415314010562c00a540fbaf",
+      "segment.scale": "a15bcba6fa5790a177d4e121711a65e19ee90a7e05ff9d913cf74c9f10a6918e",
+      "segment.local.0.weight": "ce9992efa7a0969aa97198a41b55d16bf0dbe38252203d51d76eec8c0f5431c3",
+      "segment.local.0.bias": "791fb98eea3afa07f12cab9a35e191056a563feb30e372ce356605b38999a604",
+      "segment.context.1.weight": "0e3371e5356693507892373298a20a6574a1630d29b38ffcb088a5aff88aa2a1",
+      "segment.context.1.bias": "dffd7551988eedcf51a2a0c1eead50dc5042dc19fcab1d519a98ae16526d6f69",
+      "segment.context.3.weight": "3d1bd2471a8ee4f101a73d34f08e73d05428a29a0cc29b4e3babc2ef0fc37adc",
+      "segment.context.3.bias": "78aa466355fc9d14326376e855bf2d6a76f6283952cef3065ba365193a553fda",
+      "segment.decode.0.weight": "15a473735a570c043b72213ba91a2d28d42e077b143a404491ed05097036ad4c",
+      "segment.decode.0.bias": "db3fb5c0e785224629b5cb5456cd8f9ab9f8a71d28031deb5daea6d8f8f5ce78",
+      "segment.decode.2.weight": "b270f5e402a9415a0dce717b11414c2a5323ac54390c770d02d11089fb88051b",
+      "segment.decode.2.bias": "f36e74840e26d80c50b81ec8afc8dc1c9f78e54f8f680936c8223763ae00143c",
+      "local.0.weight": "3d0e2bb7388a15e6ae30d29a789889f1f0bf890afb0f6549701ca7f1d4934dd4",
+      "local.0.bias": "0eb083ca1c2da6eccfc0752808450276293a8225a8fb18ff11a829c73014e94d",
+      "local.2.weight": "6540413eeff7ababb7b863b8c51451ba88009fa84d934bf8a6bc6b2783bb9558",
+      "local.2.bias": "6c36c294021d8b1a3f68e9570998ba754b09f633a11fc1d4e3484d0bb183b180",
+      "adapter.0.weight": "eb90b7afbd884dae50fd25cdb4f65c6088513eda940d4c0b9876f83935efb04b",
+      "adapter.0.bias": "92b08829db6a4e7d2add7c20f26de14e4354fa06dfc8aeec5d3e832e6846bca4",
+      "adapter.1.weight": "cafebd81eba0f6036c5f43f1f8c2f7fe7217345642e48d12ae7b1d18654bc42d",
+      "adapter.1.bias": "716022163016dce1492efecc5ccec552168f67d0238f155874acb3afbd83c95e",
+      "global_head.weight": "77f8e5d455099df9375f71a1f1f916a35ad080ad58ee9b7b5d3746ddfb7e5cc6",
+      "global_head.bias": "fbaf37abc589a7b4b4fa3754e287c1d1a8c89e2d453a57627d1ab80b23903ed6",
+      "gate.0.weight": "78e0631d026ed4783f148b243e03724b3b768e7424ea8a2055517d12a301ed54",
+      "gate.0.bias": "d6b9785223be10e9414a72063dda10a13d0766d2fe5e2ca0ac0e9bec49392cd7",
+      "gate.2.weight": "e3491ac715ab6a190a5405ea503e8be8f2012814f3afce2c718cbc1b4640137d",
+      "gate.2.bias": "6a18fdcf0c36ef8c776b0a8d55efac2d2db775a9178c40a616fc15ae93699559",
+      "held": "f1c4731efd7257b9d1778bd3cf9c02e7518c01ac9dbb29c01aac08f15a1c7939"
+    }
+  },
+  "arms": {
+    "equal": {
+      "constrained": {
+        "baseline": {
+          "patient_cost": 0.534,
+          "overcall_rate": 0.07794117647058824,
+          "severe_miss_rate": 0.1421875,
+          "severe_to_zero": 0.0,
+          "threshold": null,
+          "feasible": true
+        },
+        "selected": {
+          "patient_cost": 0.5165,
+          "overcall_rate": 0.09705882352941175,
+          "severe_miss_rate": 0.1234375,
+          "severe_to_zero": 0.0,
+          "threshold": 0.5,
+          "feasible": true
+        },
+        "feasible": 10,
+        "fixed": {
+          "patient_cost": 0.5165,
+          "overcall_rate": 0.09705882352941175,
+          "severe_miss_rate": 0.1234375,
+          "severe_to_zero": 0.0,
+          "threshold": 0.5,
+          "feasible": true
+        }
+      },
+      "miss": {
+        "baseline": {
+          "patient_cost": 0.5495,
+          "overcall_rate": 0.09926470588235294,
+          "severe_miss_rate": 0.128125,
+          "severe_to_zero": 0.003125,
+          "threshold": null,
+          "feasible": true
+        },
+        "selected": {
+          "patient_cost": 0.49950000000000006,
+          "overcall_rate": 0.11838235294117648,
+          "severe_miss_rate": 0.0875,
+          "severe_to_zero": 0.003125,
+          "threshold": 0.5,
+          "feasible": true
+        },
+        "feasible": 11,
+        "fixed": {
+          "patient_cost": 0.49950000000000006,
+          "overcall_rate": 0.11838235294117648,
+          "severe_miss_rate": 0.0875,
+          "severe_to_zero": 0.003125,
+          "threshold": 0.5,
+          "feasible": true
+        }
+      }
+    },
+    "gate": {
+      "constrained": {
+        "baseline": {
+          "patient_cost": 0.534,
+          "overcall_rate": 0.07794117647058824,
+          "severe_miss_rate": 0.1421875,
+          "severe_to_zero": 0.0,
+          "threshold": null,
+          "feasible": true
+        },
+        "selected": {
+          "patient_cost": 0.508,
+          "overcall_rate": 0.09779411764705882,
+          "severe_miss_rate": 0.1171875,
+          "severe_to_zero": 0.0,
+          "threshold": 0.5,
+          "feasible": true
+        },
+        "feasible": 11,
+        "fixed": {
+          "patient_cost": 0.508,
+          "overcall_rate": 0.09779411764705882,
+          "severe_miss_rate": 0.1171875,
+          "severe_to_zero": 0.0,
+          "threshold": 0.5,
+          "feasible": true
+        }
+      },
+      "miss": {
+        "baseline": {
+          "patient_cost": 0.5495,
+          "overcall_rate": 0.09926470588235294,
+          "severe_miss_rate": 0.128125,
+          "severe_to_zero": 0.003125,
+          "threshold": null,
+          "feasible": true
+        },
+        "selected": {
+          "patient_cost": 0.49700000000000005,
+          "overcall_rate": 0.11911764705882352,
+          "severe_miss_rate": 0.0859375,
+          "severe_to_zero": 0.003125,
+          "threshold": 0.55,
+          "feasible": true
+        },
+        "feasible": 10,
+        "fixed": {
+          "patient_cost": 0.49700000000000005,
+          "overcall_rate": 0.12279411764705882,
+          "severe_miss_rate": 0.084375,
+          "severe_to_zero": 0.003125,
+          "threshold": 0.5,
+          "feasible": false
+        }
+      }
+    },
+    "equal_cf": {
+      "constrained": {
+        "baseline": {
+          "patient_cost": 0.534,
+          "overcall_rate": 0.07794117647058824,
+          "severe_miss_rate": 0.1421875,
+          "severe_to_zero": 0.0,
+          "threshold": null,
+          "feasible": true
+        },
+        "selected": {
+          "patient_cost": 0.514,
+          "overcall_rate": 0.09705882352941175,
+          "severe_miss_rate": 0.121875,
+          "severe_to_zero": 0.0,
+          "threshold": 0.45,
+          "feasible": true
+        },
+        "feasible": 11,
+        "fixed": {
+          "patient_cost": 0.521,
+          "overcall_rate": 0.09191176470588236,
+          "severe_miss_rate": 0.128125,
+          "severe_to_zero": 0.0,
+          "threshold": 0.5,
+          "feasible": true
+        }
+      },
+      "miss": {
+        "baseline": {
+          "patient_cost": 0.5495,
+          "overcall_rate": 0.09926470588235294,
+          "severe_miss_rate": 0.128125,
+          "severe_to_zero": 0.003125,
+          "threshold": null,
+          "feasible": true
+        },
+        "selected": {
+          "patient_cost": 0.5085000000000001,
+          "overcall_rate": 0.11544117647058823,
+          "severe_miss_rate": 0.0953125,
+          "severe_to_zero": 0.003125,
+          "threshold": 0.5,
+          "feasible": true
+        },
+        "feasible": 11,
+        "fixed": {
+          "patient_cost": 0.5085000000000001,
+          "overcall_rate": 0.11544117647058823,
+          "severe_miss_rate": 0.0953125,
+          "severe_to_zero": 0.003125,
+          "threshold": 0.5,
+          "feasible": true
+        }
+      }
+    },
+    "joint": {
+      "constrained": {
+        "baseline": {
+          "patient_cost": 0.534,
+          "overcall_rate": 0.07794117647058824,
+          "severe_miss_rate": 0.1421875,
+          "severe_to_zero": 0.0,
+          "threshold": null,
+          "feasible": true
+        },
+        "selected": {
+          "patient_cost": 0.5145000000000001,
+          "overcall_rate": 0.09779411764705882,
+          "severe_miss_rate": 0.121875,
+          "severe_to_zero": 0.0,
+          "threshold": 0.45,
+          "feasible": true
+        },
+        "feasible": 12,
+        "fixed": {
+          "patient_cost": 0.5155,
+          "overcall_rate": 0.09191176470588236,
+          "severe_miss_rate": 0.125,
+          "severe_to_zero": 0.0,
+          "threshold": 0.5,
+          "feasible": true
+        }
+      },
+      "miss": {
+        "baseline": {
+          "patient_cost": 0.5495,
+          "overcall_rate": 0.09926470588235294,
+          "severe_miss_rate": 0.128125,
+          "severe_to_zero": 0.003125,
+          "threshold": null,
+          "feasible": true
+        },
+        "selected": {
+          "patient_cost": 0.504,
+          "overcall_rate": 0.1161764705882353,
+          "severe_miss_rate": 0.0921875,
+          "severe_to_zero": 0.003125,
+          "threshold": 0.5,
+          "feasible": true
+        },
+        "feasible": 11,
+        "fixed": {
+          "patient_cost": 0.504,
+          "overcall_rate": 0.1161764705882353,
+          "severe_miss_rate": 0.0921875,
+          "severe_to_zero": 0.003125,
+          "threshold": 0.5,
+          "feasible": true
+        }
+      }
+    }
+  }
+}
