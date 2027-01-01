@@ -141,7 +141,7 @@ def idrid(split, pool):
     return {**bank, "views": views, "guarded": safe, "levels": levels}
 
 
-def external(site, pool):
+def sample_photos(site):
     bank = regions.load(site)
     ix = np.sort(
         np.random.default_rng(CONFIG["seed"]).choice(
@@ -169,14 +169,17 @@ def external(site, pool):
     np.testing.assert_array_equal(
         [photos[k][0] for k in ids], bank["grades"][ix].numpy()
     )
+    return ix, wanted, [raw for k in ids for raw in photos[k][1]]
+
+
+def external(site, pool):
+    ix, wanted, files = sample_photos(site)
 
     def process(raw):
         rgb = original(raw)
         return regions.regions(rgb), regions.regions(transform(rgb, "compound"))
 
-    clean, views = zip(
-        *pool.map(process, [raw for k in ids for raw in photos[k][1]]), strict=True
-    )
+    clean, views = zip(*pool.map(process, files), strict=True)
     np.testing.assert_array_equal(np.stack(clean), wanted.flatten(0, 1).numpy())
     return {
         "index": torch.from_numpy(ix),
