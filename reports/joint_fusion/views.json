@@ -1,0 +1,70 @@
+{
+  "config": {
+    "encoder": {
+      "model": "vit_small_patch16_dinov3.lvd1689m",
+      "revision": "3bf4720a82ec2066db88137180ff1f83a675cef0",
+      "weights": "2a1ec16ae28ffa07bc0ead0241ee7df9fc26451fe6f9f839b7b3afa0a906b040",
+      "width": 384,
+      "prefix": 5
+    },
+    "processing": {
+      "version": 1,
+      "image_size": 224,
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "changes": {
+      "views": [
+        "exposure",
+        "color",
+        "blur",
+        "jpeg"
+      ],
+      "levels": [
+        1.0,
+        0.5,
+        0.25,
+        0.125,
+        0.0
+      ],
+      "min_ratio": 0.7,
+      "mass": 0.9,
+      "window": 13,
+      "sample": 64,
+      "seed": 42,
+      "version": 1
+    },
+    "seed": 42,
+    "version": 1
+  },
+  "sites": {
+    "train": {
+      "local": "4abdafbb93d793d6341fd0f0debc34900d8af466cdcf42575e7ce1387daf02f6",
+      "family": "96682bf5e723cb218ae76b2201bcac436477bab976fd27cd24ef7d0e8ffe6644",
+      "global": "12daff0772f257a24763b4202f3cadd99679e19e24075ed36a96b5ba367f905e"
+    },
+    "eyepacs": {
+      "index": "2139c131efb59828e80b90916e8ad29f69d5936c8f4fe251695fc698e7f0d9a1",
+      "local": "a5d092d1983b42b80ebd27da7af20f655abe65cbe1bb1ef2ef39884d720df84b",
+      "global": "acfc3d79d441810519d2968dafeaa926a5b26b2361909f8a870e93665be16534"
+    },
+    "tianjin": {
+      "index": "66cd28c0559ca2b65ab21e4d50b1691a73336a75c0ff92bd2aadc34bcbc3b9de",
+      "local": "cd096d415343feb7b7f23cc71da4dbffa3e748ff463a52efc444c5865f2f1218",
+      "global": "0ed558b023a0aeae8550087f41f85209983ffcdcb4d91221e145c3e7f77ec56f"
+    },
+    "odir": {
+      "index": "665de0bbefc4d4f63fc395ad0b6fbb0e4ad5ce8dc8355b1c65bd997d689bb4a4",
+      "local": "af5593b782665056279a3c34429770557e8781d96af0112983f29cbef561b0df",
+      "global": "e00e7b451f52d9dacd860b58e18db334138e18f714876789fdc3a37ba4269954"
+    }
+  }
+}
