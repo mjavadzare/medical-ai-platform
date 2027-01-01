@@ -1,0 +1,121 @@
+{
+  "config": {
+    "views": [
+      "exposure",
+      "color",
+      "blur",
+      "jpeg"
+    ],
+    "levels": [
+      1.0,
+      0.5,
+      0.25,
+      0.125,
+      0.0
+    ],
+    "min_ratio": 0.7,
+    "mass": 0.9,
+    "window": 13,
+    "sample": 64,
+    "seed": 42,
+    "version": 1
+  },
+  "banks": {
+    "train": {
+      "hashes": {
+        "x": "dc7d704f0659c97e73172dc53d45c087ed234fc5f96c8dd0b2b8159838c9e6a4",
+        "y": "bad5f06edb80551e3dba0909cc72615508afc7f82af4af4f271d7c93b1b4db33",
+        "views": "e937066cefc582d4d834eb1a8660128355f41e561d8361625029c6b50ed3ab42",
+        "guarded": "ade004b7d4f7d7cd83dbaffc1f5011acf5c7637dcf4206fce99739714d0e47db",
+        "levels": "8298a3970c157ad7e06e9b6ebf053f29cc80ac25fe707f56895620a81b5d48eb"
+      },
+      "strength_counts": {
+        "exposure": [
+          0,
+          49,
+          3,
+          0,
+          0
+        ],
+        "color": [
+          52,
+          0,
+          0,
+          0,
+          0
+        ],
+        "blur": [
+          0,
+          0,
+          52,
+          0,
+          0
+        ],
+        "jpeg": [
+          0,
+          0,
+          44,
+          8,
+          0
+        ]
+      }
+    },
+    "test": {
+      "hashes": {
+        "x": "e59b50736a47daa12c57b69f5cdf5893abaab4a109f4c6296fd05591c8f692a9",
+        "y": "e483bf44e5b43bd8b73e454dc97bfa4eb6981e3280c69d8291723c4990e4cfcf",
+        "views": "186916e374c10782789faaa854d27f19e951cfcb444884b1afb5d294e9e912fc",
+        "guarded": "bb6f35b5e8c0c8998176c90a3592d082f08b2b3e7bd0f3af7bd76da5b059cc8f",
+        "levels": "509255a66ddfb65c0f6730497dd1b1fad8bd26377b2d750cfb612995e9366e94"
+      },
+      "strength_counts": {
+        "exposure": [
+          0,
+          26,
+          0,
+          0,
+          0
+        ],
+        "color": [
+          26,
+          0,
+          0,
+          0,
+          0
+        ],
+        "blur": [
+          0,
+          2,
+          24,
+          0,
+          0
+        ],
+        "jpeg": [
+          0,
+          0,
+          24,
+          2,
+          0
+        ]
+      }
+    },
+    "eyepacs": {
+      "hashes": {
+        "index": "2139c131efb59828e80b90916e8ad29f69d5936c8f4fe251695fc698e7f0d9a1",
+        "changed": "a5d092d1983b42b80ebd27da7af20f655abe65cbe1bb1ef2ef39884d720df84b"
+      }
+    },
+    "tianjin": {
+      "hashes": {
+        "index": "66cd28c0559ca2b65ab21e4d50b1691a73336a75c0ff92bd2aadc34bcbc3b9de",
+        "changed": "cd096d415343feb7b7f23cc71da4dbffa3e748ff463a52efc444c5865f2f1218"
+      }
+    },
+    "odir": {
+      "hashes": {
+        "index": "665de0bbefc4d4f63fc395ad0b6fbb0e4ad5ce8dc8355b1c65bd997d689bb4a4",
+        "changed": "af5593b782665056279a3c34429770557e8781d96af0112983f29cbef561b0df"
+      }
+    }
+  }
+}
