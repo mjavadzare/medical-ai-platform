@@ -163,6 +163,8 @@ def assess(
     additional=None,
     primary=PRIMARY,
     contrasts=CONTRASTS,
+    pair_reference=PRIMARY,
+    shared_cutoffs=None,
 ):
     site, grades, _, forecasts, routers, fitted, weights = batch
     bank = aligned(site, grades)
@@ -216,6 +218,13 @@ def assess(
                 student,
                 study.review(a[1], b[1], score, 0.5),
             )
+            if shared_cutoffs and name in shared_cutoffs:
+                plans[name + "_shared"] = (
+                    "constrained",
+                    queues["constrained"],
+                    student,
+                    study.review(a[1], b[1], score, shared_cutoffs[name]),
+                )
         for name, (queue, priority, retained, answer) in plans.items():
             sent = risk.refer(priority, 20)
             pred = np.where(sent, answer, retained)
@@ -241,9 +250,24 @@ def assess(
     diagnostics = {k: gz.average(v) for k, v in stats.items()}
     comparisons = {}
     if additional is not None:
-        comparisons["paired_vs_weak"] = paired(
-            y, {k: trials[k] for k in (primary, PRIMARY)}, means, prev.DRAWS, PRIMARY
-        )[primary]
+        key = (
+            "paired_vs_weak"
+            if pair_reference == PRIMARY
+            else f"paired_vs_{pair_reference}"
+        )
+        compare = [primary, pair_reference]
+        if shared_cutoffs:
+            compare.extend(name + "_shared" for name in shared_cutoffs)
+        differences = paired(
+            y,
+            {k: trials[k] for k in compare},
+            means,
+            prev.DRAWS,
+            pair_reference,
+        )
+        comparisons[key] = differences.pop(primary)
+        if shared_cutoffs:
+            comparisons["paired_shared_cutoff"] = differences
     return {
         **comparisons,
         "counts": np.bincount(y, minlength=5).tolist(),
