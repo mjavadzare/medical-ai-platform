@@ -17,6 +17,12 @@ A research platform for grading diabetic retinopathy (DR) from retinal photograp
 
 We compared **86 configurations across five matched seeds** on the same 560 Grouped v2 validation images. The 430 fitted classifiers include the previous 250 ResNet50 heads and 180 new runs across four frozen encoders, including scale controls. The **697 test images remain reserved**. Repeated comparisons on one validation set limit what we can conclude about new data.
 
+### Joint counterfactual consistency and fusion
+
+Joint training of a lesion U-Net, a frozen DINOv3 encoder's adapter and a learned gate raised severe-case AUROC from 0.869 to 0.890 on EyePACS. At 20% referral, severe misses changed from 16.53% to 16.36% against original fusion on EyePACS, stayed at 57.14% on Tianjin and rose from 22.20% to 25.12% on ODIR. The joint model was less sensitive to local changes on all three sites. Changing both inputs increased score drift on EyePACS. Only EyePACS passed the decision criteria against constrained referral.
+
+[Training and findings](docs/joint-fusion.md) · [Branch sensitivity chart](reports/joint_fusion/comparison.png) · [Aggregate results](reports/joint_fusion/comparison.json)
+
 ### Counterfactual lesion preservation
 
 Under combined color, blur and compression stress, guarded consistency training reduced mean probability changes on annotated IDRiD tiles from 0.185 to 0.125. Ordinary augmentation reached 0.098. In paired samples of 64 patients per site, consistency increased fusion score drift on EyePACS and ODIR. At the previous 0.35 cutoff it recovered no additional severe cases on average across any main screen. Source selection retained constrained referral.
@@ -426,6 +432,7 @@ Mixed augmentation with consistency regularization reduced drift by **40.3%** re
 | Does a local specialist recover shared errors? | [High-resolution attention and complementary training](docs/lesion-specialist.md) | [Study protocol](docs/lesion-specialist-protocol.md) |
 | Do lesion masks help across sites? | [Regional supervision and artifact adjustment](docs/explicit-lesions.md) | [Study protocol](docs/explicit-lesions-protocol.md) |
 | Does lesion consistency transfer to patient scores? | [Counterfactual training and stress tests](docs/counterfactual.md) | [Paired protocol](docs/counterfactual-protocol.md) |
+| Does joint training stabilize both inputs? | [Patient decisions and branch sensitivity](docs/joint-fusion.md) | [Joint fusion protocol](docs/joint-fusion-protocol.md) |
 
 ## Dataset audit
 
@@ -448,7 +455,7 @@ Conflicting grades retain their source labels and stay in review. No retained gr
 Use Python 3.11 or later. Run commands from the repository root after cloning.
 
 ```bash
-git clone --branch codex/dr-counterfactual https://github.com/mjavadzare/medical-ai-platform.git
+git clone --branch codex/dr-joint-fusion https://github.com/mjavadzare/medical-ai-platform.git
 cd medical-ai-platform
 python -m venv venv
 ```
@@ -534,6 +541,7 @@ Then [compare fitting and calibration budgets under false-zero limits](docs/risk
 [Build two-resolution region banks and evaluate complementary specialists](docs/lesion-specialist.md#reproduce).
 [Train with IDRiD masks and compare artifact adjustment](docs/explicit-lesions.md#reproduce).
 [Generate registered acquisition changes and compare lesion preservation](docs/counterfactual.md#reproduce).
+[Train bilateral fusion and stress the local and global branches separately and together](docs/joint-fusion.md#reproduce).
 
 ### 3. Training
 

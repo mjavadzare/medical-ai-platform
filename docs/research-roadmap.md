@@ -32,6 +32,8 @@ The [high-resolution specialist](lesion-specialist.md) recovered few of the shar
 
 The [mask-supervised study](explicit-lesions.md) found that fusion reduced misses on EyePACS and ODIR. Linear adjustment increased the association with image appearance across sites. Keep constrained referral as the reference. Test simple fusion against paired changes to illumination and blur on source patients before independent validation. Measure both score stability and the ability to preserve small lesions.
 
-The [counterfactual study](counterfactual.md) improved IDRiD tile stability relative to clean training, yet local perturbations caused larger patient score changes on EyePACS and ODIR. Ordinary augmentation performed best on the held-out IDRiD compound shift. Next, test consistency directly at the bilateral fusion output and vary the global and local branches separately and together. Keep clean fusion as the active comparator and constrained referral as the reference.
+The [counterfactual study](counterfactual.md) improved IDRiD tile stability relative to clean training, yet local perturbations caused larger patient score changes on EyePACS and ODIR. Ordinary augmentation performed best on the held-out IDRiD compound shift.
+
+The [joint fusion study](joint-fusion.md) improved local stability at all three sites. Changes to the global branch dominated the combined score drift. Severe ranking improved on EyePACS, but the selected model missed more severe ODIR cases than original fusion. Keep original fusion as the active comparator and constrained referral as the reference. Next, test whether disagreement across repeated global views can identify an unreliable branch before fusion. Measure performance among dual-low referrals alongside whole-screen ranking.
 
 DeepDRiD, EyePACS, Tianjin and the keyword-derived ODIR subset have informed the research. Keep the 697 APTOS Grouped v2 test images out of method selection.
